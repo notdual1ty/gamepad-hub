@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <h1><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">GAMEPAD HUB</span><span class="logo-sub">Личная база</span></a></h1>
+      <h1><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">GAMEPAD HUB</span></a></h1>
       <nav id="main-tabs">
       <a href="#home" data-tab="home" class="active">Главная</a>
       <a href="#catalog" data-tab="catalog">Каталог обзоров</a>
@@ -18,15 +18,6 @@
       <a href="#testing" data-tab="testing">В работе</a>
       <a href="#tester" data-tab="tester">Тестер геймпада</a>
       </nav>
-      <span class="header-sep" aria-hidden="true"></span>
-      <button id="bgm-toggle" class="bgm-btn" type="button" aria-label="Включить фоновый звук" aria-pressed="false" title="Фоновый звук">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" fill-opacity=".12"/>
-          <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
-          <path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13"/>
-          <path class="mute" d="M16 9l5 6M21 9l-5 6"/>
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -36,14 +27,14 @@
      <div class="hero-card">
       <div class="hero-main">
       <h1>Замеры, обзоры и настройки геймпадов</h1>
-      <p class="hero-sub">Личная база замеров, обзоров и настроек геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для гонок и шутеров.</p>
+      <p class="hero-sub">Личная база замеров, обзоров и настроек геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы в первую очередь для гоночных игр серии Forza Horizon.</p>
       <form class="search" id="home-search" action="#catalog" method="get">
         <input id="search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
-        <button type="submit" aria-label="Искать">🔍</button>
+        <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
       <div class="hero-tags">
         <button type="button" class="hero-tag" data-quick="budget">До 3 000 ₽</button>
-        <button type="button" class="hero-tag" data-quick="shooter">Для шутеров</button>
+        <button type="button" class="hero-tag" data-quick="racing">Для гонок</button>
         <button type="button" class="hero-tag" data-quick="gyro">С гироскопом</button>
       </div>
       <div class="hero-actions">
@@ -75,14 +66,9 @@
       <div class="widget-grid">
         <article class="widget wg-latency">
           <span class="wg-tag">Ориентиры</span>
-          <h3>Ориентиры по задержке</h3>
-          <ul class="wg-rows">
-            <li data-k="cableBtn"><span>Провод USB</span><b>1.0–8.5 мс</b><i style="width:15%"></i></li>
-            <li data-k="dongleBtn"><span>2.4 ГГц адаптер</span><b>4.3–9.0 мс</b><i style="width:30%"></i></li>
-            <li data-k="btBtn"><span>Bluetooth</span><b>5.4–22.4 мс</b><i style="width:65%"></i></li>
-          </ul>
-          <ul class="wg-models" id="wg-models"></ul>
-          <p class="wg-note" id="wg-note">Ориентиры по замерам Gamepadla</p>
+          <h3>Топ по минимальной задержке</h3>
+          <ul class="wg-top" id="wg-models"></ul>
+          <p class="wg-note" id="wg-note">Замеры Gamepadla: нажатие кнопки, лучший из режимов «провод / 2.4 ГГц»</p>
           <a href="#testing" class="wg-link">Сравнить модели →</a>
         </article>
         <article class="widget wg-forza has-img forza-widget-bg" data-img="forzaHall">
@@ -103,7 +89,7 @@
       <h2 class="section-title" id="reviews-title">Каталог обзоров</h2>
       <form class="search" id="catalog-search" action="#catalog" method="get">
         <input id="catalog-search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
-        <button type="submit" aria-label="Искать">🔍</button>
+        <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
       <div class="quick-filters" style="margin-bottom:0">
         <button class="filter-tag active" data-filter="all">Все</button>
@@ -187,13 +173,18 @@
 
     <div id="view-about" class="view" hidden>
     <section class="block about-page">
-      <h2 class="section-title">О проекте</h2>
-      <div class="kb-grid" style="grid-template-columns:1fr">
-        <div class="kb-card"><h3>Что это за сайт</h3>
-          <p>Gamepad Hub — это личный проект. Все устройства куплены за свои деньги и проверены в реальных играх (Forza, CS2 и др.).</p>
-          <p>Замеры задержек сведены по методике Gamepadla.</p>
-          <p>Добавить свой сетап или замер можно через Pull Request на <a href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">GitHub</a>.</p></div>
-      </div>
+      <article class="about-panel">
+        <span class="about-eyebrow">О ПРОЕКТЕ</span>
+        <h2 class="about-title">Личная база замеров и обзоров геймпадов</h2>
+        <p>Привет, я Dual1ty. Я собираю, тестирую и сравниваю геймпады в первую очередь для гоночных игр — от массовых моделей до кастомных контроллеров на датчиках Холла и TMR. Все устройства в каталоге куплены за свой счёт, поэтому здесь нет рекламных интеграций, заказных оценок и пересказа пресс-релизов.</p>
+        <p>В основе базы лежат реальные игровые сессии (в основном в гоночной серии Forza Horizon) и объективные замеры задержки по методике Gamepadla по проводу, 2.4 ГГц и Bluetooth. Помимо обзоров, на сайте собраны браузерный тестер стиков и курков, проверенные утилиты для Windows и таблица сетапов комьюнити Forza Hall.</p>
+        <p>Весь проект открыт: исходный код, база контроллеров и таблица участников лежат в репозитории на GitHub. Если хочешь добавить свой геймпад в Forza Hall, поделиться замером или предложить правку — это можно сделать через Pull Request.</p>
+        <div class="about-links">
+          <a href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">Открыть репозиторий на GitHub ↗</a>
+          <a href="https://www.twitch.tv/dual1tyquell" target="_blank" rel="noopener">Канал на Twitch ↗</a>
+          <a href="#catalog">Перейти в каталог обзоров →</a>
+        </div>
+      </article>
     </section>
     </div>
 
@@ -318,7 +309,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo footer-stamp" aria-label="Gamepad Hub"><svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg><span class="footer-stamp-label">GAMEPAD HUB</span></a>
-        <p>Личный проект notdual1ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.</p>
+        <p>Личный проект Dual1ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.</p>
       </div>
       <nav class="footer-col" aria-label="Навигация">
         <h4>Навигация</h4>
@@ -328,12 +319,10 @@
         <a href="#forza">Forza Hall</a>
         <a href="#testing">В работе</a>
       </nav>
-      <nav class="footer-col" aria-label="Подборки и ПО">
-        <h4>Подборки и ПО</h4>
+      <nav class="footer-col" aria-label="Разделы">
+        <h4>Разделы</h4>
         <a href="#drivers">Драйверы и утилиты</a>
-        <a href="#catalog" data-footer-filter="budget">Топ до 3 000 ₽</a>
-        <a href="#catalog" data-footer-filter="gyro">Модели с гироскопом</a>
-        <a href="#about">О проекте и методика</a>
+        <a href="#about">О проекте</a>
       </nav>
       <div class="footer-col footer-tools">
         <h4>Ссылки</h4>
@@ -356,76 +345,8 @@
     </div>
   </footer>
 
-  <!-- BACKGROUND MUSIC -->
-  <audio id="bgm" loop>
-    <source src="bgm.mp3" type="audio/mpeg">
-  </audio>
-
-  <script src="data.js?v=14"></script>
+  <script src="data.js?v=16"></script>
   <script src="gamepad-tester.js?v=6"></script>
-  <script>
-    // Фоновая музыка с учётом autoplay policy
-    (function() {
-      var audio = document.getElementById('bgm');
-      var btn = document.getElementById('bgm-toggle');
-      if (!audio || !btn) return;
-
-      audio.volume = 0.35;
-      var hasInteracted = false;
-      var musicPlaying = false;
-
-      function updateButton() {
-        if (musicPlaying) {
-          btn.classList.add('playing');
-          btn.setAttribute('aria-label', 'Выключить фоновый звук');
-          btn.setAttribute('aria-pressed', 'true');
-        } else {
-          btn.classList.remove('playing');
-          btn.setAttribute('aria-label', 'Включить фоновый звук');
-          btn.setAttribute('aria-pressed', 'false');
-        }
-      }
-
-      function tryAutoplay() {
-        var playPromise = audio.play();
-        if (playPromise !== undefined) {
-          playPromise.then(function() {
-            musicPlaying = true;
-            updateButton();
-          }).catch(function() {
-            musicPlaying = false;
-            updateButton();
-          });
-        }
-      }
-
-      function handleFirstInteraction() {
-        if (hasInteracted) return;
-        hasInteracted = true;
-        if (!musicPlaying) {
-          tryAutoplay();
-        }
-      }
-
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        hasInteracted = true;
-        if (musicPlaying) {
-          audio.pause();
-          musicPlaying = false;
-        } else {
-          audio.play();
-          musicPlaying = true;
-        }
-        updateButton();
-      });
-
-      document.addEventListener('click', handleFirstInteraction, { once: true });
-      document.addEventListener('keydown', handleFirstInteraction, { once: true });
-
-      tryAutoplay();
-    })();
-  </script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

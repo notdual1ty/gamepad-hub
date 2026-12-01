@@ -568,6 +568,13 @@ var SHOPS = [
   { key: 'aliexpress', label: 'AliExpress' }
 ];
 
+// Бейджи магазинов: фирменные цвета + буквенный знак
+var SHOP_ICONS = {
+  ozon: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#005BFF"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
+  wb: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#A02FD8"/><path d="M4.5 8l2.8 8.5L12 10l4.7 6.5L19.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  aliexpress: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FF4747"/><path d="M12 5l6 13h-2.7l-1-2.4H9.7L8.7 18H6l6-13zm0 4.6L10.6 13.6h2.8L12 9.6z" fill="#fff"/></svg>'
+};
+
 function fmtMs(v) { return typeof v === 'number' ? v.toFixed(1) : '—'; }
 
 function shopPrice(p) { return p && typeof p.price === 'number' && p.price > 0 ? '~' + p.price.toLocaleString('ru-RU') + ' ₽' : '—'; }
@@ -579,7 +586,7 @@ function renderShopButtons(g) {
     var p = g.prices[sh.key];
     if (!p || !p.url) return '';
     return '<a class="shop-btn shop-' + sh.key + '" href="' + p.url + '" target="_blank" rel="noopener">' +
-      '<span class="shop-name">' + sh.label + '</span><span class="shop-price">' + shopPrice(p) + '</span><span class="shop-go">↗</span></a>';
+      SHOP_ICONS[sh.key] + '<span class="shop-name">' + sh.label + '</span><span class="shop-price">' + shopPrice(p) + '</span><span class="shop-go">↗</span></a>';
   }).join('');
 }
 
@@ -1148,7 +1155,8 @@ function openGamepadModal(e, gamepadId) {
       '</div>' +
       '<div class="modal-buy">' +
         '<h4>Где купить / Актуальные цены</h4>' +
-        '<div class="modal-buy-row">' + renderShopButtons(gamepad) +
+        '<div class="modal-buy-row">' + renderShopButtons(gamepad) + '</div>' +
+        '<div class="modal-tester-row">' +
           '<a href="index.html#tester" class="modal-tester-btn" onclick="return goToTester(event)">Проверить геймпад в тестере →</a>' +
         '</div>' +
       '</div>' +
@@ -1363,153 +1371,33 @@ var FORZA_HALL = [
 // teamreact.jpg теперь общий фон сайта (style.css, body). Для виджета Forza Hall подставьте другой кадр в forzaHall.
 var SITE_IMAGES = { forzaHall: '', racing: '' };
 
-// Виджет «Быстрые ориентиры по задержке»: реальные диапазоны из gamepadla-data.json
-// (фолбэк — GAMEPADS[].gamepadla, если fetch недоступен, например file://)
+// Виджет «Топ по минимальной задержке»: модели из GAMEPADS (gamepadla: провод / 2.4 ГГц)
 (function () {
   var box = document.getElementById('wg-models');
-  if (!box) return;
-  var note = document.getElementById('wg-note');
-  var rowsBox = document.querySelector('.wg-rows');
-  var KEYS = [
-    { k: 'cableBtn', label: 'USB' },
-    { k: 'dongleBtn', label: '2.4 ГГц' },
-    { k: 'btBtn', label: 'Bluetooth' }
-  ];
-  var models = [], updated = null, fromJson = false;
-
+  if (!box || typeof GAMEPADS === 'undefined') return;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
-  function f1(v) { return v.toFixed(1); }
-  function fmtDate(iso) {
-    var d = iso ? new Date(iso) : null;
-    if (!d || isNaN(d.getTime())) return '—';
-    function p(n) { return n < 10 ? '0' + n : '' + n; }
-    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
-  }
-
-  function fromGamepads() {
-    var out = [];
-    if (typeof GAMEPADS === 'undefined') return out;
-    GAMEPADS.forEach(function (g) {
-      var l = g.gamepadla;
-      if (!l) return;
-      out.push({ id: g.id, name: g.name, pollingRate: num(l.pollingRate),
-        cableBtn: num(l.cableBtn), dongleBtn: num(l.dongleBtn), btBtn: num(l.btBtn) });
-    });
-    return out;
-  }
-
-  function fromJsonData(json) {
-    var out = [];
-    if (!json || !json.models) return out;
-    for (var id in json.models) {
-      if (!json.models.hasOwnProperty(id)) continue;
-      var m = json.models[id];
-      out.push({ id: id, name: m.name || id, pollingRate: num(m.pollingRate),
-        cableBtn: num(m.cableBtn), dongleBtn: num(m.dongleBtn), btBtn: num(m.btBtn) });
-    }
-    return out;
-  }
-
-  function stats(k) {
-    var vals = [];
-    models.forEach(function (m) { if (m[k] !== null) vals.push(m[k]); });
-    if (!vals.length) return null;
-    var sum = 0, i;
-    for (i = 0; i < vals.length; i++) sum += vals[i];
-    return { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals), avg: sum / vals.length };
-  }
-
-  function leader() {
-    var best = null;
-    models.forEach(function (m) {
-      KEYS.forEach(function (c) {
-        if (m[c.k] !== null && (!best || m[c.k] < best.ms)) best = { m: m, ms: m[c.k], label: c.label };
-      });
-    });
-    return best;
-  }
-
-  function leaderLine(L) {
-    if (!L) return '<span>Нет данных</span>';
-    return '<span>' + esc(L.m.name) + ' <em>' + L.label + '</em></span><b>' + f1(L.ms) + ' мс' +
-      (L.m.pollingRate ? ' · ' + L.m.pollingRate + ' Гц' : '') + '</b>';
-  }
-
-  function modelLine(m) {
-    var parts = KEYS.map(function (c) {
-      return c.label + ' <b>' + (m[c.k] === null ? '—' : f1(m[c.k]) + ' мс') + '</b>';
-    });
-    return parts.join(' · ') + (m.pollingRate ? ' · <b>' + m.pollingRate + ' Гц</b>' : '');
-  }
-
-  function renderRanges() {
-    if (!rowsBox) return;
-    var all = KEYS.map(function (c) { return stats(c.k); });
-    var top = 0;
-    all.forEach(function (s) { if (s && s.max > top) top = s.max; });
-    KEYS.forEach(function (c, i) {
-      var li = rowsBox.querySelector('li[data-k="' + c.k + '"]');
-      if (!li) return;
-      var b = li.getElementsByTagName('b')[0], bar = li.getElementsByTagName('i')[0], s = all[i];
-      if (!s) { b.textContent = '—'; if (bar) bar.style.width = '0'; return; }
-      b.textContent = s.min === s.max ? f1(s.min) + ' мс' : f1(s.min) + '–' + f1(s.max) + ' мс';
-      b.title = 'Среднее: ' + f1(s.avg) + ' мс';
-      if (bar) bar.style.width = Math.max(4, Math.round(s.avg / top * 100)) + '%';
-    });
-  }
-
-  function renderNote() {
-    if (!note) return;
-    note.innerHTML = 'Ориентиры по замерам Gamepadla (' + models.length + ' моделей) · Обновлено: ' +
-      '<b>' + (fromJson ? fmtDate(updated) : 'локальные данные') + '</b>';
-  }
-
-  function renderPicker() {
-    var L = leader();
-    var prev = document.getElementById('wg-pick');
-    var cur = prev ? prev.value : '';
-    var opts = '<option value="">Лидер по базе</option>' + models.map(function (m) {
-      return '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>';
-    }).join('');
-    box.innerHTML = '<li class="wg-pick-row"><select id="wg-pick" class="wg-pick" aria-label="Модель геймпада">' + opts + '</select></li>' +
-      '<li class="wg-leader" id="wg-leader"></li><li class="wg-detail" id="wg-detail"></li>';
-    var sel = document.getElementById('wg-pick');
-    function show() {
-      var lead = document.getElementById('wg-leader'), det = document.getElementById('wg-detail');
-      var m = null, i;
-      for (i = 0; i < models.length; i++) if (models[i].id === sel.value) m = models[i];
-      if (m) {
-        lead.innerHTML = '<span>' + esc(m.name) + '</span>';
-        det.innerHTML = modelLine(m);
-      } else {
-        lead.innerHTML = leaderLine(L);
-        det.innerHTML = '';
-      }
-    }
-    sel.value = cur;
-    if (sel.value !== cur) sel.value = '';
-    sel.addEventListener('change', show);
-    show();
-  }
-
-  function renderAll() { renderRanges(); renderPicker(); renderNote(); }
-
-  models = fromGamepads();
-  renderAll();
-
-  var xhr = new XMLHttpRequest();
-  xhr.open('GET', 'gamepadla-data.json', true);
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState !== 4) return;
-    if (xhr.status === 200 || (xhr.status === 0 && xhr.responseText)) {
-      try {
-        var json = JSON.parse(xhr.responseText), list = fromJsonData(json);
-        if (list.length) { models = list; updated = json.updated || null; fromJson = true; renderAll(); }
-      } catch (e) { /* остаёмся на фолбэке */ }
-    }
-  };
-  try { xhr.send(); } catch (e) { /* file:// — фолбэк GAMEPADS */ }
+  function num(v) { return typeof v === 'number' && isFinite(v) && v > 0 ? v : null; }
+  var rows = [];
+  GAMEPADS.forEach(function (g) {
+    var l = g.gamepadla;
+    if (!l) return;
+    var cable = num(l.cableBtn), dongle = num(l.dongleBtn), best = null;
+    if (cable !== null) best = { ms: cable, mode: 'Провод' };
+    if (dongle !== null && (!best || dongle < best.ms)) best = { ms: dongle, mode: '2.4 ГГц' };
+    if (best) rows.push({ id: g.id, name: g.name, ms: best.ms, mode: best.mode, hz: num(l.pollingRate) });
+  });
+  rows.sort(function (a, b) { return a.ms - b.ms; });
+  rows = rows.slice(0, 4);
+  if (!rows.length) { box.innerHTML = '<li class="wg-empty">Нет данных замеров</li>'; return; }
+  var worst = rows[rows.length - 1].ms;
+  box.innerHTML = rows.map(function (r, i) {
+    var w = Math.max(10, Math.round(r.ms / worst * 100));
+    return '<li class="wg-top-row"><span class="wg-top-pos">0' + (i + 1) + '</span>' +
+      '<div class="wg-top-main"><div class="wg-top-head"><span class="wg-top-name">' + esc(r.name) + '</span>' +
+      '<b class="wg-top-ms">' + r.ms.toFixed(1) + ' мс</b></div>' +
+      '<div class="wg-top-meta"><span>' + r.mode + '</span>' + (r.hz ? '<span>' + r.hz + ' Гц</span>' : '') + '</div>' +
+      '<div class="wg-top-bar"><i style="width:' + w + '%"></i></div></div></li>';
+  }).join('');
 })();
 (function () {
   var els = document.querySelectorAll('[data-img]');
