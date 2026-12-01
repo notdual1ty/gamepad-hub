@@ -3254,3 +3254,10 @@ body > footer .footer-stamp { color: rgba(248, 250, 252, 0.62); }
 .wg-models .wg-detail { display: block; font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.65); font-variant-numeric: tabular-nums; }
 .wg-models .wg-detail:empty { display: none; }
 .wg-models .wg-detail b { font-size: 11px; color: #F8FAFC; }
+
+/* Сворачиваемая дорожная карта */
+.road-details > summary { cursor: pointer; list-style: none; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.road-details > summary::-webkit-details-marker { display: none; }
+.road-details > summary::before { content: "▸"; color: rgba(56, 189, 248, 0.9); transition: transform 0.15s; }
+.road-details[open] > summary::before { transform: rotate(90deg); }
+.road-details:not([open]) > summary { margin-bottom: 0; }

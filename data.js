@@ -714,6 +714,10 @@ function updateCounters() {
       el.textContent = count + ' ' + wordForCount(count, 'обзор', 'обзора', 'обзоров');
     }
   });
+  var statG = document.getElementById('stat-gamepads');
+  if (statG) statG.textContent = GAMEPADS.filter(function(g) { return g.price > 0; }).length;
+  var statK = document.getElementById('stat-guides');
+  if (statK && typeof GUIDES !== 'undefined') statK.textContent = GUIDES.length;
   var accEl = document.getElementById('count-accessories');
   if (accEl) {
     accEl.textContent = '3 ' + wordForCount(3, 'позиция', 'позиции', 'позиций');
@@ -1457,7 +1461,7 @@ var SITE_IMAGES = { forzaHall: '', racing: '' };
 
   function renderNote() {
     if (!note) return;
-    note.innerHTML = 'Диапазоны по базе Gamepadla (' + models.length + ' моделей) · Обновлено: ' +
+    note.innerHTML = 'Ориентиры по замерам Gamepadla (' + models.length + ' моделей) · Обновлено: ' +
       '<b>' + (fromJson ? fmtDate(updated) : 'локальные данные') + '</b>';
   }
 

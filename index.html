@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gamepad Hub — Честная база знаний о геймпадах</title>
+  <title>Gamepad Hub: личная база замеров и обзоров геймпадов</title>
   <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <h1><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">GAMEPAD HUB</span><span class="logo-sub">TRACK // LAB</span></a></h1>
+      <h1><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">GAMEPAD HUB</span><span class="logo-sub">Личная база</span></a></h1>
       <nav id="main-tabs">
       <a href="#home" data-tab="home" class="active">Главная</a>
       <a href="#catalog" data-tab="catalog">Каталог обзоров</a>
@@ -35,8 +35,8 @@
     <section class="hero block" id="hero">
      <div class="hero-card">
       <div class="hero-main">
-      <h1>Всё о геймпадах — без маркетинга.</h1>
-      <p class="hero-sub">Обзоры, гайды и честные выводы о том, как геймпады ведут себя в реальных играх. Тестируем лично, пишем без прикрас.</p>
+      <h1>Замеры, обзоры и настройки геймпадов</h1>
+      <p class="hero-sub">Личная база замеров, обзоров и настроек геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для гонок и шутеров.</p>
       <form class="search" id="home-search" action="#catalog" method="get">
         <input id="search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
         <button type="submit" aria-label="Искать">🔍</button>
@@ -50,21 +50,10 @@
         <a href="#tester" class="hero-cta">Открыть тестер геймпада →</a>
       </div>
       </div>
-      <aside class="hero-live" id="hero-live" aria-label="Будущие релизы">
-        <div class="hl-head">
-          <span class="hl-status"><i class="hl-dot" aria-hidden="true"></i>RADAR // АНОНСЫ И ВЫСТАВКИ</span>
-          <span class="hl-id">CES / TGS / YT</span>
-        </div>
-        <h3 class="hl-title">Будущие релизы</h3>
-        <ul class="rd-list" id="radar-list"></ul>
-        <a href="#catalog" class="hl-link">Все новинки и обзоры →</a>
-      </aside>
      </div>
       <section class="stat-chips">
-        <a href="#catalog" class="chip"><span class="chip-num">7</span><span class="chip-label">Геймпадов<br>в базе</span><span class="chip-arrow">›</span></a>
-        <a href="#kb" class="chip"><span class="chip-num">12</span><span class="chip-label">Инструкций<br>по настройке</span><span class="chip-arrow">›</span></a>
-        <a href="guides.html" class="chip"><span class="chip-num">15+</span><span class="chip-label">Игр<br>протестировано</span><span class="chip-arrow">›</span></a>
-        <a href="#about" class="chip"><span class="chip-num">0</span><span class="chip-label">Рекламных<br>интеграций</span><span class="chip-arrow">›</span></a>
+        <a href="#catalog" class="chip"><span class="chip-num" id="stat-gamepads">11</span><span class="chip-label">Геймпадов<br>в базе</span><span class="chip-arrow">›</span></a>
+        <a href="#kb" class="chip"><span class="chip-num" id="stat-guides">13</span><span class="chip-label">Инструкций<br>по настройке</span><span class="chip-arrow">›</span></a>
         <a href="#drivers" class="chip"><span class="chip-num">10</span><span class="chip-label">Файлов<br>в каталоге</span><span class="chip-arrow">›</span></a>
       </section>
     </section>
@@ -79,21 +68,21 @@
         <a href="#catalog" data-cat="certified" class="cat"><span class="cat-idx">05</span><span class="cat-name">Сертифицированные Microsoft</span><span class="cat-count" id="count-certified">—</span></a>
         <a href="accesories.html" class="cat"><span class="cat-idx">06</span><span class="cat-name">Аксессуары для геймпадов</span><span class="cat-count" id="count-accessories">—</span></a>
       </div>
-      <p class="cat-forza">Гонщик? <a href="#forza">Forza Hall — сетапы и геймпады коммьюнити →</a></p>
+      <p class="cat-forza">Гонщик? <a href="#forza">Forza Hall: сетапы и геймпады комьюнити →</a></p>
     </section>
 
     <section class="block widgets" id="widgets">
       <div class="widget-grid">
         <article class="widget wg-latency">
-          <span class="wg-tag">PIT // ЗАДЕРЖКА</span>
-          <h3>Быстрые ориентиры по задержке</h3>
+          <span class="wg-tag">Ориентиры</span>
+          <h3>Ориентиры по задержке</h3>
           <ul class="wg-rows">
-            <li data-k="cableBtn"><span>Провод USB</span><b>~4–8 мс</b><i style="width:15%"></i></li>
-            <li data-k="dongleBtn"><span>2.4 ГГц адаптер</span><b>~8–15 мс</b><i style="width:30%"></i></li>
-            <li data-k="btBtn"><span>Bluetooth</span><b>~20–40 мс</b><i style="width:65%"></i></li>
+            <li data-k="cableBtn"><span>Провод USB</span><b>1.0–8.5 мс</b><i style="width:15%"></i></li>
+            <li data-k="dongleBtn"><span>2.4 ГГц адаптер</span><b>4.3–9.0 мс</b><i style="width:30%"></i></li>
+            <li data-k="btBtn"><span>Bluetooth</span><b>5.4–22.4 мс</b><i style="width:65%"></i></li>
           </ul>
           <ul class="wg-models" id="wg-models"></ul>
-          <p class="wg-note" id="wg-note">Диапазоны по базе Gamepadla · загрузка…</p>
+          <p class="wg-note" id="wg-note">Ориентиры по замерам Gamepadla</p>
           <a href="#testing" class="wg-link">Сравнить модели →</a>
         </article>
         <article class="widget wg-forza has-img forza-widget-bg" data-img="forzaHall">
@@ -107,13 +96,6 @@
       </div>
     </section>
 
-    <section class="block" id="news">
-      <div class="section-head">
-        <h2 class="section-title">Новости из мира геймпадов</h2>
-        <a href="#catalog" class="section-link">Перейти в каталог обзоров →</a>
-      </div>
-      <div id="news-list" class="news-grid"></div>
-    </section>
     </div>
 
     <div id="view-catalog" class="view" hidden>
@@ -176,14 +158,14 @@
         <h3 class="lab-h">Сравнение задержек</h3>
         <div id="latency-table"></div>
       </div>
-      <div id="planned" style="margin-top:32px">
-        <h3 class="lab-h">Дорожная карта проекта <span style="font:500 12px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6)">// ROADMAP — РАЗВИТИЕ ПРОЕКТА</span></h3>
+      <details id="planned" class="road-details" style="margin-top:32px">
+        <summary class="lab-h">В планах</summary>
         <div class="road-grid">
-          <div class="road-card"><span class="road-tag">В работе // База данных</span><h4>Пополнение сетапов и замеров</h4><p>Добавление новых профилей кривых отклика и мёртвых зон для гонок и шутеров, расширение каталога драйверов и утилит калибровки.</p></div>
-          <div class="road-card"><span class="road-tag">В планах // Инструменты</span><h4>Расширение встроенного тестера</h4><p>Добавление теста круговости стиков (Circularity Error %), замера частоты опроса в реальном времени и сравнения двух контроллеров в одном окне.</p></div>
-          <div class="road-card"><span class="road-tag">Сообщество // GitHub</span><h4>Открытые правки и предложения</h4><p>Любая модель, замер или игровой сетап добавляются через репозиторий проекта.</p><a class="road-link" href="https://github.com/notdual1ty/gamepad-hub/issues/new" target="_blank" rel="noopener">Предложить идею или замер ↗</a></div>
+          <div class="road-card"><span class="road-tag">В работе</span><h4>Пополнение сетапов и замеров</h4><p>Добавление новых профилей кривых отклика и мёртвых зон для гонок и шутеров, расширение каталога драйверов и утилит калибровки.</p></div>
+          <div class="road-card"><span class="road-tag">В планах</span><h4>Расширение встроенного тестера</h4><p>Добавление графика реальной частоты опроса (Polling Rate, Гц) и сравнения двух геймпадов в одном окне.</p></div>
+          <div class="road-card"><span class="road-tag">GitHub</span><h4>Открытые правки и предложения</h4><p>Любая модель, замер или игровой сетап добавляются через репозиторий проекта.</p><a class="road-link" href="https://github.com/notdual1ty/gamepad-hub/issues/new" target="_blank" rel="noopener">Предложить идею или замер ↗</a></div>
         </div>
-      </div>
+      </details>
     </section>
     </div>
 
@@ -198,7 +180,7 @@
         <a class="drv-row" href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener" title="Подходит для: DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DX</span><span class="drv-main"><strong>DualSenseX / DSX</strong><span class="drv-desc">Адаптивные триггеры, вибрация и световая панель DualSense на ПК</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Открыть</span></a>
         <a class="drv-row" href="https://github.com/nefarius/HidHide/releases" target="_blank" rel="noopener" title="Подходит для: Любые HID-геймпады"><span class="drv-ico" aria-hidden="true">HH</span><span class="drv-main"><strong>HidHide</strong><span class="drv-desc">Скрывает физический геймпад от игр и убирает двойной ввод</span></span><span class="drv-tag">Драйвер</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://www.x360ce.com/" target="_blank" rel="noopener" title="Подходит для: Старые и бюджетные DirectInput-геймпады, рули"><span class="drv-ico" aria-hidden="true">XC</span><span class="drv-main"><strong>x360ce</strong><span class="drv-desc">Эмулятор XInput для старых DirectInput-геймпадов и рулей, ручной маппинг</span></span><span class="drv-tag">Эмулятор</span><span class="drv-btn">Открыть</span></a>
-        <a class="drv-row" href="#tester" title="Подходит для: Все геймпады, определяемые Windows"><span class="drv-ico" aria-hidden="true">GT</span><span class="drv-main"><strong>Gamepad Tester Calibration</strong><span class="drv-desc">Калибровка через joy.cpl и проверка дрейфа и мёртвых зон в нашем тестере</span></span><span class="drv-tag">Онлайн</span><span class="drv-btn">Открыть</span></a>
+        <a class="drv-row" href="#testing" title="Подходит для: Все геймпады, определяемые Windows"><span class="drv-ico" aria-hidden="true">GT</span><span class="drv-main"><strong>Gamepad Tester Calibration</strong><span class="drv-desc">Калибровка через joy.cpl и проверка дрейфа и мёртвых зон в нашем тестере</span></span><span class="drv-tag">Онлайн</span><span class="drv-btn">Открыть</span></a>
         </div>
     </section>
     </div>
@@ -207,17 +189,10 @@
     <section class="block about-page">
       <h2 class="section-title">О проекте</h2>
       <div class="kb-grid" style="grid-template-columns:1fr">
-        <div class="kb-card"><h3>Философия проекта</h3><p>Все устройства покупаются за наши деньги — никаких бесплатных образцов от производителей. Мы отказываемся от рекламных интеграций и партнёрских сделок, поэтому вердикт зависит только от того, как геймпад ведёт себя в реальных играх.</p></div>
-        <div class="kb-card"><span class="kb-tag">Методика</span><h3>90-дневное тестирование</h3>
-          <p><b>Дни 1–7:</b> распаковка, замеры, первичная настройка и калибровка.</p>
-          <p><b>Дни 8–45:</b> ежедневное использование в играх разных жанров: гонки, шутеры, файтинги, аркады.</p>
-          <p><b>Дни 46–90:</b> проверка износа — дрейф стиков, залипание кнопок, автономность, стабильность соединения.</p>
-          <p><b>Итоговый вердикт:</b> выносится только после 90 дней использования.</p></div>
-        <div class="kb-card"><span class="kb-tag">Стенд</span><h3>Стендовые проверки</h3>
-          <p><b>Дрейф:</b> фиксируем отклонение стиков в покое в начале и конце теста.</p>
-          <p><b>Округлость стиков:</b> рисуем круг в нашем тестере и оцениваем отклонение от идеальной окружности.</p>
-          <p><b>Реальная автономность:</b> непрерывная работа от полного заряда до отключения, с вибрацией и без.</p>
-          <p><b>Задержка отклика:</b> замер времени от нажатия до реакции по проводу и по беспроводу.</p></div>
+        <div class="kb-card"><h3>Что это за сайт</h3>
+          <p>Gamepad Hub — это личный проект. Все устройства куплены за свои деньги и проверены в реальных играх (Forza, CS2 и др.).</p>
+          <p>Замеры задержек сведены по методике Gamepadla.</p>
+          <p>Добавить свой сетап или замер можно через Pull Request на <a href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">GitHub</a>.</p></div>
       </div>
     </section>
     </div>
@@ -342,8 +317,8 @@
     <div class="footer-container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="footer-logo footer-stamp" aria-label="Gamepad Hub — TRACK // LAB"><svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg><span class="footer-stamp-label">TRACK // LAB · REV 2026</span></a>
-        <p>Открытая база обзоров, замеров задержки, драйверов и игровых сетапов для геймпадов. Сделано энтузиастами для тех, кто выбирает контроллер под реальные игры.</p>
+        <a href="index.html" class="footer-logo footer-stamp" aria-label="Gamepad Hub"><svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg><span class="footer-stamp-label">GAMEPAD HUB</span></a>
+        <p>Личный проект notdual1ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.</p>
       </div>
       <nav class="footer-col" aria-label="Навигация">
         <h4>Навигация</h4>
@@ -361,7 +336,7 @@
         <a href="#about">О проекте и методика</a>
       </nav>
       <div class="footer-col footer-tools">
-        <h4>COMMS // КАНАЛЫ ПРОЕКТА</h4>
+        <h4>Ссылки</h4>
         <div class="comms-terminal">
           <a class="comms-row" href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">
             <svg class="comms-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -377,7 +352,7 @@
         </div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Gamepad Hub. Все права защищены.</span><span class="footer-note">Track // Lab · Hardware Telemetry</span></div>
+    <div class="footer-bottom"><span>© 2026 Gamepad Hub. Все права защищены.</span><span class="footer-note">Личный проект notdual1ty</span></div>
     </div>
   </footer>
 
@@ -386,9 +361,8 @@
     <source src="bgm.mp3" type="audio/mpeg">
   </audio>
 
-  <script src="data.js?v=13"></script>
+  <script src="data.js?v=14"></script>
   <script src="gamepad-tester.js?v=6"></script>
-  <script src="radar.js?v=1"></script>
   <script>
     // Фоновая музыка с учётом autoplay policy
     (function() {
