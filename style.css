@@ -3612,3 +3612,7 @@ body #view-forza .fh-card .fh-ico {
 body #view-forza .fh-card .fh-ico svg { width: 18px; height: 18px; }
 body #view-forza .fh-card .fh-ico-youtube:hover { color: #FF0000; border-color: #FF0000; background: rgba(255, 0, 0, 0.12); }
 body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #9146FF; background: rgba(145, 70, 255, 0.14); }
+
+/* K1Z: векторная монограмма */
+.fh-chevron-k1z { background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%); border: 1px solid rgba(96, 165, 250, 0.45); box-sizing: border-box; }
+.fh-chevron-k1z-mark { display: block; width: 20px; height: 9px; }

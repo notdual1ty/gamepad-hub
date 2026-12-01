@@ -1244,11 +1244,15 @@ var FORZA_HALL = [
     return '<div class="fh-telem"><span>ST<b>' + a + '/' + b + '</b></span><span>LIN<b>' + esc(lin) + '</b></span></div>';
   }
 
-  var K1Z_MARK = '<svg class="fh-wm-logo fh-wm-k1z" viewBox="0 0 200 100" aria-hidden="true"><path fill="currentColor" d="M0 0h14v100H0zM14 52L50 0h18L30 50l40 50H50zM88 18L112 0h14v100h-16V24L88 36zM142 0h58v16l-36 68h36v16h-58V84l36-68h-36z"/></svg>';
+  var K1Z_PATH = 'M0 0h14v100H0zM14 52L50 0h18L30 50l40 50H50zM88 18L112 0h14v100h-16V24L88 36zM142 0h58v16l-36 68h36v16h-58V84l36-68h-36z';
+  function k1zSvg(cls, extra) {
+    return '<svg class="' + cls + '" viewBox="-28 0 232 100" aria-hidden="true"' + (extra || '') + '><defs><linearGradient id="k1zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><g transform="skewX(-14)" fill="url(#k1zg)"><path d="' + K1Z_PATH + '"/></g></svg>';
+  }
+  var K1Z_MARK = k1zSvg('fh-wm-logo fh-wm-k1z');
   var TEAM_ART = {
     ESV: { img: 'assets/teams/esv-emblem.png', emblem: 'assets/teams/esv-emblem.png', name: 'ESV MOTORSPORT' },
     F1R: { img: 'assets/teams/f1r-logo-transparent.png', emblem: 'assets/teams/f1r-emblem.png', name: 'FRIENDS 1ST' },
-    K1Z: { svg: K1Z_MARK, name: 'K1Z RACING' }
+    K1Z: { svg: K1Z_MARK, badge: k1zSvg('fh-chevron-k1z-mark'), name: 'K1Z RACING' }
   };
   function teamBg(team, wm) {
     var t = TEAM_ART[team];
@@ -1280,7 +1284,7 @@ var FORZA_HALL = [
       (r.rankBadge ? '<div class="fh-rank">' + esc(r.rankBadge) + '</div>' : '') +
       '<span class="fh-badge">' + esc(r.game) + '</span></div>' +
       '<div class="fh-team"><span class="fh-lbl">Команда</span>' +
-      '<div class="fh-tag">' + (TEAM_ART[team] && TEAM_ART[team].emblem ? '<span class="fh-chevron fh-chevron-' + team.toLowerCase() + '"><img src="' + TEAM_ART[team].emblem + '" alt="" width="18" height="18"></span>' : '') + esc(tagText) + '</div></div>' +
+      '<div class="fh-tag">' + (TEAM_ART[team] && (TEAM_ART[team].emblem || TEAM_ART[team].badge) ? '<span class="fh-chevron fh-chevron-' + team.toLowerCase() + '">' + (TEAM_ART[team].badge || '<img src="' + TEAM_ART[team].emblem + '" alt="" width="18" height="18">') + '</span>' : '') + esc(tagText) + '</div></div>' +
       '<div class="fh-setup"><span class="fh-lbl">Геймпад</span><div class="fh-pad">' + esc(r.gamepad) + '</div>' +
       telemetry(r) + axesBtn(r.settings) + '</div>' +
       '<div class="fh-ach"><span class="fh-lbl">Достижения</span>' +
