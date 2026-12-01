@@ -1205,12 +1205,12 @@ var FORZA_HALL = [
   { id: 'fh-3', team: 'K1Z', rankBadge: 'TOP 0.1% RIVALS', nickname: 'K1Z Bard', tag: 'Коммьюнити K1Z • Топ-тюнер и Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Controller (Controller Overlay)', settings: { steeringInside: 0, steeringOutside: 96, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Рекордные заезды и дорожные тюнинги в FH6 и FH5; на видео всегда виден оверлей нажатий контроллера.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=K1Z+Bard+Forza' }] },
   { id: 'fh-4', team: 'K1Z', rankBadge: 'WR HOLDER', nickname: 'K1Z Suimin', tag: 'Коммьюнити K1Z • Чемпион Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 95, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Один из быстрейших игроков в асфальтовых дисциплинах Horizon, ездит на стандартном хвате без помощников.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@Suimin03' }] },
   { id: 'fh-5', team: 'F1R', rankBadge: 'TORA PRO', nickname: 'F1R Batcda', tag: 'Коммьюнити F1R • Соревновательные заезды', game: 'Forza Motorsport', gamepad: 'Xbox Elite / Standard Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Участник командных заездов F1R / TORA в Forza Motorsport, плотная борьба в топ-лобби.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=F1R+Batcda+Forza' }] },
-  { id: 'fh-6', team: 'ESV', rankBadge: 'ESV PRESET', nickname: 'ESV Базовый сетап GT', tag: 'Коммьюнити ESV • Шаблон для асфальта', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 3, steeringOutside: 97, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Отправная точка для новичков: небольшая внутренняя зона гасит дрейф, остальное — по вкусу.', links: [] },
-  { id: 'fh-7', team: 'ESV', rankBadge: 'ESV PRESET', nickname: 'ESV Мокрый асфальт', tag: 'Коммьюнити ESV • Шаблон для дождя', game: 'Forza Motorsport', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 45, accel: '5 / 95', decel: '5 / 95' }, steering: 'Simulation', note: 'Более плавные газ и тормоз снижают пробуксовку и блокировки на мокром покрытии.', links: [] },
-  { id: 'fh-8', team: 'K1Z', rankBadge: 'K1Z PRESET', nickname: 'K1Z Дрифт FH6', tag: 'Коммьюнити K1Z • Шаблон для дрифта', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 100, linearity: 55, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Линейность 55 смягчает руль у центра для длинных заносов; триггеры оставлены линейными.', links: [] },
-  { id: 'fh-9', team: 'K1Z', rankBadge: 'K1Z PRESET', nickname: 'K1Z Бездорожье FH6', tag: 'Коммьюнити K1Z • Шаблон для кросса', game: 'Forza Horizon 6', gamepad: 'GameSir Cyclone 2', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '3 / 100', decel: '3 / 100' }, steering: 'Стандартное', note: 'Небольшая внутренняя зона на газе и тормозе помогает дозировать тягу на грунте.', links: [] },
-  { id: 'fh-10', team: 'F1R', rankBadge: 'F1R PRESET', nickname: 'F1R Квалификация', tag: 'Коммьюнити F1R • Шаблон для квалификации', game: 'Forza Motorsport', gamepad: 'Xbox Elite Series 2', settings: { steeringInside: 1, steeringOutside: 99, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Короткий ход триггеров Elite 2 даёт быструю реакцию на газ и тормоз на одном круге.', links: [] },
-  { id: 'fh-11', team: 'F1R', rankBadge: 'F1R PRESET', nickname: 'F1R Horizon Cruise', tag: 'Коммьюнити F1R • Шаблон для FH6', game: 'Forza Horizon 6', gamepad: 'Razer Wolverine V3 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Минимальные зоны и прямая линейность — максимум чувствительности для быстрых дорожных заездов.', links: [] }
+  { id: 'fh-6', team: 'ESV', rankBadge: 'FORZARC CHAMPION', nickname: 'ESV Green', tag: 'Коммьюнити ESV', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Многократный чемпион ForzaRC и топ-пилот ESV в кольцевых сериях.', links: [] },
+  { id: 'fh-7', team: 'K1Z', rankBadge: 'RIVALS WR / TUNER', nickname: 'K1Z Bala', tag: 'Коммьюнити K1Z', game: 'Forza Horizon 6', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Мировые рекорды в Rivals и популярные дорожные тюнинги для FH5 / FH6.', links: [] },
+  { id: 'fh-8', team: 'F1R', rankBadge: 'TORA PRO', nickname: 'F1R Alpha', tag: 'Коммьюнити F1R', game: 'Forza Motorsport', gamepad: 'Xbox Elite Series 2', settings: { steeringInside: 1, steeringOutside: 99, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Пилот основного состава F1R в командных чемпионатах TORA.', links: [] },
+  { id: 'fh-9', team: 'OPEN SLOT', rankBadge: 'COMMUNITY PR', nickname: 'Здесь могли быть ваши настройки', tag: 'Открытый слот для комьюнити', game: 'Forza Horizon 6', gamepad: 'Ваш контроллер', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Добавьте свой ник, клуб, модель геймпада и кривые стиков через Pull Request на GitHub или кнопку «Добавить свой сетап».', links: [] },
+  { id: 'fh-10', team: 'OPEN SLOT', rankBadge: 'COMMUNITY PR', nickname: 'Здесь могли быть ваши настройки', tag: 'Открытый слот для комьюнити', game: 'Forza Motorsport', gamepad: 'Ваш контроллер', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Добавьте свой ник, клуб, модель геймпада и кривые стиков через Pull Request на GitHub или кнопку «Добавить свой сетап».', links: [] },
+  { id: 'fh-11', team: 'OPEN SLOT', rankBadge: 'COMMUNITY PR', nickname: 'Здесь могли быть ваши настройки', tag: 'Открытый слот для комьюнити', game: 'Forza Horizon 6', gamepad: 'Ваш контроллер', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Добавьте свой ник, клуб, модель геймпада и кривые стиков через Pull Request на GitHub или кнопку «Добавить свой сетап».', links: [] }
 ];
 
 (function() {
@@ -1244,29 +1244,43 @@ var FORZA_HALL = [
     return '<div class="fh-telem"><span>ST<b>' + a + '/' + b + '</b></span><span>LIN<b>' + esc(lin) + '</b></span></div>';
   }
 
+  var K1Z_MARK = '<svg class="fh-wm-logo fh-wm-k1z" viewBox="0 0 200 100" aria-hidden="true"><path fill="currentColor" d="M0 0h14v100H0zM14 52L50 0h18L30 50l40 50H50zM88 18L112 0h14v100h-16V24L88 36zM142 0h58v16l-36 68h36v16h-58V84l36-68h-36z"/></svg>';
+  var TEAM_ART = {
+    ESV: { img: 'assets/teams/esv-emblem.png', emblem: 'assets/teams/esv-emblem.png', name: 'ESV MOTORSPORT' },
+    F1R: { img: 'assets/teams/f1r-logo-transparent.png', emblem: 'assets/teams/f1r-emblem.png', name: 'FRIENDS 1ST' },
+    K1Z: { svg: K1Z_MARK, name: 'K1Z RACING' }
+  };
+  function teamBg(team, wm) {
+    var t = TEAM_ART[team];
+    if (!t) return '<span class="fh-wm" aria-hidden="true">' + esc(wm) + '</span>';
+    return (t.svg || '<img class="fh-wm-logo" src="' + t.img + '" alt="" aria-hidden="true">') +
+      '<span class="fh-wm-name" aria-hidden="true">' + t.name + '</span>';
+  }
+
   function card(r) {
     var links = (r.links || (r.link ? [{ t: 'Профиль', u: r.link }] : [])).filter(function(l) { return safeUrl(l.u); });
     var icons = {
-      YouTube: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M9.8 8.6v6.8l6-3.4z" fill="#fff"/></svg>',
-      Twitch: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#9146FF" d="M3.2 1L1.5 5.4v14.3h5.2V23h3.2l3.3-3.3h4.3L22.5 14V1H3.2zm17.1 12l-3.3 3.3h-5.4l-2.9 2.9v-2.9H5.6V3.1h14.7V13zM16.8 6.4h-2.1v5.8h2.1V6.4zm-5.7 0H9v5.8h2.1V6.4z"/></svg>'
+      YouTube: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="currentColor"/><path d="M9.8 8.6v6.8l6-3.4z" fill="#12161f"/></svg>',
+      Twitch: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3.2 1L1.5 5.4v14.3h5.2V23h3.2l3.3-3.3h4.3L22.5 14V1H3.2zm17.1 12l-3.3 3.3h-5.4l-2.9 2.9v-2.9H5.6V3.1h14.7V13zM16.8 6.4h-2.1v5.8h2.1V6.4zm-5.7 0H9v5.8h2.1V6.4z"/></svg>'
     };
     var known = /^(ESV|K1Z|F1R)$/.test(r.team);
     var custom = !known && /^[A-Z0-9]{2,4}$/.test(r.team || '') && r.team !== 'CUSTOM';
     var team = known ? r.team : 'CUSTOM';
-    var tagText = known || custom ? r.team : '—';
-    var wm = known ? { ESV: 'ESV MOTORSPORT', K1Z: 'K1Z', F1R: 'F1R // FRIENDS 1ST' }[team] : (custom ? r.team : 'CUSTOM');
+    var open = r.team === 'OPEN SLOT';
+    var tagText = known || custom || open ? r.team : '—';
+    var wm = known ? { ESV: 'ESV MOTORSPORT', K1Z: 'K1Z', F1R: 'F1R // FRIENDS 1ST' }[team] : (custom || open ? r.team : 'CUSTOM');
     var style = '';
     if (!known && /^#[0-9a-f]{6}$/i.test(r.teamColor || '')) {
       var c = r.teamColor, rgb = [1, 3, 5].map(function(i) { return parseInt(c.substr(i, 2), 16); }).join(', ');
       style = ' style="--tc:' + c + ';--tc-rgb:' + rgb + '"';
     }
     return '<article class="fh-card fh-team-' + team.toLowerCase() + '"' + style + '>' +
-      '<span class="fh-wm" aria-hidden="true">' + esc(wm) + '</span>' +
+      teamBg(team, wm) +
       '<div class="fh-who"><span class="fh-lbl">Игрок</span><strong>' + esc(r.nickname) + '</strong>' +
       (r.rankBadge ? '<div class="fh-rank">' + esc(r.rankBadge) + '</div>' : '') +
       '<span class="fh-badge">' + esc(r.game) + '</span></div>' +
       '<div class="fh-team"><span class="fh-lbl">Команда</span>' +
-      '<div class="fh-tag">' + esc(tagText) + '</div></div>' +
+      '<div class="fh-tag">' + (TEAM_ART[team] && TEAM_ART[team].emblem ? '<span class="fh-chevron fh-chevron-' + team.toLowerCase() + '"><img src="' + TEAM_ART[team].emblem + '" alt="" width="18" height="18"></span>' : '') + esc(tagText) + '</div></div>' +
       '<div class="fh-setup"><span class="fh-lbl">Геймпад</span><div class="fh-pad">' + esc(r.gamepad) + '</div>' +
       telemetry(r) + axesBtn(r.settings) + '</div>' +
       '<div class="fh-ach"><span class="fh-lbl">Достижения</span>' +

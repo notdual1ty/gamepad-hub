@@ -3529,3 +3529,86 @@ body .cmp-matrix .cmp-media { width: 100%; height: auto; aspect-ratio: 16 / 10; 
 /* Таблица задержек: стекло без глухого фона */
 body .lat-table tr, body .lat-table th, body .lat-table td { background: transparent; }
 body .lat-table th, body .lat-table td { border-color: rgba(255, 255, 255, 0.06); }
+
+/* ESV Motorsport: клубный знак, подсветка и логотип на фоне карточки */
+body #view-forza .fh-card.fh-team-esv {
+  --tc: #E11D48; --tc-rgb: 225, 29, 72;
+  border-left: 4px solid #E11D48;
+  background-color: rgba(16, 20, 28, 0.78);
+  background-image:
+    linear-gradient(90deg, rgba(225, 29, 72, 0.12) 0%, transparent 40%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, rgba(30, 35, 44, 0.9), rgba(12, 14, 18, 0.94));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body #view-forza .fh-card.fh-team-esv:hover { border-left-color: #E11D48; }
+.fh-wm-logo {
+  position: absolute; left: 34%; top: 50%; transform: translate(-50%, -50%);
+  height: 150%; width: auto; max-width: 40%; object-fit: contain;
+  opacity: 0.12; pointer-events: none; user-select: none; z-index: 0;
+}
+.fh-tag { display: inline-flex; align-items: center; gap: 8px; }
+.fh-chevron {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 6px;
+  background: linear-gradient(135deg, #E11D48 0%, #881337 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.fh-chevron img { display: block; width: 18px; height: 18px; object-fit: contain; }
+@media (max-width: 640px) { .fh-wm-logo { left: 50%; max-width: 70%; } }
+
+/* F1R Friends 1st: изумрудно-золотой акцент, золотой логотип на фоне */
+body #view-forza .fh-card.fh-team-f1r {
+  --tc: #10B981; --tc-rgb: 16, 185, 129;
+  border-left: 4px solid #10B981;
+  background-color: rgba(16, 20, 28, 0.78);
+  background-image:
+    linear-gradient(90deg, rgba(6, 78, 59, 0.28) 0%, rgba(212, 175, 55, 0.06) 35%, transparent 65%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, rgba(30, 35, 44, 0.9), rgba(12, 14, 18, 0.94));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body #view-forza .fh-card.fh-team-f1r:hover { border-left-color: #D4AF37; }
+.fh-team-f1r .fh-wm-logo { opacity: 0.14; height: auto; width: 34%; max-width: 34%; max-height: 80%; left: 32%; }
+.fh-chevron-f1r {
+  background: linear-gradient(135deg, #064E3B 0%, #022C22 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45); box-sizing: border-box;
+}
+.fh-chevron-f1r img { width: 20px; height: 20px; }
+@media (max-width: 640px) { .fh-team-f1r .fh-wm-logo { left: 50%; width: 60%; max-width: 60%; } }
+
+/* Forza Hall: левосторонний градиент команды, эмблема и название на фоне */
+body #view-forza .fh-card.fh-team-esv {
+  background-color: transparent;
+  background-image: linear-gradient(115deg, rgba(225, 29, 72, 0.32) 0%, rgba(159, 18, 57, 0.12) 30%, rgba(16, 20, 28, 0.80) 58%), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px);
+  border: 1px solid rgba(225, 29, 72, 0.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body #view-forza .fh-card.fh-team-f1r {
+  background-color: transparent;
+  background-image: linear-gradient(115deg, rgba(6, 95, 70, 0.38) 0%, rgba(212, 175, 55, 0.10) 30%, rgba(16, 20, 28, 0.80) 58%), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px);
+  border: 1px solid rgba(16, 185, 129, 0.25); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body #view-forza .fh-card.fh-team-k1z {
+  background-color: transparent;
+  background-image: linear-gradient(115deg, rgba(59, 130, 246, 0.28) 0%, rgba(30, 64, 175, 0.10) 30%, rgba(16, 20, 28, 0.80) 58%), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px);
+  border: 1px solid rgba(59, 130, 246, 0.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body #view-forza .fh-card.fh-team-esv, body #view-forza .fh-card.fh-team-f1r, body #view-forza .fh-card.fh-team-k1z { overflow: hidden; }
+.fh-card > .fh-wm-logo, .fh-team-f1r > .fh-wm-logo, .fh-team-esv > .fh-wm-logo {
+  position: absolute; left: 90px; top: 50%; right: auto; transform: translateY(-50%);
+  height: 88%; width: auto; max-width: 42%; max-height: none; object-fit: contain;
+  opacity: 0.16; pointer-events: none; user-select: none; z-index: 0;
+}
+.fh-card > svg.fh-wm-k1z { width: auto; color: #fff; }
+.fh-card > .fh-wm-name {
+  position: absolute; left: 24%; bottom: 16%; z-index: 0; pointer-events: none; user-select: none; white-space: nowrap;
+  font: 800 22px/1 var(--font, 'Inter', system-ui, sans-serif); letter-spacing: .4em; text-transform: uppercase; color: #fff; opacity: 0.12;
+}
+@media (max-width: 640px) { .fh-card > .fh-wm-logo { left: 50%; transform: translate(-50%, -50%); } .fh-card > .fh-wm-name { left: 12%; } }
+/* Соцсети: сдержанные стеклянные кнопки */
+body #view-forza .fh-card .fh-ico {
+  width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10); color: #fff;
+  transition: color .25s ease, border-color .25s ease, background .25s ease;
+}
+body #view-forza .fh-card .fh-ico svg { width: 18px; height: 18px; }
+body #view-forza .fh-card .fh-ico-youtube:hover { color: #FF0000; border-color: #FF0000; background: rgba(255, 0, 0, 0.12); }
+body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #9146FF; background: rgba(145, 70, 255, 0.14); }
