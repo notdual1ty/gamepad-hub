@@ -87,7 +87,7 @@ const DRIVERS = [
     date: "2026-10-15",
     compatible: ["Apex 5", "Apex 5 Pro"],
     os: ["Windows 10", "Windows 11"],
-    description: "Родной драйвер. Нужен только для RGB-подсветки и макросов. Для базовой работы в Windows не требуется — определяется как XInput.",
+    description: "Родной драйвер. Нужен только для RGB-подсветки и макросов. Для базовой работы в Windows не требуется: определяется как XInput.",
     url: "https://example.com/apex5-driver",
     discussion: "https://github.com/ваш-username/gamepad-hub/discussions/7"
   },

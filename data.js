@@ -19,7 +19,7 @@ const GAMEPADS = [
     pros: ["Стики Холла: дрейфа не жду, натяжение подстраивается", "Триггеры 2-в-1: гонки и шутеры на одном геймпаде", "4 задние кнопки + C/Z", "Гироскоп", "1000 Гц по кабелю и донглу"],
     cons: ["Стики заметно медленнее кнопок: 16.2 мс по кабелю, 19.2 мс по донглу", "Не имеет лицензии Xbox, на консолях не заведётся", "Аккумулятор всего 800 мАч", "Фирменный софт нужен для тонкой настройки"],
     fullVerdict:"Универсальный геймпад с Холлом, гироскопом и переключаемыми триггерами по цене ниже 7 000 ₽.",
-    myReview:"Vader 4 Pro — геймпад, который я ставлю на ПК, когда не хочу заморачиваться выбором. Стики Холла с регулировкой натяжения хорошо ложатся в руку: в шутерах беру потуже, в гонках ослабляю. Триггеры 2-в-1 — реально полезная штука: линейные Холла для Forza, микропереключатели для стрельбы. Из минусов — замеры Gamepadla показывают, что стики отстают от кнопок (16.2 мс по кабелю), и аккумулятор на 800 мАч не рекордный. Для своих денег — отличный выбор.",
+    myReview:"Vader 4 Pro — геймпад, который я ставлю на ПК, когда не хочу заморачиваться выбором. Стики Холла с регулировкой натяжения хорошо ложатся в руку: в гонках я ослабляю натяжение. Триггеры 2-в-1 — реально полезная штука: линейные Холла для Forza, микропереключатели для быстрых нажатий. Из минусов — замеры Gamepadla показывают, что стики отстают от кнопок (16.2 мс по кабелю), и аккумулятор на 800 мАч не рекордный. Для своих денег — отличный выбор.",
     gamepadla: { pollingRate:1000, cableBtn:6.4, cableStick:16.2, dongleBtn:7.6, dongleStick:19.2, btBtn:null, btStick:null, url:"https://gamepadla.com/flydigi-vader-4-pro.html" },
     prices: {
       ozon: { price:6500, url:"https://www.ozon.ru/search/?text=Flydigi%20Vader%204%20Pro" },
@@ -100,7 +100,7 @@ const GAMEPADS = [
     pros: ["Стики: 2.8 мс по кабелю, 5.5 мс по донглу", "Силовые триггеры Force Feedback", "Экран 150 FPS", "Лепестки: 2 фиксированных + 2 съёмных + 2 бампера", "Ёмкий аккумулятор"],
     cons: ["Высокая цена", "Bluetooth заметно медленнее донгла (22.3 мс)", "Не имеет лицензии Xbox", "Фирменный софт обязателен для настройки"],
     fullVerdict:"Флагман Flydigi с лучшей задержкой стиков и Force Feedback в триггерах.",
-    myReview:"Apex 5 — мой выбор, когда нужна максимальная отзывчивость. Стики по Gamepadla дают 2.8 мс по кабелю и 5.5 мс по донглу, и это чувствуется в шутерах: прицел идёт за рукой без ощущения «резины». Force Feedback в триггерах приятен в гонках, экран — приятная мелочь. Минусы: цена, и по Bluetooth лучше не играть в динамичное (22 мс). Если бюджет позволяет — это лучший Flydigi.",
+    myReview:"Apex 5 — мой выбор, когда нужна максимальная отзывчивость. Стики по Gamepadla дают 2.8 мс по кабелю и 5.5 мс по донглу, и это чувствуется: стик отвечает без ощущения «резины». Force Feedback в триггерах приятен в гонках, экран — приятная мелочь. Минусы: цена, и по Bluetooth лучше не играть в динамичное (22 мс). Если бюджет позволяет — это лучший Flydigi.",
     gamepadla: { pollingRate:1000, cableBtn:3.0, cableStick:2.8, dongleBtn:4.9, dongleStick:5.5, btBtn:22.3, btStick:23.0, url:"https://gamepadla.com/flydigi-apex-5.html" },
     prices: {
       ozon: { price:13500, url:"https://www.ozon.ru/search/?text=Flydigi%20Apex%205" },
@@ -154,7 +154,7 @@ const GAMEPADS = [
     pros: ["Отличная сборка и эргономика", "Сменные стики, крестовина и 4 лепестка", "3-позиционные ограничители триггеров", "До 40 часов автономности", "Лицензия Xbox/PC, работает везде"],
     cons: ["Очень дорогой", "Потенциометры ALPS: дрейф со временем возможен", "Опрос 125 Гц", "Стики по кабелю 13.2 мс"],
     fullVerdict:"Эталонный по сборке и эргономике геймпад, но потенциометры за такую цену — спорно.",
-    myReview:"Elite Series 2 держишь в руке и сразу понимаешь, за что просят деньги: прорезиненные лепестки, сменные стики, ограничители триггеров. Для длинных сессий в Forza и шутерах это самый удобный геймпад в коллекции. Минусы очевидны: стики на потенциометрах ALPS, опрос 125 Гц и цена, за которую берут Flydigi Apex 5. Если важна эргономика и лицензия — берите; если гонитесь за задержкой, смотрите Flydigi и G7 Pro.",
+    myReview:"Elite Series 2 держишь в руке и сразу понимаешь, за что просят деньги: прорезиненные лепестки, сменные стики, ограничители триггеров. Для длинных сессий в Forza это самый удобный геймпад в коллекции. Минусы очевидны: стики на потенциометрах ALPS, опрос 125 Гц и цена, за которую берут Flydigi Apex 5. Если важна эргономика и лицензия — берите; если гонитесь за задержкой, смотрите Flydigi и G7 Pro.",
     gamepadla: { pollingRate:125, cableBtn:7.9, cableStick:13.2, dongleBtn:6.6, dongleStick:null, btBtn:10.9, btStick:null, url:"https://gamepadla.com/xbox-elite-series-2-controller.html" },
     prices: {
       ozon: { price:16900, url:"https://www.ozon.ru/search/?text=Xbox%20Elite%20Wireless%20Controller%20Series%202" },
@@ -208,7 +208,7 @@ const GAMEPADS = [
     pros: ["Задержка стиков: 2.7 мс по кабелю", "TMR-стики и триггеры Холла", "Оптические ABXY", "Лицензия Xbox по проводу, гироскоп на ПК", "Док-станция в комплекте"],
     cons: ["Нет регулировки натяжения стиков как у Flydigi", "Дорогой по сравнению с обычным Xbox", "Лицензия Xbox только по проводу", "Фирменный софт GameSir обязателен для настроек"],
     fullVerdict:"Лучший баланс цены, задержки и функций: TMR, Холл, оптика и док в комплекте.",
-    myReview:"G7 Pro — геймпад, который я чаще всего оставляю подключённым к ПК. Задержка в Gamepadla отличная: 2.4 мс по кабелю, 5.7 мс по донглу, и по Bluetooth тоже всего 5.4 мс. TMR-стики не дрейфуют, триггеры Холла с механическими стопорами удобны в гонках и шутерах. Док в комплекте — это мелочь, но сильно упрощает жизнь. Из минусов — софт приходится ставить, а Xbox-лицензия действует по проводу.",
+    myReview:"G7 Pro — геймпад, который я чаще всего оставляю подключённым к ПК. Задержка в Gamepadla отличная: 2.4 мс по кабелю, 5.7 мс по донглу, и по Bluetooth тоже всего 5.4 мс. TMR-стики не дрейфуют, триггеры Холла с механическими стопорами удобны в гонках. Док в комплекте — это мелочь, но сильно упрощает жизнь. Из минусов — софт приходится ставить, а Xbox-лицензия действует по проводу.",
     gamepadla: { pollingRate:1000, cableBtn:2.4, cableStick:2.7, dongleBtn:5.7, dongleStick:5.8, btBtn:5.4, btStick:null, url:"https://gamepadla.com/gamesir-g7-pro.html" },
     prices: {
       ozon: { price:8500, url:"https://www.ozon.ru/search/?text=GameSir%20G7%20Pro" },
@@ -418,7 +418,7 @@ function renderLatencyFooter(box) {
   }
   foot.innerHTML = '<button type="button" class="lat-refresh" id="latency-refresh">Проверить обновление</button>' +
     '<span class="lat-stamp" id="latency-stamp"></span>' +
-    '<span class="lat-note">Клик по заголовку — сортировка · Автосинхронизация с Gamepadla раз в сутки.</span>';
+    '<span class="lat-note">Клик по заголовку сортирует таблицу. Данные Gamepadla обновляются раз в сутки.</span>';
   var btn = document.getElementById('latency-refresh');
   btn.addEventListener('click', function() {
     btn.disabled = true;
@@ -537,7 +537,6 @@ function renderTelemetryPlaceholder(g) {
     + '<span class="telemetry-ph-icon">' + PLACEHOLDER_SVG + '</span>'
     + '<span class="telemetry-ph-name">' + g.name + '</span>'
     + '<span class="telemetry-ph-spec">' + meta + '</span>'
-    + '<span class="telemetry-ph-tag">IMG // N/A</span>'
     + '</div>';
 }
 
@@ -557,8 +556,8 @@ function renderSpecBadges(g) {
   var b = [];
   if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
   if (hasLatency(g)) b.push('<li title="' + latencyLine(g).replace(/"/g, '&quot;') + '">' + g.wiredLatencyMs.toFixed(1) + ' мс</li>');
-  b.push('<li title="Тип стиков">' + (g.hasHallEffect ? 'HALL/TMR' : 'ANALOG') + '</li>');
-  return '<ul class="spec-badges">' + b.join('') + '</ul>';
+  b.push('<li title="Тип стиков">' + (g.hasHallEffect ? 'Hall / TMR' : 'Analog') + '</li>');
+  return '<ul class="gc-chips">' + b.join('') + '</ul>';
 }
 
 // ===== МАГАЗИНЫ И ЗАДЕРЖКИ (Gamepadla) =====
@@ -571,7 +570,7 @@ var SHOPS = [
 // Бейджи магазинов: фирменные цвета + буквенный знак
 var SHOP_ICONS = {
   ozon: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#005BFF"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
-  wb: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#A02FD8"/><path d="M4.5 8l2.8 8.5L12 10l4.7 6.5L19.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  wb: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#CB11AB"/><path d="M4.5 8l2.8 8.5L12 10l4.7 6.5L19.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   aliexpress: '<svg class="shop-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FF4747"/><path d="M12 5l6 13h-2.7l-1-2.4H9.7L8.7 18H6l6-13zm0 4.6L10.6 13.6h2.8L12 9.6z" fill="#fff"/></svg>'
 };
 
@@ -600,6 +599,18 @@ function renderCardPrices(g) {
       sh.label + ' <b>' + shopPrice(p) + '</b> ↗</span>';
   }).join('');
   return '<div class="card-prices" aria-label="Где купить">' + items + '</div>';
+}
+
+// Плашки магазинов в карточке каталога (карточка — <a>, поэтому span с data-href)
+function renderCardShops(g) {
+  if (!g.prices || g.price === 0) return '';
+  var items = SHOPS.map(function(sh) {
+    var p = g.prices[sh.key];
+    if (!p || !p.url) return '';
+    return '<span class="gc-shop gc-shop-' + sh.key + '" role="link" tabindex="0" data-href="' + p.url + '" onclick="return openShopLink(event, this)" onkeydown="if(event.keyCode===13)return openShopLink(event, this)">' +
+      SHOP_ICONS[sh.key] + '<span class="gc-shop-name">' + sh.label + '</span><b class="gc-shop-price">' + shopPrice(p) + ' ↗</b></span>';
+  }).join('');
+  return items ? '<div class="gc-shops" aria-label="Где купить">' + items + '</div>' : '';
 }
 
 function openShopLink(e, el) {
@@ -642,21 +653,18 @@ function renderCard(g, index) {
 
   var metaLine = isPlaceholder
     ? 'Данные не заполнены'
-    : 'Куплен в ' + g.purchaseDate + ' · ' + g.price.toLocaleString('ru-RU') + ' ₽ · ' + g.usageMonths + ' мес.';
+    : 'Куплен в ' + g.purchaseDate + ' · ' + g.usageMonths + ' ' + wordForCount(g.usageMonths, 'месяц', 'месяца', 'месяцев') + ' в использовании';
 
-  var specLine = g.specLine || '';
-  var specIndex = String(index + 1).padStart(2, '0') + (specLine ? ' · ' + specLine : '');
-
-  var inner = '<div class="card-media">' + media + renderSpecBadges(g) + '</div>'
-    + '<div class="card-info" data-index="' + specIndex + '">'
+  var inner = '<div class="card-media">' + media + '</div>'
+    + '<div class="card-info gc-body">'
     + '<h3>' + g.name + '</h3>'
-    + '<p class="meta">' + metaLine + '</p>'
-    + '<p class="desc">' + g.description + '</p>'
-    + '<div class="card-footer">'
-    + '<p class="verdict">' + g.verdict + '</p>'
-    + (hasReview ? '<span class="review-link">ПОЛНЫЙ ОБЗОР →</span>' : '')
+    + '<p class="gc-meta">' + metaLine + '</p>'
+    + renderSpecBadges(g)
+    + (isPlaceholder ? '' : '<p class="gc-verdict">' + g.verdict + '</p>')
+    + '<div class="gc-bottom">'
+    + renderCardShops(g)
+    + (hasReview ? '<span class="gc-open">Открыть обзор</span>' : '')
     + '</div>'
-    + renderCardPrices(g)
     + '</div>';
 
   var cardClass = 'gamepad-card';
@@ -843,7 +851,7 @@ var GUIDES = [
     summary: 'Bluetooth-подключение, Steam Input и частые проблемы.',
     body: '<p>DualSense работает по Bluetooth без адаптера, если у ПК есть Bluetooth 4.0+.</p><ul><li>Зажмите кнопки PS + Create до быстрого мигания световой панели.</li><li>Добавьте устройство в Windows: Параметры → Bluetooth → «Беспроводной контроллер».</li><li>Для игр без поддержки DualSense включите Steam Input и добавьте игру в Steam.</li><li>Если геймпад отваливается — отключите экономию энергии для Bluetooth-адаптера в диспетчере устройств.</li></ul>' },
   { id: 'hall-vs-pot', tag: 'Теория', time: '4 мин', title: 'Датчики Холла vs потенциометры',
-    summary: 'Почему одни стики дрейфуют через год, а другие — нет.',
+    summary: 'Почему одни стики дрейфуют через год, а другие нет.',
     body: '<p>Потенциометр — это контакт, который трётся о резистивную дорожку, поэтому изнашивается и начинает дрейфовать. Датчик Холла измеряет положение магнита без контакта.</p><ul><li>Холл: нет износа, стабильный центр, обычно дороже на 500–1500 ₽.</li><li>Потенциометр: дёшево, легко заменить, но ресурс ограничен.</li><li>Если вы много играете в шутеры и гонки — выбирайте Холл.</li></ul>' },
   { id: 'deadzones', tag: 'Настройка', time: '8 мин', title: 'Как убрать мёртвые зоны в играх',
     summary: 'Внутренняя и внешняя мёртвая зона, кривые отклика.',
@@ -1042,7 +1050,7 @@ function renderGuides() {
         '<p>' + g.summary + '</p>' +
         '<span class="review-link kb-more">Читать →</span>' +
         '</a>';
-    }).join('') : '<p class="kb-empty">Ничего не найдено — попробуйте другой запрос или тему.</p>';
+    }).join('') : '<p class="kb-empty">Ничего не найдено. Попробуйте другой запрос или тему.</p>';
   }
   if (qEl) qEl.addEventListener('input', function() { state.q = qEl.value; draw(); });
   if (chipsEl) chipsEl.addEventListener('click', function(e) {
@@ -1193,17 +1201,17 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 // ===== FORZA HALL =====
 var FORZA_HALL = [
-  { id: 'fh-1', team: 'ESV', rankBadge: '⚡ GT2 / TORA PRO', nickname: 'ESV Aventra', tag: 'Коммьюнити ESV • Гайды и GT2', game: 'Forza Motorsport', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Точный проводной контроллер с TMR-стиками и высокой частотой опроса; идеален для микрокоррекций в GT2 и Rivals.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@ESV_Aventra' }, { t: 'Twitch', u: 'https://www.twitch.tv/esv_aventra' }] },
-  { id: 'fh-2', team: 'ESV', rankBadge: '🏆 TORA ENDURANCE', nickname: 'ESV Phoenix', tag: 'Коммьюнити ESV • Endurance / TORA', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '5 / 95', decel: '5 / 95' }, steering: 'Стандартное', note: 'Длинные гонки на выносливость (TORA 24h) и ливреи; важна стабильность отклика стика на изношенной резине.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@ESV_Phoenix' }, { t: 'Twitch', u: 'https://www.twitch.tv/esv_phoenix' }] },
-  { id: 'fh-3', team: 'K1Z', rankBadge: '⚡ TOP 0.1% RIVALS', nickname: 'K1Z Bard', tag: 'Коммьюнити K1Z • Топ-тюнер и Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Controller (Controller Overlay)', settings: { steeringInside: 0, steeringOutside: 96, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Рекордные заезды и дорожные тюнинги в FH6 и FH5; на видео всегда виден оверлей нажатий контроллера.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=K1Z+Bard+Forza' }] },
-  { id: 'fh-4', team: 'K1Z', rankBadge: '🏆 WR HOLDER', nickname: 'K1Z Suimin', tag: 'Коммьюнити K1Z • Чемпион Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 95, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Один из быстрейших игроков в асфальтовых дисциплинах Horizon, ездит на стандартном хвате без помощников.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@Suimin03' }] },
-  { id: 'fh-5', team: 'F1R', rankBadge: '⚡ TORA PRO', nickname: 'F1R Batcda', tag: 'Коммьюнити F1R • Соревновательные заезды', game: 'Forza Motorsport', gamepad: 'Xbox Elite / Standard Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Участник командных заездов F1R / TORA в Forza Motorsport, плотная борьба в топ-лобби.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=F1R+Batcda+Forza' }] },
-  { id: 'fh-6', team: 'ESV', rankBadge: '⚙ ESV PRESET', nickname: 'ESV Базовый сетап GT', tag: 'Коммьюнити ESV • Шаблон для асфальта', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 3, steeringOutside: 97, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Отправная точка для новичков: небольшая внутренняя зона гасит дрейф, остальное — по вкусу.', links: [] },
-  { id: 'fh-7', team: 'ESV', rankBadge: '⚙ ESV PRESET', nickname: 'ESV Мокрый асфальт', tag: 'Коммьюнити ESV • Шаблон для дождя', game: 'Forza Motorsport', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 45, accel: '5 / 95', decel: '5 / 95' }, steering: 'Simulation', note: 'Более плавные газ и тормоз снижают пробуксовку и блокировки на мокром покрытии.', links: [] },
-  { id: 'fh-8', team: 'K1Z', rankBadge: '⚙ K1Z PRESET', nickname: 'K1Z Дрифт FH6', tag: 'Коммьюнити K1Z • Шаблон для дрифта', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 100, linearity: 55, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Линейность 55 смягчает руль у центра для длинных заносов; триггеры оставлены линейными.', links: [] },
-  { id: 'fh-9', team: 'K1Z', rankBadge: '⚙ K1Z PRESET', nickname: 'K1Z Бездорожье FH6', tag: 'Коммьюнити K1Z • Шаблон для кросса', game: 'Forza Horizon 6', gamepad: 'GameSir Cyclone 2', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '3 / 100', decel: '3 / 100' }, steering: 'Стандартное', note: 'Небольшая внутренняя зона на газе и тормозе помогает дозировать тягу на грунте.', links: [] },
-  { id: 'fh-10', team: 'F1R', rankBadge: '⚙ F1R PRESET', nickname: 'F1R Квалификация', tag: 'Коммьюнити F1R • Шаблон для квалификации', game: 'Forza Motorsport', gamepad: 'Xbox Elite Series 2', settings: { steeringInside: 1, steeringOutside: 99, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Короткий ход триггеров Elite 2 даёт быструю реакцию на газ и тормоз на одном круге.', links: [] },
-  { id: 'fh-11', team: 'F1R', rankBadge: '⚙ F1R PRESET', nickname: 'F1R Horizon Cruise', tag: 'Коммьюнити F1R • Шаблон для FH6', game: 'Forza Horizon 6', gamepad: 'Razer Wolverine V3 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Минимальные зоны и прямая линейность — максимум чувствительности для быстрых дорожных заездов.', links: [] }
+  { id: 'fh-1', team: 'ESV', rankBadge: 'GT2 / TORA PRO', nickname: 'ESV Aventra', tag: 'Коммьюнити ESV • Гайды и GT2', game: 'Forza Motorsport', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Точный проводной контроллер с TMR-стиками и высокой частотой опроса; идеален для микрокоррекций в GT2 и Rivals.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@ESV_Aventra' }, { t: 'Twitch', u: 'https://www.twitch.tv/esv_aventra' }] },
+  { id: 'fh-2', team: 'ESV', rankBadge: 'TORA ENDURANCE', nickname: 'ESV Phoenix', tag: 'Коммьюнити ESV • Endurance / TORA', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '5 / 95', decel: '5 / 95' }, steering: 'Стандартное', note: 'Длинные гонки на выносливость (TORA 24h) и ливреи; важна стабильность отклика стика на изношенной резине.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@ESV_Phoenix' }, { t: 'Twitch', u: 'https://www.twitch.tv/esv_phoenix' }] },
+  { id: 'fh-3', team: 'K1Z', rankBadge: 'TOP 0.1% RIVALS', nickname: 'K1Z Bard', tag: 'Коммьюнити K1Z • Топ-тюнер и Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Controller (Controller Overlay)', settings: { steeringInside: 0, steeringOutside: 96, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Рекордные заезды и дорожные тюнинги в FH6 и FH5; на видео всегда виден оверлей нажатий контроллера.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=K1Z+Bard+Forza' }] },
+  { id: 'fh-4', team: 'K1Z', rankBadge: 'WR HOLDER', nickname: 'K1Z Suimin', tag: 'Коммьюнити K1Z • Чемпион Rivals', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 95, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Один из быстрейших игроков в асфальтовых дисциплинах Horizon, ездит на стандартном хвате без помощников.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/@Suimin03' }] },
+  { id: 'fh-5', team: 'F1R', rankBadge: 'TORA PRO', nickname: 'F1R Batcda', tag: 'Коммьюнити F1R • Соревновательные заезды', game: 'Forza Motorsport', gamepad: 'Xbox Elite / Standard Controller', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Участник командных заездов F1R / TORA в Forza Motorsport, плотная борьба в топ-лобби.', links: [{ t: 'YouTube', u: 'https://www.youtube.com/results?search_query=F1R+Batcda+Forza' }] },
+  { id: 'fh-6', team: 'ESV', rankBadge: 'ESV PRESET', nickname: 'ESV Базовый сетап GT', tag: 'Коммьюнити ESV • Шаблон для асфальта', game: 'Forza Motorsport', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 3, steeringOutside: 97, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Отправная точка для новичков: небольшая внутренняя зона гасит дрейф, остальное — по вкусу.', links: [] },
+  { id: 'fh-7', team: 'ESV', rankBadge: 'ESV PRESET', nickname: 'ESV Мокрый асфальт', tag: 'Коммьюнити ESV • Шаблон для дождя', game: 'Forza Motorsport', gamepad: 'GameSir G7 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 45, accel: '5 / 95', decel: '5 / 95' }, steering: 'Simulation', note: 'Более плавные газ и тормоз снижают пробуксовку и блокировки на мокром покрытии.', links: [] },
+  { id: 'fh-8', team: 'K1Z', rankBadge: 'K1Z PRESET', nickname: 'K1Z Дрифт FH6', tag: 'Коммьюнити K1Z • Шаблон для дрифта', game: 'Forza Horizon 6', gamepad: 'Xbox Wireless Controller', settings: { steeringInside: 0, steeringOutside: 100, linearity: 55, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Линейность 55 смягчает руль у центра для длинных заносов; триггеры оставлены линейными.', links: [] },
+  { id: 'fh-9', team: 'K1Z', rankBadge: 'K1Z PRESET', nickname: 'K1Z Бездорожье FH6', tag: 'Коммьюнити K1Z • Шаблон для кросса', game: 'Forza Horizon 6', gamepad: 'GameSir Cyclone 2', settings: { steeringInside: 2, steeringOutside: 98, linearity: 50, accel: '3 / 100', decel: '3 / 100' }, steering: 'Стандартное', note: 'Небольшая внутренняя зона на газе и тормозе помогает дозировать тягу на грунте.', links: [] },
+  { id: 'fh-10', team: 'F1R', rankBadge: 'F1R PRESET', nickname: 'F1R Квалификация', tag: 'Коммьюнити F1R • Шаблон для квалификации', game: 'Forza Motorsport', gamepad: 'Xbox Elite Series 2', settings: { steeringInside: 1, steeringOutside: 99, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Simulation', note: 'Короткий ход триггеров Elite 2 даёт быструю реакцию на газ и тормоз на одном круге.', links: [] },
+  { id: 'fh-11', team: 'F1R', rankBadge: 'F1R PRESET', nickname: 'F1R Horizon Cruise', tag: 'Коммьюнити F1R • Шаблон для FH6', game: 'Forza Horizon 6', gamepad: 'Razer Wolverine V3 Pro', settings: { steeringInside: 0, steeringOutside: 100, linearity: 50, accel: '0 / 100', decel: '0 / 100' }, steering: 'Стандартное', note: 'Минимальные зоны и прямая линейность — максимум чувствительности для быстрых дорожных заездов.', links: [] }
 ];
 
 (function() {
@@ -1340,7 +1348,7 @@ var FORZA_HALL = [
     var o = vals(); o.id = 'u' + Date.now(); o.tag = 'Сообщество';
     var tg = form.elements.team.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
     o.team = tg.length >= 2 ? tg : 'CUSTOM'; o.teamColor = form.elements.teamColor.value;
-    o.rankBadge = '⚙ ' + (tg.length >= 2 ? tg + ' SETUP' : 'CUSTOM SETUP');
+    o.rankBadge = (tg.length >= 2 ? tg + ' SETUP' : 'CUSTOM SETUP');
     var a = load(); a.push(o); save(a);
     form.reset(); setDrawer(false); render();
   });

@@ -10,7 +10,7 @@
   function show(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return;
-    badge.textContent = 'UPD: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear();
+    badge.textContent = 'Обновлено ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear();
   }
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }

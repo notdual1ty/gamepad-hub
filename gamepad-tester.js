@@ -116,7 +116,7 @@
       if (err >= 0) {
         c.fillStyle = errColor(err); c.font = 'bold 13px monospace';
         c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('Avg Error: ' + (err * 100).toFixed(1) + '%', h, h - r * 0.5);
+        c.fillText('Средняя ошибка: ' + (err * 100).toFixed(1) + '%', h, h - r * 0.5);
       }
     }
     c.fillStyle = '#2563eb';
@@ -139,7 +139,7 @@
     return n ? sum / n : -1;
   }
   function errHtml(e) {
-    return 'Avg Error: ' + (e < 0 ? '—' : '<b style="color:' + errColor(e) + '">' + (e * 100).toFixed(1) + '%</b>');
+    return 'Средняя ошибка: ' + (e < 0 ? '—' : '<b style="color:' + errColor(e) + '">' + (e * 100).toFixed(1) + '%</b>');
   }
 
   function loop() {
