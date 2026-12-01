@@ -15,7 +15,7 @@
       <a href="#catalog" data-tab="catalog">Каталог обзоров</a>
       <a href="#kb" data-tab="kb">База знаний</a>
       <a href="#forza" data-tab="forza">Forza Hall</a>
-      <a href="#testing" data-tab="testing">В работе</a>
+      <a href="#testing" data-tab="testing">Сравнение</a>
       <a href="#tester" data-tab="tester">Тестер геймпада</a>
       </nav>
     </div>
@@ -32,11 +32,6 @@
         <input id="search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
         <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
-      <div class="hero-tags">
-        <button type="button" class="hero-tag" data-quick="budget">До 3 000 ₽</button>
-        <button type="button" class="hero-tag" data-quick="racing">Для гонок</button>
-        <button type="button" class="hero-tag" data-quick="gyro">С гироскопом</button>
-      </div>
       <div class="hero-actions">
         <a href="#tester" class="hero-cta">Открыть тестер геймпада →</a>
       </div>
@@ -50,16 +45,13 @@
     </section>
 
     <section class="block" id="categories">
-      <h2 class="section-title">Категории геймпадов</h2>
-      <div class="category-grid" style="margin-bottom:0">
-        <a href="#catalog" data-cat="racing" class="cat"><span class="cat-name">Гонки</span><span class="cat-count" id="count-racing">—</span></a>
-        <a href="#catalog" data-cat="shooter" class="cat"><span class="cat-name">Шутеры</span><span class="cat-count" id="count-shooter">—</span></a>
-        <a href="#catalog" data-cat="fighting" class="cat"><span class="cat-name">Файтинги</span><span class="cat-count" id="count-fighting">—</span></a>
-        <a href="#catalog" data-cat="arcade" class="cat"><span class="cat-name">Аркадные игры</span><span class="cat-count" id="count-arcade">—</span></a>
-        <a href="#catalog" data-cat="certified" class="cat"><span class="cat-name">Сертифицированные Microsoft</span><span class="cat-count" id="count-certified">—</span></a>
-        <a href="accesories.html" class="cat"><span class="cat-name">Аксессуары для геймпадов</span><span class="cat-count" id="count-accessories">—</span></a>
+      <h2 class="section-title">Разделы каталога</h2>
+      <div class="category-grid">
+        <a href="#catalog" data-cat="all" class="cat"><span class="cat-name">Все контроллеры</span><span class="cat-count" id="count-all">—</span></a>
+        <a href="#catalog" data-cat="hall" class="cat"><span class="cat-name">Стики Холла и TMR</span><span class="cat-count" id="count-hall">—</span></a>
+        <a href="#catalog" data-cat="highpoll" class="cat"><span class="cat-name">Высокая частота опроса</span><span class="cat-count" id="count-highpoll">—</span></a>
+        <a href="accesories.html" class="cat"><span class="cat-name">Аксессуары и допы</span><span class="cat-count" id="count-accessories">—</span></a>
       </div>
-      <p class="cat-forza">Гонщик? <a href="#forza">Forza Hall: сетапы и геймпады комьюнити →</a></p>
     </section>
 
     <section class="block widgets" id="widgets">
@@ -101,6 +93,8 @@
         <button class="filter-tag" data-filter="certified">Сертификат Microsoft</button>
         <button class="filter-tag" data-filter="nofix">Без костылей в Windows</button>
         <button class="filter-tag" data-filter="gyro">С гироскопом</button>
+        <button class="filter-tag" data-filter="hall">Холл и TMR</button>
+        <button class="filter-tag" data-filter="highpoll">Опрос от 1000 Гц</button>
       </div>
       <div class="sort-bar">
         <label for="sort-select">Сортировка:</label>
@@ -134,24 +128,15 @@
 
     <div id="view-testing" class="view" hidden>
     <section class="block">
-      <h2 class="section-title">В работе</h2>
+      <h2 class="section-title">Сравнение</h2>
       <div id="in-testing">
-      <h3 class="lab-h">Сравнение 3 моделей лицом к лицу</h3>
-      <p class="cmp-hint">Выберите модель в каждом слоте: задержки, опрос и цена обновятся сразу.</p>
+      <h3 class="lab-h">Сравнение моделей</h3>
       <div class="cmp-grid" id="compare-grid"></div>
       </div>
       <div id="latency-block" style="margin-top:32px">
         <h3 class="lab-h">Сравнение задержек</h3>
         <div id="latency-table"></div>
       </div>
-      <details id="planned" class="road-details" style="margin-top:32px">
-        <summary class="lab-h">В планах</summary>
-        <div class="road-grid">
-          <div class="road-card"><span class="road-tag">В работе</span><h4>Пополнение сетапов и замеров</h4><p>Добавление новых профилей кривых отклика и мёртвых зон для гонок, расширение каталога драйверов и утилит калибровки.</p></div>
-          <div class="road-card"><span class="road-tag">В планах</span><h4>Расширение встроенного тестера</h4><p>Добавление графика реальной частоты опроса (Polling Rate, Гц) и сравнения двух геймпадов в одном окне.</p></div>
-          <div class="road-card"><span class="road-tag">GitHub</span><h4>Открытые правки и предложения</h4><p>Любая модель, замер или игровой сетап добавляются через репозиторий проекта.</p><a class="road-link" href="https://github.com/notdual1ty/gamepad-hub/issues/new" target="_blank" rel="noopener">Предложить идею или замер ↗</a></div>
-        </div>
-      </details>
     </section>
     </div>
 
@@ -317,7 +302,7 @@
         <a href="#catalog">Каталог обзоров</a>
         <a href="#kb">База знаний</a>
         <a href="#forza">Forza Hall</a>
-        <a href="#testing">В работе</a>
+        <a href="#testing">Сравнение</a>
       </nav>
       <nav class="footer-col" aria-label="Разделы">
         <h4>Разделы</h4>
@@ -345,7 +330,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=18"></script>
+  <script src="data.js?v=21"></script>
   <script src="gamepad-tester.js?v=6"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
