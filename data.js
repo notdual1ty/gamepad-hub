@@ -1438,11 +1438,21 @@ var SITE_IMAGES = { forzaHall: '', racing: '' };
   var box = document.getElementById('wg-setups');
   if (!box || typeof FORZA_HALL === 'undefined') return;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var K1Z_SVG = '<svg viewBox="-28 0 232 100" aria-hidden="true"><defs><linearGradient id="k1zgw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><g transform="skewX(-14)" fill="url(#k1zgw)"><path d="M0 0h14v100H0zM14 52L50 0h18L30 50l40 50H50zM88 18L112 0h14v100h-16V24L88 36zM142 0h58v16l-36 68h36v16h-58V84l36-68h-36z"/></g></svg>';
+  var WG_TEAMS = {
+    ESV: { c: '#E11D48', rgb: '225, 29, 72', icon: '<img src="assets/teams/esv-emblem.png" alt="">' },
+    K1Z: { c: '#3B82F6', rgb: '59, 130, 246', icon: K1Z_SVG },
+    F1R: { c: '#10B981', rgb: '16, 185, 129', icon: '<img src="assets/teams/f1r-emblem.png" alt="">' }
+  };
   var picks = FORZA_HALL.slice(0, 5);
-  box.innerHTML = picks.map(function(r, i) {
-    var team = /^(ESV|K1Z|F1R)$/.test(r.team) ? r.team.toLowerCase() : 'custom';
-    return '<li><a href="#forza"><span class="ws-pos">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
-      '<span class="ws-team ws-team-' + team + '">' + esc(r.team) + '</span><span class="ws-name">' + esc(r.nickname) + '</span>' +
-      '<span class="ws-val">' + esc(r.gamepad) + '</span></a></li>';
+  box.innerHTML = picks.map(function(r) {
+    var t = WG_TEAMS[r.team];
+    var style = t ? ' style="--tc:' + t.c + ';--tc-rgb:' + t.rgb + '"' : '';
+    var chev = '<span class="ws-chev">' + (t ? t.icon : esc(String(r.team).charAt(0))) + '</span>';
+    var bg = t ? '<span class="ws-bg" aria-hidden="true">' + t.icon + '</span>' : '';
+    var gp = String(r.gamepad).replace(/^Xbox Controller \(Controller Overlay\)$/, 'Xbox Wireless Controller');
+    return '<li class="ws-card"' + style + '><a href="#forza">' + bg + chev +
+      '<span class="ws-name">' + esc(r.nickname) + '</span>' +
+      '<span class="ws-val">' + esc(gp) + '</span></a></li>';
   }).join('');
 })();
