@@ -3461,3 +3461,22 @@ body .gamepad-card .gc-verdict {
   border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); transition: border-color .25s ease, background .25s ease, color .25s ease;
 }
 body .gamepad-card:hover .gc-open { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); color: #fff; }
+
+/* ===== Единый стандарт фото контроллеров: каталог и модалка (прозрачные webp 800x500) ===== */
+body .gamepad-card .card-media,
+body .modal-left:has(.modal-image) {
+  aspect-ratio: 16 / 10; height: auto; max-height: none; box-sizing: border-box; padding: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #232936 0%, #12161f 100%);
+  border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0;
+}
+body .gamepad-card .card-media::after { display: none; }
+body .gamepad-card .card-media img.gamepad-image,
+body .modal-left .modal-image {
+  width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+  border-radius: 0; filter: none; mix-blend-mode: normal; background: transparent; padding: 0;
+  transition: transform 0.25s ease;
+}
+body .gamepad-card:hover .card-media img.gamepad-image,
+body .modal-left:hover .modal-image { transform: scale(1.05); }
+body .gamepad-card .card-media .telemetry-ph { min-height: 0; width: 100%; height: 100%; }

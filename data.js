@@ -7,7 +7,7 @@ const GAMEPADS = [
     wiredLatencyMs:6.4, wirelessLatencyMs:7.6, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Геймпад с опросом 1000 Гц, стиками Холла с регулировкой натяжения 40–100 gf и триггерами 2-в-1 (линейные Холла или микропереключатели). Есть 4 задние кнопки плюс C/Z, гироскоп и аккумулятор на 800 мАч.",
     verdict:"Самый универсальный Flydigi за свои деньги: Холл, гироскоп и переключаемые триггеры. Стики отстают от кнопок по задержке.",
-    image:"images/flydigi-vader-4-pro.png", fullReview:"reviews.html#flydigi-vader-4-pro",
+    image:"images/flydigi-vader-4-pro.webp", fullReview:"reviews.html#flydigi-vader-4-pro",
     specLine:"HALL · 1000 Гц",
     specs: {
       sticks: "Холла, натяжение регулируется 40–100 gf",
@@ -34,7 +34,7 @@ const GAMEPADS = [
     wiredLatencyMs:3.5, wirelessLatencyMs:4.5, pollingRateHz:1000, sourceLabel:"Gamepadla (ориентир, серия 5S / 5S Pro)",
     description:"Серия Vader 5S для Xbox и ПК с официальной лицензией Xbox. Стики FORCEFLEX (Холл / TMR) с кольцами натяжения 40–100 gf, триггеры FORCESWITCH (клик 0.7 мм или аналог 9 мм), 6 доп. кнопок и 4 мотора вибрации.",
     verdict:"Лицензия Xbox и быстрые стики в одном корпусе. Брать, если нужен Xbox-совместимый геймпад с Холлом/TMR.",
-    image:"images/flydigi-vader-5s.png", fullReview:"reviews.html#flydigi-vader-5s",
+    image:"images/flydigi-vader-5s.webp", fullReview:"reviews.html#flydigi-vader-5s",
     specLine:"XBOX LICENSED · HALL/TMR",
     specs: {
       sticks: "FORCEFLEX (Холл / TMR), кольца натяжения 40–100 gf",
@@ -61,7 +61,7 @@ const GAMEPADS = [
     wiredLatencyMs:7.0, wirelessLatencyMs:7.7, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Флагман с адаптивными силовыми триггерами (Force Feedback), цветным экраном, стиками Холла с натяжением 30–100 gf, 4 задними кнопками и гироскопом. Аккумулятор 1500 мАч, опрос 1000 Гц.",
     verdict:"Много функций и Force Feedback в триггерах, но стики по задержке на 40–50 мс — это заметный минус для шутеров.",
-    image:"images/flydigi-apex-4.png", fullReview:"reviews.html#flydigi-apex-4",
+    image:"images/flydigi-apex-4.webp", fullReview:"reviews.html#flydigi-apex-4",
     specLine:"FORCE FEEDBACK · HALL",
     specs: {
       sticks: "Холла, натяжение 30–100 gf",
@@ -115,7 +115,7 @@ const GAMEPADS = [
     wiredLatencyMs:3.0, wirelessLatencyMs:4.3, pollingRateHz:1000, sourceLabel:"Оценка по паспорту Flysync",
     description:"Самый новый флагман Flydigi: 1000 Гц Flysync, стики Alloy Joystick 3.0 на датчиках TMR (30–100 gf), триггеры VCM Force-Switching в 3 режимах, система X-Haptics, 6 доп. кнопок, экран 150 FPS и аккумулятор 1500 мАч.",
     verdict:"Самый технологичный в линейке, но замеры пока оценочные. Берите, если нужен максимум и вас не пугает цена.",
-    image:"images/flydigi-apex-6.jpg", fullReview:"reviews.html#flydigi-apex-6",
+    image:"images/flydigi-apex-6.webp", fullReview:"reviews.html#flydigi-apex-6",
     specLine:"TMR · FLYSYNC",
     specs: {
       sticks: "Alloy Joystick 3.0 на TMR, натяжение 30–100 gf",
@@ -142,7 +142,7 @@ const GAMEPADS = [
     wiredLatencyMs:7.9, wirelessLatencyMs:6.6, pollingRateHz:125, sourceLabel:"Gamepadla",
     description:"Премиальный геймпад Microsoft: потенциометры ALPS с регулировкой натяжения ключом, 3-позиционные ограничители триггеров, сменные стики и крестовина, 4 съёмных лепестка. До 40 часов автономности.",
     verdict:"Самый добротный и комфортный в руке. Потенциометры в такой цене — компромисс, но железо и эргономика на высоте.",
-    image:"images/xbox-elite-2.jpg", fullReview:"reviews.html#xbox-elite-2",
+    image:"images/xbox-elite-2.webp", fullReview:"reviews.html#xbox-elite-2",
     specLine:"XBOX · ALPS · PRO",
     specs: {
       sticks: "Потенциометры ALPS, натяжение регулируется ключом, сменные",
@@ -169,7 +169,7 @@ const GAMEPADS = [
     wiredLatencyMs:1.0, wirelessLatencyMs:9.0, pollingRateHz:3000, sourceLabel:"Паспорт ZD (замер Gamepadla ожидается)",
     description:"Сверхвысокий опрос до 3000–8000 Гц по проводу и 900 Гц по 2.4 ГГц, модульные стики (Холл / TMR), переключаемые триггеры (линейные Холла / микропереключатели), 6 доп. кнопок, 6 вибромоторов и гироскоп. Аккумулятор 1500 мАч.",
     verdict:"Рекордные цифры задержки по проводу. По донглу ~9 мс — не рекорд, но тоже хорошо.",
-    image:"images/zd-ultimate-legend.png", fullReview:"reviews.html#zd-ultimate-legend",
+    image:"images/zd-ultimate-legend.webp", fullReview:"reviews.html#zd-ultimate-legend",
     specLine:"3000+ Гц · HALL/TMR",
     specs: {
       sticks: "Модульные, Холл или TMR",
@@ -196,7 +196,7 @@ const GAMEPADS = [
     wiredLatencyMs:2.4, wirelessLatencyMs:5.7, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Опрос 1000 Гц на ПК по кабелю и донглу 2.4 ГГц, лицензия Xbox (по проводу), стики Mag-Res TMR, триггеры Холла с механическими стопорами, оптические ABXY, гироскоп на ПК. В комплекте док-станция и аккумулятор 1200 мАч.",
     verdict:"Лучший баланс цены, задержки и функций в моей коллекции. Док в комплекте — приятный бонус.",
-    image:"images/gamesir-g7-pro.jpg", fullReview:"reviews.html#gamesir-g7-pro",
+    image:"images/gamesir-g7-pro.webp", fullReview:"reviews.html#gamesir-g7-pro",
     specLine:"TMR · XBOX LICENSED",
     specs: {
       sticks: "Mag-Res TMR",
@@ -223,7 +223,7 @@ const GAMEPADS = [
     wiredLatencyMs:7.8, wirelessLatencyMs:9.0, pollingRateHz:250, sourceLabel:"Gamepadla",
     description:"Адаптивные триггеры и тактильная отдача Haptic Feedback, 6-осевой гироскоп, тачпад и потенциометры ALPS. Опрос 250 Гц, после разгона на ПК — до 1000 Гц. Аккумулятор 1560 мАч.",
     verdict:"Лучшие тактильные ощущения в классе, но на ПК без Steam Input раскрывается не полностью.",
-    image:"images/dualsense.jpg", fullReview:"reviews.html#dualsense",
+    image:"images/dualsense.webp", fullReview:"reviews.html#dualsense",
     specLine:"HAPTICS · ADAPTIVE",
     specs: {
       sticks: "Потенциометры ALPS",
@@ -250,7 +250,7 @@ const GAMEPADS = [
     wiredLatencyMs:8.5, wirelessLatencyMs:7.5, pollingRateHz:125, sourceLabel:"Gamepadla (ориентир)",
     description:"Классический Xbox One геймпад: опрос 125 Гц, потенциометры ALPS, импульсные виброкурки. Подключение по Micro-USB, Bluetooth или Xbox Wireless донглу, питание от 2×AA.",
     verdict:"Старый добрый Xbox: дёшево и надёжно. Micro-USB и 125 Гц — цена возраста.",
-    image:"images/xbox-one-1708.jpg", fullReview:"reviews.html#xbox-one-1708",
+    image:"images/xbox-one-1708.webp", fullReview:"reviews.html#xbox-one-1708",
     specLine:"XBOX ONE · 125 Гц",
     specs: {
       sticks: "Потенциометры ALPS",
@@ -277,7 +277,7 @@ const GAMEPADS = [
     wiredLatencyMs:8.0, wirelessLatencyMs:6.8, pollingRateHz:125, sourceLabel:"Gamepadla",
     description:"Актуальный геймпад Microsoft: гибридная крестовина, кнопка Share, импульсные триггеры, USB-C, Bluetooth LE и Xbox Wireless. Опрос 125 Гц, потенциометры ALPS, питание от 2×AA.",
     verdict:"Эталон совместимости: берёшь и играешь на ПК, Xbox, Android. Без изысков.",
-    image:"images/xbox-series-xs.jpg", fullReview:"reviews.html#xbox-series-xs",
+    image:"images/xbox-series-xs.webp", fullReview:"reviews.html#xbox-series-xs",
     specLine:"XBOX · USB-C",
     specs: {
       sticks: "Потенциометры ALPS",
