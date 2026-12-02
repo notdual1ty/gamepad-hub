@@ -3671,3 +3671,19 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .wg-crown .crown-tooth { fill: #6b7280; }
 .wg-crown:hover .crown-svg, .wg-crown:focus-visible .crown-svg, .widget.wg-forza:hover .crown-svg { filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); transform: scale(1.04); }
 .wg-crown:hover .crown-tooth, .wg-crown:focus-visible .crown-tooth, .widget.wg-forza:hover .crown-tooth { fill: #8fb4d6; }
+
+/* crown: full-card backdrop + larger crown */
+.wg-crown { position: static; isolation: auto; overflow: visible; }
+.wg-crown-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(8, 10, 14, 0.78) 0%, rgba(8, 10, 14, 0) 30%, rgba(8, 10, 14, 0) 70%, rgba(8, 10, 14, 0.82) 100%),
+    url("images/setup-bg.png") center / cover no-repeat;
+  -webkit-mask-image: none; mask-image: none; opacity: 1;
+}
+.widget.wg-forza .wg-body { z-index: auto; }
+.widget.wg-forza .wg-tag, .widget.wg-forza h3, .widget.wg-forza .wg-link { position: relative; z-index: 3; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+.wg-crown-stage { position: relative; z-index: 2; width: 85%; max-width: 380px; }
+.wg-crown .crown-svg { width: 100%; max-height: 270px; height: auto; margin: 0 auto; }
+@media (max-width: 600px) { .wg-crown-stage { width: 80%; } .wg-crown .crown-svg { max-height: 220px; } }
+.widget.wg-forza .wg-body { position: static; }
