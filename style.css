@@ -3712,27 +3712,84 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
   .wg-crown .crown-svg { width: 78%; height: 66%; margin-top: 28px; }
 }
 
-/* ===== Review modal: minimal "where to buy" block ===== */
-.modal-buy {
-  background: none; box-shadow: none; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0;
-  padding: 18px 0 0; margin-left: 40px; margin-right: 40px;
+
+
+/* ===== Review modal: single editorial sheet ===== */
+.gamepad-modal .modal-content {
+  background: rgba(13, 17, 23, 0.97); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7); color: #e2e8f0; padding: 0 40px 28px; overflow: hidden;
 }
-.modal-buy h4 { margin: 0 0 12px; }
-.modal-buy .shop-ico { display: none; }
-.modal-buy .shop-btn {
-  justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0;
-  transition: background .15s ease, border-color .15s ease;
+.gamepad-modal .modal-body { padding: 40px 0 28px; gap: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); align-items: center; }
+.gamepad-modal .modal-left, .gamepad-modal .modal-left:has(.modal-image) {
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(120, 140, 170, 0.16) 0%, transparent 70%);
+  border: 0; box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; max-height: 300px;
 }
-.modal-buy .shop-btn:hover { transform: none; background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.2); }
-.modal-buy .shop-name { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.modal-buy .shop-price { color: #e2e8f0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.modal-buy .shop-go { color: rgba(226, 232, 240, 0.55); }
-.modal-buy .modal-tester-row { display: block; margin-top: 12px; }
-.modal-buy .modal-tester-row .modal-tester-btn {
-  display: flex; width: 100%; box-sizing: border-box; padding: 11px 16px; border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; box-shadow: none;
-  transition: background .15s ease, border-color .15s ease;
+.gamepad-modal .modal-specs {
+  background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-top: 18px;
 }
-.modal-buy .modal-tester-row .modal-tester-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
-@media (max-width: 600px) { .modal-buy { margin-left: 16px; margin-right: 16px; } }
+.gamepad-modal .modal-specs-row { border: 0; padding: 0; margin: 0; display: block; font-size: 13px; line-height: 1.45; }
+.gamepad-modal .modal-spec-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 2px; }
+.gamepad-modal .modal-specs-row strong { font-weight: 600; color: #f1f5f9; }
+.gamepad-modal .modal-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #94a3b8; margin: 8px 0 0; }
+
+.gamepad-modal .modal-latency {
+  background: none; border: 0; box-shadow: none; border-radius: 0; padding: 22px 0; margin: 0; color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.gamepad-modal .modal-latency h4, .gamepad-modal .modal-column h4, .gamepad-modal .modal-owner-tag, .gamepad-modal .mb-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #94a3b8; font-weight: 600;
+}
+.gamepad-modal .modal-latency h4 { margin: 0 0 12px; }
+.gamepad-modal .mlat-table thead th { color: #94a3b8; font-weight: 500; }
+.gamepad-modal .mlat-table th, .gamepad-modal .mlat-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.gamepad-modal .mlat-table tbody tr:last-child th, .gamepad-modal .mlat-table tbody tr:last-child td { border-bottom: 0; }
+.gamepad-modal .mlat-foot a { color: #94a3b8; }
+.gamepad-modal .mlat-foot a:hover { color: #f1f5f9; text-decoration: none; }
+
+.gamepad-modal .modal-content > .modal-review { margin: 0; padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.gamepad-modal .modal-pros-cons { gap: 32px; }
+.gamepad-modal .modal-column { background: none; border: 0; border-left: 0; padding: 0; box-shadow: none; }
+.gamepad-modal .modal-column h4 { margin: 0 0 12px; }
+.gamepad-modal .modal-column ul { gap: 8px; }
+.gamepad-modal .modal-column li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.5; color: #cbd5e1; }
+.gamepad-modal .modal-column li::before { position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; color: #94a3b8; }
+.gamepad-modal .modal-pros li::before { content: "+"; }
+.gamepad-modal .modal-cons li::before { content: "\2013"; }
+
+.gamepad-modal .modal-owner {
+  background: none; border: 0; border-left: 0; border-radius: 0; box-shadow: none; padding: 22px 0; margin: 0; max-width: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.gamepad-modal .modal-owner-tag { display: block; margin-bottom: 8px; color: #94a3b8; }
+.gamepad-modal .modal-owner h4 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; color: #f8fafc; }
+.gamepad-modal .modal-owner p { max-width: 68ch; line-height: 1.7; color: #cbd5e1; }
+
+.gamepad-modal .modal-buy {
+  background: none; border: 0; box-shadow: none; border-radius: 0; margin: 0; padding: 20px 0 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
+}
+.gamepad-modal .mb-shops { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; min-width: 0; }
+.gamepad-modal .mb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.gamepad-modal .mb-link {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid transparent;
+  color: #cbd5e1; text-decoration: none; font-size: 13px; white-space: nowrap; transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.gamepad-modal .mb-link + .mb-link::before { content: "\00b7"; color: #475569; margin-left: -8px; margin-right: 4px; }
+.gamepad-modal .mb-link:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.04); color: #f8fafc; }
+.gamepad-modal .mb-price { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: #e2e8f0; }
+.gamepad-modal .mb-go { color: #64748b; font-size: 12px; }
+.gamepad-modal .modal-buy .modal-tester-btn {
+  display: inline-flex; width: auto; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 6px; box-shadow: none; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; font-size: 13px; transition: background .15s ease, border-color .15s ease;
+}
+.gamepad-modal .modal-buy .modal-tester-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
+@media (max-width: 700px) {
+  .gamepad-modal .modal-content { padding: 0 16px 20px; }
+  .gamepad-modal .modal-body { padding: 56px 0 20px; gap: 18px; }
+  .gamepad-modal .modal-pros-cons { grid-template-columns: 1fr; gap: 20px; }
+  .gamepad-modal .modal-buy { flex-direction: column; align-items: flex-start; }
+  .gamepad-modal .mb-link + .mb-link::before { display: none; }
+  .gamepad-modal .mb-links { flex-direction: column; align-items: flex-start; margin-left: -10px; }
+  .gamepad-modal .mb-shops { flex-direction: column; gap: 4px; }
+}

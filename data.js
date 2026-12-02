@@ -588,6 +588,16 @@ function renderShopButtons(g) {
   }).join('');
 }
 
+// Строчные ссылки магазинов для футера модалки
+function renderModalShops(g) {
+  if (!g.prices) return '';
+  return SHOPS.map(function(sh) {
+    var p = g.prices[sh.key];
+    if (!p || !p.url) return '';
+    return '<a class="mb-link" href="' + p.url + '" target="_blank" rel="noopener"><span class="mb-name">' + sh.label + '</span> <span class="mb-price">' + shopPrice(p) + '</span> <span class="mb-go">↗</span></a>';
+  }).join('');
+}
+
 // Компактная строка в карточке каталога (карточка — это <a>, поэтому без вложенных ссылок)
 function renderCardPrices(g) {
   if (!g.prices || g.price === 0) return '';
@@ -1124,19 +1134,19 @@ function openGamepadModal(e, gamepadId) {
     '<div class="modal-specs-row">' +
     '<span class="modal-spec-label">Автономность:</span> <strong>' + gamepad.specs.battery + '</strong>' +
     '</div>' +
-    '<div class="modal-specs-row">' +
+    (gamepad.specs.weight && gamepad.specs.weight !== '—' ? '<div class="modal-specs-row">' +
     '<span class="modal-spec-label">Вес:</span> <strong>' + gamepad.specs.weight + '</strong>' +
-    '</div>';
+    '</div>' : '');
 
-  var prosHtml = '<div class="modal-column"><h4>За что брать</h4><ul>';
+  var prosHtml = '<div class="modal-column modal-pros"><h4>За что брать</h4><ul>';
   for (var i = 0; i < gamepad.pros.length; i++) {
-    prosHtml += '<li>• ' + gamepad.pros[i] + '</li>';
+    prosHtml += '<li>' + gamepad.pros[i] + '</li>';
   }
   prosHtml += '</ul></div>';
 
-  var consHtml = '<div class="modal-column"><h4>С чем мириться</h4><ul>';
+  var consHtml = '<div class="modal-column modal-cons"><h4>С чем мириться</h4><ul>';
   for (var i = 0; i < gamepad.cons.length; i++) {
-    consHtml += '<li>• ' + gamepad.cons[i] + '</li>';
+    consHtml += '<li>' + gamepad.cons[i] + '</li>';
   }
   consHtml += '</ul></div>';
 
@@ -1161,11 +1171,8 @@ function openGamepadModal(e, gamepadId) {
         '<p>' + (gamepad.myReview || gamepad.fullVerdict || '') + '</p>' +
       '</div>' +
       '<div class="modal-buy">' +
-        '<h4>Где купить / Актуальные цены</h4>' +
-        '<div class="modal-buy-row">' + renderShopButtons(gamepad) + '</div>' +
-        '<div class="modal-tester-row">' +
-          '<a href="index.html#tester" class="modal-tester-btn" onclick="return goToTester(event)">Проверить геймпад в тестере →</a>' +
-        '</div>' +
+        '<div class="mb-shops"><span class="mb-label">Где купить</span><div class="mb-links">' + renderModalShops(gamepad) + '</div></div>' +
+        '<a href="index.html#tester" class="modal-tester-btn" onclick="return goToTester(event)">Проверить в тестере →</a>' +
       '</div>' +
     '</div>' +
   '</div>';
