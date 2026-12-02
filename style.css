@@ -3793,3 +3793,31 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
   .gamepad-modal .mb-links { flex-direction: column; align-items: flex-start; margin-left: -10px; }
   .gamepad-modal .mb-shops { flex-direction: column; gap: 4px; }
 }
+
+/* ===== Review modal: larger, higher-contrast "where to buy" ===== */
+.gamepad-modal .mb-label { font-size: 12px; color: #aab4c3; }
+.gamepad-modal .mb-shops { align-items: center; gap: 10px 22px; }
+.gamepad-modal .mb-links { gap: 8px 12px; }
+.gamepad-modal .mb-link {
+  gap: 8px; align-items: center; padding: 8px 12px; border-radius: 8px; font-size: 15px; line-height: 1.2;
+  border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02); color: #f1f5f9;
+}
+.gamepad-modal .mb-link + .mb-link::before { content: none; }
+.gamepad-modal .mb-name { font-weight: 500; color: #f1f5f9; transition: color .15s ease; }
+.gamepad-modal .mb-price { font-size: 16px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.gamepad-modal .mb-go { color: #94a3b8; font-size: 13px; }
+.gamepad-modal .mb-ico { flex-shrink: 0; width: 18px; height: 18px; color: #94a3b8; transition: color .2s ease; }
+.gamepad-modal .mb-link:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.22); }
+.gamepad-modal .mb-link:hover .mb-name { color: #fff; }
+.gamepad-modal .mb-ozon:hover .mb-ico { color: #3b82f6; }
+.gamepad-modal .mb-wb:hover .mb-ico { color: #b44fe0; }
+.gamepad-modal .mb-aliexpress:hover .mb-ico { color: #ff5a2a; }
+.gamepad-modal .modal-buy { gap: 16px 28px; }
+.gamepad-modal .modal-buy .modal-tester-btn { font-size: 15px; padding: 11px 18px; }
+@media (max-width: 700px) {
+  .gamepad-modal .mb-links { margin-left: 0; }
+  .gamepad-modal .mb-link { font-size: 15px; }
+}
+.gamepad-modal .modal-buy .modal-tester-btn { margin-left: auto; }
+@media (max-width: 700px) { .gamepad-modal .modal-buy .modal-tester-btn { margin-left: 0; } }
+@media (max-width: 700px) { .gamepad-modal .mb-shops { align-items: flex-start; } }

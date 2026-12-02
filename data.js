@@ -588,13 +588,20 @@ function renderShopButtons(g) {
   }).join('');
 }
 
+// Монохромные иконки магазинов (цвет задаёт CSS: currentColor)
+var MB_ICONS = {
+  ozon: '<svg class="mb-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2"><circle cx="12" cy="12" r="7.5"/></svg>',
+  wb: '<svg class="mb-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M6.5 8.5l2.4 7 3.1-5.5 3.1 5.5 2.4-7"/></svg>',
+  aliexpress: '<svg class="mb-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg>'
+};
+
 // Строчные ссылки магазинов для футера модалки
 function renderModalShops(g) {
   if (!g.prices) return '';
   return SHOPS.map(function(sh) {
     var p = g.prices[sh.key];
     if (!p || !p.url) return '';
-    return '<a class="mb-link" href="' + p.url + '" target="_blank" rel="noopener"><span class="mb-name">' + sh.label + '</span> <span class="mb-price">' + shopPrice(p) + '</span> <span class="mb-go">↗</span></a>';
+    return '<a class="mb-link mb-' + sh.key + '" href="' + p.url + '" target="_blank" rel="noopener">' + (MB_ICONS[sh.key] || '') + '<span class="mb-name">' + sh.label + '</span> <span class="mb-price">' + shopPrice(p) + '</span> <span class="mb-go">↗</span></a>';
   }).join('');
 }
 
