@@ -3647,3 +3647,33 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .wg-setups .ws-name { position: relative; z-index: 1; flex: 1; font-weight: 600; color: #F8FAFC; }
 .wg-setups .ws-val { position: relative; z-index: 1; flex: none; max-width: 48%; overflow: hidden; text-overflow: ellipsis; background: none; border: 0; padding: 0; font: 500 12px var(--font-mono, monospace); color: rgba(255, 255, 255, 0.65); }
 @media (max-width: 480px) { .wg-setups .ws-val { display: none; } }
+
+/* ===== Crown widget (NFS ProStreet style) ===== */
+.crown-widget { position: relative; isolation: isolate; text-align: center; padding: 8px 0; }
+.crown-bg {
+  position: absolute; inset: -24px -40px; z-index: -1;
+  background: url("images/setup-bg.png") center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 35%, rgba(0,0,0,0.5) 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 35%, rgba(0,0,0,0.5) 62%, transparent 100%);
+  opacity: 0.85; pointer-events: none;
+}
+.crown-inner { padding: 12px 0 8px; }
+.crown-stage { width: min(100%, 360px); margin: 0 auto; }
+.crown-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.crown-svg .crown-tooth { transition: fill .25s ease, filter .25s ease; }
+.crown-svg:hover .crown-tooth { fill: #5d6b7a; }
+.crown-svg .crown-node { cursor: pointer; outline: none; }
+.crown-svg .crown-node circle {
+  fill: rgba(56, 189, 248, 0.04); stroke: rgba(56, 189, 248, 0); stroke-width: 3;
+  transition: fill .25s ease, stroke .25s ease, filter .25s ease;
+}
+.crown-svg .crown-node:hover circle, .crown-svg .crown-node:focus-visible circle {
+  fill: rgba(56, 189, 248, 0.22); stroke: rgba(56, 189, 248, 0.9);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+}
+.crown-svg .crown-node.active circle {
+  fill: rgba(56, 189, 248, 0.38); stroke: #38bdf8;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 1));
+}
+.crown-caption { margin: 10px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9aa4b2; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .crown-bg { inset: -16px -16px; } .crown-stage { width: min(100%, 280px); } }
