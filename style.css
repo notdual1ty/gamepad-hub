@@ -3665,3 +3665,9 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .wg-crown:hover .crown-node circle, .wg-crown:focus-visible .crown-node circle { fill: rgba(56, 189, 248, 0.2); stroke: rgba(56, 189, 248, 0.9); }
 .wg-crown:hover .wg-crown-bg { opacity: 1; }
 @media (max-width: 600px) { .wg-crown { min-height: 170px; } .wg-crown-stage { width: min(55%, 180px); } }
+/* crown visibility fix */
+.wg-crown-stage { position: relative; z-index: 2; width: min(65%, 240px); }
+.wg-crown .crown-svg { position: relative; z-index: 2; opacity: 1; max-width: 100%; height: auto; filter: drop-shadow(0 0 6px rgba(213, 215, 218, 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); }
+.wg-crown .crown-tooth { fill: #6b7280; }
+.wg-crown:hover .crown-svg, .wg-crown:focus-visible .crown-svg, .widget.wg-forza:hover .crown-svg { filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); transform: scale(1.04); }
+.wg-crown:hover .crown-tooth, .wg-crown:focus-visible .crown-tooth, .widget.wg-forza:hover .crown-tooth { fill: #8fb4d6; }
