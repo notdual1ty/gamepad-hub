@@ -3695,3 +3695,13 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .wg-crown { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; min-height: 0; margin: 0; flex: none; pointer-events: auto; }
 .wg-crown-stage { position: absolute; inset: 0; width: auto; max-width: none; z-index: 2; display: flex; align-items: center; justify-content: center; }
 .wg-crown .crown-svg { width: 92%; height: 92%; max-height: none; max-width: none; margin: 0; object-fit: contain; }
+
+/* ===== Language switcher (RU / EN) ===== */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .04em; flex: none; }
+.lang-switch .lang-btn { background: none; border: 0; padding: 6px 7px; border-radius: 6px; color: rgba(255, 255, 255, 0.42); cursor: pointer; font: inherit; transition: color .2s ease, background .2s ease; }
+.lang-switch .lang-btn:hover { color: #F8FAFC; background: rgba(255, 255, 255, 0.06); }
+.lang-switch .lang-btn.active { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45); cursor: default; }
+.lang-switch .lang-sep { color: rgba(255, 255, 255, 0.2); }
+.lang-switch--header { margin-left: 8px; }
+.lang-switch--footer { margin-left: auto; }
+@media (max-width: 900px) { .lang-switch--header { margin-left: 0; align-self: flex-start; } }
