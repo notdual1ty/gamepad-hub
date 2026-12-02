@@ -3705,3 +3705,34 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .lang-switch--header { margin-left: 8px; }
 .lang-switch--footer { margin-left: auto; }
 @media (max-width: 900px) { .lang-switch--header { margin-left: 0; align-self: flex-start; } }
+
+/* mobile: give the Forza Hall card room so the crown does not cover the title */
+@media (max-width: 900px) {
+  .widget.wg-forza { min-height: 380px; }
+  .wg-crown .crown-svg { width: 78%; height: 66%; margin-top: 28px; }
+}
+
+/* ===== Review modal: minimal "where to buy" block ===== */
+.modal-buy {
+  background: none; box-shadow: none; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0;
+  padding: 18px 0 0; margin-left: 40px; margin-right: 40px;
+}
+.modal-buy h4 { margin: 0 0 12px; }
+.modal-buy .shop-ico { display: none; }
+.modal-buy .shop-btn {
+  justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0;
+  transition: background .15s ease, border-color .15s ease;
+}
+.modal-buy .shop-btn:hover { transform: none; background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.2); }
+.modal-buy .shop-name { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal-buy .shop-price { color: #e2e8f0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.modal-buy .shop-go { color: rgba(226, 232, 240, 0.55); }
+.modal-buy .modal-tester-row { display: block; margin-top: 12px; }
+.modal-buy .modal-tester-row .modal-tester-btn {
+  display: flex; width: 100%; box-sizing: border-box; padding: 11px 16px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; box-shadow: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.modal-buy .modal-tester-row .modal-tester-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
+@media (max-width: 600px) { .modal-buy { margin-left: 16px; margin-right: 16px; } }

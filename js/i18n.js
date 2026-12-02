@@ -543,7 +543,7 @@
  "Премиальный геймпад Microsoft: потенциометры ALPS с регулировкой натяжения ключом, {n}-позиционные ограничители триггеров, сменные стики и крестовина, {n} съёмных лепестка. До {n} часов автономности.": "Microsoft's premium gamepad: ALPS potentiometers with key-adjustable tension, {n}-position Trigger Locks, swappable sticks and D-pad, {n} removable paddles. Up to {n} hours of battery life.",
  "Признаки копии: вес, маркировка, поведение в тестере.": "Signs of a fake: weight, markings, behavior in the tester.",
  "Приличная автономность ({n} часов)": "Decent battery life ({n} hours)",
- "Проверить геймпад в тестере →": "Check your gamepad in the tester →",
+ "Проверить геймпад в тестере →": "Test gamepad in tester →",
  "Проверить отклик своего геймпада можно во вкладке «Тестер геймпада».": "You can check your gamepad's latency in the \"Gamepad Tester\" tab.",
  "Проверка в разных жанрах игр (в первую очередь гонки Forza Horizon, а также RPG и файтинги)": "Testing across different game genres (primarily Forza Horizon racing, plus RPGs and fighting games)",
  "Проверка работы без родного софта": "Checking operation without the native software",
