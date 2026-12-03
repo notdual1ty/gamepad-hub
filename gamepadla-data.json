@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26T16:27:18.210Z",
+  "updated": "2026-12-03T05:22:50.722Z",
   "source": "https://gamepadla.com",
   "models": {
     "flydigi-vader-4-pro": {
@@ -41,12 +41,12 @@
     "apex-5": {
       "name": "Flydigi Apex 5",
       "pollingRate": 1000,
-      "cableBtn": 3,
-      "cableStick": 2.8,
-      "dongleBtn": 4.9,
-      "dongleStick": 5.5,
-      "btBtn": 22.3,
-      "btStick": 23,
+      "cableBtn": 2.8,
+      "cableStick": 2.4,
+      "dongleBtn": 4.7,
+      "dongleStick": 4.6,
+      "btBtn": 19.7,
+      "btStick": 14.5,
       "url": "https://gamepadla.com/flydigi-apex-5.html",
       "verified": true
     },
