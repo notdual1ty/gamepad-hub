@@ -17,9 +17,7 @@
   ];
   var cur = 0, mode = 0, timer = null;
   var timeEl = $('pw-time'), drvEl = $('pw-driver'), avgEl = $('pw-avg'), barEl = $('pw-avgbar'),
-      lineEl = $('pw-line'), tabs = $('pw-tabs'), ledKey = $('rl-led-key'), ledGps = $('rl-led-gps');
-  var tabBtns = tabs ? tabs.querySelectorAll('[data-rec]') : [];
-  for (var t = 0; t < tabBtns.length; t++) tabBtns[t].textContent = CLASSES[t].name;
+      lineEl = $('pw-line'), classEl = $('pw-class'), ledKey = $('rl-led-key'), ledGps = $('rl-led-gps');
 
   function avgOf(c) { return KM / c.sec * 3600; }
   function lineText() {
@@ -45,11 +43,7 @@
   function show(i, animate) {
     cur = (i + CLASSES.length) % CLASSES.length;
     var c = CLASSES[cur];
-    for (var k = 0; k < tabBtns.length; k++) {
-      var on = k === cur;
-      tabBtns[k].classList.toggle('active', on);
-      tabBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
-    }
+    classEl.textContent = 'CLASS // ' + c.name;
     drvEl.innerHTML = '<strong>' + c.driver + '</strong> · <em>' + c.car + '</em> (' + c.year + ')';
     var avg = avgOf(c);
     avgEl.textContent = avg.toFixed(1) + (EN ? ' km/h' : ' км/ч');
@@ -62,11 +56,6 @@
     ledKey.classList.add('on');
     setTimeout(function () { ledKey.classList.remove('on'); }, 170);
   }
-  if (tabs) tabs.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-rec]') : null;
-    if (!b) return;
-    for (var k = 0; k < tabBtns.length; k++) if (tabBtns[k] === b) { flashKey(); show(k, true); }
-  });
   $('rl-up').addEventListener('click', function () { flashKey(); show(cur + 1, true); });
   $('rl-down').addEventListener('click', function () { flashKey(); show(cur - 1, true); });
   $('rl-mode').addEventListener('click', function () {
