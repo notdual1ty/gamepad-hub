@@ -3089,13 +3089,16 @@ body > footer .footer-bottom { margin-top: 24px; }
 .footer-collage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; z-index: 0; }
 .footer-collage .fc { position: absolute; height: auto; max-width: none; filter: brightness(0) invert(1); opacity: 0.16; mix-blend-mode: screen; pointer-events: none; user-select: none; }
 .fc-l1 { left: -60px; top: -40px; width: 280px; transform: rotate(-12deg); }
-.fc-l2 { left: 130px; top: 120px; width: 240px; transform: rotate(-22deg); }
-.fc-l3 { left: 10px; bottom: -4px; width: 200px; transform: rotate(8deg); }
+.fc-l2 { left: -20px; top: 215px; width: 210px; transform: rotate(-20deg); }
+.fc-l3 { left: 250px; bottom: -6px; width: 200px; transform: rotate(8deg); }
+.fc-l4 { left: 190px; top: -10px; width: 230px; transform: rotate(10deg); }
+.fc-l5 { left: 200px; top: 135px; width: 220px; transform: rotate(-18deg); }
 .fc-r1 { right: -50px; top: 10px; width: 280px; transform: rotate(10deg); }
 .fc-r2 { right: 150px; top: 130px; width: 240px; transform: rotate(-16deg); }
 .fc-r3 { right: 20px; bottom: -20px; width: 190px; transform: rotate(18deg); }
 @media (min-width: 1920px) {
-  .fc-l1 { left: calc(50% - 1080px); } .fc-l2 { left: calc(50% - 900px); } .fc-l3 { left: calc(50% - 1040px); }
+  .fc-l1 { left: calc(50% - 1020px); } .fc-l2 { left: calc(50% - 1040px); } .fc-l3 { left: calc(50% - 810px); }
+  .fc-l4 { left: calc(50% - 870px); } .fc-l5 { left: calc(50% - 860px); }
   .fc-r1 { right: calc(50% - 1090px); } .fc-r2 { right: calc(50% - 900px); } .fc-r3 { right: calc(50% - 1040px); }
 }
 @media (max-width: 1199px) { .footer-collage { display: none; } }
