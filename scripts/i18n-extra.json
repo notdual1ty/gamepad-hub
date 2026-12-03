@@ -143,5 +143,11 @@
  "Главный народный стандарт для перепайки и кастомизации штатных Sony DualSense и Xbox Series.": "The go-to community standard for re-soldering and customizing stock Sony DualSense and Xbox Series pads.",
  "Переводят стоковый геймпад на бесконтактные датчики с минимальной подстройкой центра.": "They move a stock controller to contactless sensors with minimal center tuning.",
  "Классический потенциометрический референс в оригинальных Xbox Series, Elite Series {n} и DualSense.": "The classic potentiometer reference in original Xbox Series, Elite Series 2 and DualSense pads.",
- "Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.": "Reference linearity and minimal latency out of the box, but wiper friction inevitably leads to drift after hundreds of hours."
+ "Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.": "Reference linearity and minimal latency out of the box, but wiper friction inevitably leads to drift after hundreds of hours.",
+ "WEB-ПОРТЫ": "WEB PORTS",
+ "Гонки прямо в браузере": "Racing right in your browser",
+ "Игра": "Game",
+ "Полный браузерный порт классики {n} года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.": "A full browser port of the 2005 classic: Rockport, the Blacklist, cop chases and native gamepad support right in a Chrome / Edge tab.",
+ "Легендарные ночные заезды по скоростным магистралям Токио с аркадных автоматов — поддержка контроллера и запуск без установки.": "Legendary night runs on Tokyo expressways from the arcade cabinets: controller support and no installation needed.",
+ "Играть в браузере ↗": "Play in browser ↗"
 }
