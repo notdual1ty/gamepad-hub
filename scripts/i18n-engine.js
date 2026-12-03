@@ -137,7 +137,6 @@
 
   function switcherHtml() {
     return '<button type="button" class="lang-btn' + (lang === 'ru' ? ' active' : '') + '" data-lang="ru" aria-pressed="' + (lang === 'ru') + '">RU</button>' +
-      '<span class="lang-sep" aria-hidden="true">/</span>' +
       '<button type="button" class="lang-btn' + (lang === 'en' ? ' active' : '') + '" data-lang="en" aria-pressed="' + (lang === 'en') + '">EN</button>';
   }
   function makeSwitcher(extra) {
@@ -155,11 +154,6 @@
   function mountSwitchers() {
     var hi = document.querySelector('header .header-inner') || document.querySelector('header');
     if (hi && !hi.querySelector('.lang-switch')) hi.appendChild(makeSwitcher('lang-switch--header'));
-    var ft = document.querySelector('footer');
-    if (ft && !ft.querySelector('.lang-switch')) {
-      var host = ft.querySelector('.footer-bottom, .footer-copy, .footer-inner') || ft;
-      host.appendChild(makeSwitcher('lang-switch--footer'));
-    }
   }
 
   function start() {
