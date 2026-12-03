@@ -4135,3 +4135,42 @@ html body main section.block::before {
   -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
 }
+
+/* ===== Пит-уолл: Nürburgring Nordschleife (замена блока счётчиков) ===== */
+.pitwall {
+  display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-radius: 2px; border: 1px solid #23272f;
+  background-color: #0a0c0f; background-image: linear-gradient(rgba(10, 12, 15, 0.84), rgba(10, 12, 15, 0.88)), url("images/frame2.jpg");
+  background-size: auto, 420px; background-repeat: no-repeat, repeat;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+.pitwall .pw-col { padding: 18px 22px 20px; min-width: 0; }
+.pitwall .pw-records { border-left: 1px solid #23272f; }
+.pw-label { margin: 0 0 14px; font: 600 11px/1.3 var(--mono, 'JetBrains Mono', monospace); letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; }
+.pw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+.pw-cell { display: flex; flex-direction: column; gap: 4px; padding-left: 10px; border-left: 2px solid #475569; }
+.pw-cell-wide { grid-column: 1 / -1; }
+.pw-key { font: 600 10px var(--mono, monospace); letter-spacing: 1.2px; text-transform: uppercase; color: #64748b; }
+.pw-val { font: 700 24px/1.1 var(--mono, 'JetBrains Mono', monospace); color: #f8fafc; }
+.pw-val.pw-track { font-size: 15px; letter-spacing: .6px; }
+.pw-track[data-state="off"] { color: #94a3b8; }
+.pw-track[data-state="wet"], .pw-track[data-state="fog"], .pw-track[data-state="snow"] { color: #cbd5e1; }
+.pw-note { margin: 10px 0 0; min-height: 14px; font: 11px var(--mono, monospace); color: #64748b; }
+.pw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pw-tab {
+  padding: 7px 12px; border-radius: 2px; border: 1px solid #2a2f3a; background: #12151b; color: #c7ccd6; cursor: pointer;
+  font: 600 12px var(--mono, 'JetBrains Mono', monospace); letter-spacing: .6px; text-transform: uppercase; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.pw-tab:hover { border-color: #cbd5e1; color: #fff; }
+.pw-tab.active, .pw-tab.active:hover { background: #e2e8f0; border-color: #f8fafc; color: #0f172a; box-shadow: inset 0 -3px 0 #94a3b8; }
+.pw-rec { display: flex; flex-direction: column; gap: 4px; }
+.pw-time { font: 700 38px/1 var(--mono, 'JetBrains Mono', monospace); color: #f8fafc; letter-spacing: 1px; }
+.pw-driver { font-size: 14px; color: #cbd5e1; }
+.pw-driver strong { color: #fff; }
+.pw-driver em { font-style: normal; color: #94a3b8; }
+.pw-avg { font: 600 11px var(--mono, monospace); letter-spacing: 1.2px; color: #64748b; }
+@media (max-width: 760px) {
+  .pitwall { grid-template-columns: 1fr; }
+  .pitwall .pw-records { border-left: 0; border-top: 1px solid #23272f; }
+  .pw-time { font-size: 32px; }
+}

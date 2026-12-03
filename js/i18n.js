@@ -8,6 +8,11 @@
 (function () {
   'use strict';
   var DICT = {
+ "Воздух": "Air",
+ "Ветер": "Wind",
+ "Трасса": "Track",
+ "Абсолют": "Overall",
+ "Серийные": "Production",
  "')\">Обзор →": "')\">Review →",
  "**Геймпад:**": "**Gamepad:**",
  "**Дисциплина:**": "**Discipline:**",

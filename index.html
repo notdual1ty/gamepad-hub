@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -53,11 +53,26 @@
       </div>
       </div>
      </div>
-      <section class="stat-chips">
-        <a href="#catalog" class="chip"><span class="chip-num" id="stat-gamepads">11</span><span class="chip-label">Геймпадов<br>в базе</span><span class="chip-arrow">›</span></a>
-        <a href="#kb" class="chip"><span class="chip-num" id="stat-guides">13</span><span class="chip-label">Инструкций<br>по настройке</span><span class="chip-arrow">›</span></a>
-        <a href="#drivers" class="chip"><span class="chip-num">10</span><span class="chip-label">Файлов<br>в каталоге</span><span class="chip-arrow">›</span></a>
-      </section>
+      <div class="pitwall" id="pitwall">
+        <div class="pw-col pw-weather">
+          <p class="pw-label">NÜRBURGRING // LIVE TRACK WEATHER</p>
+          <div class="pw-grid">
+            <div class="pw-cell"><span class="pw-key">Воздух</span><span class="pw-val" id="pw-temp">— °C</span></div>
+            <div class="pw-cell"><span class="pw-key">Ветер</span><span class="pw-val" id="pw-wind">— км/ч</span></div>
+            <div class="pw-cell pw-cell-wide"><span class="pw-key">Трасса</span><span class="pw-val pw-track" id="pw-track">—</span></div>
+          </div>
+          <p class="pw-note" id="pw-note"></p>
+        </div>
+        <div class="pw-col pw-records">
+          <p class="pw-label">NORDSCHLEIFE LAP RECORDS // 20.832 KM</p>
+          <div class="pw-tabs" id="pw-tabs" role="tablist">
+            <button type="button" class="pw-tab active" role="tab" aria-selected="true" data-rec="abs">Абсолют</button>
+            <button type="button" class="pw-tab" role="tab" aria-selected="false" data-rec="prod">Серийные</button>
+            <button type="button" class="pw-tab" role="tab" aria-selected="false" data-rec="gt3">GT3</button>
+          </div>
+          <div class="pw-rec" id="pw-rec" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
 
 
@@ -582,6 +597,7 @@
   <script src="data.js?v=29"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
+  <script src="pitwall.js?v=1"></script>
   <script src="gamepad-tester.js?v=6"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
