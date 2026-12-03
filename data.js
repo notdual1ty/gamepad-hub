@@ -963,7 +963,7 @@ function renderGuides() {
     wall.className = 'kb-collage';
     wall.setAttribute('aria-hidden', 'true');
     wall.innerHTML = COLLAGE.map(function(c) {
-      return '<i style="background-image:url(images/' + c[0] + '.svg);--w:' + c[2] + 'px;' + c[1] + ';transform:rotate(' + c[3] + 'deg);opacity:' + c[4] + '"></i>';
+      return '<i style="background-image:url(images/' + c[0] + '.svg);--w:' + c[2] + 'px;' + c[1] + ';transform:rotate(' + c[3] + 'deg)"></i>';
     }).join('');
     section.insertBefore(wall, section.firstChild);
   }
@@ -977,7 +977,8 @@ function renderGuides() {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       var icon = ((idx % 29) + 1 < 10 ? '0' : '') + ((idx % 29) + 1);
-      return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" style="--stamp:url(images/bg-icon-' + icon + '.svg)" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
+      return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
+        '<img class="kb-emblem" src="images/bg-icon-' + icon + '.svg" alt="" loading="lazy">' +
         '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
         '<p>' + g.summary + '</p>' +

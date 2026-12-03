@@ -4052,10 +4052,6 @@ body #view-kb .kb-grid .kb-card {
   background-size: auto, 420px; background-repeat: no-repeat, repeat;
   -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: none; transition: none;
 }
-body #view-kb .kb-grid .kb-card::after {
-  content: ""; position: absolute; right: -22px; bottom: -22px; width: 120px; height: 120px; z-index: 0; pointer-events: none;
-  background: var(--stamp) center / contain no-repeat; opacity: 0.1;
-}
 body #view-kb .kb-grid .kb-card > * { position: relative; z-index: 1; }
 body #view-kb .kb-grid .kb-card:hover {
   transform: none; background-color: #12151b; border-color: #cbd5e1; border-left-color: #f8fafc; box-shadow: none;
@@ -4078,7 +4074,6 @@ body #view-kb .kb-grid .kb-card.is-feature::before {
 }
 body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 24px; line-height: 1.2; }
 body #view-kb .kb-grid .kb-card.is-feature p { font-size: 14px; max-width: 460px; }
-body #view-kb .kb-grid .kb-card.is-feature::after { width: 190px; height: 190px; right: -34px; bottom: -34px; }
 @media (max-width: 600px) {
   #view-kb .kb-search { max-width: none; flex-basis: 100%; }
   #view-kb .kb-chip { padding: 7px 10px; }
@@ -4086,13 +4081,25 @@ body #view-kb .kb-grid .kb-card.is-feature::after { width: 190px; height: 190px;
   body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 20px; }
 }
 
-body #view-kb .kb-grid .kb-card::after { filter: grayscale(1) brightness(1.6); }
 
 /* KB: светлые трафаретные штампы (инверсия чёрных SVG), стена паддока на frame1.png */
 #view-kb .kb::before { background-image: url("images/frame1.png"); background-size: 640px; opacity: 0.2; }
-body #view-kb .kb-grid .kb-card::after {
-  width: 110px; height: 110px; right: -10px; bottom: -8px;
-  filter: invert(1) grayscale(1); opacity: 0.14; transform: rotate(-8deg);
+/* Эмблема карточки: слева контрастный блок с логотипом, справа текст */
+body #view-kb .kb-grid .kb-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-content: start; }
+body #view-kb .kb-grid .kb-card > .kb-emblem {
+  grid-column: 1; grid-row: 1 / span 3; align-self: start; width: 64px; height: 64px; padding: 7px; box-sizing: border-box;
+  object-fit: contain; background: #f8f7f4; border: 1px solid #d5d0c5; border-radius: 2px; /* значения инвертируются filter: invert(1) */
+  filter: invert(1); opacity: 0.9; z-index: 1;
 }
-body #view-kb .kb-grid .kb-card:hover::after { opacity: 0.28; }
-body #view-kb .kb-grid .kb-card.is-feature::after { width: 120px; height: 120px; right: 16px; bottom: 12px; }
+body #view-kb .kb-grid .kb-card:hover > .kb-emblem { opacity: 1; border-color: #342a1e; }
+body #view-kb .kb-grid .kb-card > :not(.kb-emblem) { grid-column: 2; min-width: 0; }
+body #view-kb .kb-grid .kb-card.is-feature { grid-template-columns: 88px minmax(0, 1fr); column-gap: 22px; }
+body #view-kb .kb-grid .kb-card.is-feature > .kb-emblem { width: 88px; height: 88px; padding: 10px; }
+@media (max-width: 600px) {
+  body #view-kb .kb-grid .kb-card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; }
+  body #view-kb .kb-grid .kb-card > .kb-emblem { width: 56px; height: 56px; padding: 6px; }
+  body #view-kb .kb-grid .kb-card.is-feature { grid-template-columns: 64px minmax(0, 1fr); }
+  body #view-kb .kb-grid .kb-card.is-feature > .kb-emblem { width: 64px; height: 64px; padding: 7px; }
+}
+/* Стена паддока приглушена, чтобы не спорить с эмблемами */
+#view-kb .kb-collage i { opacity: 0.08; }
