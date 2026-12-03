@@ -4085,3 +4085,5 @@ body #view-kb .kb-grid .kb-card.is-feature::after { width: 190px; height: 190px;
   body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 20px; }
   #view-kb .kb::after { opacity: 0.1; background-size: 90px auto, 70px auto, 90px auto, 90px auto, 80px auto, 60px auto, 60px auto, 60px auto; }
 }
+
+body #view-kb .kb-grid .kb-card::after { filter: grayscale(1) brightness(1.6); }
