@@ -3833,10 +3833,3 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .gamepad-modal .modal-buy .modal-tester-btn { margin-left: auto; }
 @media (max-width: 700px) { .gamepad-modal .modal-buy .modal-tester-btn { margin-left: 0; } }
 @media (max-width: 700px) { .gamepad-modal .mb-shops { align-items: flex-start; } }
-
-/* Header logo: skull mark */
-header h1 a.logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-header h1 a.logo .logo-mark { display: block; flex: none; width: auto; height: 28px; margin-right: 0; background: none; box-shadow: none; transform: none; }
-header h1 a.logo .logo-mark img { display: block; flex-shrink: 0; height: 28px; width: auto; max-width: none; filter: brightness(0) invert(1); opacity: 0.92; transform: rotate(-6deg); transition: transform 0.2s ease, opacity 0.2s ease; }
-header h1 a.logo:hover .logo-mark img { opacity: 1; transform: rotate(-3deg) scale(1.04); }
-header h1 a.logo .logo-text { white-space: nowrap; }
