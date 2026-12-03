@@ -3859,7 +3859,6 @@ body #view-forza .fh-card .fh-ico-twitch:hover { color: #9146FF; border-color: #
 .stk-note { margin: 14px 0 0; font-size: 12px; color: var(--text-3); }
 .stk-svg { display: block; width: 100%; height: auto; }
 .stk-sensors .stk-svg { padding: 6px 0 2px; border-radius: 6px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.06); }
-.stk-decal { position: absolute; z-index: -1; right: -18px; bottom: -14px; width: 130px; height: auto; max-width: none; transform: rotate(-12deg); filter: brightness(0) invert(1); opacity: 0.12; mix-blend-mode: screen; pointer-events: none; user-select: none; }
 /* SVG primitives */
 .stk-ln, .stk-ln-w, .stk-ac, .stk-base-line, .stk-dash, .stk-arc { fill: none; stroke-linecap: round; }
 .stk-ln { stroke: #94A3B8; stroke-width: 1.4; }
@@ -4290,3 +4289,9 @@ html body .fh-form textarea, html body .gt-slot, html body .gp-status {
   .rl-screen { grid-template-columns: 1fr; }
   .rl-lap { border-left: 0; border-top: 1px solid #222a33; }
 }
+
+/* Стики: стикер-коллажи в карточках (как в базе знаний) */
+.stk-card > .stk-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --k: 1; }
+.stk-art i { position: absolute; display: block; width: calc(var(--w) * var(--k)); height: calc(var(--w) * var(--k)); background: center / contain no-repeat; filter: invert(1) grayscale(1); pointer-events: none; }
+.stk-card > :not(.stk-art) { position: relative; z-index: 2; }
+@media (max-width: 640px) { .stk-card > .stk-art { --k: .75; } }
