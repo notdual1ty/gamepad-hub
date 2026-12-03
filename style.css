@@ -4094,7 +4094,7 @@ html body .queue-card, html body .guide-item, html body .road-card, html body .c
 html body .lat-table, html body .category-grid .cat, html body .hero-quick, html body .hero-showcase,
 html body .hero-live, html body .footer-lab-card, html body .news-featured, html body .about-panel,
 html body .about-page .kb-card, html body .modal-content, html body .modal-specs, html body .modal-left,
-html body .widget-grid > .widget:not(.has-img), html body #view-tester.gt-card, html body .gt-card,
+html body .widget-grid > .widget:not(.has-img),
 html body .fh-form:not(.fh-drawer), html body .hero .stat-chips, html body .gp-status {
   background-color: #0a0c0f; background-image: var(--asph-card);
   background-size: auto, 420px; background-repeat: no-repeat, repeat; background-position: 0 0, center;
@@ -4134,9 +4134,4 @@ html body main section.block::before {
   background: linear-gradient(rgba(10, 12, 15, 0.55), rgba(10, 12, 15, 0.55)), url("images/frame1.png") center / 640px repeat;
   -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
-}
-/* Тестер — это <section>, а .home section имеет background: transparent !important */
-html body.home section#view-tester.gt-card, html body .home section#view-tester.gt-card, html body section#view-tester.gt-card {
-  background-color: #0a0c0f !important; background-image: var(--asph-card) !important;
-  background-size: auto, 420px !important; background-repeat: no-repeat, repeat !important;
 }
