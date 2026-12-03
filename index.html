@@ -28,7 +28,7 @@
       <a href="#catalog" data-tab="catalog" data-i18n="nav.catalog">Каталог обзоров</a>
       <a href="#kb" data-tab="kb" data-i18n="nav.kb">База знаний</a>
       <a href="#forza" data-tab="forza">Forza Hall</a>
-      <a href="#testing" data-tab="testing" data-i18n="nav.compare">Подбор геймпада</a>
+      <a href="#testing" data-tab="testing" data-i18n="nav.compare">Стики</a>
       <a href="#tester" data-tab="tester" data-i18n="nav.tester">Тестер геймпада</a>
       </nav>
     </div>
@@ -138,59 +138,219 @@
     </div>
 
     <div id="view-testing" class="view" hidden>
-    <section class="block finder">
-      <h2 class="section-title">Подбор геймпада</h2>
+    <section class="block sticks">
+      <h2 class="section-title">Стики</h2>
       <div id="in-testing">
-        <h3 class="lab-h">Подбор геймпада под задачи</h3>
-        <div class="fnd-filters" id="finder-filters"></div>
-        <div class="fnd-meta"><span class="fnd-meta-label">Подходит моделей</span><span class="fnd-count" id="finder-count" aria-live="polite"></span></div>
-        <div class="fnd-grid" id="finder-results"></div>
-      </div>
+      <p class="stk-lead">Как устроены датчики и пружинные узлы стиков и что это значит для дрейфа, задержки и точности в играх.</p>
 
-      <div class="fnd-picks-wrap">
-        <h3 class="lab-h">Выбор редакции по категориям</h3>
-        <div class="fnd-picks">
-          <article class="fnd-pick">
-            <img class="fnd-decal" src="images/skull_team_react.svg" alt="" aria-hidden="true" loading="lazy">
-            <span class="fnd-pick-eyebrow">01</span>
-            <h4>Лучший для гонок (Forza / RBR)</h4>
-            <p class="fnd-pick-model">Flydigi Apex 5</p>
-            <p>Курки с Force Feedback дают точный ход и читаемую отдачу, а натяжение стиков 30–100 gf подгоняется под стиль руления.</p>
-            <a class="fnd-pick-link" href="apex5.html">Обзор →</a>
+      <h3 class="lab-h">Принцип работы датчиков</h3>
+      <div class="stk-sensors">
+        <article class="stk-card stk-card--pot">
+          <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path class="stk-res" d="M59 65 A70 70 0 0 1 181 65"/>
+            <path class="stk-res-in" d="M59 65 A70 70 0 0 1 181 65"/>
+            <path class="stk-ln" d="M59 65V122M181 65V122M120 107V130"/>
+            <rect class="stk-pad" x="55" y="120" width="8" height="6"/><rect class="stk-pad" x="116" y="128" width="8" height="6"/><rect class="stk-pad" x="177" y="120" width="8" height="6"/>
+            <g class="stk-wiper"><line class="stk-ln-w" x1="120" y1="100" x2="120" y2="34"/><circle class="stk-fill-ac" cx="120" cy="30" r="4.5"/></g>
+            <circle class="stk-hub" cx="120" cy="100" r="7"/>
+            <text class="stk-lbl" x="59" y="142" text-anchor="middle">A</text><text class="stk-lbl" x="120" y="146" text-anchor="middle">W</text><text class="stk-lbl" x="181" y="142" text-anchor="middle">B</text>
+          </svg>
+          <span class="stk-eyebrow">01 · POT</span>
+          <h4>Потенциометры (ALPS / Favor Union)</h4>
+          <p class="stk-how">Графитовая дуга-резистор и трущийся ползунок: положение считывается по сопротивлению.</p>
+          <ul class="stk-list">
+            <li>Эталонная линейность и минимальная задержка</li>
+            <li>Ползунок трётся о дорожку: физический износ</li>
+            <li>Дрейф обычно появляется через 300–600 ч игры</li>
+          </ul>
+        </article>
+
+        <article class="stk-card stk-card--hall">
+          <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path class="stk-field stk-field--1" d="M110 74 C106 112 134 112 130 74"/>
+            <path class="stk-field stk-field--2" d="M102 72 C92 128 148 128 138 72"/>
+            <path class="stk-field stk-field--3" d="M94 70 C78 142 162 142 146 70"/>
+            <g class="stk-magnet"><rect class="stk-n" x="100" y="46" width="20" height="26"/><rect class="stk-s" x="120" y="46" width="20" height="26"/>
+              <text class="stk-lbl stk-lbl--dark" x="110" y="63" text-anchor="middle">N</text><text class="stk-lbl stk-lbl--dark" x="130" y="63" text-anchor="middle">S</text></g>
+            <path class="stk-ln" d="M120 46V14"/><circle class="stk-hub" cx="120" cy="40" r="4"/>
+            <rect class="stk-chip" x="92" y="104" width="56" height="18"/>
+            <path class="stk-ln" d="M100 122v8M112 122v8M128 122v8M140 122v8"/>
+            <text class="stk-lbl" x="120" y="116" text-anchor="middle">IC</text>
+          </svg>
+          <span class="stk-eyebrow">02 · HALL</span>
+          <h4>Датчики Холла (Hall Effect)</h4>
+          <p class="stk-how">Постоянный магнит на оси и полупроводниковый сенсор: считывается изменение магнитного поля.</p>
+          <ul class="stk-list">
+            <li>Бесконтактный: сам датчик не изнашивается</li>
+            <li>Нелинейность на краях хода</li>
+            <li>Чувствителен к магнитным наводкам, например от триггеров</li>
+            <li>Шум фильтруется программно, а это добавляет лаг</li>
+          </ul>
+        </article>
+
+        <article class="stk-card stk-card--tmr">
+          <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path class="stk-field stk-field--1" d="M104 22 C66 36 66 92 104 106"/>
+            <path class="stk-field stk-field--2" d="M96 20 C46 38 46 96 96 110"/>
+            <path class="stk-field stk-field--3" d="M136 22 C174 36 174 92 136 106"/>
+            <path class="stk-field stk-field--4" d="M144 20 C194 38 194 96 144 110"/>
+            <rect class="stk-n" x="100" y="6" width="20" height="14"/><rect class="stk-s" x="120" y="6" width="20" height="14"/>
+            <rect class="stk-elec" x="84" y="30" width="72" height="8"/>
+            <rect class="stk-free" x="84" y="40" width="72" height="14"/>
+            <g class="stk-free-arrow"><line class="stk-ac" x1="102" y1="47" x2="138" y2="47"/><path class="stk-fill-ac" d="M138 47l-6-3.5v7z"/></g>
+            <rect class="stk-barrier" x="84" y="56" width="72" height="4"/>
+            <rect class="stk-pinned" x="84" y="62" width="72" height="14"/>
+            <line class="stk-ln-w" x1="102" y1="69" x2="138" y2="69"/><path class="stk-fill-w" d="M138 69l-6-3.5v7z"/>
+            <rect class="stk-elec" x="84" y="78" width="72" height="8"/>
+            <path class="stk-tunnel" d="M120 38V86"/>
+            <text class="stk-lbl" x="164" y="50">FREE</text><text class="stk-lbl" x="164" y="60">MgO</text><text class="stk-lbl" x="164" y="72">PINNED</text>
+          </svg>
+          <span class="stk-eyebrow">03 · TMR</span>
+          <h4>TMR (Tunnel Magnetoresistance)</h4>
+          <p class="stk-how">Туннельный магниторезистор: ток проходит сквозь барьер, а сопротивление зависит от угла поля. Актуальный стандарт.</p>
+          <ul class="stk-list">
+            <li>Точность и линейность на уровне ALPS</li>
+            <li>Потребляет меньше энергии, чем Холл</li>
+            <li>Минимальный шум и низкая задержка</li>
+          </ul>
+        </article>
+
+        <article class="stk-card stk-card--ind">
+          <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <rect class="stk-pcb" x="36" y="104" width="168" height="6"/>
+            <path class="stk-coil" d="M48 96 q8 -22 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
+            <g class="stk-target"><rect class="stk-plate" x="58" y="40" width="62" height="9"/>
+              <ellipse class="stk-eddy" cx="76" cy="66" rx="14" ry="6"/><ellipse class="stk-eddy" cx="102" cy="66" rx="14" ry="6"/></g>
+            <path class="stk-ln" d="M48 96H36M192 96h12"/>
+            <text class="stk-lbl" x="120" y="128" text-anchor="middle">L / C</text>
+          </svg>
+          <span class="stk-eyebrow">04 · IND / CAP</span>
+          <h4>Индуктивные / ёмкостные модули</h4>
+          <p class="stk-how">Катушки или пластины на плате без постоянных магнитов: подвижная металлическая цель меняет индуктивность или ёмкость.</p>
+          <ul class="stk-list">
+            <li>Полностью нечувствительны к внешним магнитам</li>
+            <li>Высокая стабильность</li>
+            <li>Сложная калибровка и редкая встречаемость</li>
+          </ul>
+        </article>
+      </div>
+      <p class="stk-note">Сроки износа — ориентиры по опыту сообщества, а не гарантия производителя.</p>
+
+      <h3 class="lab-h stk-h">Механика возврата и натяжения</h3>
+      <div class="stk-mech">
+        <figure class="stk-fig stk-spring" id="stk-spring">
+          <svg class="stk-svg" viewBox="0 0 300 230" aria-hidden="true" focusable="false">
+            <ellipse class="stk-cap" cx="150" cy="22" rx="30" ry="9"/>
+            <path class="stk-cap-line" d="M126 26 Q150 36 174 26"/>
+            <line class="stk-ln-w" x1="150" y1="30" x2="150" y2="116"/>
+            <ellipse class="stk-ring" cx="150" cy="116" rx="46" ry="14"/>
+            <circle class="stk-hub" cx="150" cy="116" r="8"/>
+            <line class="stk-ln" x1="150" y1="124" x2="150" y2="146"/>
+            <path class="stk-coil-spring" id="stk-coil" d="M150 146 L150 196"/>
+            <rect class="stk-base" x="96" y="196" width="108" height="10"/>
+            <path class="stk-ac" d="M214 146 V196"/><path class="stk-fill-ac" d="M214 146l-4 7h8zM214 196l-4-7h8z"/>
+            <text class="stk-lbl" x="222" y="175">gf</text>
+          </svg>
+          <figcaption class="stk-gf"><label for="stk-range">Натяжение</label><input type="range" id="stk-range" min="30" max="100" value="60" step="5"><output id="stk-out" class="stk-val">60 gf</output></figcaption>
+          <p class="stk-hint" id="stk-hint">Среднее натяжение: баланс между мягким ходом и уверенным возвратом.</p>
+        </figure>
+        <div class="stk-mech-cards">
+          <article class="stk-card stk-card--wide">
+            <h4>Классический подвес</h4>
+            <p>Фиксированное усилие около 60–65 gf. Со временем в нулевой зоне появляется люфт: центр стика «болтается».</p>
           </article>
-          <article class="fnd-pick">
-            <img class="fnd-decal" src="images/crown.svg" alt="" aria-hidden="true" loading="lazy">
-            <span class="fnd-pick-eyebrow">02</span>
-            <h4>Топ за свои деньги</h4>
-            <p class="fnd-pick-model">Flydigi Vader 4 Pro</p>
-            <p>Стики Холла, гироскоп и триггеры 2-в-1 дешевле 7 000 ₽: лучший баланс железа и цены в коллекции.</p>
-            <a class="fnd-pick-link" href="reviews.html#flydigi-vader-4-pro" onclick="return openGamepadModal(event, 'flydigi-vader-4-pro')">Обзор →</a>
+          <article class="stk-card stk-card--wide">
+            <h4>Регулируемый преднатяг, 30–100 gf</h4>
+            <p>У Flydigi Apex 5 диапазон 30–100 gf, у Vader 4 Pro — 40–100 gf. Мягкий ход упрощает микроконтроль в шутерах, тугой возврат даёт точность руления в автосимах.</p>
           </article>
-          <article class="fnd-pick">
-            <img class="fnd-decal" src="images/boxcut.svg" alt="" aria-hidden="true" loading="lazy">
-            <span class="fnd-pick-eyebrow">03</span>
-            <h4>Максимум кастомизации и фишек</h4>
-            <p class="fnd-pick-model">Flydigi Apex 6</p>
-            <p>TMR-стики и триггеры с тремя режимами: клик, адаптив и гибрид. Подходит тем, кто настраивает кривые и профили под каждую игру.</p>
-            <a class="fnd-pick-link" href="reviews.html#flydigi-apex-6" onclick="return openGamepadModal(event, 'flydigi-apex-6')">Обзор →</a>
-          </article>
-          <article class="fnd-pick">
-            <img class="fnd-decal" src="images/intrax.svg" alt="" aria-hidden="true" loading="lazy">
-            <span class="fnd-pick-eyebrow">04</span>
-            <h4>Нюансы софта и Windows</h4>
-            <ul class="fnd-pick-list">
-              <li>Фирменные утилиты (например, Space Station) нужны для прошивки, профилей и триггеров: ставьте их с официального сайта.</li>
-              <li>После смены режима или прошивки откройте калибровку в joy.cpl.</li>
-              <li>Оси, дрейф и мёртвые зоны проверьте в тестере до первой гонки.</li>
-            </ul>
-            <a class="fnd-pick-link" href="#tester">Открыть тестер →</a>
+          <article class="stk-card stk-card--wide">
+            <h4>Силовые моторы (Force Feedback)</h4>
+            <p>Мотор создаёт активное сопротивление и динамический упор. В наших Flydigi с Force Feedback он стоит в триггерах, а не в стиках.</p>
           </article>
         </div>
       </div>
 
-      <a class="fnd-lab" href="https://gamepadla.com" target="_blank" rel="noopener">Нужны лабораторные замеры инпут-лага? Смотри актуальную базу тестов на Gamepadla ↗</a>
+      <h3 class="lab-h stk-h">Актуальные модули стиков (2025–2026)</h3>
+      <div class="stk-modules">
+        <article class="stk-card stk-mod">
+          <img class="stk-decal" src="images/intrax.svg" alt="" aria-hidden="true" loading="lazy">
+          <span class="stk-chip-tag">TMR</span>
+          <h4>K-Silver JS13 / JS16</h4>
+          <p><b>Где встречается:</b> TMR-модули для замены и современные геймпады; уточняйте маркировку конкретной ревизии.</p>
+          <p><b>Особенность:</b> чёткий центр, низкий лаг, точность на уровне ALPS.</p>
+        </article>
+        <article class="stk-card stk-mod">
+          <img class="stk-decal" src="images/boxcut.svg" alt="" aria-hidden="true" loading="lazy">
+          <span class="stk-chip-tag">Hall</span>
+          <h4>K-Silver JH16</h4>
+          <p><b>Где встречается:</b> массовый модуль Холла: часто встречается в наборах для замены.</p>
+          <p><b>Особенность:</b> нелинейная кривая отклика у краёв, которую приходится выравнивать кривыми в ПО.</p>
+        </article>
+        <article class="stk-card stk-mod">
+          <img class="stk-decal" src="images/skull_team_react.svg" alt="" aria-hidden="true" loading="lazy">
+          <span class="stk-chip-tag">TMR</span>
+          <h4>Gulikit TMR</h4>
+          <p><b>Где встречается:</b> сменные модули для популярных геймпадов и в самих геймпадах Gulikit.</p>
+          <p><b>Особенность:</b> высокая точность и сменные колпачки.</p>
+        </article>
+        <article class="stk-card stk-mod">
+          <img class="stk-decal" src="images/intrax.svg" alt="" aria-hidden="true" loading="lazy">
+          <span class="stk-chip-tag">TMR / Hall</span>
+          <h4>Ginfull (TMR / Hall v5)</h4>
+          <p><b>Где встречается:</b> наборы для кастомизации и перепайки DualSense и Xbox.</p>
+          <p><b>Особенность:</b> главный выбор тех, кто сам меняет стики в своём геймпаде.</p>
+        </article>
+        <article class="stk-card stk-mod">
+          <img class="stk-decal" src="images/boxcut.svg" alt="" aria-hidden="true" loading="lazy">
+          <span class="stk-chip-tag">POT</span>
+          <h4>ALPS RKJXV</h4>
+          <p><b>Где встречается:</b> классический потенциометрический модуль в Xbox и PlayStation.</p>
+          <p><b>Особенность:</b> референс линейности, с которым сравнивают новые датчики; износ контактной группы со временем.</p>
+        </article>
+      </div>
+      <p class="stk-note">Названия и применимость даны по информации производителей и сообщества, ревизии модулей отличаются.</p>
+
+      <h3 class="lab-h stk-h">Геометрия, высота и хват</h3>
+      <div class="stk-geo">
+        <figure class="stk-fig">
+          <svg class="stk-svg" viewBox="0 0 300 180" aria-hidden="true" focusable="false">
+            <line class="stk-base-line" x1="30" y1="150" x2="270" y2="150"/>
+            <g>
+              <line class="stk-dash" x1="80" y1="150" x2="80" y2="96"/>
+              <g transform="rotate(15 80 150)"><line class="stk-ln-w" x1="80" y1="150" x2="80" y2="102"/><ellipse class="stk-cap" cx="80" cy="100" rx="13" ry="4"/></g>
+              <path class="stk-arc" d="M80 102 A48 48 0 0 1 92.4 103.6"/>
+              <circle class="stk-hub" cx="80" cy="150" r="4"/>
+              <text class="stk-lbl" x="80" y="168" text-anchor="middle">6 mm</text>
+            </g>
+            <g>
+              <line class="stk-dash" x1="220" y1="150" x2="220" y2="56"/>
+              <g transform="rotate(15 220 150)"><line class="stk-ln-w" x1="220" y1="150" x2="220" y2="62"/><ellipse class="stk-cap" cx="220" cy="60" rx="13" ry="4"/></g>
+              <path class="stk-arc" d="M220 62 A88 88 0 0 1 242.8 65"/>
+              <circle class="stk-hub" cx="220" cy="150" r="4"/>
+              <text class="stk-lbl" x="220" y="168" text-anchor="middle">11 mm</text>
+            </g>
+            <text class="stk-lbl" x="150" y="20" text-anchor="middle">15°</text>
+          </svg>
+        </figure>
+        <div class="stk-geo-text">
+          <p>Один и тот же угол отклонения датчика на высоком стике (11 мм) даёт больший ход шляпки под пальцем, чем на низком (6 мм): на схеме дуга примерно 23 против 12 условных единиц.</p>
+          <p>Поэтому микродоводка прицела получается точнее, а вход в поворот плавнее. Платой становятся габарит и чуть большая инерция.</p>
+          <div class="stk-caps">
+            <figure class="stk-cap-fig">
+              <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false"><path class="stk-cap-shape" d="M10 36 L16 20 Q40 30 64 20 L70 36 Z"/></svg>
+              <figcaption>Вогнутая шляпка (Xbox) фиксирует подушечку пальца</figcaption>
+            </figure>
+            <figure class="stk-cap-fig">
+              <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false"><path class="stk-cap-shape" d="M10 36 L14 26 Q40 -2 66 26 L70 36 Z"/></svg>
+              <figcaption>Купол (PlayStation) легче скользит и меньше держит палец</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      </div>
     </section>
     </div>
+
     <div id="view-drivers" class="view" hidden>
     <section class="block kb">
       <h2 class="section-title">Драйверы и утилиты</h2>
@@ -363,7 +523,7 @@
         <a href="#catalog">Каталог обзоров</a>
         <a href="#kb">База знаний</a>
         <a href="#forza">Forza Hall</a>
-        <a href="#testing">Подбор геймпада</a>
+        <a href="#testing">Стики</a>
       </nav>
       <nav class="footer-col" aria-label="Разделы">
         <h4>Разделы</h4>
@@ -390,7 +550,7 @@
   </footer>
 
   <script src="data.js?v=29"></script>
-  <script src="finder.js?v=1"></script>
+  <script src="sticks.js?v=1"></script>
   <script src="gamepad-tester.js?v=6"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>

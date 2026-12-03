@@ -16,7 +16,7 @@ var keys = {
   'nav.home': { ru: 'Главная', en: 'Home' },
   'nav.catalog': { ru: 'Каталог обзоров', en: 'Reviews Catalog' },
   'nav.kb': { ru: 'База знаний', en: 'Knowledge Base' },
-  'nav.compare': { ru: 'Подбор геймпада', en: 'Controller Finder' },
+  'nav.compare': { ru: 'Стики', en: 'Sticks' },
   'nav.tester': { ru: 'Тестер геймпада', en: 'Gamepad Tester' },
   'widget.latency': { ru: 'Топ по минимальной задержке', en: 'Lowest Latency Leaderboard' },
   'widget.community': { ru: 'Геймпады сообщества', en: 'Community Gamepads' },
