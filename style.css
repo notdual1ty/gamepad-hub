@@ -2997,7 +2997,7 @@ body {
    ===================================================================== */
 body > footer {
   position: relative; margin-top: 0; width: 100%; overflow: hidden;
-  background: linear-gradient(180deg, rgba(11, 15, 22, 0.94) 0%, rgba(11, 15, 22, 0.82) 100%), url("images/frame2.jpg") repeat;
+  background: linear-gradient(180deg, rgba(11, 15, 22, 0.86) 0%, rgba(11, 15, 22, 0.72) 100%), url("images/frame2.jpg") repeat;
   background-size: auto, 550px;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -3083,19 +3083,22 @@ body > footer .footer-col a.comms-cta {
   font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 12px; font-weight: 600; color: #F8FAFC;
   border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; transition: border-color .2s, color .2s;
 }
-/* Decals + sponsor strip */
-.footer-decal { position: absolute; top: 50%; filter: brightness(0) invert(1); opacity: 0.10; pointer-events: none; transform: translateY(-50%) rotate(-6deg); height: auto; }
-.footer-decal--left { left: 24px; width: 170px; }
-.footer-decal--right { right: 24px; width: 240px; opacity: 0.12; transform: translateY(-50%) rotate(6deg); }
+/* Sticker-bomb collage (footer background layer) */
 body > footer .footer-container { position: relative; z-index: 1; }
-.footer-sponsors { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; gap: 32px; margin-top: 32px; padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.footer-sponsors img { display: block; flex-shrink: 0; height: 32px; width: auto; max-width: 100%; filter: brightness(0) invert(1); opacity: 0.55; transition: opacity 0.2s ease, transform 0.2s ease; }
-.footer-sponsors img[src*="skull_team_react"], .footer-sponsors img[src$="/react.svg"] { height: 44px; }
-.footer-sponsors img:hover { opacity: 0.95; transform: translateY(-1px); }
-body > footer .footer-sponsors + .footer-bottom { margin-top: 0; border-top: 0; }
-@media (max-width: 1023px) { .footer-decal { display: none; } }
-@media (max-width: 768px) { .footer-sponsors { justify-content: center; flex-wrap: wrap; gap: 24px; } }
-@media (max-width: 600px) { .footer-sponsors img { max-width: 130px; } }
+body > footer .footer-bottom { margin-top: 24px; }
+.footer-collage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; z-index: 0; }
+.footer-collage .fc { position: absolute; height: auto; max-width: none; filter: brightness(0) invert(1); opacity: 0.16; mix-blend-mode: screen; pointer-events: none; user-select: none; }
+.fc-l1 { left: -60px; top: -40px; width: 280px; transform: rotate(-12deg); }
+.fc-l2 { left: 130px; top: 120px; width: 240px; transform: rotate(-22deg); }
+.fc-l3 { left: 10px; bottom: -4px; width: 200px; transform: rotate(8deg); }
+.fc-r1 { right: -50px; top: 10px; width: 280px; transform: rotate(10deg); }
+.fc-r2 { right: 150px; top: 130px; width: 240px; transform: rotate(-16deg); }
+.fc-r3 { right: 20px; bottom: -20px; width: 190px; transform: rotate(18deg); }
+@media (min-width: 1920px) {
+  .fc-l1 { left: calc(50% - 1080px); } .fc-l2 { left: calc(50% - 900px); } .fc-l3 { left: calc(50% - 1040px); }
+  .fc-r1 { right: calc(50% - 1090px); } .fc-r2 { right: calc(50% - 900px); } .fc-r3 { right: calc(50% - 1040px); }
+}
+@media (max-width: 1199px) { .footer-collage { display: none; } }
 body > footer .footer-col a.comms-cta:hover { border-color: rgba(56, 189, 248, 0.45); color: #fff; }
 /* Footer engineering stamp */
 .footer-stamp { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
