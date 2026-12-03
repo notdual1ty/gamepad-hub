@@ -957,6 +957,14 @@ function renderGuides() {
     ['bg-icon-23', 'left:70%;bottom:8px', 140, -28, 0.16],
     ['bg-icon-11', 'left:86%;bottom:48px', 100, 12, 0.13]
   ];
+  var ART_POOL = ['skull_team_react', 'boxcut', 'japansymbols', 'intrax', 'crown'];
+  for (var ai = 1; ai <= 29; ai++) ART_POOL.push('bg-icon-' + (ai < 10 ? '0' : '') + ai);
+  // слои: w — базовый размер (110–210px), r — угол (-20…+25°), o — прозрачность (0.10–0.16)
+  var ART_LAYERS = [
+    { pos: 'right:-34px;bottom:-46px', w: 170, dw: 9, rw: 40, r: -20, dr: 5, rr: 13, o: 0.13 },
+    { pos: 'right:70px;bottom:-34px', w: 115, dw: 7, rw: 30, r: 10, dr: 3, rr: 16, o: 0.10 },
+    { pos: 'right:-14px;top:-34px', w: 110, dw: 11, rw: 30, r: 12, dr: 7, rr: 14, o: 0.10 }
+  ];
   var section = box.parentNode;
   if (section && !section.querySelector('.kb-collage')) {
     var wall = document.createElement('div');
@@ -976,9 +984,13 @@ function renderGuides() {
     box.innerHTML = list.length ? list.map(function(g) {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      var icon = ((idx % 29) + 1 < 10 ? '0' : '') + ((idx % 29) + 1);
+      // уникальный коллаж из 3 SVG на карточку: крупные, пересекающиеся, с разным поворотом
+      var art = ART_LAYERS.map(function(L, k) {
+        var f = ART_POOL[(idx * 3 + k) % ART_POOL.length];
+        return '<i style="background-image:url(images/' + f + '.svg);--w:' + (L.w + (idx * L.dw) % L.rw) + 'px;--o:' + (L.o + (idx % 3) * 0.01).toFixed(2) + ';' + L.pos + ';transform:rotate(' + (L.r + (idx * L.dr) % L.rr) + 'deg)"></i>';
+      }).join('');
       return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
-        '<img class="kb-emblem" src="images/bg-icon-' + icon + '.svg" alt="" loading="lazy">' +
+        '<span class="kb-art" aria-hidden="true">' + art + '</span>' +
         '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
         '<p>' + g.summary + '</p>' +

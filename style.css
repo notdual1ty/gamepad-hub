@@ -4066,40 +4066,30 @@ body #view-kb .kb-tag-name::before { content: "/"; margin: 0 7px; color: #5b6270
 body #view-kb .kb-tag-time { text-transform: uppercase; color: #9aa3b2; }
 body #view-kb .kb-tag-time::before { content: "\00B7"; margin: 0 7px; color: #5b6270; }
 body #view-kb .kb-card h3 { margin-top: 2px; }
-/* Главный гайд: 2 колонки + диагональная полоса ProStreet */
-body #view-kb .kb-grid .kb-card.is-feature { grid-column: span 2; padding: 26px 28px 28px 38px; border-left-width: 1px; border-left-color: #23272f; }
-body #view-kb .kb-grid .kb-card.is-feature::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; z-index: 1;
-  background: repeating-linear-gradient(-45deg, #94a3b8 0 8px, #0b0d10 8px 16px);
-}
+/* Главный гайд: 2 колонки */
+body #view-kb .kb-grid .kb-card.is-feature { grid-column: span 2; padding: 26px 28px 28px; }
 body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 24px; line-height: 1.2; }
 body #view-kb .kb-grid .kb-card.is-feature p { font-size: 14px; max-width: 460px; }
 @media (max-width: 600px) {
   #view-kb .kb-search { max-width: none; flex-basis: 100%; }
   #view-kb .kb-chip { padding: 7px 10px; }
-  body #view-kb .kb-grid .kb-card.is-feature { grid-column: auto; padding: 20px 20px 22px 30px; }
+  body #view-kb .kb-grid .kb-card.is-feature { grid-column: auto; padding: 20px 20px 22px; }
   body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 20px; }
 }
 
 
 /* KB: светлые трафаретные штампы (инверсия чёрных SVG), стена паддока на frame1.png */
 #view-kb .kb::before { background-image: url("images/frame1.png"); background-size: 640px; opacity: 0.2; }
-/* Эмблема карточки: слева контрастный блок с логотипом, справа текст */
-body #view-kb .kb-grid .kb-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-content: start; }
-body #view-kb .kb-grid .kb-card > .kb-emblem {
-  grid-column: 1; grid-row: 1 / span 3; align-self: start; width: 64px; height: 64px; padding: 7px; box-sizing: border-box;
-  object-fit: contain; background: #f8f7f4; border: 1px solid #d5d0c5; border-radius: 2px; /* значения инвертируются filter: invert(1) */
-  filter: invert(1); opacity: 0.9; z-index: 1;
+/* Карточка: асфальт frame2 + свой стикер-коллаж (.kb-art, создаётся в data.js), текст поверх */
+body #view-kb .kb-grid .kb-card { border-left-width: 1px; border-left-color: #23272f; }
+body #view-kb .kb-grid .kb-card > .kb-art { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+body #view-kb .kb-grid .kb-card > .kb-art i {
+  position: absolute; display: block; width: calc(var(--w) * var(--k, 1)); height: calc(var(--w) * var(--k, 1)); pointer-events: none;
+  background: center / contain no-repeat; filter: invert(1) grayscale(1); opacity: var(--o); transition: opacity .3s ease;
 }
-body #view-kb .kb-grid .kb-card:hover > .kb-emblem { opacity: 1; border-color: #342a1e; }
-body #view-kb .kb-grid .kb-card > :not(.kb-emblem) { grid-column: 2; min-width: 0; }
-body #view-kb .kb-grid .kb-card.is-feature { grid-template-columns: 88px minmax(0, 1fr); column-gap: 22px; }
-body #view-kb .kb-grid .kb-card.is-feature > .kb-emblem { width: 88px; height: 88px; padding: 10px; }
-@media (max-width: 600px) {
-  body #view-kb .kb-grid .kb-card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; }
-  body #view-kb .kb-grid .kb-card > .kb-emblem { width: 56px; height: 56px; padding: 6px; }
-  body #view-kb .kb-grid .kb-card.is-feature { grid-template-columns: 64px minmax(0, 1fr); }
-  body #view-kb .kb-grid .kb-card.is-feature > .kb-emblem { width: 64px; height: 64px; padding: 7px; }
-}
-/* Стена паддока приглушена, чтобы не спорить с эмблемами */
+body #view-kb .kb-grid .kb-card:hover > .kb-art i { opacity: 0.22; }
+body #view-kb .kb-grid .kb-card > :not(.kb-art) { position: relative; z-index: 2; }
+body #view-kb .kb-grid .kb-card h3, body #view-kb .kb-grid .kb-card p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+@media (max-width: 600px) { body #view-kb .kb-grid .kb-card > .kb-art { --k: .75; } }
+/* Стена паддока приглушена, чтобы не спорить с карточками */
 #view-kb .kb-collage i { opacity: 0.08; }
