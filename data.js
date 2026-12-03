@@ -936,6 +936,37 @@ function renderGuides() {
   var qEl = document.getElementById('kb-search');
   var chipsEl = document.getElementById('kb-chips');
   var state = { q: '', tag: 'Все' };
+  // Стикер-бомбинг паддока: [файл, позиция, ширина px, угол deg, прозрачность]
+  var COLLAGE = [
+    ['boxcut', 'left:-30px;top:calc(150px + 4%)', 150, -12, 0.16],
+    ['bg-icon-07', 'left:20px;top:calc(150px + 14%)', 100, 18, 0.14],
+    ['skull_team_react', 'left:-40px;top:calc(150px + 30%)', 170, 10, 0.15],
+    ['bg-icon-12', 'left:50px;top:calc(150px + 46%)', 80, -24, 0.12],
+    ['japansymbols', 'left:-20px;top:calc(150px + 60%)', 130, 24, 0.14],
+    ['bg-icon-19', 'left:30px;top:calc(150px + 74%)', 110, -8, 0.15],
+    ['crown', 'right:-30px;top:calc(150px + 2%)', 140, 14, 0.16],
+    ['bg-icon-03', 'right:40px;top:calc(150px + 16%)', 100, -20, 0.13],
+    ['intrax', 'right:-40px;top:calc(150px + 34%)', 180, -6, 0.15],
+    ['bg-icon-25', 'right:20px;top:calc(150px + 50%)', 90, 28, 0.12],
+    ['bg-icon-09', 'right:-10px;bottom:250px', 120, -18, 0.15],
+    ['bg-icon-14', 'right:120px;bottom:215px', 110, 32, 0.14],
+    ['bg-icon-21', 'left:16%;bottom:14px', 150, -14, 0.18],
+    ['bg-icon-28', 'left:32%;bottom:60px', 120, 20, 0.15],
+    ['bg-icon-05', 'left:44%;bottom:6px', 190, -4, 0.17],
+    ['bg-icon-16', 'left:60%;bottom:50px', 110, 26, 0.14],
+    ['bg-icon-23', 'left:70%;bottom:8px', 140, -28, 0.16],
+    ['bg-icon-11', 'left:86%;bottom:48px', 100, 12, 0.13]
+  ];
+  var section = box.parentNode;
+  if (section && !section.querySelector('.kb-collage')) {
+    var wall = document.createElement('div');
+    wall.className = 'kb-collage';
+    wall.setAttribute('aria-hidden', 'true');
+    wall.innerHTML = COLLAGE.map(function(c) {
+      return '<i style="background-image:url(images/' + c[0] + '.svg);--w:' + c[2] + 'px;' + c[1] + ';transform:rotate(' + c[3] + 'deg);opacity:' + c[4] + '"></i>';
+    }).join('');
+    section.insertBefore(wall, section.firstChild);
+  }
   function draw() {
     var q = state.q.toLowerCase();
     var list = GUIDES.filter(function(g) {
