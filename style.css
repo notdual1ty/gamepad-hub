@@ -4082,3 +4082,61 @@ body #view-kb .kb-grid .kb-card:hover > .kb-art i { opacity: 0.22; }
 body #view-kb .kb-grid .kb-card > :not(.kb-art) { position: relative; z-index: 2; }
 body #view-kb .kb-grid .kb-card h3, body #view-kb .kb-grid .kb-card p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 @media (max-width: 600px) { body #view-kb .kb-grid .kb-card > .kb-art { --k: .75; } }
+
+/* ===== Единый стиль асфальта / паддока для всех карточек и секций (аудит) =====
+   Пути url() относительны style.css, поэтому работают с любой страницы. */
+:root {
+  --asph-card: linear-gradient(rgba(10, 12, 15, 0.84), rgba(10, 12, 15, 0.88)), url("images/frame2.jpg");
+  --asph-card-hover: linear-gradient(rgba(14, 17, 22, 0.8), rgba(14, 17, 22, 0.86)), url("images/frame2.jpg");
+}
+html body .gamepad-card, html body .game-card, html body .driver-card, html body .news-card, html body .lab-card,
+html body .queue-card, html body .guide-item, html body .road-card, html body .cmp-card, html body .cmp-matrix,
+html body .lat-table, html body .category-grid .cat, html body .hero-quick, html body .hero-showcase,
+html body .hero-live, html body .footer-lab-card, html body .news-featured, html body .about-panel,
+html body .about-page .kb-card, html body .modal-content, html body .modal-specs, html body .modal-left,
+html body .widget-grid > .widget:not(.has-img), html body #view-tester.gt-card, html body .gt-card,
+html body .fh-form:not(.fh-drawer), html body .hero .stat-chips, html body .gp-status {
+  background-color: #0a0c0f; background-image: var(--asph-card);
+  background-size: auto, 420px; background-repeat: no-repeat, repeat; background-position: 0 0, center;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid #23272f; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.8);
+}
+html body .gamepad-card:hover, html body .game-card:hover, html body .driver-card:hover, html body .news-card:hover,
+html body .guide-item:hover, html body .road-card:hover, html body .cmp-card:hover, html body .category-grid .cat:hover,
+html body .widget-grid > .widget:not(.has-img):hover {
+  background-image: var(--asph-card-hover); border-color: #cbd5e1; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.8);
+}
+/* Forza Hall: оттенок команды сохраняем поверх асфальта */
+html body #view-forza .fh-card {
+  background-color: #0a0c0f; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+  background-image: radial-gradient(120% 160% at 0% 0%, rgba(var(--tc-rgb, 56, 189, 248), 0.22) 0%, transparent 55%), var(--asph-card);
+  background-size: auto, auto, 420px; background-repeat: no-repeat, no-repeat, repeat; background-position: 0 0, 0 0, center;
+}
+html body #view-forza .fh-card.fh-team-esv { background-image: linear-gradient(115deg, rgba(225, 29, 72, 0.30) 0%, rgba(159, 18, 57, 0.10) 30%, transparent 58%), var(--asph-card); }
+html body #view-forza .fh-card.fh-team-f1r { background-image: linear-gradient(115deg, rgba(6, 95, 70, 0.34) 0%, rgba(212, 175, 55, 0.08) 30%, transparent 58%), var(--asph-card); }
+html body #view-forza .fh-card.fh-team-k1z { background-image: linear-gradient(115deg, rgba(59, 130, 246, 0.26) 0%, rgba(30, 64, 175, 0.08) 30%, transparent 58%), var(--asph-card); }
+/* Модальные окна: затемнение без размытия */
+html body .modal-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 6, 8, 0.82); }
+/* Поля, кнопки, чипы: без blur и пилюль, строгие углы */
+html body .search input, html body .kb-search, html body .sort-select, html body .fh-input, html body .fh-form input,
+html body .fh-form select, html body .fh-form textarea, html body .filter-tag, html body .filter-btn, html body .hero-tag,
+html body .tester-close, html body .gt-slot, html body .gt-b, html body .gt-actions button, html body .btn-secondary,
+html body .fh-ghost, html body .fh-cell, html body .fh-axes, html body .fh-ico, html body .fh-del, html body .hero-cta-alt,
+html body .chip, html body .spec-badges li, html body .modal-close, html body .stat-chips, html body .footer-lab-card {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html body .footer-badge, html body .gc-chips li, html body .gamepad-modal .mb-link, html body .filter-tag, html body .filter-btn,
+html body .hero-tag, html body .chip, html body .spec-badges li, html body .gp-status { border-radius: 2px; }
+/* Фон секций: тёмная текстура паддока frame1 с маской по краям (не сплошная полоса) */
+html body main section.block { position: relative; isolation: isolate; }
+html body main section.block::before {
+  content: ""; position: absolute; inset: -12px 0; z-index: -1; pointer-events: none; opacity: 0.16;
+  background: linear-gradient(rgba(10, 12, 15, 0.55), rgba(10, 12, 15, 0.55)), url("images/frame1.png") center / 640px repeat;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+}
+/* Тестер — это <section>, а .home section имеет background: transparent !important */
+html body.home section#view-tester.gt-card, html body .home section#view-tester.gt-card, html body section#view-tester.gt-card {
+  background-color: #0a0c0f !important; background-image: var(--asph-card) !important;
+  background-size: auto, 420px !important; background-repeat: no-repeat, repeat !important;
+}
