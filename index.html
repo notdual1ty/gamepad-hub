@@ -73,42 +73,24 @@
         <article class="widget wg-ports" id="wg-ports" data-game="0">
           <span class="wg-tag">WEB-ПОРТЫ</span>
           <h3 class="wp-title">Гонки прямо в браузере</h3>
-          <div class="wp-tabs" role="tablist" aria-label="Игра">
-            <button type="button" class="wp-tab active" role="tab" aria-selected="true" data-game="0">01 · NFS MW</button>
-            <button type="button" class="wp-tab" role="tab" aria-selected="false" data-game="1">02 · WMMT</button>
+          <div class="wp-nav" aria-label="Игра">
+            <button type="button" class="wp-arrow" id="wp-prev" aria-label="Previous">←</button>
+            <div class="wp-nums" role="tablist">
+            <button type="button" class="wp-num active" role="tab" aria-selected="true" tabindex="0" data-game="0">01</button>
+            <button type="button" class="wp-num" role="tab" aria-selected="false" tabindex="-1" data-game="1">02</button>
+            <button type="button" class="wp-num" role="tab" aria-selected="false" tabindex="-1" data-game="2">03</button>
+            <button type="button" class="wp-num" role="tab" aria-selected="false" tabindex="-1" data-game="3">04</button>
+            <button type="button" class="wp-num" role="tab" aria-selected="false" tabindex="-1" data-game="4">05</button>
+            </div>
+            <button type="button" class="wp-arrow" id="wp-next" aria-label="Next">→</button>
           </div>
           <div class="wp-stage">
             <div class="wp-visual" aria-hidden="true">
-              <div class="wp-disc"><div class="wp-disc-spin">
-                <svg viewBox="0 0 140 140" focusable="false">
-                  <defs>
-                    <pattern id="wp-stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="#AAB4BE" opacity=".22"/></pattern>
-                    <linearGradient id="wp-navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06203F"/><stop offset="1" stop-color="#0B4A78"/></linearGradient>
-                    <path id="wp-arc" d="M24 70 A46 46 0 0 0 116 70"/>
-                  </defs>
-                  <g class="wp-art wp-art--0">
-                    <circle cx="70" cy="70" r="70" fill="#14171C"/>
-                    <circle cx="70" cy="70" r="60" fill="url(#wp-stripe)"/>
-                    <circle cx="70" cy="70" r="62" fill="none" stroke="#9AA3AD" stroke-opacity=".55"/>
-                    <circle cx="70" cy="70" r="30" fill="none" stroke="#9AA3AD" stroke-opacity=".4"/>
-                    <path transform="translate(70 40)" d="M-11 5 L-13 -6 L-5 -1 L0 -10 L5 -1 L13 -6 L11 5 Z" fill="#E5E7EB"/>
-                    <text class="wp-svg-txt" fill="#CBD5E1"><textPath href="#wp-arc" startOffset="50%" text-anchor="middle">MOST WANTED</textPath></text>
-                  </g>
-                  <g class="wp-art wp-art--1">
-                    <circle cx="70" cy="70" r="70" fill="url(#wp-navy)"/>
-                    <path d="M70 80 L36 132 M70 80 L104 132" stroke="#38BDF8" stroke-opacity=".7" stroke-width="1.5" fill="none"/>
-                    <path d="M70 80 V134" stroke="#E2E8F0" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
-                    <path d="M24 66 A46 46 0 0 1 116 66" stroke="#38BDF8" stroke-width="4" stroke-dasharray="2 4" fill="none"/>
-                    <text x="70" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#E0F2FE">湾岸</text>
-                    <text x="70" y="52" text-anchor="middle" class="wp-svg-txt" fill="#7DD3FC">WANGAN</text>
-                    <circle cx="70" cy="70" r="62" fill="none" stroke="#7DD3FC" stroke-opacity=".45"/>
-                  </g>
-                </svg>
-                <span class="wp-sheen"></span>
-              </div></div>
-              <div class="wp-sleeve">
-                <span class="wp-sleeve-art wp-sleeve-art--0"><b>NFS</b><i>MOST WANTED</i></span>
-                <span class="wp-sleeve-art wp-sleeve-art--1"><b>WMMT</b><i>湾岸 MIDNIGHT</i></span>
+              <div class="wp-disc"><div class="wp-disc-spin"><span class="wp-sheen"></span></div></div>
+              <div class="wp-case">
+                <span class="wp-plate" id="wp-plate"><i class="wp-plate-mark"></i><b id="wp-plate-l">PC DVD-ROM</b><em id="wp-plate-r">EA GAMES</em></span>
+                <img class="wp-cover" id="wp-cover" src="images/covers/nfsmw.jpg" alt="" width="300" height="400" draggable="false">
+                <span class="wp-gloss"></span>
               </div>
             </div>
             <div class="wp-info">
@@ -117,7 +99,7 @@
               <p id="wp-desc">Полный браузерный порт классики 2005 года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.</p>
             </div>
           </div>
-          <a class="wp-play" id="wp-play" href="https://web.nfsmwo.com/" target="_blank" rel="noopener">Играть в браузере ↗</a>
+          <a class="wp-play" id="wp-play" href="https://web.nfsmwo.com/" target="_blank" rel="noopener">Запустить в браузере ↗</a>
         </article>
         <article class="widget wg-forza has-img forza-widget-bg" data-img="forzaHall">
           <div class="wg-body">

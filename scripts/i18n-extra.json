@@ -149,5 +149,9 @@
  "Игра": "Game",
  "Полный браузерный порт классики {n} года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.": "A full browser port of the 2005 classic: Rockport, the Blacklist, cop chases and native gamepad support right in a Chrome / Edge tab.",
  "Легендарные ночные заезды по скоростным магистралям Токио с аркадных автоматов — поддержка контроллера и запуск без установки.": "Legendary night runs on Tokyo expressways from the arcade cabinets: controller support and no installation needed.",
- "Играть в браузере ↗": "Play in browser ↗"
+ "Играть в браузере ↗": "Play in browser ↗",
+ "Запустить в браузере ↗": "Launch in browser ↗",
+ "Полный порт оригинала {n} года до {n} FPS с онлайном, тюнингом и геймпадом.": "A full port of the 2004 original at up to 120 FPS with online play, tuning and gamepad support.",
+ "Культовый автосим с лицензиями, настройкой подвески и аналоговым управлением.": "A cult racing sim with licensed cars, suspension tuning and analog controls.",
+ "Классическое ралли с физикой покрытия и поддержкой стиков в браузере.": "Classic rally with surface physics and stick support in the browser."
 }
