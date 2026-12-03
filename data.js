@@ -375,50 +375,6 @@ function latencyLine(g) {
   return s + ' · ' + g.pollingRateHz + ' Гц (' + g.sourceLabel + ')';
 }
 
-function renderLatencyTable() {
-  var box = document.getElementById('latency-table');
-  if (!box) return;
-  var rows = GAMEPADS.filter(function(g) { return g.price > 0 && hasLatency(g); });
-  var key = 'wired', dir = 1;
-  var val = { name: function(r) { return r.name; }, wired: function(r) { return r.wiredLatencyMs; },
-    wireless: function(r) { return r.wirelessLatencyMs == null ? Infinity : r.wirelessLatencyMs; },
-    poll: function(r) { return -r.pollingRateHz; } };
-  function draw() {
-    var f = val[key];
-    var list = rows.slice().sort(function(a, b) {
-      var x = f(a), y = f(b);
-      return (x < y ? -1 : x > y ? 1 : 0) * dir;
-    });
-    var th = function(k, t) { return '<th data-k="' + k + '">' + t + (key === k ? (dir > 0 ? ' ▲' : ' ▼') : '') + '</th>'; };
-    box.innerHTML = '<table class="lat-table"><thead><tr>' + th('name', 'Модель') + th('wired', 'Провод, мс') + th('wireless', 'Беспровод, мс') + th('poll', 'Опрос, Гц') + '<th>Источник</th></tr></thead><tbody>' +
-      list.map(function(r) {
-        return '<tr><td>' + r.name + '</td><td class="mono">' + r.wiredLatencyMs.toFixed(1) + '</td><td class="mono">' +
-          (r.wirelessLatencyMs == null ? '—' : r.wirelessLatencyMs.toFixed(1)) + '</td><td class="mono">' + r.pollingRateHz + '</td><td>' + r.sourceLabel + '</td></tr>';
-      }).join('') + '</tbody></table>';
-  }
-  box.addEventListener('click', function(e) {
-    var h = e.target.closest ? e.target.closest('th[data-k]') : null;
-    if (!h) return;
-    var k = h.getAttribute('data-k');
-    dir = (k === key) ? -dir : 1; key = k; draw();
-  });
-  draw();
-  latencyListeners.push(draw);
-  renderLatencyFooter(box);
-}
-
-// Подвал таблицы: подсказка по сортировке и источник
-function renderLatencyFooter(box) {
-  var foot = document.getElementById('latency-foot');
-  if (!foot) {
-    foot = document.createElement('div');
-    foot.id = 'latency-foot';
-    foot.className = 'lat-foot';
-    box.parentNode.insertBefore(foot, box.nextSibling);
-  }
-  foot.innerHTML = '<span class="lat-note">Сортировка по клику на заголовок столбца · Источник замеров: <a href="https://gamepadla.com" target="_blank" rel="noopener">Gamepadla</a></span>';
-}
-
 function updateLatencyStamp(msg) {
   var el = document.getElementById('latency-stamp');
   if (!el) return;
@@ -432,77 +388,6 @@ function notifyLatencyChanged() {
   latencyListeners.forEach(function(fn) { fn(); });
   updateLatencyStamp();
   if (typeof renderCatalog === 'function') renderCatalog();
-}
-
-// ===== СРАВНЕНИЕ МОДЕЛЕЙ: единая матрица =====
-var COMPARE_DEFAULTS = ['apex-5', 'flydigi-vader-4-pro', 'gamesir-g7-pro'];
-var COMPARE_MAX_MS = 12; // 100% ширины шкалы
-
-function cmpBar(v) {
-  if (typeof v !== 'number') return '<span class="cmp-na">нет замера</span>';
-  var pct = Math.min(100, Math.max(4, v / COMPARE_MAX_MS * 100));
-  var cls = v <= 5 ? 'good' : v <= 8 ? 'mid' : 'slow';
-  return '<b class="cmp-val">' + v.toFixed(1) + ' мс</b><span class="cmp-bar"><i class="' + cls + '" style="width:' + pct.toFixed(1) + '%"></i></span>';
-}
-
-var CMP_ROWS = [
-  { label: 'Частота опроса', html: function(g, l) { return '<b class="cmp-val">' + (typeof l.pollingRate === 'number' ? l.pollingRate + ' Гц' : '—') + '</b>'; } },
-  { label: 'Задержка по кабелю', html: function(g, l) { return cmpBar(l.cableBtn); } },
-  { label: 'Задержка по донглу 2.4 ГГц', html: function(g, l) { return cmpBar(l.dongleBtn); } },
-  { label: 'Тип стиков', html: function(g) { return '<span class="cmp-text">' + (g.specs && g.specs.sticks || '—') + '</span>'; } },
-  { label: 'Тип триггеров', html: function(g) { return '<span class="cmp-text">' + (g.specs && g.specs.triggers || '—') + '</span>'; } },
-  { label: 'Ориентировочная цена', html: function(g) { return '<b class="cmp-val">≈ ' + g.price.toLocaleString('ru-RU') + ' ₽</b>'; } }
-];
-
-function renderCompareHead(g) {
-  var media = g.image
-    ? '<img src="' + g.image + '" alt="' + g.name + '">'
-    : renderTelemetryPlaceholder(g);
-  return '<div class="cmp-media">' + media + '</div>' +
-    (g.fullReview
-      ? '<a class="cmp-open" href="' + g.fullReview + '" data-gamepad-id="' + g.id + '" onclick="return openGamepadModal(event, \'' + g.id + '\')">Обзор →</a>'
-      : '');
-}
-
-function renderCompare() {
-  var box = document.getElementById('compare-grid');
-  if (!box) return;
-  var list = GAMEPADS.filter(function(g) { return g.price > 0; });
-  var options = list.map(function(g) { return '<option value="' + g.id + '">' + g.name + '</option>'; }).join('');
-  var n = COMPARE_DEFAULTS.length, i, r;
-  var html = '<div class="cmp-row cmp-head"><div class="cmp-label"></div>';
-  for (i = 0; i < n; i++) {
-    html += '<div class="cmp-cell"><select class="cmp-select" aria-label="Модель ' + (i + 1) + '">' + options + '</select><div class="cmp-top"></div></div>';
-  }
-  html += '</div>';
-  for (r = 0; r < CMP_ROWS.length; r++) {
-    html += '<div class="cmp-row"><div class="cmp-label">' + CMP_ROWS[r].label + '</div>';
-    for (i = 0; i < n; i++) html += '<div class="cmp-cell" data-row="' + r + '"></div>';
-    html += '</div>';
-  }
-  box.className = 'cmp-matrix';
-  box.innerHTML = html;
-  var selects = box.querySelectorAll('.cmp-select');
-  var tops = box.querySelectorAll('.cmp-top');
-  var slots = [];
-  COMPARE_DEFAULTS.forEach(function(defId, idx) {
-    var sel = selects[idx];
-    sel.value = getGamepadById(defId) ? defId : list[idx % list.length].id;
-    function draw() {
-      var g = getGamepadById(sel.value);
-      if (!g) return;
-      var l = g.gamepadla || {};
-      tops[idx].innerHTML = renderCompareHead(g);
-      for (var k = 0; k < CMP_ROWS.length; k++) {
-        var cells = box.querySelectorAll('.cmp-cell[data-row="' + k + '"]');
-        cells[idx].innerHTML = CMP_ROWS[k].html(g, l);
-      }
-    }
-    sel.addEventListener('change', draw);
-    slots.push(draw);
-    draw();
-  });
-  latencyListeners.push(function() { slots.forEach(function(fn) { fn(); }); });
 }
 
 // ===== КАТЕГОРИИ =====
@@ -799,8 +684,6 @@ function init() {
   renderCatalog();
 
   renderNews();
-  renderLatencyTable();
-  renderCompare();
   // Подгружаем gamepadla-data.json; без сервера (file://) остаются значения из data.js
   loadLatencyData(function(ok) { if (ok) notifyLatencyChanged(); else updateLatencyStamp(); });
   var sortEl = document.getElementById('sort-select');

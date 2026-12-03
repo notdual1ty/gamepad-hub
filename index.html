@@ -28,7 +28,7 @@
       <a href="#catalog" data-tab="catalog" data-i18n="nav.catalog">Каталог обзоров</a>
       <a href="#kb" data-tab="kb" data-i18n="nav.kb">База знаний</a>
       <a href="#forza" data-tab="forza">Forza Hall</a>
-      <a href="#testing" data-tab="testing" data-i18n="nav.compare">Сравнение</a>
+      <a href="#testing" data-tab="testing" data-i18n="nav.compare">Подбор геймпада</a>
       <a href="#tester" data-tab="tester" data-i18n="nav.tester">Тестер геймпада</a>
       </nav>
     </div>
@@ -138,19 +138,59 @@
     </div>
 
     <div id="view-testing" class="view" hidden>
-    <section class="block">
-      <h2 class="section-title">Сравнение</h2>
+    <section class="block finder">
+      <h2 class="section-title">Подбор геймпада</h2>
       <div id="in-testing">
-      <h3 class="lab-h">Сравнение моделей</h3>
-      <div class="cmp-grid" id="compare-grid"></div>
+        <h3 class="lab-h">Подбор геймпада под задачи</h3>
+        <div class="fnd-filters" id="finder-filters"></div>
+        <div class="fnd-meta"><span class="fnd-meta-label">Подходит моделей</span><span class="fnd-count" id="finder-count" aria-live="polite"></span></div>
+        <div class="fnd-grid" id="finder-results"></div>
       </div>
-      <div id="latency-block" style="margin-top:32px">
-        <h3 class="lab-h">Сравнение задержек</h3>
-        <div id="latency-table"></div>
+
+      <div class="fnd-picks-wrap">
+        <h3 class="lab-h">Выбор редакции по категориям</h3>
+        <div class="fnd-picks">
+          <article class="fnd-pick">
+            <img class="fnd-decal" src="images/skull_team_react.svg" alt="" aria-hidden="true" loading="lazy">
+            <span class="fnd-pick-eyebrow">01</span>
+            <h4>Лучший для гонок (Forza / RBR)</h4>
+            <p class="fnd-pick-model">Flydigi Apex 5</p>
+            <p>Курки с Force Feedback дают точный ход и читаемую отдачу, а натяжение стиков 30–100 gf подгоняется под стиль руления.</p>
+            <a class="fnd-pick-link" href="apex5.html">Обзор →</a>
+          </article>
+          <article class="fnd-pick">
+            <img class="fnd-decal" src="images/crown.svg" alt="" aria-hidden="true" loading="lazy">
+            <span class="fnd-pick-eyebrow">02</span>
+            <h4>Топ за свои деньги</h4>
+            <p class="fnd-pick-model">Flydigi Vader 4 Pro</p>
+            <p>Стики Холла, гироскоп и триггеры 2-в-1 дешевле 7 000 ₽: лучший баланс железа и цены в коллекции.</p>
+            <a class="fnd-pick-link" href="reviews.html#flydigi-vader-4-pro" onclick="return openGamepadModal(event, 'flydigi-vader-4-pro')">Обзор →</a>
+          </article>
+          <article class="fnd-pick">
+            <img class="fnd-decal" src="images/boxcut.svg" alt="" aria-hidden="true" loading="lazy">
+            <span class="fnd-pick-eyebrow">03</span>
+            <h4>Максимум кастомизации и фишек</h4>
+            <p class="fnd-pick-model">Flydigi Apex 6</p>
+            <p>TMR-стики и триггеры с тремя режимами: клик, адаптив и гибрид. Подходит тем, кто настраивает кривые и профили под каждую игру.</p>
+            <a class="fnd-pick-link" href="reviews.html#flydigi-apex-6" onclick="return openGamepadModal(event, 'flydigi-apex-6')">Обзор →</a>
+          </article>
+          <article class="fnd-pick">
+            <img class="fnd-decal" src="images/intrax.svg" alt="" aria-hidden="true" loading="lazy">
+            <span class="fnd-pick-eyebrow">04</span>
+            <h4>Нюансы софта и Windows</h4>
+            <ul class="fnd-pick-list">
+              <li>Фирменные утилиты (например, Space Station) нужны для прошивки, профилей и триггеров: ставьте их с официального сайта.</li>
+              <li>После смены режима или прошивки откройте калибровку в joy.cpl.</li>
+              <li>Оси, дрейф и мёртвые зоны проверьте в тестере до первой гонки.</li>
+            </ul>
+            <a class="fnd-pick-link" href="#tester">Открыть тестер →</a>
+          </article>
+        </div>
       </div>
+
+      <a class="fnd-lab" href="https://gamepadla.com" target="_blank" rel="noopener">Нужны лабораторные замеры инпут-лага? Смотри актуальную базу тестов на Gamepadla ↗</a>
     </section>
     </div>
-
     <div id="view-drivers" class="view" hidden>
     <section class="block kb">
       <h2 class="section-title">Драйверы и утилиты</h2>
@@ -323,7 +363,7 @@
         <a href="#catalog">Каталог обзоров</a>
         <a href="#kb">База знаний</a>
         <a href="#forza">Forza Hall</a>
-        <a href="#testing">Сравнение</a>
+        <a href="#testing">Подбор геймпада</a>
       </nav>
       <nav class="footer-col" aria-label="Разделы">
         <h4>Разделы</h4>
@@ -349,7 +389,8 @@
     </div>
   </footer>
 
-  <script src="data.js?v=28"></script>
+  <script src="data.js?v=29"></script>
+  <script src="finder.js?v=1"></script>
   <script src="gamepad-tester.js?v=6"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
