@@ -3,6 +3,7 @@
   var root = document.getElementById('wg-ports');
   if (!root) return;
   var P_PC = ['PC DVD-ROM', 'EA GAMES'];
+  var THEMES = ['nfsmw', 'wmmt', 'nfsu2', 'gt2', 'cmr2'];
   var GAMES = [
     { name: 'Need for Speed: Most Wanted (2005)', chip: 'WEBGPU / WASM', url: 'https://web.nfsmwo.com/', cover: 'images/covers/nfsmw.jpg', plate: P_PC,
       desc: 'Полный браузерный порт классики 2005 года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.' },
@@ -15,10 +16,10 @@
     { name: 'Colin McRae Rally 2.0', chip: 'PS1 WASM', url: 'https://www.retrogames.cc/psx-games/colin-mcrae-rally-2-0.html', cover: 'images/covers/cmr2.jpg', plate: ['PLAYSTATION', ''],
       desc: 'Классическое ралли с физикой покрытия и поддержкой стиков в браузере.' }
   ];
-  var nums = root.querySelectorAll('.wp-num');
+  var nums = root.querySelectorAll('.wp-thumb');
   var disc = root.querySelector('.wp-disc-spin');
   var el = {
-    name: document.getElementById('wp-name'), chip: document.getElementById('wp-chip'),
+    name: document.getElementById('wp-name'),
     desc: document.getElementById('wp-desc'), play: document.getElementById('wp-play'),
     cover: document.getElementById('wp-cover'), pl: document.getElementById('wp-plate-l'), pr: document.getElementById('wp-plate-r')
   };
@@ -29,7 +30,7 @@
     var g = GAMES[i], k, on;
     root.setAttribute('data-game', String(i));
     el.name.textContent = g.name;
-    el.chip.textContent = g.chip;
+    root.setAttribute('data-theme', THEMES[i]);
     el.desc.textContent = g.desc;
     el.play.setAttribute('href', g.url);
     el.cover.setAttribute('src', g.cover);
