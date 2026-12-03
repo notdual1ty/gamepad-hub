@@ -130,5 +130,18 @@
  "Один и тот же угол отклонения датчика на высоком стике ({n} мм) даёт больший ход шляпки под пальцем, чем на низком ({n} мм): на схеме дуга примерно {n} против {n} условных единиц.": "The same sensor deflection angle on a tall stick (11 mm) gives more cap travel under the thumb than on a short one (6 mm): in the diagram the arc is about 23 versus 12 units.",
  "Поэтому микродоводка прицела получается точнее, а вход в поворот плавнее. Платой становятся габарит и чуть большая инерция.": "That makes aim fine-tuning more precise and turn-in smoother. The trade-off is size and slightly more inertia.",
  "Вогнутая шляпка (Xbox) фиксирует подушечку пальца": "A concave cap (Xbox) locks the thumb pad in place",
- "Купол (PlayStation) легче скользит и меньше держит палец": "A dome (PlayStation) slides more easily and holds the thumb less"
+ "Купол (PlayStation) легче скользит и меньше держит палец": "A dome (PlayStation) slides more easily and holds the thumb less",
+ "ТЕХНИЧЕСКАЯ БАЗА": "TECHNICAL BASE",
+ "Устройство стиков и поколения датчиков": "Stick design and sensor generations",
+ "Как работают датчики, возвратные пружины и геометрия рычага — и как это влияет на дрейф, задержку и контроль в играх.": "How sensors, return springs and lever geometry work, and how they affect drift, latency and control in games.",
+ "Флагманские магниторезистивные модули актуального поколения: ставятся в Flydigi Vader {n}S, Apex {n} и свежие ревизии кастомных падов.": "Current-generation flagship magnetoresistive modules, used in the Flydigi Vader 5S, Apex 6 and recent revisions of custom pads.",
+ "Чёткий ноль без программного сглаживания, линейный отклик на уровне ALPS и минимальный инпут-лаг.": "A crisp zero with no software smoothing, ALPS-level linear response and minimal input lag.",
+ "Массовый модуль на эффекте Холла: встречается в Flydigi Vader {n} Pro, Apex {n}/{n} и ряде моделей GameSir.": "A mass-market Hall Effect module found in the Flydigi Vader 4 Pro, Apex 4/5 and a number of GameSir models.",
+ "Не боится износа дорожек, но даёт лёгкую S-образную нелинейность у краёв хода, которую компенсируют кривыми в софте.": "No track wear to worry about, but it has a slight S-shaped non-linearity near the edges of travel, which is compensated with curves in software.",
+ "Готовые модули для апгрейда и топовых сборок, в том числе линейка модульных стиков для ZD Ultimate Legend и кастомных DualSense.": "Ready-made modules for upgrades and top-tier builds, including the modular stick line for the ZD Ultimate Legend and custom DualSense pads.",
+ "Высокая плотность магнитного поля, низкое энергопотребление и сменные шляпки.": "High magnetic field density, low power draw and swappable caps.",
+ "Главный народный стандарт для перепайки и кастомизации штатных Sony DualSense и Xbox Series.": "The go-to community standard for re-soldering and customizing stock Sony DualSense and Xbox Series pads.",
+ "Переводят стоковый геймпад на бесконтактные датчики с минимальной подстройкой центра.": "They move a stock controller to contactless sensors with minimal center tuning.",
+ "Классический потенциометрический референс в оригинальных Xbox Series, Elite Series {n} и DualSense.": "The classic potentiometer reference in original Xbox Series, Elite Series 2 and DualSense pads.",
+ "Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.": "Reference linearity and minimal latency out of the box, but wiper friction inevitably leads to drift after hundreds of hours."
 }
