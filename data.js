@@ -943,11 +943,13 @@ function renderGuides() {
       return !q || (g.title + ' ' + g.summary + ' ' + g.tag).toLowerCase().indexOf(q) !== -1;
     });
     box.innerHTML = list.length ? list.map(function(g) {
-      return '<a class="kb-card" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
-        '<span class="kb-tag"><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">· ' + g.time + '</span></span>' +
+      var idx = GUIDES.indexOf(g);
+      var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+      var icon = ((idx % 29) + 1 < 10 ? '0' : '') + ((idx % 29) + 1);
+      return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" style="--stamp:url(images/bg-icon-' + icon + '.svg)" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
+        '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
         '<p>' + g.summary + '</p>' +
-        '<span class="review-link kb-more">Читать →</span>' +
         '</a>';
     }).join('') : '<p class="kb-empty">Ничего не найдено. Попробуйте другой запрос или тему.</p>';
   }

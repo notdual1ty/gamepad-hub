@@ -4011,3 +4011,77 @@ body .widget-grid > .widget.wg-ports:hover { border-color: rgba(255, 255, 255, 0
 .wp-sound.is-playing .wp-eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; }
 @keyframes wpEq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .wp-sound.is-playing .wp-eq i { animation: none; transform: scaleY(.6); } }
+
+/* ===== База знаний: паддок / ProStreet (без стекла, пилюль и плавающих карточек) ===== */
+#view-kb .kb { position: relative; isolation: isolate; padding-top: 8px; padding-bottom: 24px; }
+#view-kb .kb > * { position: relative; z-index: 1; }
+/* Стена паддока: асфальт с маской по краям (не сплошная полоса) */
+#view-kb .kb::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.12;
+  background: url("images/frame2.jpg") center / 520px repeat;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+/* Стикер-бомбинг по краям блока */
+#view-kb .kb::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.14;
+  background-repeat: no-repeat;
+  background-image: url("images/boxcut.svg"), url("images/crown.svg"), url("images/skull_team_react.svg"), url("images/intrax.svg"), url("images/japansymbols.svg"), url("images/bg-icon-03.svg"), url("images/bg-icon-14.svg"), url("images/bg-icon-21.svg");
+  background-position: left -30px top -10px, right -10px top -20px, left -20px bottom -30px, right 20px bottom -10px, right -40px center, left 40% top -26px, left -26px center, right 38% bottom -30px;
+  background-size: 150px auto, 110px auto, 150px auto, 140px auto, 130px auto, 90px auto, 90px auto, 90px auto;
+}
+/* Табы и поиск: строгие прямоугольники */
+#view-kb .kb-toolbar { gap: 10px 14px; }
+#view-kb .kb-search, #view-kb .kb-chip {
+  border-radius: 2px; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  background: #12151b; border: 1px solid #2a2f3a; color: #c7ccd6;
+  font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 12px; text-transform: uppercase; letter-spacing: .6px;
+}
+#view-kb .kb-search { padding: 9px 12px; text-transform: none; letter-spacing: 0; max-width: 340px; }
+#view-kb .kb-search:focus { border-color: #ffb400; outline: none; }
+#view-kb .kb-chip { padding: 8px 14px; font-weight: 600; transition: none; }
+#view-kb .kb-chip:hover { background: #1b1f27; border-color: #ffb400; color: #fff; }
+#view-kb .kb-chip.active, #view-kb .kb-chip.active:hover { background: #ffb400; border-color: #ffb400; color: #0b0d10; box-shadow: inset 0 -3px 0 #fff; }
+/* Карточки: плотный матовый фон + штамп */
+body #view-kb .kb-grid .kb-card {
+  position: relative; overflow: hidden; height: 100%; gap: 8px; padding: 18px 20px 20px;
+  border-radius: 2px; border: 1px solid #23272f; border-left: 4px solid #3a3f4a;
+  background-color: #0d0f13;
+  background-image: linear-gradient(rgba(13, 15, 19, 0.93), rgba(13, 15, 19, 0.93)), url("images/frame2.jpg");
+  background-size: auto, 420px; background-repeat: no-repeat, repeat;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: none; transition: none;
+}
+body #view-kb .kb-grid .kb-card::after {
+  content: ""; position: absolute; right: -22px; bottom: -22px; width: 120px; height: 120px; z-index: 0; pointer-events: none;
+  background: var(--stamp) center / contain no-repeat; opacity: 0.1;
+}
+body #view-kb .kb-grid .kb-card > * { position: relative; z-index: 1; }
+body #view-kb .kb-grid .kb-card:hover {
+  transform: none; background-color: #14110a; border-color: #ffb400; border-left-color: #ffb400; box-shadow: none;
+  background-image: linear-gradient(rgba(22, 17, 6, 0.9), rgba(22, 17, 6, 0.9)), url("images/frame2.jpg");
+}
+body #view-kb .kb-grid .kb-card:hover h3 { color: #ffb400; }
+body #view-kb .kb-grid .kb-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body #view-kb .kb-tag { gap: 0; font-size: 11px; letter-spacing: 1px; color: #9aa3b2; }
+body #view-kb .kb-tag-num { color: #ffb400; font-weight: 700; }
+body #view-kb .kb-tag-name { background: none; border: 0; border-radius: 0; padding: 0; color: #fff; text-transform: uppercase; }
+body #view-kb .kb-tag-name::before { content: "/"; margin: 0 7px; color: #5b6270; }
+body #view-kb .kb-tag-time { text-transform: uppercase; color: #9aa3b2; }
+body #view-kb .kb-tag-time::before { content: "\00B7"; margin: 0 7px; color: #5b6270; }
+body #view-kb .kb-card h3 { margin-top: 2px; }
+/* Главный гайд: 2 колонки + диагональная полоса ProStreet */
+body #view-kb .kb-grid .kb-card.is-feature { grid-column: span 2; padding: 26px 28px 28px 38px; border-left-width: 1px; border-left-color: #23272f; }
+body #view-kb .kb-grid .kb-card.is-feature::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; z-index: 1;
+  background: repeating-linear-gradient(-45deg, #ffb400 0 8px, #0b0d10 8px 16px);
+}
+body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 24px; line-height: 1.2; }
+body #view-kb .kb-grid .kb-card.is-feature p { font-size: 14px; max-width: 460px; }
+body #view-kb .kb-grid .kb-card.is-feature::after { width: 190px; height: 190px; right: -34px; bottom: -34px; }
+@media (max-width: 600px) {
+  #view-kb .kb-search { max-width: none; flex-basis: 100%; }
+  #view-kb .kb-chip { padding: 7px 10px; }
+  body #view-kb .kb-grid .kb-card.is-feature { grid-column: auto; padding: 20px 20px 22px 30px; }
+  body #view-kb .kb-grid .kb-card.is-feature h3 { font-size: 20px; }
+  #view-kb .kb::after { opacity: 0.1; background-size: 90px auto, 70px auto, 90px auto, 90px auto, 80px auto, 60px auto, 60px auto, 60px auto; }
+}
