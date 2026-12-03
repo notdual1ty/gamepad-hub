@@ -3084,16 +3084,16 @@ body > footer .footer-col a.comms-cta {
   border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; transition: border-color .2s, color .2s;
 }
 /* Decals + sponsor strip */
-.footer-decal { position: absolute; top: 50%; opacity: 0.10; pointer-events: none; transform: translateY(-50%) rotate(-6deg); height: auto; }
+.footer-decal { position: absolute; top: 50%; filter: brightness(0) invert(1); opacity: 0.10; pointer-events: none; transform: translateY(-50%) rotate(-6deg); height: auto; }
 .footer-decal--left { left: 24px; width: 170px; }
 .footer-decal--right { right: 24px; width: 140px; }
 body > footer .footer-container { position: relative; z-index: 1; }
 .footer-sponsors { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 36px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.footer-sponsors img { height: 26px; width: auto; max-width: 100%; opacity: 0.42; transition: opacity 0.2s ease; }
+.footer-sponsors img { display: block; flex-shrink: 0; height: 28px; width: auto; max-width: 140px; filter: brightness(0) invert(1); opacity: 0.45; transition: opacity 0.2s ease; }
 .footer-sponsors img:hover { opacity: 0.9; }
 body > footer .footer-sponsors + .footer-bottom { margin-top: 0; border-top: 0; }
 @media (max-width: 1023px) { .footer-decal { display: none; } }
-@media (max-width: 600px) { .footer-sponsors { gap: 24px 28px; } .footer-sponsors img { height: 22px; } }
+@media (max-width: 600px) { .footer-sponsors { gap: 24px 28px; } .footer-sponsors img { height: 24px; } }
 body > footer .footer-col a.comms-cta:hover { border-color: rgba(56, 189, 248, 0.45); color: #fff; }
 /* Footer engineering stamp */
 .footer-stamp { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
