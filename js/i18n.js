@@ -367,7 +367,7 @@
  "Киберспортивный шутер": "Esports shooter",
  "Киберспортсмены и профессиональные игроки": "Esports athletes and professional players",
  "Классический Xbox One геймпад: опрос {n} Гц, потенциометры ALPS, импульсные виброкурки. Подключение по Micro-USB, Bluetooth или Xbox Wireless донглу, питание от {n}×AA.": "The classic Xbox One gamepad: {n} Hz polling, ALPS potentiometers, impulse rumble motors. Connects via Micro-USB, Bluetooth or the Xbox Wireless dongle, powered by {n}×AA.",
- "Классический подвес": "Classic gimbal",
+ "Классический подвес": "Standard Spring Gimbal",
  "Классический потенциометрический референс в оригинальных Xbox Series, Elite Series {n} и DualSense.": "The classic potentiometer reference in original Xbox Series, Elite Series 2 and DualSense pads.",
  "Кнопка Share": "Share button",
  "Кнопки": "Buttons",
