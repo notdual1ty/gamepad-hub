@@ -24,6 +24,107 @@
     cover: document.getElementById('wp-cover'), pl: document.getElementById('wp-plate-l'), pr: document.getElementById('wp-plate-r')
   };
   var current = 0, busy = false;
+  var OST = ['nfsmw', 'wmmt', 'nfsu2', 'gt2', 'cmr2'];
+
+  // ===== Саундтрек в духе меню PSP (XMB): fade, механический клик, пауза при запуске игры =====
+  var sound = (function () {
+    var VOL = 0.28, KEY = 'wp-muted';
+    var btn = document.getElementById('wp-sound');
+    var audio = null, ctx = null, fadeId = 0, trackIdx = -1;
+    var muted = false, launched = false, resumeAfterHide = false;
+    try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
+
+    function setCls(n, on) { if (on) btn.classList.add(n); else btn.classList.remove(n); }
+    function ui() {
+      var playing = !!audio && !audio.paused;
+      setCls('is-playing', playing && !muted);
+      setCls('is-muted', muted);
+      btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      var label = muted ? 'Sound off' : 'Sound on';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+    function getAudio() {
+      if (!audio) {
+        audio = new Audio();
+        audio.loop = true;
+        audio.preload = 'auto';
+        audio.volume = 0;
+        audio.addEventListener('play', ui);
+        audio.addEventListener('pause', ui);
+      }
+      return audio;
+    }
+    function fade(to, ms, done) {
+      var a = getAudio(), token = ++fadeId, from = a.volume, t0 = Date.now();
+      (function step() {
+        if (token !== fadeId) return;
+        var p = Math.min(1, (Date.now() - t0) / ms);
+        a.volume = Math.max(0, Math.min(1, from + (to - from) * p));
+        if (p < 1) setTimeout(step, 16); else if (done) done();
+      })();
+    }
+    function startTrack(i) {
+      var a = getAudio(), pr;
+      if (trackIdx !== i) { a.src = 'audio/ost/' + OST[i] + '.mp3'; trackIdx = i; }
+      pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { /* autoplay заблокирован: ждём следующего клика */ });
+      fade(VOL, 300);
+      ui();
+    }
+    function pauseSoft() {
+      if (!audio || audio.paused) return;
+      fade(0, 250, function () { audio.pause(); });
+    }
+    // короткий механический клик XMB, синтезируется без внешних файлов
+    function tick() {
+      if (muted) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+        var now = ctx.currentTime, o1 = ctx.createOscillator(), g1 = ctx.createGain(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o1.type = 'square'; o1.frequency.setValueAtTime(2200, now); o1.frequency.exponentialRampToValueAtTime(900, now + 0.02);
+        g1.gain.setValueAtTime(0.035, now); g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(200, now); o2.frequency.exponentialRampToValueAtTime(90, now + 0.04);
+        g2.gain.setValueAtTime(0.06, now); g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+        o1.connect(g1); g1.connect(ctx.destination); o2.connect(g2); g2.connect(ctx.destination);
+        o1.start(now); o1.stop(now + 0.05); o2.start(now); o2.stop(now + 0.07);
+      } catch (e) {}
+    }
+
+    return {
+      // выбрана другая игра: fade-out, смена трека, fade-in, клик
+      switchTo: function (i) {
+        launched = false;
+        if (muted) return;
+        tick();
+        if (audio && !audio.paused) fade(0, 250, function () { startTrack(i); });
+        else startTrack(i);
+      },
+      // любое взаимодействие с виджетом снимает блокировку autoplay
+      touch: function () {
+        launched = false;
+        if (muted) return;
+        if (!audio || audio.paused) startTrack(current);
+      },
+      toggle: function () {
+        muted = !muted;
+        try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch (e) {}
+        launched = false;
+        if (muted) { pauseSoft(); ui(); } else { tick(); startTrack(current); }
+      },
+      launch: function () { launched = true; pauseSoft(); },
+      hide: function () { if (audio && !audio.paused) { resumeAfterHide = true; pauseSoft(); } },
+      show: function () {
+        if (!resumeAfterHide) return;
+        resumeAfterHide = false;
+        if (!launched && !muted) startTrack(trackIdx < 0 ? current : trackIdx);
+      },
+      init: ui
+    };
+  })();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function apply(i) {
@@ -50,6 +151,7 @@
   function select(i) {
     i = (i + GAMES.length) % GAMES.length;
     if (i === current || busy) return;
+    sound.switchTo(i);
     if (reduce) { apply(i); return; }
     busy = true;
     root.classList.add('is-swap');           // диск уезжает под бокс, обложка гаснет
@@ -78,6 +180,13 @@
   }
   // клик по боксу или диску переключает на следующую игру
   document.getElementById('wp-visual').addEventListener('click', function () { select(current + 1); });
+
+  // любое взаимодействие с виджетом запускает трек; кнопка звука и «Запустить» не пробрасывают клик выше
+  root.addEventListener('click', function () { sound.touch(); });
+  document.getElementById('wp-sound').addEventListener('click', function (e) { e.stopPropagation(); sound.toggle(); });
+  el.play.addEventListener('click', function (e) { e.stopPropagation(); sound.launch(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) sound.hide(); else sound.show(); });
+  sound.init();
 
   // подгружаем обложки заранее, чтобы переключение не мигало
   for (k = 0; k < GAMES.length; k++) { var im = new Image(); im.src = GAMES[k].cover; }
