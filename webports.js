@@ -1,4 +1,4 @@
-// Виджет «WEB-ПОРТЫ»: 5 игр, обложка в боксе и на диске, стрелки ← / → и номера 01–05.
+// Виджет «Гонки прямо в браузере»: 5 игр, вкладки, обложка в боксе и на диске; клик по боксу листает дальше.
 (function () {
   var root = document.getElementById('wg-ports');
   if (!root) return;
@@ -16,7 +16,7 @@
     { name: 'Colin McRae Rally 2.0', chip: 'PS1 WASM', url: 'https://www.retrogames.cc/psx-games/colin-mcrae-rally-2-0.html', cover: 'images/covers/cmr2.jpg', plate: ['PLAYSTATION', ''],
       desc: 'Классическое ралли с физикой покрытия и поддержкой стиков в браузере.' }
   ];
-  var nums = root.querySelectorAll('.wp-thumb');
+  var nums = root.querySelectorAll('.wp-tab');
   var disc = root.querySelector('.wp-disc-spin');
   var el = {
     name: document.getElementById('wp-name'),
@@ -76,8 +76,8 @@
       });
     })(k);
   }
-  document.getElementById('wp-prev').addEventListener('click', function () { select(current - 1); });
-  document.getElementById('wp-next').addEventListener('click', function () { select(current + 1); });
+  // клик по боксу или диску переключает на следующую игру
+  document.getElementById('wp-visual').addEventListener('click', function () { select(current + 1); });
 
   // подгружаем обложки заранее, чтобы переключение не мигало
   for (k = 0; k < GAMES.length; k++) { var im = new Image(); im.src = GAMES[k].cover; }

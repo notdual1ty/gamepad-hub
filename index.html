@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Exo+2:wght@400;600;700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&family=Rajdhani:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css?v=36">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
@@ -75,19 +75,15 @@
       <div class="widget-grid">
         <article class="widget wg-ports" id="wg-ports" data-game="0" data-theme="nfsmw">
           <h3 class="wp-title">Гонки прямо в браузере</h3>
-          <div class="wp-nav" aria-label="Game">
-            <button type="button" class="wp-arrow" id="wp-prev" aria-label="Previous">←</button>
-            <div class="wp-thumbs" role="tablist">
-            <button type="button" class="wp-thumb active" role="tab" aria-selected="true" tabindex="0" data-game="0" aria-label="Need for Speed: Most Wanted (2005)"><img src="images/covers/nfsmw.jpg" alt="" width="34" height="45" draggable="false"></button>
-            <button type="button" class="wp-thumb" role="tab" aria-selected="false" tabindex="-1" data-game="1" aria-label="Wangan Midnight Maximum Tune"><img src="images/covers/wmmt.jpg" alt="" width="34" height="45" draggable="false"></button>
-            <button type="button" class="wp-thumb" role="tab" aria-selected="false" tabindex="-1" data-game="2" aria-label="Need for Speed: Underground 2"><img src="images/covers/nfsu2.jpg" alt="" width="34" height="45" draggable="false"></button>
-            <button type="button" class="wp-thumb" role="tab" aria-selected="false" tabindex="-1" data-game="3" aria-label="Gran Turismo 2"><img src="images/covers/gt2.jpg" alt="" width="34" height="45" draggable="false"></button>
-            <button type="button" class="wp-thumb" role="tab" aria-selected="false" tabindex="-1" data-game="4" aria-label="Colin McRae Rally 2.0"><img src="images/covers/cmr2.jpg" alt="" width="34" height="45" draggable="false"></button>
-            </div>
-            <button type="button" class="wp-arrow" id="wp-next" aria-label="Next">→</button>
+          <div class="wp-tabs" role="tablist" aria-label="Game">
+            <button type="button" class="wp-tab active" role="tab" aria-selected="true" tabindex="0" data-game="0" title="Need for Speed: Most Wanted (2005)">NFS MW</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="1" title="Wangan Midnight Maximum Tune">Wangan MT</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="2" title="Need for Speed: Underground 2">NFSU2</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="3" title="Gran Turismo 2">Gran Turismo 2</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="4" title="Colin McRae Rally 2.0">Colin McRae 2.0</button>
           </div>
           <div class="wp-stage">
-            <div class="wp-visual" aria-hidden="true">
+            <div class="wp-visual" id="wp-visual" aria-hidden="true">
               <div class="wp-disc"><div class="wp-disc-spin"><span class="wp-sheen"></span></div></div>
               <div class="wp-case">
                 <span class="wp-plate" id="wp-plate"><i class="wp-plate-mark"></i><b id="wp-plate-l">PC DVD-ROM</b><em id="wp-plate-r">EA GAMES</em></span>
@@ -97,7 +93,6 @@
             </div>
             <div class="wp-info">
               <h4 id="wp-name">Need for Speed: Most Wanted (2005)</h4>
-              <span class="wp-deco" aria-hidden="true"></span>
               <p id="wp-desc">Полный браузерный порт классики 2005 года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.</p>
               <a class="wp-play" id="wp-play" href="https://web.nfsmwo.com/" target="_blank" rel="noopener">Запустить в браузере ↗</a>
             </div>
