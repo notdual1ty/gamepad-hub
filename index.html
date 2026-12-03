@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -53,25 +53,46 @@
       </div>
       </div>
      </div>
-      <div class="pitwall" id="pitwall">
-        <div class="pw-col pw-weather">
-          <p class="pw-label">NÜRBURGRING // LIVE TRACK WEATHER</p>
-          <div class="pw-grid">
-            <div class="pw-cell"><span class="pw-key">Воздух</span><span class="pw-val" id="pw-temp">— °C</span></div>
-            <div class="pw-cell"><span class="pw-key">Ветер</span><span class="pw-val" id="pw-wind">— км/ч</span></div>
-            <div class="pw-cell pw-cell-wide"><span class="pw-key">Трасса</span><span class="pw-val pw-track" id="pw-track">—</span></div>
+      <div class="pitwall rl-box" id="pitwall" aria-label="Racelogic PerformanceBox: Nordschleife">
+        <div class="rl-rubber" aria-hidden="true"></div>
+        <div class="rl-main">
+          <div class="rl-leds">
+            <span class="rl-led-wrap"><i class="rl-led rl-led-gps" id="rl-led-gps"></i><b>GPS / LIVE</b></span>
+            <span class="rl-led-wrap"><b>KEY</b><i class="rl-led rl-led-key" id="rl-led-key"></i></span>
           </div>
-          <p class="pw-note" id="pw-note"></p>
-        </div>
-        <div class="pw-col pw-records">
-          <p class="pw-label">NORDSCHLEIFE LAP RECORDS // 20.832 KM</p>
-          <div class="pw-tabs" id="pw-tabs" role="tablist">
-            <button type="button" class="pw-tab active" role="tab" aria-selected="true" data-rec="abs">Абсолют</button>
-            <button type="button" class="pw-tab" role="tab" aria-selected="false" data-rec="prod">Серийные</button>
-            <button type="button" class="pw-tab" role="tab" aria-selected="false" data-rec="gt3">GT3</button>
+          <div class="rl-screen">
+            <div class="rl-sec rl-weather" id="rl-weather" data-state="off">
+              <div class="rl-fx" aria-hidden="true"></div>
+              <p class="rl-label">LIVE TRACK WEATHER</p>
+              <div class="rl-cells">
+                <div class="rl-cell"><span class="rl-key">Воздух</span><span class="rl-val" id="pw-temp">— °C</span></div>
+                <div class="rl-cell"><span class="rl-key">Ветер</span><span class="rl-val" id="pw-wind">— км/ч</span></div>
+              </div>
+              <div class="rl-cell rl-cell-wide"><span class="rl-key">Трасса</span><span class="rl-val rl-track" id="pw-track">—</span></div>
+              <div class="rl-windbar" aria-hidden="true"><i></i></div>
+              <p class="rl-foot" id="pw-note"></p>
+            </div>
+            <div class="rl-sec rl-lap">
+              <p class="rl-label">LAP RECORDS // 20.832 KM</p>
+              <div class="rl-classes" id="pw-tabs" role="tablist">
+                <button type="button" class="rl-class active" role="tab" aria-selected="true" data-rec="abs">Абсолют</button>
+                <button type="button" class="rl-class" role="tab" aria-selected="false" data-rec="prod">Серийные</button>
+                <button type="button" class="rl-class" role="tab" aria-selected="false" data-rec="gt3">GT3</button>
+              </div>
+              <div class="rl-time" id="pw-time" aria-live="polite">5:19.546</div>
+              <p class="rl-driver" id="pw-driver"></p>
+              <div class="rl-avg"><span class="rl-avg-key">AVG</span><span class="rl-avg-bar"><i id="pw-avgbar"></i></span><span class="rl-avg-val" id="pw-avg"></span></div>
+              <p class="rl-foot" id="pw-line">FULL LAP 20.832 KM</p>
+            </div>
           </div>
-          <div class="pw-rec" id="pw-rec" aria-live="polite"></div>
+          <div class="rl-brand">RACELOGIC // NORDSCHLEIFE</div>
         </div>
+        <div class="rl-keys" role="group" aria-label="PerformanceBox keys">
+          <button type="button" class="rl-btn" id="rl-up" aria-label="Next class">▲</button>
+          <button type="button" class="rl-btn" id="rl-mode" aria-label="Display mode">■</button>
+          <button type="button" class="rl-btn" id="rl-down" aria-label="Previous class">▼</button>
+        </div>
+        <div class="rl-rubber" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -597,7 +618,7 @@
   <script src="data.js?v=29"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
-  <script src="pitwall.js?v=1"></script>
+  <script src="pitwall.js?v=2"></script>
   <script src="gamepad-tester.js?v=6"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
