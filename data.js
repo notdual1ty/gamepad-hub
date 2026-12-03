@@ -936,45 +936,22 @@ function renderGuides() {
   var qEl = document.getElementById('kb-search');
   var chipsEl = document.getElementById('kb-chips');
   var state = { q: '', tag: 'Все' };
-  // Стикер-бомбинг паддока: [файл, позиция, ширина px, угол deg, прозрачность]
-  var COLLAGE = [
-    ['boxcut', 'left:-30px;top:calc(150px + 4%)', 150, -12, 0.16],
-    ['bg-icon-07', 'left:20px;top:calc(150px + 14%)', 100, 18, 0.14],
-    ['skull_team_react', 'left:-40px;top:calc(150px + 30%)', 170, 10, 0.15],
-    ['bg-icon-12', 'left:50px;top:calc(150px + 46%)', 80, -24, 0.12],
-    ['japansymbols', 'left:-20px;top:calc(150px + 60%)', 130, 24, 0.14],
-    ['bg-icon-19', 'left:30px;top:calc(150px + 74%)', 110, -8, 0.15],
-    ['crown', 'right:-30px;top:calc(150px + 2%)', 140, 14, 0.16],
-    ['bg-icon-03', 'right:40px;top:calc(150px + 16%)', 100, -20, 0.13],
-    ['intrax', 'right:-40px;top:calc(150px + 34%)', 180, -6, 0.15],
-    ['bg-icon-25', 'right:20px;top:calc(150px + 50%)', 90, 28, 0.12],
-    ['bg-icon-09', 'right:-10px;bottom:250px', 120, -18, 0.15],
-    ['bg-icon-14', 'right:120px;bottom:215px', 110, 32, 0.14],
-    ['bg-icon-21', 'left:16%;bottom:14px', 150, -14, 0.18],
-    ['bg-icon-28', 'left:32%;bottom:60px', 120, 20, 0.15],
-    ['bg-icon-05', 'left:44%;bottom:6px', 190, -4, 0.17],
-    ['bg-icon-16', 'left:60%;bottom:50px', 110, 26, 0.14],
-    ['bg-icon-23', 'left:70%;bottom:8px', 140, -28, 0.16],
-    ['bg-icon-11', 'left:86%;bottom:48px', 100, 12, 0.13]
-  ];
-  var ART_POOL = ['skull_team_react', 'boxcut', 'japansymbols', 'intrax', 'crown'];
+  // Пул значков для карточек (без черепа: он уже есть в футере)
+  var ART_POOL = ['boxcut', 'japansymbols', 'intrax', 'crown'];
   for (var ai = 1; ai <= 29; ai++) ART_POOL.push('bg-icon-' + (ai < 10 ? '0' : '') + ai);
-  // слои: w — базовый размер (110–210px), r — угол (-20…+25°), o — прозрачность (0.10–0.16)
-  var ART_LAYERS = [
-    { pos: 'right:-34px;bottom:-46px', w: 170, dw: 9, rw: 40, r: -20, dr: 5, rr: 13, o: 0.13 },
-    { pos: 'right:70px;bottom:-34px', w: 115, dw: 7, rw: 30, r: 10, dr: 3, rr: 16, o: 0.10 },
-    { pos: 'right:-14px;top:-34px', w: 110, dw: 11, rw: 30, r: 12, dr: 7, rr: 14, o: 0.10 }
+  // Схемы композиции: w 90–170px, r -18…+22°, o 0.11–0.16
+  var ART_SCHEMES = [
+    [{ pos: 'right:12%;bottom:-70px', w: 155, r: -18, o: 0.14 }, { pos: 'right:-20px;top:-24px', w: 110, r: 15, o: 0.11 }],
+    [{ pos: 'left:28%;bottom:-40px', w: 150, r: -12, o: 0.13 }, { pos: 'left:42%;bottom:-30px', w: 110, r: 18, o: 0.12 }, { pos: 'right:-10px;bottom:-50px', w: 130, r: 8, o: 0.11 }],
+    [{ pos: 'left:-30px;bottom:-50px', w: 155, r: 20, o: 0.14 }, { pos: 'left:70px;bottom:-34px', w: 100, r: -16, o: 0.12 }],
+    [{ pos: 'right:4%;bottom:-80px', w: 150, r: 22, o: 0.15 }, { pos: 'left:-24px;bottom:-40px', w: 95, r: -18, o: 0.11 }, { pos: 'right:38%;bottom:-30px', w: 100, r: 6, o: 0.11 }]
   ];
-  var section = box.parentNode;
-  if (section && !section.querySelector('.kb-collage')) {
-    var wall = document.createElement('div');
-    wall.className = 'kb-collage';
-    wall.setAttribute('aria-hidden', 'true');
-    wall.innerHTML = COLLAGE.map(function(c) {
-      return '<i style="background-image:url(images/' + c[0] + '.svg);--w:' + c[2] + 'px;' + c[1] + ';transform:rotate(' + c[3] + 'deg)"></i>';
-    }).join('');
-    section.insertBefore(wall, section.firstChild);
-  }
+  // Первая карточка: crown + intrax + bg-icon-07
+  var ART_FEATURE = [
+    { f: 'crown', pos: 'right:14%;bottom:-60px', w: 160, r: -14, o: 0.14 },
+    { f: 'intrax', pos: 'right:-24px;bottom:-24px', w: 150, r: 12, o: 0.13 },
+    { f: 'bg-icon-07', pos: 'right:38%;top:-24px', w: 100, r: 20, o: 0.11 }
+  ];
   function draw() {
     var q = state.q.toLowerCase();
     var list = GUIDES.filter(function(g) {
@@ -984,10 +961,11 @@ function renderGuides() {
     box.innerHTML = list.length ? list.map(function(g) {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      // уникальный коллаж из 3 SVG на карточку: крупные, пересекающиеся, с разным поворотом
-      var art = ART_LAYERS.map(function(L, k) {
-        var f = ART_POOL[(idx * 3 + k) % ART_POOL.length];
-        return '<i style="background-image:url(images/' + f + '.svg);--w:' + (L.w + (idx * L.dw) % L.rw) + 'px;--o:' + (L.o + (idx % 3) * 0.01).toFixed(2) + ';' + L.pos + ';transform:rotate(' + (L.r + (idx * L.dr) % L.rr) + 'deg)"></i>';
+      // схема стикеров зависит от карточки: оттиск справа с уходом за край, два штампа по нижней кромке, слева внизу, смешанная
+      var scheme = idx === 0 ? ART_FEATURE : ART_SCHEMES[(idx - 1) % ART_SCHEMES.length];
+      var art = scheme.map(function(S, k) {
+        var f = idx === 0 ? S.f : ART_POOL[(idx * 3 + k) % ART_POOL.length];
+        return '<i style="background-image:url(images/' + f + '.svg);--w:' + (S.w + (idx * 5) % 12) + 'px;--o:' + (S.o + (idx % 3) * 0.01).toFixed(2) + ';' + S.pos + ';transform:rotate(' + (S.r + (idx * 3) % 5 - 2) + 'deg)"></i>';
       }).join('');
       return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
         '<span class="kb-art" aria-hidden="true">' + art + '</span>' +

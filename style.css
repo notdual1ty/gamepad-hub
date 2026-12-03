@@ -4022,15 +4022,6 @@ body .widget-grid > .widget.wg-ports:hover { border-color: rgba(255, 255, 255, 0
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
 }
-/* Стикер-бомбинг: элементы .kb-collage i создаются в data.js (renderGuides) */
-#view-kb .kb { overflow-x: clip; padding-bottom: 210px; }
-#view-kb .kb > .kb-collage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-#view-kb .kb-collage i {
-  position: absolute; display: block; pointer-events: none; background: center / contain no-repeat;
-  width: calc(var(--w) * var(--k, 1)); height: calc(var(--w) * var(--k, 1));
-  filter: invert(1) grayscale(1);
-}
-@media (max-width: 600px) { #view-kb .kb-collage { --k: .6; } }
 /* Табы и поиск: строгие прямоугольники */
 #view-kb .kb-toolbar { gap: 10px 14px; }
 #view-kb .kb-search, #view-kb .kb-chip {
@@ -4091,5 +4082,3 @@ body #view-kb .kb-grid .kb-card:hover > .kb-art i { opacity: 0.22; }
 body #view-kb .kb-grid .kb-card > :not(.kb-art) { position: relative; z-index: 2; }
 body #view-kb .kb-grid .kb-card h3, body #view-kb .kb-grid .kb-card p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 @media (max-width: 600px) { body #view-kb .kb-grid .kb-card > .kb-art { --k: .75; } }
-/* Стена паддока приглушена, чтобы не спорить с карточками */
-#view-kb .kb-collage i { opacity: 0.08; }
