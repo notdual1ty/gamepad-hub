@@ -47,11 +47,11 @@ var ACCESSORIES = {
       useCase: 'Плавный руль в Forza Horizon: палец не соскальзывает на резких поворотах.',
       verdict: 'Лучшее, что можно сделать за пару сотен рублей. Центр стика ощущается чётче, чем на штатных.',
       variants: [
-        { colorName: 'Чёрный матовый', colorHex: '#1b1f27', image: 'assets/img/accessories/flydigi-caps-concave-black.webp',
+        { colorName: 'Чёрный матовый', colorHex: '#1b1f27', image: '',
           prices: { ozon: { price: 790, url: 'https://www.ozon.ru/search/?text=Flydigi+thumb+caps' }, wb: { price: 740, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+thumb+caps' }, ali: { price: 520, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps' } } },
-        { colorName: 'Белый', colorHex: '#e5e7eb', image: 'assets/img/accessories/flydigi-caps-concave-white.webp',
+        { colorName: 'Белый', colorHex: '#e5e7eb', image: '',
           prices: { ozon: { price: 820, url: 'https://www.ozon.ru/search/?text=Flydigi+thumb+caps+white' }, wb: null, ali: { price: 560, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps+white' } } },
-        { colorName: 'Кобальтовый синий', colorHex: '#2563eb', image: 'assets/img/accessories/flydigi-caps-concave-blue.webp',
+        { colorName: 'Кобальтовый синий', colorHex: '#2563eb', image: '',
           prices: { ozon: null, wb: { price: 760, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+thumb+caps+blue' }, ali: { price: 540, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps+blue' } } }
       ]
     },
@@ -68,9 +68,9 @@ var ACCESSORIES = {
       useCase: 'Микро-доводки в CS2 и шутерах: длинный рычаг даёт точнее прицеливание.',
       verdict: 'Для шутеров — да, для гонок — нет: теряется ощущение центра. Брать под конкретную задачу.',
       variants: [
-        { colorName: 'Графит', colorHex: '#475569', image: 'assets/img/accessories/fps-tall-hybrid-graphite.webp',
+        { colorName: 'Графит', colorHex: '#475569', image: '',
           prices: { ozon: { price: 1290, url: 'https://www.ozon.ru/search/?text=FPS+thumbsticks+tall' }, wb: { price: 1190, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=FPS+thumbsticks+tall' }, ali: { price: 890, url: 'https://aliexpress.com/wholesale?SearchText=FPS+thumbsticks+tall' } } },
-        { colorName: 'Красный', colorHex: '#dc2626', image: 'assets/img/accessories/fps-tall-hybrid-red.webp',
+        { colorName: 'Красный', colorHex: '#dc2626', image: '',
           prices: { ozon: { price: 1350, url: 'https://www.ozon.ru/search/?text=FPS+thumbsticks+red' }, wb: { price: 1240, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=FPS+thumbsticks+red' }, ali: null } }
       ]
     },
@@ -87,11 +87,11 @@ var ACCESSORIES = {
       useCase: 'Быстрая смена профиля под игру: выпуклые для руля, вогнутые для шутеров.',
       verdict: 'Магнитная посадка надёжна, вес чувствуется. Дороже пластика, но не стирается.',
       variants: [
-        { colorName: 'Серебро', colorHex: '#cbd5e1', image: 'assets/img/accessories/elite-metal-sticks-silver.webp',
+        { colorName: 'Серебро', colorHex: '#cbd5e1', image: '',
           prices: { ozon: { price: 2190, url: 'https://www.ozon.ru/search/?text=Xbox+Elite+metal+thumbsticks' }, wb: { price: 2090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Xbox+Elite+metal+thumbsticks' }, ali: { price: 1450, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks' } } },
-        { colorName: 'Чёрный хром', colorHex: '#111827', image: 'assets/img/accessories/elite-metal-sticks-black.webp',
+        { colorName: 'Чёрный хром', colorHex: '#111827', image: '',
           prices: { ozon: { price: 2290, url: 'https://www.ozon.ru/search/?text=Xbox+Elite+metal+thumbsticks+black' }, wb: null, ali: { price: 1520, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks+black' } } },
-        { colorName: 'Золото', colorHex: '#d4a017', image: 'assets/img/accessories/elite-metal-sticks-gold.webp',
+        { colorName: 'Золото', colorHex: '#d4a017', image: '',
           prices: { ozon: null, wb: null, ali: { price: 1690, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks+gold' } } }
       ]
     },
@@ -108,11 +108,11 @@ var ACCESSORIES = {
       useCase: 'Точная работа в Forza Horizon: меньше ход — меньше «перекручивания» руля.',
       verdict: 'Дешёвый способ сделать стик «жёстче» по ощущению. Ставится за секунду и снимается без следов.',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#1f2937', image: 'assets/img/accessories/precision-rings-black.webp',
+        { colorName: 'Чёрный', colorHex: '#1f2937', image: '',
           prices: { ozon: { price: 590, url: 'https://www.ozon.ru/search/?text=precision+rings+gamepad' }, wb: { price: 540, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad' }, ali: { price: 310, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad' } } },
-        { colorName: 'Красный', colorHex: '#ef4444', image: 'assets/img/accessories/precision-rings-red.webp',
+        { colorName: 'Красный', colorHex: '#ef4444', image: '',
           prices: { ozon: { price: 610, url: 'https://www.ozon.ru/search/?text=precision+rings+gamepad+red' }, wb: { price: 560, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad+red' }, ali: { price: 330, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad+red' } } },
-        { colorName: 'Небесно-голубой', colorHex: '#38bdf8', image: 'assets/img/accessories/precision-rings-blue.webp',
+        { colorName: 'Небесно-голубой', colorHex: '#38bdf8', image: '',
           prices: { ozon: null, wb: { price: 560, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad+blue' }, ali: { price: 330, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad+blue' } } }
       ]
     },
@@ -129,9 +129,9 @@ var ACCESSORIES = {
       useCase: 'Долгие сессии с потными руками: хват не плывёт на гонках и в файтингах.',
       verdict: 'Заметный эффект на глянцевых корпусах, на матовых почти не нужны.',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#111827', image: 'assets/img/accessories/antislip-grips-black.webp',
+        { colorName: 'Чёрный', colorHex: '#111827', image: '',
           prices: { ozon: { price: 450, url: 'https://www.ozon.ru/search/?text=gamepad+grips' }, wb: { price: 420, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=gamepad+grips' }, ali: { price: 240, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+grips' } } },
-        { colorName: 'Прозрачный', colorHex: '#94a3b8', image: 'assets/img/accessories/antislip-grips-clear.webp',
+        { colorName: 'Прозрачный', colorHex: '#94a3b8', image: '',
           prices: { ozon: { price: 470, url: 'https://www.ozon.ru/search/?text=gamepad+grips+clear' }, wb: null, ali: { price: 260, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+grips+clear' } } }
       ]
     },
@@ -148,9 +148,9 @@ var ACCESSORIES = {
       useCase: 'Геймпад всегда на столе и заряжен: поставил — зарядка пошла.',
       verdict: 'Магниты держат уверенно. Чехлы и накладки на корпусе могут мешать контактам — снимайте.',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#0f172a', image: 'assets/img/accessories/magnetic-dock-black.webp',
+        { colorName: 'Чёрный', colorHex: '#0f172a', image: '',
           prices: { ozon: { price: 3290, url: 'https://www.ozon.ru/search/?text=gamepad+magnetic+charging+dock' }, wb: { price: 3090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=gamepad+magnetic+charging+dock' }, ali: { price: 2200, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+magnetic+charging+dock' } } },
-        { colorName: 'Белый', colorHex: '#f1f5f9', image: 'assets/img/accessories/magnetic-dock-white.webp',
+        { colorName: 'Белый', colorHex: '#f1f5f9', image: '',
           prices: { ozon: { price: 3390, url: 'https://www.ozon.ru/search/?text=gamepad+magnetic+charging+dock+white' }, wb: null, ali: null } }
       ]
     },
@@ -167,9 +167,9 @@ var ACCESSORIES = {
       useCase: 'Перевозка в рюкзаке на ЛАН и в поездки: стики и триггеры не мнутся.',
       verdict: 'Выдерживает давление. Крупные Flydigi с задними рычагами входят впритык — меряйте заранее.',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#1e293b', image: 'assets/img/accessories/hard-case-eva-black.webp',
+        { colorName: 'Чёрный', colorHex: '#1e293b', image: '',
           prices: { ozon: { price: 990, url: 'https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада' }, wb: { price: 890, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада' }, ali: { price: 640, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+EVA+case' } } },
-        { colorName: 'Серый', colorHex: '#64748b', image: 'assets/img/accessories/hard-case-eva-gray.webp',
+        { colorName: 'Серый', colorHex: '#64748b', image: '',
           prices: { ozon: { price: 1020, url: 'https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада+серый' }, wb: { price: 920, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада+серый' }, ali: null } }
       ]
     }
@@ -179,12 +179,12 @@ var ACCESSORIES = {
 // Декоративные блистеры с JDM-машинками 1:64 (не товары). Заполняют пустые ячейки стенда и боковые секции по кругу.
 //   name, series        — название и серия на подложке
 //   image               — машинка на прозрачном фоне (PNG/WebP) → assets/img/blisters/cars/<slug>.webp
-//   cardBg              — готовая обложка блистера, портрет 2:3 → assets/img/blisters/covers/<slug>.webp (или свой путь, напр. 'images/bg/images5.jpg').
+//   cardBg              — готовая обложка блистера, портрет 2:3 → assets/img/blisters/covers/<slug>.webp (или свой путь, напр. 'images/blisters/images5.jpg').
 //                         Если cardBg загружен — это цельная обложка: машинка/image поверх неё не рисуются. Нет файла — fallback.
 //   car, colorHex, colorName, livery, badge — необязательно: параметры процедурного fallback-блистера (когда image/cardBg ещё нет)
 // Пустая строка в image/cardBg = файла пока нет (в консоли тихо, рисуется fallback). Чтобы подхватить файл, впишите путь.
 var garageCarsData = [
-  { name: 'Nissan Skyline GT-R (R34)', series: 'STREET TUNERS', car: 'r34', colorHex: '#1f5fe0', colorName: 'Bayside Blue', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: 'images/bg/images5.jpg' },
+  { name: 'Nissan Skyline GT-R (R34)', series: 'STREET TUNERS', car: 'r34', colorHex: '#1f5fe0', colorName: 'Bayside Blue', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: 'images/blisters/images5.jpg' },
   { name: 'Toyota Supra (A80)', series: 'JDM LEGENDS', car: 'supra', colorHex: '#f1f5f9', colorName: 'White Livery', livery: '#2563eb', badge: 'JDM 1:64 — Garage Collection', image: '', cardBg: '' },
   { name: 'Mazda RX-7 (FD3S)', series: 'STREET TUNERS', car: 'rx7', colorHex: '#dc2626', colorName: 'Vintage Red', badge: 'JDM 1:64 — Garage Collection', image: '', cardBg: '' },
   { name: 'Toyota Sprinter Trueno (AE86)', series: 'JDM LEGENDS', car: 'ae86', colorHex: '#e5e7eb', colorName: 'Panda White', livery: '#111827', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: '' },
