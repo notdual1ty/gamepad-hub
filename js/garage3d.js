@@ -878,15 +878,24 @@
     // Пути — относительные (без ведущего «/»), поэтому работают и локально, и на GitHub Pages. Нет файла — остаётся процедурный fallback.
     var imgCache = {};
     function normPath(pth) { return String(pth || '').replace(/^\s+|\s+$/g, '').replace(/^\/+/, ''); }
-    function loadImg(pth, cb) {
+    function loadImg(pth, cb, ecb) {
       pth = normPath(pth); if (!pth) return;
       var r = imgCache[pth], im;
-      if (r) { if (r.state === 'ok') cb(r); else if (r.state === 'loading') r.cbs.push(cb); return; }
-      r = imgCache[pth] = { state: 'loading', cbs: [cb], path: pth };
+      if (r) {
+        if (r.state === 'ok') cb(r);
+        else if (r.state === 'loading') { r.cbs.push(cb); if (ecb) r.ecbs.push(ecb); }
+        else if (ecb) ecb(r);
+        return;
+      }
+      r = imgCache[pth] = { state: 'loading', cbs: [cb], ecbs: ecb ? [ecb] : [], path: pth };
+      var full = pth;
+      try { full = new URL(pth, window.location.href).href; } catch (e0) { /* старый браузер — покажем относительный путь */ }
+      r.url = full;
+      if (window.console && console.log) console.log('[Garage3D] старт загрузки текстуры: ' + full);
       im = new Image();
       if (/^https?:/i.test(pth)) im.crossOrigin = 'anonymous';
-      im.onload = function () { r.state = 'ok'; r.img = im; r.w = im.naturalWidth || 1; r.h = im.naturalHeight || 1; var l = r.cbs; r.cbs = []; l.forEach(function (fn) { try { fn(r); } catch (e) { /* сцена не должна падать из-за картинки */ } }); };
-      im.onerror = function () { r.state = 'fail'; r.cbs = []; };
+      im.onload = function () { if (window.console && console.log) console.log('[Garage3D] cardBg/image ' + full + ' → loaded (' + im.naturalWidth + '×' + im.naturalHeight + ')'); r.state = 'ok'; r.img = im; r.w = im.naturalWidth || 1; r.h = im.naturalHeight || 1; var l = r.cbs; r.cbs = []; l.forEach(function (fn) { try { fn(r); } catch (e) { if (window.console && console.error) console.error('[Garage3D] ошибка применения текстуры ' + full + ':', e); } }); };
+      im.onerror = function () { r.state = 'fail'; r.cbs = []; var el = r.ecbs; r.ecbs = []; el.forEach(function (fn) { try { fn(r); } catch (e2) { /* не роняем сцену */ } }); if (window.console && console.error) console.error('[Garage3D] cardBg/image ' + full + ' → error (не удалось загрузить: 404 или неверный путь; сайт открыт с ' + window.location.href + ')'); };
       im.src = pth;
     }
     function recTex(r) {
@@ -905,8 +914,9 @@
       }
       return r.shadowTex;
     }
-    function showProc(c) { c.proc.visible = true; if (c.imgGroup) c.imgGroup.visible = false; }
+    function showProc(c) { if (c.coverOnly) return; c.proc.visible = true; if (c.imgGroup) c.imgGroup.visible = false; }
     function showImage(c, r) {
+      if (c.coverOnly) return;
       var W = c.win, a = r.w / r.h, mw = W.bw * 0.86, mh = W.bh * 0.86, pw = mw, ph = pw / a;
       if (ph > mh) { ph = mh; pw = ph * a; }
       if (!c.imgGroup) {
@@ -943,11 +953,44 @@
       return x;
     }
     // обновление подложки и картинки внутри блистера под выбранный вариант (мгновенно, если файл уже загружен)
+    // нейтральная плашка вместо процедурного макета, пока cardBg грузится или не найден (виден статус, а не подмена)
+    function statusBg(e, key, line1, line2, bad) {
+      var k = 'st|' + key + '|' + e.W + 'x' + e.H, x = texCache[k];
+      if (!x) {
+        var W = e.W, H = e.H, cv = document.createElement('canvas'), g = null;
+        cv.width = W; cv.height = H; g = cv.getContext('2d');
+        g.save(); g.beginPath(); rr(g, 0, 56, W, H - 56, 34); rr(g, W / 2 - 112, 0, 224, 120, 28); g.clip();
+        g.fillStyle = bad ? '#2a1214' : '#141922'; g.fillRect(0, 0, W, H); g.restore();
+        g.strokeStyle = bad ? 'rgba(248,113,113,.7)' : 'rgba(255,255,255,.18)'; g.lineWidth = 4;
+        g.beginPath(); rr(g, 0, 56, W, H - 56, 34); rr(g, W / 2 - 112, 0, 224, 120, 28); g.stroke();
+        g.fillStyle = bad ? '#fca5a5' : '#94a3b8'; g.textAlign = 'center'; g.font = '700 30px monospace';
+        g.fillText(line1, W / 2, H / 2 - 10); g.font = '22px monospace'; g.fillText(line2, W / 2, H / 2 + 28);
+        g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(W / 2, 46, 22, 0, 6.2832); g.fill();
+        x = { tex: canvasTex(cv, renderer, aniso) }; texCache[k] = x;
+      }
+      return x; // плашки общие и не входят в c.keys, поэтому при выгрузке стойки не удаляются
+    }
     function applyArt(c, v) {
       var e = cardTex(c, v), pth, r;
-      c.curVar = v; c.cardMat.map = e.tex; c.cardMat.needsUpdate = true;
+      c.curVar = v; c.coverOnly = false; c.cardMat.map = e.tex; c.cardMat.needsUpdate = true;
       pth = normPath(v.cardBg);
-      if (pth) loadImg(pth, function (rec) { if (c.curVar !== v || c.gone) return; c.cardMat.map = composeBg(c, rec, e).tex; c.cardMat.needsUpdate = true; });
+      // машинка с заданным cardBg: процедурный макет не рисуем вообще — показываем статус загрузки/ошибки
+      if (c.item.decor && pth) {
+        c.coverOnly = true; c.proc.visible = false; if (c.imgGroup) c.imgGroup.visible = false;
+        c.cardMat.map = statusBg(e, 'load', 'ЗАГРУЗКА…', pth, false).tex; c.cardMat.needsUpdate = true;
+      }
+      if (c.item.decor && window.console && console.log) console.log('[Garage3D] слот машинки', { id: c.item.id, title: c.item.title, cardBg: v.cardBg, image: v.image, page: c.page }, 'cardBg →', pth || '(пусто, процедурная карточка)');
+      if (pth) loadImg(pth, function (rec) {
+        if (c.curVar !== v || c.gone) return;
+        c.cardMat.map = composeBg(c, rec, e).tex; c.cardMat.needsUpdate = true;
+        if (window.console && console.log) console.log('[Garage3D] cardBg применён к карточке «' + (c.item.title || c.item.id) + '»: ' + rec.path);
+        // у машинок cardBg — цельная обложка с готовым рисунком: процедурную машинку и слой image убираем
+        if (c.item.decor) { c.coverOnly = true; c.proc.visible = false; if (c.imgGroup) c.imgGroup.visible = false; }
+      }, function (rec) {
+        if (c.curVar !== v || c.gone || !c.item.decor) return;
+        c.cardMat.map = statusBg(e, 'err', 'ФАЙЛ НЕ НАЙДЕН', rec.path, true).tex; c.cardMat.needsUpdate = true;
+        if (window.console && console.error) console.error('[Garage3D] cardBg не загружен для «' + (c.item.title || c.item.id) + '»: ' + rec.url);
+      });
       pth = normPath(v.image); r = pth && imgCache[pth];
       if (r && r.state === 'ok') showImage(c, r);
       else {
@@ -981,12 +1024,13 @@
         c.item.__accent = it.decor ? '#ffd23f' : accentFor(it, variantFor(it));
       }
       function decor(hero, tag) { var d = cloneDecor(pool[dn % pool.length], tag); dn++; return d; }
+      // боковые секции — всегда декор; берут первые записи garageCarsData (именно их видно на любой стойке)
+      var sideCars = SIDE.map(function () { return decor(false, '-s'); });
       // hero-слоты: товар или (если нет featured/стиков) hero-декор
       [0, 1].forEach(function (s) { place(pg.heroes[s] || decor(true, '-h'), SLOTS[s], true); });
       // центральная сетка 3×2: товары, пустые ячейки добиваем декором
       for (var s = 2; s < SLOTS.length; s++) place(pg.rest[s - 2] || decor(false, '-c'), SLOTS[s], false);
-      // крайние узкие секции — всегда декор
-      SIDE.forEach(function (sl) { place(decor(false, '-s'), sl, false); });
+      SIDE.forEach(function (sl, i) { place(sideCars[i], sl, false); });
       g.visible = false; world.add(g);
       pg.built = true; pg.used = ++useTick;
       return pg;

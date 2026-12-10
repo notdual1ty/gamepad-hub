@@ -179,11 +179,12 @@ var ACCESSORIES = {
 // Декоративные блистеры с JDM-машинками 1:64 (не товары). Заполняют пустые ячейки стенда и боковые секции по кругу.
 //   name, series        — название и серия на подложке
 //   image               — машинка на прозрачном фоне (PNG/WebP) → assets/img/blisters/cars/<slug>.webp
-//   cardBg              — готовая обложка блистера, портрет 2:3 → assets/img/blisters/covers/<slug>.webp
+//   cardBg              — готовая обложка блистера, портрет 2:3 → assets/img/blisters/covers/<slug>.webp (или свой путь, напр. 'images/bg/images5.jpg').
+//                         Если cardBg загружен — это цельная обложка: машинка/image поверх неё не рисуются. Нет файла — fallback.
 //   car, colorHex, colorName, livery, badge — необязательно: параметры процедурного fallback-блистера (когда image/cardBg ещё нет)
 // Пустая строка в image/cardBg = файла пока нет (в консоли тихо, рисуется fallback). Чтобы подхватить файл, впишите путь.
 var garageCarsData = [
-  { name: 'Nissan Skyline GT-R (R34)', series: 'STREET TUNERS', car: 'r34', colorHex: '#1f5fe0', colorName: 'Bayside Blue', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: '' },
+  { name: 'Nissan Skyline GT-R (R34)', series: 'STREET TUNERS', car: 'r34', colorHex: '#1f5fe0', colorName: 'Bayside Blue', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: 'images/bg/images5.jpg' },
   { name: 'Toyota Supra (A80)', series: 'JDM LEGENDS', car: 'supra', colorHex: '#f1f5f9', colorName: 'White Livery', livery: '#2563eb', badge: 'JDM 1:64 — Garage Collection', image: '', cardBg: '' },
   { name: 'Mazda RX-7 (FD3S)', series: 'STREET TUNERS', car: 'rx7', colorHex: '#dc2626', colorName: 'Vintage Red', badge: 'JDM 1:64 — Garage Collection', image: '', cardBg: '' },
   { name: 'Toyota Sprinter Trueno (AE86)', series: 'JDM LEGENDS', car: 'ae86', colorHex: '#e5e7eb', colorName: 'Panda White', livery: '#111827', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: '' },
