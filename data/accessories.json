@@ -1,0 +1,126 @@
+{
+  "series": "GH TUNING // ADD-ONS",
+  "categories": [
+    { "id": "all", "label": "ВСЕ" },
+    { "id": "sticks", "label": "СТИКИ И НАКЛАДКИ", "tag": "STICKS" },
+    { "id": "docks", "label": "ДОК-СТАНЦИИ", "tag": "DOCKS" },
+    { "id": "cases", "label": "КЕЙСЫ", "tag": "CASES" },
+    { "id": "cables", "label": "КАБЕЛИ И ДОНГЛЫ", "tag": "CABLES" }
+  ],
+  "items": [
+    {
+      "id": "kontrolfreek-fps-galaxy",
+      "category": "sticks",
+      "name": "FPS Freek Galaxy",
+      "subtitle": "Накладки на стики, высокие",
+      "compat": ["Xbox", "DualSense"],
+      "specs": [
+        { "k": "Высота", "v": "~14 мм" },
+        { "k": "Материал", "v": "силикон + пластик" },
+        { "k": "Комплект", "v": "2 шт" }
+      ],
+      "note": "Удлиняют рычаг и дают точнее микродоводку прицела. В гонках лучше не ставить: теряется чувство центра.",
+      "prices": {
+        "ozon": { "price": 1290, "url": "https://www.ozon.ru/search/?text=KontrolFreek+FPS+Freek+Galaxy" },
+        "wb": { "price": 1190, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=KontrolFreek+FPS+Freek+Galaxy" },
+        "ali": { "price": 890, "url": "https://aliexpress.com/wholesale?SearchText=KontrolFreek+FPS+Freek+Galaxy" }
+      },
+      "image": "assets/accessories/fps-freek-galaxy.webp"
+    },
+    {
+      "id": "flydigi-vader-stick-caps",
+      "category": "sticks",
+      "name": "Hall Thumb Caps",
+      "subtitle": "Сменные шляпки стиков",
+      "compat": ["Flydigi Vader/Apex", "Xbox"],
+      "specs": [
+        { "k": "Профиль", "v": "вогнутый" },
+        { "k": "Покрытие", "v": "анти-скольз." },
+        { "k": "Комплект", "v": "4 шт" }
+      ],
+      "note": "Вогнутая шляпка держит палец при резких поворотах руля на стике. Проверяйте посадочный диаметр штока перед покупкой.",
+      "prices": {
+        "ozon": { "price": 790, "url": "https://www.ozon.ru/search/?text=Flydigi+Vader+thumb+caps" },
+        "wb": { "price": 740, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+Vader+thumb+caps" },
+        "ali": { "price": 520, "url": "https://aliexpress.com/wholesale?SearchText=Flydigi+Vader+thumb+caps" }
+      },
+      "image": "assets/accessories/hall-thumb-caps.webp"
+    },
+    {
+      "id": "8bitdo-ultimate-dock",
+      "category": "docks",
+      "name": "Ultimate Charging Dock",
+      "subtitle": "Док-станция с 2.4G-ресивером",
+      "compat": ["8BitDo Ultimate", "Xbox"],
+      "specs": [
+        { "k": "Вход", "v": "USB-C 5V" },
+        { "k": "Связь", "v": "2.4 GHz" },
+        { "k": "Заряд", "v": "~2 ч" }
+      ],
+      "note": "Ресивер встроен прямо в док: поставил геймпад — подключён к ПК. Контакты чувствительны к чехлам и накладкам.",
+      "prices": {
+        "ozon": { "price": 4290, "url": "https://www.ozon.ru/search/?text=8BitDo+Ultimate+Charging+Dock" },
+        "wb": { "price": 4090, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=8BitDo+Ultimate+Charging+Dock" },
+        "ali": { "price": 3200, "url": "https://aliexpress.com/wholesale?SearchText=8BitDo+Ultimate+Charging+Dock" }
+      },
+      "image": "assets/accessories/ultimate-dock.webp"
+    },
+    {
+      "id": "dualsense-charging-station",
+      "category": "docks",
+      "name": "DualSense Charging Station",
+      "subtitle": "Зарядка на 2 геймпада",
+      "compat": ["DualSense", "DualSense Edge"],
+      "specs": [
+        { "k": "Слоты", "v": "2 шт" },
+        { "k": "Вход", "v": "USB-C" },
+        { "k": "Заряд", "v": "~3 ч" }
+      ],
+      "note": "Заряжает через разъём, без проводов. Для нестандартных чехлов зазоров нет, снимайте перед установкой.",
+      "prices": {
+        "ozon": { "price": 3490, "url": "https://www.ozon.ru/search/?text=DualSense+Charging+Station" },
+        "wb": { "price": 3290, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=DualSense+Charging+Station" },
+        "ali": { "price": 2400, "url": "https://aliexpress.com/wholesale?SearchText=DualSense+Charging+Station" }
+      },
+      "image": "assets/accessories/dualsense-station.webp"
+    },
+    {
+      "id": "hard-case-eva",
+      "category": "cases",
+      "name": "EVA Travel Case",
+      "subtitle": "Жёсткий кейс под геймпад",
+      "compat": ["Xbox", "DualSense", "Flydigi Vader/Apex"],
+      "specs": [
+        { "k": "Материал", "v": "EVA" },
+        { "k": "Размер", "v": "~25×14×7 см" },
+        { "k": "Карман", "v": "кабель" }
+      ],
+      "note": "Выдерживает давление в рюкзаке. Крупные Flydigi с рычагами заднего хвата помещаются впритык.",
+      "prices": {
+        "ozon": { "price": 990, "url": "https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада" },
+        "wb": { "price": 890, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада" },
+        "ali": { "price": 640, "url": "https://aliexpress.com/wholesale?SearchText=gamepad+EVA+case" }
+      },
+      "image": "assets/accessories/eva-case.webp"
+    },
+    {
+      "id": "8bitdo-usb-adapter-2",
+      "category": "cables",
+      "name": "USB Wireless Adapter 2",
+      "subtitle": "Донгл 2.4G / Bluetooth",
+      "compat": ["Xbox", "DualSense", "8BitDo"],
+      "specs": [
+        { "k": "Режимы", "v": "2.4G / BT" },
+        { "k": "Порт", "v": "USB-A" },
+        { "k": "Платформы", "v": "ПК, Switch" }
+      ],
+      "note": "Даёт беспроводное подключение там, где у ПК нет Bluetooth. Для замеров задержки держите донгл в порту на задней панели.",
+      "prices": {
+        "ozon": { "price": 2490, "url": "https://www.ozon.ru/search/?text=8BitDo+USB+Wireless+Adapter+2" },
+        "wb": { "price": 2390, "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=8BitDo+USB+Wireless+Adapter+2" },
+        "ali": { "price": 1850, "url": "https://aliexpress.com/wholesale?SearchText=8BitDo+USB+Wireless+Adapter+2" }
+      },
+      "image": "assets/accessories/usb-adapter-2.webp"
+    }
+  ]
+}
