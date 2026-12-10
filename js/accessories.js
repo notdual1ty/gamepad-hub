@@ -348,7 +348,7 @@
   }
 
   buildScene();
-  // разворот тюнинг-журнала (js/magazine.js); Three.js на странице больше не используется
-  if (window.AccMag) garage = window.AccMag.init({ data: D, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
+  // «тюнинг-шоп» (js/shop.js): сетка карточек + панель осмотра; на узких экранах клик открывает bottom-sheet (.acc-drawer)
+  if (window.AccShop) garage = window.AccShop.init({ data: D, shops: SHOPS, shopOf: shopOf, setVariant: function (id, vi) { picked[id] = vi; }, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
   if (!garage) init3D();
 })();

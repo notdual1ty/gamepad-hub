@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=61">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -382,6 +382,12 @@
           <p>Классический потенциометрический референс в оригинальных Xbox Series, Elite Series 2 и DualSense.</p>
           <p>Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.</p>
         </article>
+        <a class="stk-card stk-mod stk-cta" href="#tester">
+          <span class="stk-chip-tag">DIAGNOSTICS</span>
+          <h4>Проверьте свои стики</h4>
+          <p>Оцените дрейф, мёртвые зоны и точность возврата в центр прямо в браузере.</p>
+          <span class="stk-cta-link">Открыть тестер геймпада →</span>
+        </a>
       </div>
       <p class="stk-note">Названия и применимость даны по информации производителей и сообщества, ревизии модулей отличаются.</p>
 
@@ -512,8 +518,12 @@
       <div class="fh-grid" id="fh-grid"></div>
     </section>
 
-    <section id="view-tester" class="gt-card view" hidden>
-      <div class="tester-bar"><h2>Тестер геймпада</h2><button type="button" class="tester-close" onclick="location.hash='#home'">✕ Закрыть</button></div>
+    <section id="view-tester" class="view gt-view" hidden>
+      <div class="gt-head">
+        <span class="about-eyebrow">GH TOOLS // DIAGNOSTICS</span>
+        <h1 class="section-title gt-h1">Тестер геймпада</h1>
+      </div>
+      <div class="gt-panel">
       <div class="gp-status" id="gp-status" role="status" aria-live="polite"></div>
       <div class="gt-slots" id="gt-slots"></div>
       <div class="gt-wait" id="gt-wait">Подключите геймпад по USB или Bluetooth и нажмите любую кнопку.</div>
@@ -533,44 +543,54 @@
           </div>
         </div>
         <div class="gt-right">
-<div class="gt-skin" id="gt-skin">
-          <svg id="gt-svg" viewBox="0 0 400 290" aria-label="Xbox Wireless Controller">
+          <div class="gt-skin" id="gt-skin">
+          <svg id="gt-svg" class="apex" viewBox="0 0 400 290" aria-label="Flydigi Apex 6">
             <defs>
-              <linearGradient id="xg-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#DDE3EB"/></linearGradient>
-              <pattern id="xg-grip" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#94A3B8"/></pattern>
-              <clipPath id="cp-lt"><rect x="58" y="6" width="60" height="30" rx="12"/></clipPath>
-              <clipPath id="cp-rt"><rect x="282" y="6" width="60" height="30" rx="12"/></clipPath>
+              <pattern id="ap-grip" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(52)"><path d="M0 3.5H7" stroke="rgba(255,255,255,.14)" stroke-width="1" fill="none"/></pattern>
+              <clipPath id="cp-lt"><rect x="58" y="6" width="60" height="30" rx="14"/></clipPath>
+              <clipPath id="cp-rt"><rect x="282" y="6" width="60" height="30" rx="14"/></clipPath>
             </defs>
-            <rect class="p" id="s-b6" x="58" y="6" width="60" height="30" rx="12"/><rect class="f" id="s-b6f" x="58" y="36" width="60" height="0" clip-path="url(#cp-lt)"/>
-            <rect class="p" id="s-b7" x="282" y="6" width="60" height="30" rx="12"/><rect class="f" id="s-b7f" x="282" y="36" width="60" height="0" clip-path="url(#cp-rt)"/>
-            <text class="t" x="88" y="19">LT</text><text class="t" x="312" y="19">RT</text>
+            <rect class="p tg" id="s-b6" x="58" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b6f" x="58" y="36" width="60" height="0" clip-path="url(#cp-lt)"/>
+            <rect class="p tg" id="s-b7" x="282" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b7f" x="282" y="36" width="60" height="0" clip-path="url(#cp-rt)"/>
+            <text class="t tl" x="88" y="19">LT</text><text class="t tl" x="312" y="19">RT</text>
             <text class="pc" id="s-lt-pct" x="88" y="30">0%</text><text class="pc" id="s-rt-pct" x="312" y="30">0%</text>
-            <path class="p" id="s-b4" transform="translate(0 -4)" d="M52 66c6-12 30-18 64-16l8 14c-26 0-52 2-72 12z"/><text class="t" x="92" y="60">LB</text>
-            <path class="p" id="s-b5" transform="translate(0 -4)" d="M348 66c-6-12-30-18-64-16l-8 14c26 0 52 2 72 12z"/><text class="t" x="308" y="60">RB</text>
-            <path class="body" d="M96 72c40-6 168-6 208 0 34 4 52 36 64 98 10 54 8 96-20 104-24 6-40-18-58-50-10-18-22-24-40-24H150c-18 0-30 6-40 24-18 32-34 56-58 50-28-8-30-50-20-104 12-62 30-94 64-98z"/>
-            <path class="rim" d="M104 80c36-5 156-5 192 0"/>
-            <circle cx="62" cy="214" r="26" fill="url(#xg-grip)" opacity=".35"/><circle cx="338" cy="214" r="26" fill="url(#xg-grip)" opacity=".35"/>
-            <circle class="p" id="s-b16" cx="200" cy="96" r="14"/><path class="xl" d="M193 90l14 12M207 90l-14 12"/>
-            <rect class="p" id="s-b8" x="162" y="106" width="20" height="12" rx="6"/>
-            <rect class="p" id="s-b9" x="218" y="106" width="20" height="12" rx="6"/>
-            <rect class="p" x="186" y="140" width="28" height="14" rx="7" opacity=".6"/>
-            <circle class="ring" cx="112" cy="126" r="32"/><circle class="ring2" cx="112" cy="126" r="26"/>
-            <g id="s-ls"><circle class="stk" cx="112" cy="126" r="20"/><circle class="tex" cx="112" cy="126" r="20"/><circle class="p" id="s-b10" cx="112" cy="126" r="9"/></g>
-            <circle class="ring" cx="248" cy="196" r="32"/><circle class="ring2" cx="248" cy="196" r="26"/>
-            <g id="s-rs"><circle class="stk" cx="248" cy="196" r="20"/><circle class="tex" cx="248" cy="196" r="20"/><circle class="p" id="s-b11" cx="248" cy="196" r="9"/></g>
-            <path class="p dp" id="s-b12" d="M150 206V172q0-4 4-4h12q4 0 4 4v34z"/><path class="da" d="M160 173l-5 7h10z"/>
-            <path class="p dp" id="s-b13" d="M150 186v34q0 4 4 4h12q4 0 4-4v-34z"/><path class="da" d="M160 219l-5-7h10z"/>
-            <path class="p dp" id="s-b14" d="M170 186H134q-4 0-4 4v12q0 4 4 4h36z"/><path class="da" d="M135 196l7-5v10z"/>
-            <path class="p dp" id="s-b15" d="M150 186h36q4 0 4 4v12q0 4-4 4h-36z"/><path class="da" d="M185 196l-7-5v10z"/>
-            <circle class="dpad-c" cx="160" cy="196" r="3"/>
-            <circle class="p ay" id="s-b3" cx="298" cy="102" r="13"/><text class="t" x="298" y="106">Y</text>
-            <circle class="p ax" id="s-b2" cx="272" cy="128" r="13"/><text class="t" x="272" y="132">X</text>
-            <circle class="p ab" id="s-b1" cx="324" cy="128" r="13"/><text class="t" x="324" y="132">B</text>
-            <circle class="p aa" id="s-b0" cx="298" cy="154" r="13"/><text class="t" x="298" y="158">A</text>
+            <rect class="p tg" id="s-b4" x="58" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="88" y="49.6">LB</text>
+            <rect class="p tg" id="s-b5" x="282" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="312" y="49.6">RB</text>
+            <path class="ap-body" d="M96 62C150 54 250 54 304 62C336 66 352 80 362 112C376 156 388 214 376 252C368 276 344 282 328 266C316 252 304 238 280 236Q200 224 120 236C96 238 84 252 72 266C56 282 32 276 24 252C12 214 24 156 38 112C48 80 64 66 96 62z"/>
+            <path class="ap-grip" d="M34 140C24 180 20 222 28 250C38 274 62 274 74 258C84 244 92 236 104 232C92 200 70 166 34 140z"/>
+            <path class="ap-grip" d="M366 140C376 180 380 222 372 250C362 274 338 274 326 258C316 244 308 236 296 232C308 200 330 166 366 140z"/>
+            <path class="led" d="M30 182C26 210 28 234 34 250"/><path class="led" d="M370 182C374 210 372 234 366 250"/>
+            <circle class="p hm" id="s-b16" cx="200" cy="82" r="11"/><circle class="gl-dot" cx="200" cy="82" r="2.4"/>
+            <circle class="p sm" id="s-b8" cx="180" cy="108" r="6.5"/><path class="gl" d="M177.5 106.5h4v3h-4zM179 105.5h3.5v2.6"/>
+            <circle class="p sm" id="s-b9" cx="220" cy="108" r="6.5"/><path class="gl" d="M217 106h6M217 108h6M217 110h6"/>
+            <rect class="prof" x="192" y="128" width="16" height="6" rx="3"/>
+            <path class="dash" d="M194 178V192M200 178V192M206 178V192"/>
+            <circle class="ring" cx="108" cy="106" r="26"/><circle class="ring2" cx="108" cy="106" r="20"/>
+            <g id="s-ls"><circle class="stk" cx="108" cy="106" r="15"/><circle class="tex" cx="108" cy="106" r="15"/><circle class="p" id="s-b10" cx="108" cy="106" r="6"/></g>
+            <polyline class="trail" id="s-ltr" points=""/><circle class="sdot" id="s-ldot" cx="108" cy="106" r="2.4"/>
+            <circle class="ring" cx="252" cy="188" r="26"/><circle class="ring2" cx="252" cy="188" r="20"/>
+            <g id="s-rs"><circle class="stk" cx="252" cy="188" r="15"/><circle class="tex" cx="252" cy="188" r="15"/><circle class="p" id="s-b11" cx="252" cy="188" r="6"/></g>
+            <polyline class="trail" id="s-rtr" points=""/><circle class="sdot" id="s-rdot" cx="252" cy="188" r="2.4"/>
+            <path class="dp-tick" d="M178.7 192.3L183.7 193.0M176.5 200.6L179.3 201.8M172.2 208.1L174.6 209.9M166.1 214.2L169.1 218.1M158.6 218.5L159.8 221.3M150.3 220.7L150.7 223.7M141.7 220.7L141.0 225.7M133.4 218.5L132.2 221.3M125.9 214.2L124.1 216.6M119.8 208.1L115.9 211.1M115.5 200.6L112.7 201.8M113.3 192.3L110.3 192.7M113.3 183.7L108.3 183.0M115.5 175.4L112.7 174.2M119.8 167.9L117.4 166.1M125.9 161.8L122.9 157.9M133.4 157.5L132.2 154.7M141.7 155.3L141.3 152.3M150.3 155.3L151.0 150.3M158.6 157.5L159.8 154.7M166.1 161.8L167.9 159.4M172.2 167.9L176.1 164.9M176.5 175.4L179.3 174.2M178.7 183.7L181.7 183.3"/>
+            <path class="dp-oct" d="M135.3 162.1L156.7 162.1L171.9 177.3L171.9 198.7L156.7 213.9L135.3 213.9L120.1 198.7L120.1 177.3z"/>
+            <path class="p dp" id="s-b12" d="M143.3 180.5L137.4 164.5L154.6 164.5L148.7 180.5z"/>
+            <path class="dd" id="s-dd-ne" d="M149.4 180.7L156.6 165.3L168.7 177.4L153.3 184.6z"/>
+            <path class="p dp" id="s-b15" d="M153.5 185.3L169.5 179.4L169.5 196.6L153.5 190.7z"/>
+            <path class="dd" id="s-dd-se" d="M153.3 191.4L168.7 198.6L156.6 210.7L149.4 195.3z"/>
+            <path class="p dp" id="s-b13" d="M148.7 195.5L154.6 211.5L137.4 211.5L143.3 195.5z"/>
+            <path class="dd" id="s-dd-sw" d="M142.6 195.3L135.4 210.7L123.3 198.6L138.7 191.4z"/>
+            <path class="p dp" id="s-b14" d="M138.5 190.7L122.5 196.6L122.5 179.4L138.5 185.3z"/>
+            <path class="dd" id="s-dd-nw" d="M138.7 184.6L123.3 177.4L135.4 165.3L142.6 180.7z"/>
+            <circle class="dpad-c" cx="146" cy="188" r="4"/>
+            <circle class="p ay" id="s-b3" cx="292" cy="90" r="10"/><text class="t" x="292" y="93.5">Y</text>
+            <circle class="p ax" id="s-b2" cx="275" cy="107" r="10"/><text class="t" x="275" y="110.5">X</text>
+            <circle class="p ab" id="s-b1" cx="309" cy="107" r="10"/><text class="t" x="309" y="110.5">B</text>
+            <circle class="p aa" id="s-b0" cx="292" cy="124" r="10"/><text class="t" x="292" y="127.5">A</text>
           </svg>
           <div class="gt-skin-wait" id="gt-skin-wait">Ожидание подключения контроллера...</div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   </main>
@@ -590,7 +610,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo footer-stamp" aria-label="Gamepad Hub"><svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg><span class="footer-stamp-label">GAMEPAD HUB</span></a>
-        <p>Личный проект Dual1ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.</p>
+        <p>Личный проект Dual1ty. Честные обзоры геймпадов, онлайн-тестер стиков, гайды для Windows и сетапы комьюнити.</p>
       </div>
       <nav class="footer-col" aria-label="Навигация">
         <h4>Навигация</h4>
@@ -626,11 +646,11 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=30"></script>
+  <script src="data.js?v=32"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
   <script src="pitwall.js?v=3"></script>
-  <script src="gamepad-tester.js?v=6"></script>
+  <script src="gamepad-tester.js?v=9"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

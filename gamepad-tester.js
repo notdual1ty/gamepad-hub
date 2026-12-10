@@ -128,6 +128,29 @@
 
   function fmt(v) { return (v < 0 ? '' : '+') + v.toFixed(5); }
 
+  // ---------- Скин Flydigi Apex 6: 8-позиционный D-pad, след стиков ----------
+  var DIAG = [['ne', 12, 15], ['se', 13, 15], ['sw', 13, 14], ['nw', 12, 14]], diagEls = [];
+  for (var di = 0; di < DIAG.length; di++) diagEls.push($('s-dd-' + DIAG[di][0]));
+  function updateDpad(gp) {
+    for (var k = 0; k < DIAG.length; k++) {
+      var p1 = gp.buttons[DIAG[k][1]], p2 = gp.buttons[DIAG[k][2]];
+      if (diagEls[k]) diagEls[k].classList.toggle('on', !!(p1 && p2 && p1.pressed && p2.pressed));
+    }
+  }
+  var STICK_R = 7, TRAIL = 14;
+  var svgTrail = [[], []], trailEls = [$('s-ltr'), $('s-rtr')], dotEls = [$('s-ldot'), $('s-rdot')], CTR = [[108, 106], [252, 188]];
+  function updateTrail(n, x, y) {
+    var t = svgTrail[n], el = trailEls[n], dot = dotEls[n];
+    if (!el || !dot) return;
+    var moved = x * x + y * y > 0.01, px = CTR[n][0] + x * STICK_R, py = CTR[n][1] + y * STICK_R;
+    if (moved) { t.push([px, py]); if (t.length > TRAIL) t.shift(); } else if (t.length) t.shift();
+    var pts = '';
+    for (var i = 0; i < t.length; i++) pts += t[i][0].toFixed(1) + ',' + t[i][1].toFixed(1) + ' ';
+    el.setAttribute('points', pts);
+    dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+    dot.style.opacity = moved ? 1 : 0;
+  }
+
   // 360 секторов по 1°: максимальный радиус отклонения в каждом
   var secs = [new Float32Array(360), new Float32Array(360)];
   function sector(s, x, y) {
@@ -160,7 +183,7 @@
     var gp = sel >= 0 ? list[sel] : null;
     waitEl.hidden = !!gp; $('gt-left').hidden = !gp;
     gridEl.classList.toggle('idle', !gp);
-    if (!gp) return;
+    if (!gp) { updateTrail(0, 0, 0); updateTrail(1, 0, 0); return; }
 
     var st = '<span>INDEX <b>' + gp.index + '</b></span><span>CONNECTED <b>' + (gp.connected ? 'true' : 'false') + '</b></span>' +
       '<span>MAPPING <b>' + (gp.mapping || 'none') + '</b></span><span>VIBRATION <b>' + (gp.vibrationActuator ? 'yes' : 'no') + '</b></span>';
@@ -202,8 +225,10 @@
     }
     drawStick($('gt-lc'), lx, ly, traces[0], circ ? le : -1);
     drawStick($('gt-rc'), rx, ry, traces[1], circ ? re : -1);
-    $('s-ls').setAttribute('transform', 'translate(' + (lx * 12) + ' ' + (ly * 12) + ')');
-    $('s-rs').setAttribute('transform', 'translate(' + (rx * 12) + ' ' + (ry * 12) + ')');
+    $('s-ls').setAttribute('transform', 'translate(' + (lx * STICK_R) + ' ' + (ly * STICK_R) + ')');
+    $('s-rs').setAttribute('transform', 'translate(' + (rx * STICK_R) + ' ' + (ry * STICK_R) + ')');
+    updateTrail(0, lx, ly); updateTrail(1, rx, ry);
+    updateDpad(gp);
   }
 
   circBtn.onclick = function() {

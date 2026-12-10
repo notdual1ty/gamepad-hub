@@ -756,7 +756,7 @@ var GUIDES = [
   { id: 'deadzones', tag: 'Настройка', time: '8 мин', title: 'Как убрать мёртвые зоны в играх',
     summary: 'Внутренняя и внешняя мёртвая зона, кривые отклика.',
     body: '<p>Мёртвая зона нужна, чтобы дрейф не двигал камеру. Но слишком большая делает управление «ватным».</p><ul><li>Измерьте дрейф в тестере и поставьте внутреннюю зону чуть выше этого значения.</li><li>В играх без настроек используйте Steam Input: «Мёртвая зона» и «Кривая отклика».</li><li>Для гонок уменьшайте внутреннюю зону руления до 0–3% и правьте линейность.</li><li>Внешнюю зону ставьте 95–98%, чтобы стик достигал максимума.</li></ul>' },
-  { id: 'xinput-dinput', tag: 'Совместимость', time: '6 мин', title: 'XInput или DInput: что выбрать',
+  { id: 'xinput-dinput', tag: 'Подключение', time: '6 мин', title: 'XInput или DInput: что выбрать',
     summary: 'Режимы работы геймпада и когда переключаться.',
     body: '<p>XInput поддерживается почти всеми современными играми, DInput нужен старым играм и эмуляторам.</p><ul><li>Большинство геймпадов переключаются зажатием кнопки при включении (см. инструкцию).</li><li>Если игра не видит геймпад — переключите режим на XInput.</li><li>Для старых игр используйте обёртки вроде x360ce или Steam Input.</li></ul>' },
   { id: 'battery-care', tag: 'Уход', time: '3 мин', title: 'Как продлить жизнь батареи и стиков',
@@ -937,44 +937,30 @@ function renderGuides() {
   var qEl = document.getElementById('kb-search');
   var chipsEl = document.getElementById('kb-chips');
   var state = { q: '', tag: 'Все' };
-  // Пул значков для карточек (без черепа: он уже есть в футере)
-  var ART_POOL = ['boxcut', 'japansymbols', 'intrax', 'crown'];
-  for (var ai = 1; ai <= 29; ai++) ART_POOL.push('bg-icon-' + (ai < 10 ? '0' : '') + ai);
-  // Схемы композиции: w 90–170px, r -18…+22°, o 0.11–0.16
-  var ART_SCHEMES = [
-    [{ pos: 'right:12%;bottom:-70px', w: 155, r: -18, o: 0.14 }, { pos: 'right:-20px;top:-24px', w: 110, r: 15, o: 0.11 }],
-    [{ pos: 'left:28%;bottom:-40px', w: 150, r: -12, o: 0.13 }, { pos: 'left:42%;bottom:-30px', w: 110, r: 18, o: 0.12 }, { pos: 'right:-10px;bottom:-50px', w: 130, r: 8, o: 0.11 }],
-    [{ pos: 'left:-30px;bottom:-50px', w: 155, r: 20, o: 0.14 }, { pos: 'left:70px;bottom:-34px', w: 100, r: -16, o: 0.12 }],
-    [{ pos: 'right:4%;bottom:-80px', w: 150, r: 22, o: 0.15 }, { pos: 'left:-24px;bottom:-40px', w: 95, r: -18, o: 0.11 }, { pos: 'right:38%;bottom:-30px', w: 100, r: 6, o: 0.11 }]
-  ];
-  // Первая карточка: crown + intrax + bg-icon-07
-  var ART_FEATURE = [
-    { f: 'crown', pos: 'right:14%;bottom:-60px', w: 160, r: -14, o: 0.14 },
-    { f: 'intrax', pos: 'right:-24px;bottom:-24px', w: 150, r: 12, o: 0.13 },
-    { f: 'bg-icon-07', pos: 'right:38%;top:-24px', w: 100, r: 20, o: 0.11 }
-  ];
+  // Пул значков для карточек: images/bg-icon-01..29.svg; на карточку — ровно один значок, позиция и размер заданы в CSS (правый нижний угол)
+  var ART_POOL = [];
+  for (var ai = 1; ai <= 29; ai++) { if (ai !== 4) ART_POOL.push('bg-icon-' + (ai < 10 ? '0' : '') + ai); } // bg-icon-04 — дубль bg-icon-01
   function draw() {
     var q = state.q.toLowerCase();
     var list = GUIDES.filter(function(g) {
       if (state.tag !== 'Все' && g.tag !== state.tag) return false;
       return !q || (g.title + ' ' + g.summary + ' ' + g.tag).toLowerCase().indexOf(q) !== -1;
     });
+    var cta = state.tag === 'Все' && !q ? '<a class="kb-card kb-cta" href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">' +
+      '<span class="kb-tag"><span class="kb-tag-num">+</span><span class="kb-tag-name">GitHub</span></span>' +
+      '<h3>Не нашли ответ?</h3><p>Предложите тему нового гайда или правку на GitHub</p>' +
+      '<span class="kb-cta-link">notdual1ty/gamepad-hub ↗</span></a>' : '';
     box.innerHTML = list.length ? list.map(function(g) {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      // схема стикеров зависит от карточки: оттиск справа с уходом за край, два штампа по нижней кромке, слева внизу, смешанная
-      var scheme = idx === 0 ? ART_FEATURE : ART_SCHEMES[(idx - 1) % ART_SCHEMES.length];
-      var art = scheme.map(function(S, k) {
-        var f = idx === 0 ? S.f : ART_POOL[(idx * 3 + k) % ART_POOL.length];
-        return '<i style="background-image:url(images/' + f + '.svg);--w:' + (S.w + (idx * 5) % 12) + 'px;--o:' + (S.o + (idx % 3) * 0.01).toFixed(2) + ';' + S.pos + ';transform:rotate(' + (S.r + (idx * 3) % 5 - 2) + 'deg)"></i>';
-      }).join('');
+      var art = '<i style="background-image:url(images/' + ART_POOL[(idx * 3) % ART_POOL.length] + '.svg)"></i>'; // строго 1 значок на карточку
       return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
         '<span class="kb-art" aria-hidden="true">' + art + '</span>' +
         '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
         '<p>' + g.summary + '</p>' +
         '</a>';
-    }).join('') : '<p class="kb-empty">Ничего не найдено. Попробуйте другой запрос или тему.</p>';
+    }).join('') + cta : '<p class="kb-empty">Ничего не найдено. Попробуйте другой запрос или тему.</p>';
   }
   if (qEl) qEl.addEventListener('input', function() { state.q = qEl.value; draw(); });
   if (chipsEl) chipsEl.addEventListener('click', function(e) {

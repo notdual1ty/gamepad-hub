@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=51">
+  <link rel="stylesheet" href="style.css?v=54">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -26,7 +26,7 @@
     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
     ym(114835033, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
   </script></head>
-<body>
+<body data-wall="tech">
 <noscript><div><img src="https://mc.yandex.ru/watch/114835033" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <header>
     <div class="header-inner">
@@ -46,36 +46,21 @@
   <main class="acc-main">
     <div class="acc-intro">
       <span class="acc-eyebrow">GH GARAGE // ADD-ONS</span>
+      <div class="acc-marks" aria-hidden="true"><img src="images/bg-icon-13.svg" alt=""><img src="images/bg-icon-16.svg" alt=""><img src="images/bg-icon-18.svg" alt=""></div>
       <h2 id="acc-title">Аксессуары и витрина стиков</h2>
-      <p>Разворот тюнинг-журнала: выберите категорию, кликните вырезку — справа появится «Pro verdict» с плюсами и ссылками на маркетплейсы, а [ INSPECT ] откроет расцветки и цены.</p>
+      <p>Тюнинг-шоп: выберите категорию и кликните карточку — справа появятся вердикт, расцветки и цены на маркетплейсах.</p>
     </div>
 
-    <section id="accessory-room" class="room" aria-label="Тюнинг-журнал с аксессуарами">
-      <div class="mag-desk">
-        <div class="mag" id="mag" hidden>
-          <div class="mag-spread" id="mag-spread">
-            <section class="mag-page mag-page-l" aria-label="Левая страница журнала: каталог">
-              <i class="mag-slash" aria-hidden="true"></i>
-              <div class="mag-accents" aria-hidden="true"><i class="mag-flag"></i><i class="mag-bar mag-cyan"></i><i class="mag-bar mag-magenta"></i><i class="mag-bar mag-yellow"></i></div>
-              <h3 class="tape-title tape-xl"><span>TUNING &amp; <b>ACCESSORIES</b></span></h3>
-              <p class="tape-title tape-md"><span>STAGE 01 // PERFORMANCE <b>STICKS &amp; MODS</b></span></p>
-              <div class="mag-tags" id="mag-tags" role="group" aria-label="Категории аксессуаров"></div>
-              <div class="mag-clips" id="mag-clips-l"></div>
-            </section>
-            <section class="mag-page mag-page-r" aria-label="Правая страница журнала: вердикт">
-              <i class="mag-slash" aria-hidden="true"></i>
-              <div class="mag-r-head">
-                <h3 class="tape-title tape-md" id="mag-stage"></h3>
-                <div class="mag-pager" id="mag-pager" hidden>
-                  <button type="button" data-page="-1" id="mag-prev" aria-label="Предыдущая страница">◀</button>
-                  <span id="mag-page" aria-live="polite">1 / 1</span>
-                  <button type="button" data-page="1" id="mag-next" aria-label="Следующая страница">▶</button>
-                </div>
-              </div>
-              <div class="mag-clips" id="mag-clips-r"></div>
-              <aside class="mag-verdict" id="mag-verdict" aria-live="polite"></aside>
-            </section>
-          </div>
+    <section id="accessory-room" class="room" aria-label="Тюнинг-шоп: аксессуары">
+      <div class="shop" id="shop" hidden>
+        <div class="shop-bar">
+          <div class="shop-tabs" id="shop-tabs" role="group" aria-label="Категории аксессуаров"></div>
+          <span class="shop-marks" aria-hidden="true"><img src="images/bg-icon-19.svg" alt=""><img src="images/bg-icon-26.svg" alt=""></span>
+          <span class="shop-count" id="shop-count" aria-live="polite"></span>
+        </div>
+        <div class="shop-layout">
+          <div class="shop-cards" id="shop-cards"></div>
+          <aside class="shop-insp" id="shop-insp" aria-live="polite" aria-label="Осмотр товара"></aside>
         </div>
       </div>
       <div id="accessory-shelves" class="shelves"></div>
@@ -97,7 +82,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo footer-stamp" aria-label="Gamepad Hub"><svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg><span class="footer-stamp-label">GAMEPAD HUB</span></a>
-        <p>Личный проект notdual1ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.</p>
+        <p>Личный проект Dual1ty. Честные обзоры геймпадов, онлайн-тестер стиков, гайды для Windows и сетапы комьюнити.</p>
       </div>
       <nav class="footer-col" aria-label="Навигация">
         <h4>Навигация</h4>
@@ -132,8 +117,8 @@
     </div>
   </footer>
   <script src="js/accessories-data.js?v=8"></script>
-  <script src="js/magazine.js?v=2"></script>
-  <script src="js/accessories.js?v=10"></script>
+  <script src="js/shop.js?v=2"></script>
+  <script src="js/accessories.js?v=11"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>
