@@ -40,7 +40,10 @@
       if (location.hash === '#' + h) showTab(h); else location.hash = h;
     });
   }
-  for (var ti = 0; ti < tabs.length; ti++) bindTabLink(tabs[ti]);
+  for (var ti = 0; ti < tabs.length; ti++) {
+    // внешние страницы (напр. accesories.html) не SPA-вкладки — оставляем обычный переход
+    if ((tabs[ti].getAttribute('href') || '').charAt(0) === '#') bindTabLink(tabs[ti]);
+  }
   // Внутренние ссылки на вкладки (чипы и т.п.), кроме карточек категорий
   var inner = document.querySelectorAll('main a[href^="#"]:not([data-cat])');
   for (var ii = 0; ii < inner.length; ii++) bindTabLink(inner[ii]);

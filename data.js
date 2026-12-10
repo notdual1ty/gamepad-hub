@@ -635,8 +635,9 @@ function updateCounters() {
   var statK = document.getElementById('stat-guides');
   if (statK && typeof GUIDES !== 'undefined') statK.textContent = GUIDES.length;
   var accEl = document.getElementById('count-accessories');
-  if (accEl) {
-    accEl.textContent = '3 ' + wordForCount(3, 'позиция', 'позиции', 'позиций');
+  if (accEl && typeof ACCESSORIES !== 'undefined') {
+    var accN = ACCESSORIES.items.length;
+    accEl.textContent = accN + ' ' + wordForCount(accN, 'позиция', 'позиции', 'позиций');
   }
 }
 
