@@ -3,11 +3,15 @@
 // КАК ДОБАВИТЬ КАРТОЧКУ: скопируйте любой объект в ACCESSORIES.items и поправьте поля.
 //   id            — уникальный slug (латиница, дефисы)
 //   category      — sticks | grips | docks | cases   (список — в ACCESSORIES.categories)
+//   slot          — (необязательно) крючок на стенде: left-hero | right-hero | center-1-1..3 | center-2-1..3; без slot — авторазмещение
+//   size, subtitle, priceRange, tagLabel, accentColor — hero|standard, подзаголовок, «~1 100 ₽», бейдж категории на карточке, цвет рамки/бейджа
+//   variants[].imageUrl/image — PNG без фона: images/accessories/<id>.png. Файла нет — в консоли warn и процедурная 3D-заглушка по категории
 //   title         — название
 //   compatibility — теги совместимых геймпадов; фильтр «Совместимость» ищет по подстрокам из compatGroups
 //   specs         — [{ k: "Высота", v: "11 мм" }, ...] (для стиков: высота и профиль шляпки)
 //   useCase       — практический сценарий
 //   verdict       — личный вердикт автора
+//   bullets, pros, cons, rating — (необязательно) для журнала: bullets — 2 строки на вырезке (иначе первые 2 из specs); pros/cons и rating 1–5 — в «PRO VERDICT» (нет pros — берётся useCase; нет cons/rating — не показываются)
 //   featured      — (необязательно) true: товар встанет в крупный hero-слот стойки; иначе hero занимают первые стики
 //                   Стенд сам делит товары по стойкам (до 8 на стойку: 2 hero + 6 в сетке 3×2), пустые ячейки заполняются декором
 //   variants      — расцветки/комплекты: colorName, colorHex (кружок), image (локальный путь, можно ещё не существующий),
@@ -35,142 +39,123 @@ var ACCESSORIES = {
   ],
   items: [
     {
-      id: 'flydigi-caps-concave',
-      category: 'sticks',
-      title: 'Сменные шляпки для Flydigi',
-      compatibility: ['Vader 4 Pro', 'Vader 5S', 'Apex 4/5'],
-      specs: [
-        { k: 'Высота', v: '11 мм' },
-        { k: 'Профиль', v: 'вогнутый' },
-        { k: 'Комплект', v: '4 шт' }
-      ],
-      useCase: 'Плавный руль в Forza Horizon: палец не соскальзывает на резких поворотах.',
-      verdict: 'Лучшее, что можно сделать за пару сотен рублей. Центр стика ощущается чётче, чем на штатных.',
+      id: 'flydigi-caps-set6', slot: 'left-hero', size: 'hero',
+      category: 'sticks', tagLabel: 'STICKS', accentColor: '#38bdf8',
+      title: 'Сменные шляпки Flydigi (набор 6 шт.)',
+      subtitle: 'Высокий стик на левую ось',
+      priceRange: '~1 100 ₽',
+      compatibility: ['Vader 4 Pro', 'Apex 4–5'],
+      specs: [{ k: 'Комплект', v: '6 шт' }, { k: 'Профиль', v: 'вогнутый, разная высота' }],
+      useCase: 'Руль в Forza: высокий стик на левую ось даёт больше плавности на длинных траекториях.',
+      verdict: 'Обязательный апгрейд: высокий стик на левую ось даёт +30% к плавности руления в Forza',
       variants: [
-        { colorName: 'Чёрный матовый', colorHex: '#1b1f27', image: '',
-          prices: { ozon: { price: 790, url: 'https://www.ozon.ru/search/?text=Flydigi+thumb+caps' }, wb: { price: 740, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+thumb+caps' }, ali: { price: 520, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps' } } },
-        { colorName: 'Белый', colorHex: '#e5e7eb', image: '',
-          prices: { ozon: { price: 820, url: 'https://www.ozon.ru/search/?text=Flydigi+thumb+caps+white' }, wb: null, ali: { price: 560, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps+white' } } },
-        { colorName: 'Кобальтовый синий', colorHex: '#2563eb', image: '',
-          prices: { ozon: null, wb: { price: 760, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+thumb+caps+blue' }, ali: { price: 540, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps+blue' } } }
+        { colorName: 'Чёрный', colorHex: '#38bdf8', imageUrl: 'images/accessories/flydigi-caps-set6.png', image: 'images/accessories/flydigi-caps-set6.png',
+          prices: { ozon: { price: 1190, url: 'https://www.ozon.ru/search/?text=Flydigi+thumb+caps' }, wb: { price: 1090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+thumb+caps' }, ali: { price: 790, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+thumb+caps' } } }
       ]
     },
     {
-      id: 'fps-tall-hybrid',
-      category: 'sticks',
-      title: 'Высокие гибридные стики FPS',
-      compatibility: ['Vader 5S', 'Apex 4/5', 'ZD'],
-      specs: [
-        { k: 'Высота', v: '14 мм' },
-        { k: 'Профиль', v: 'гибрид' },
-        { k: 'Комплект', v: '2 шт' }
-      ],
-      useCase: 'Микро-доводки в CS2 и шутерах: длинный рычаг даёт точнее прицеливание.',
-      verdict: 'Для шутеров — да, для гонок — нет: теряется ощущение центра. Брать под конкретную задачу.',
+      id: 'kontrolfreek-galaxy', slot: 'right-hero', size: 'hero',
+      category: 'sticks', tagLabel: 'STICKS', accentColor: '#a855f7',
+      title: 'KontrolFreek FPS Freek Galaxy',
+      subtitle: 'Накладки-стики для прицеливания',
+      priceRange: '~2 100 ₽',
+      compatibility: ['PS5', 'Xbox'],
+      specs: [{ k: 'Комплект', v: '2 пары' }, { k: 'Высота', v: 'разная: прицел и движение' }],
+      useCase: 'Шутеры: разная высота стиков под прицеливание и движение.',
+      verdict: 'Эталонный цепкий рельеф и разная высота стиков под прицеливание и движение',
       variants: [
-        { colorName: 'Графит', colorHex: '#475569', image: '',
-          prices: { ozon: { price: 1290, url: 'https://www.ozon.ru/search/?text=FPS+thumbsticks+tall' }, wb: { price: 1190, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=FPS+thumbsticks+tall' }, ali: { price: 890, url: 'https://aliexpress.com/wholesale?SearchText=FPS+thumbsticks+tall' } } },
-        { colorName: 'Красный', colorHex: '#dc2626', image: '',
-          prices: { ozon: { price: 1350, url: 'https://www.ozon.ru/search/?text=FPS+thumbsticks+red' }, wb: { price: 1240, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=FPS+thumbsticks+red' }, ali: null } }
+        { colorName: 'Galaxy', colorHex: '#a855f7', imageUrl: 'images/accessories/kontrolfreek-galaxy.png', image: 'images/accessories/kontrolfreek-galaxy.png',
+          prices: { ozon: { price: 2290, url: 'https://www.ozon.ru/search/?text=KontrolFreek+FPS+Freek+Galaxy' }, wb: { price: 2090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=KontrolFreek+FPS+Freek+Galaxy' }, ali: { price: 1490, url: 'https://aliexpress.com/wholesale?SearchText=KontrolFreek+FPS+Freek+Galaxy' } } }
       ]
     },
     {
-      id: 'elite-metal-sticks',
-      category: 'sticks',
-      title: 'Металлические стики для Xbox Elite',
-      compatibility: ['Xbox Elite', 'Xbox Elite 2'],
-      specs: [
-        { k: 'Высота', v: '9 мм' },
-        { k: 'Профиль', v: 'вогнутый / выпуклый' },
-        { k: 'Материал', v: 'сталь, магнит' }
-      ],
-      useCase: 'Быстрая смена профиля под игру: выпуклые для руля, вогнутые для шутеров.',
-      verdict: 'Магнитная посадка надёжна, вес чувствуется. Дороже пластика, но не стирается.',
+      id: 'skull-co-grips', slot: 'center-1-1', size: 'standard',
+      category: 'grips', tagLabel: 'GRIPS', accentColor: '#ef4444',
+      title: 'Накладки Skull & Co. (3 пары)',
+      subtitle: 'Накладки на стики',
+      priceRange: '~850 ₽',
+      compatibility: ['Xbox', 'DualSense'],
+      specs: [{ k: 'Комплект', v: '3 пары' }, { k: 'Материал', v: 'силикон' }],
+      useCase: 'Базовая защита родной резины стиков от стирания.',
+      verdict: 'Лучшие базовые накладки: не слетают и защищают родную резину от стирания',
       variants: [
-        { colorName: 'Серебро', colorHex: '#cbd5e1', image: '',
-          prices: { ozon: { price: 2190, url: 'https://www.ozon.ru/search/?text=Xbox+Elite+metal+thumbsticks' }, wb: { price: 2090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Xbox+Elite+metal+thumbsticks' }, ali: { price: 1450, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks' } } },
-        { colorName: 'Чёрный хром', colorHex: '#111827', image: '',
-          prices: { ozon: { price: 2290, url: 'https://www.ozon.ru/search/?text=Xbox+Elite+metal+thumbsticks+black' }, wb: null, ali: { price: 1520, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks+black' } } },
-        { colorName: 'Золото', colorHex: '#d4a017', image: '',
-          prices: { ozon: null, wb: null, ali: { price: 1690, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks+gold' } } }
+        { colorName: 'Красный', colorHex: '#ef4444', imageUrl: 'images/accessories/skull-co-grips.png', image: 'images/accessories/skull-co-grips.png',
+          prices: { ozon: { price: 890, url: 'https://www.ozon.ru/search/?text=Skull+Co+thumb+grips' }, wb: { price: 850, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Skull+Co+thumb+grips' }, ali: { price: 520, url: 'https://aliexpress.com/wholesale?SearchText=Skull+Co+thumb+grips' } } }
       ]
     },
     {
-      id: 'precision-rings',
-      category: 'grips',
-      title: 'Precision Rings — кольца-ограничители',
-      compatibility: ['Xbox Elite', 'DualSense', 'Vader 5S'],
-      specs: [
-        { k: 'Ход стика', v: '−25%' },
-        { k: 'Материал', v: 'силикон' },
-        { k: 'Комплект', v: '2 шт' }
-      ],
-      useCase: 'Точная работа в Forza Horizon: меньше ход — меньше «перекручивания» руля.',
-      verdict: 'Дешёвый способ сделать стик «жёстче» по ощущению. Ставится за секунду и снимается без следов.',
+      id: 'precision-rings', slot: 'center-1-2', size: 'standard',
+      category: 'grips', tagLabel: 'RINGS', accentColor: '#22c55e',
+      title: 'Кольца Precision Rings (Soft/Med/Hard)',
+      subtitle: 'Кольца усилия стика',
+      priceRange: '~650 ₽',
+      compatibility: ['Универсальные'],
+      specs: [{ k: 'Жёсткость', v: 'Soft / Med / Hard' }, { k: 'Тип', v: 'кольца под шляпку' }],
+      useCase: 'Поворот в гонках: стик возвращается упруже, проще держать траекторию.',
+      verdict: 'Добавляют упругости ходу стика — проще держать идеальную траекторию в поворотах',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#1f2937', image: '',
-          prices: { ozon: { price: 590, url: 'https://www.ozon.ru/search/?text=precision+rings+gamepad' }, wb: { price: 540, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad' }, ali: { price: 310, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad' } } },
-        { colorName: 'Красный', colorHex: '#ef4444', image: '',
-          prices: { ozon: { price: 610, url: 'https://www.ozon.ru/search/?text=precision+rings+gamepad+red' }, wb: { price: 560, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad+red' }, ali: { price: 330, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad+red' } } },
-        { colorName: 'Небесно-голубой', colorHex: '#38bdf8', image: '',
-          prices: { ozon: null, wb: { price: 560, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad+blue' }, ali: { price: 330, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad+blue' } } }
+        { colorName: 'Зелёный', colorHex: '#22c55e', imageUrl: 'images/accessories/precision-rings.png', image: 'images/accessories/precision-rings.png',
+          prices: { ozon: { price: 690, url: 'https://www.ozon.ru/search/?text=precision+rings+gamepad' }, wb: { price: 650, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=precision+rings+gamepad' }, ali: { price: 390, url: 'https://aliexpress.com/wholesale?SearchText=precision+rings+gamepad' } } }
       ]
     },
     {
-      id: 'antislip-grips',
-      category: 'grips',
-      title: 'Противоскользящие грипсы',
-      compatibility: ['Xbox Elite', 'DualSense', 'ZD', 'Vader 4 Pro'],
-      specs: [
-        { k: 'Материал', v: 'резина' },
-        { k: 'Толщина', v: '1.2 мм' },
-        { k: 'Комплект', v: '2 шт' }
-      ],
-      useCase: 'Долгие сессии с потными руками: хват не плывёт на гонках и в файтингах.',
-      verdict: 'Заметный эффект на глянцевых корпусах, на матовых почти не нужны.',
+      id: 'xbox-elite-s2-metal', slot: 'center-1-3', size: 'standard',
+      category: 'sticks', tagLabel: 'MODS', accentColor: '#f59e0b',
+      title: 'Металлические стики Xbox Elite S2',
+      subtitle: 'Магнитные шляпки',
+      priceRange: '~1 800 ₽',
+      compatibility: ['Xbox Elite 1', 'Xbox Elite 2'],
+      specs: [{ k: 'Материал', v: 'анодированный металл' }, { k: 'Крепление', v: 'магнит' }],
+      useCase: 'Тяжёлые шляпки для чёткого центра и долгой службы.',
+      verdict: 'Тяжёлые магнитные шляпки с чётким центром и долговечным анодированием',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#111827', image: '',
-          prices: { ozon: { price: 450, url: 'https://www.ozon.ru/search/?text=gamepad+grips' }, wb: { price: 420, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=gamepad+grips' }, ali: { price: 240, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+grips' } } },
-        { colorName: 'Прозрачный', colorHex: '#94a3b8', image: '',
-          prices: { ozon: { price: 470, url: 'https://www.ozon.ru/search/?text=gamepad+grips+clear' }, wb: null, ali: { price: 260, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+grips+clear' } } }
+        { colorName: 'Серебро', colorHex: '#f59e0b', imageUrl: 'images/accessories/xbox-elite-s2-metal.png', image: 'images/accessories/xbox-elite-s2-metal.png',
+          prices: { ozon: { price: 1890, url: 'https://www.ozon.ru/search/?text=Xbox+Elite+metal+thumbsticks' }, wb: { price: 1790, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Xbox+Elite+metal+thumbsticks' }, ali: { price: 1290, url: 'https://aliexpress.com/wholesale?SearchText=Xbox+Elite+metal+thumbsticks' } } }
       ]
     },
     {
-      id: 'magnetic-dock',
-      category: 'docks',
-      title: 'Магнитная док-станция',
-      compatibility: ['DualSense', 'Xbox Elite 2'],
-      specs: [
-        { k: 'Вход', v: 'USB-C 5V' },
-        { k: 'Крепление', v: 'магнит' },
-        { k: 'Заряд', v: '~3 ч' }
-      ],
-      useCase: 'Геймпад всегда на столе и заряжен: поставил — зарядка пошла.',
-      verdict: 'Магниты держат уверенно. Чехлы и накладки на корпусе могут мешать контактам — снимайте.',
+      id: 'talongames-grips', slot: 'center-2-1', size: 'standard',
+      category: 'grips', tagLabel: 'GRIPS', accentColor: '#f97316',
+      title: 'Грипсы на корпус TalonGames',
+      subtitle: 'Накладки на корпус',
+      priceRange: '~950 ₽',
+      compatibility: ['Flydigi', 'Xbox', 'PS5'],
+      specs: [{ k: 'Тип', v: 'грипсы на корпус' }, { k: 'Текстура', v: 'цепкая' }],
+      useCase: 'Длинные сессии: руки не скользят.',
+      verdict: 'Цепкая текстура против потных рук на длинных сессиях',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#0f172a', image: '',
-          prices: { ozon: { price: 3290, url: 'https://www.ozon.ru/search/?text=gamepad+magnetic+charging+dock' }, wb: { price: 3090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=gamepad+magnetic+charging+dock' }, ali: { price: 2200, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+magnetic+charging+dock' } } },
-        { colorName: 'Белый', colorHex: '#f1f5f9', image: '',
-          prices: { ozon: { price: 3390, url: 'https://www.ozon.ru/search/?text=gamepad+magnetic+charging+dock+white' }, wb: null, ali: null } }
+        { colorName: 'Оранжевый', colorHex: '#f97316', imageUrl: 'images/accessories/talongames-grips.png', image: 'images/accessories/talongames-grips.png',
+          prices: { ozon: { price: 990, url: 'https://www.ozon.ru/search/?text=TalonGames+grips' }, wb: { price: 950, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=TalonGames+grips' }, ali: { price: 690, url: 'https://aliexpress.com/wholesale?SearchText=TalonGames+grips' } } }
       ]
     },
     {
-      id: 'hard-case-eva',
-      category: 'cases',
+      id: 'flydigi-magnetic-dock', slot: 'center-2-2', size: 'standard',
+      category: 'docks', tagLabel: 'DOCK', accentColor: '#06b6d4',
+      title: 'Магнитная док-станция Flydigi',
+      subtitle: 'Зарядка без кабеля',
+      priceRange: '~2 500 ₽',
+      compatibility: ['Vader', 'Apex'],
+      specs: [{ k: 'Тип', v: 'магнитная зарядная док-станция' }],
+      useCase: 'Поставил после гонки — геймпад заряжен без возни с кабелем.',
+      verdict: 'Поставил после гонки — всегда 100% заряда без возни с кабелем',
+      variants: [
+        { colorName: 'Чёрный', colorHex: '#06b6d4', imageUrl: 'images/accessories/flydigi-magnetic-dock.png', image: 'images/accessories/flydigi-magnetic-dock.png',
+          prices: { ozon: { price: 2690, url: 'https://www.ozon.ru/search/?text=Flydigi+magnetic+dock' }, wb: { price: 2490, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=Flydigi+magnetic+dock' }, ali: { price: 1890, url: 'https://aliexpress.com/wholesale?SearchText=Flydigi+magnetic+dock' } } }
+      ]
+    },
+    {
+      id: 'eva-hard-case', slot: 'center-2-3', size: 'standard',
+      category: 'cases', tagLabel: 'CASE', accentColor: '#94a3b8',
       title: 'Жёсткий кейс EVA',
-      compatibility: ['Xbox Elite', 'DualSense', 'Vader 5S', 'Apex 4/5'],
-      specs: [
-        { k: 'Материал', v: 'EVA' },
-        { k: 'Размер', v: '25×14×7 см' },
-        { k: 'Карман', v: 'кабель + донгл' }
-      ],
-      useCase: 'Перевозка в рюкзаке на ЛАН и в поездки: стики и триггеры не мнутся.',
-      verdict: 'Выдерживает давление. Крупные Flydigi с задними рычагами входят впритык — меряйте заранее.',
+      subtitle: 'Для перевозки геймпада',
+      priceRange: '~1 100 ₽',
+      compatibility: ['Универсальный'],
+      specs: [{ k: 'Материал', v: 'жёсткая EVA' }],
+      useCase: 'Перевозка в рюкзаке: стики и триггеры не мнутся.',
+      verdict: 'Спасает стики от продавливания и дрейфа при перевозке',
       variants: [
-        { colorName: 'Чёрный', colorHex: '#1e293b', image: '',
-          prices: { ozon: { price: 990, url: 'https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада' }, wb: { price: 890, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада' }, ali: { price: 640, url: 'https://aliexpress.com/wholesale?SearchText=gamepad+EVA+case' } } },
-        { colorName: 'Серый', colorHex: '#64748b', image: '',
-          prices: { ozon: { price: 1020, url: 'https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада+серый' }, wb: { price: 920, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада+серый' }, ali: null } }
+        { colorName: 'Чёрный', colorHex: '#94a3b8', imageUrl: 'images/accessories/eva-hard-case.png', image: 'images/accessories/eva-hard-case.png',
+          prices: { ozon: { price: 1190, url: 'https://www.ozon.ru/search/?text=EVA+кейс+для+геймпада' }, wb: { price: 1090, url: 'https://www.wildberries.ru/catalog/0/search.aspx?search=EVA+кейс+для+геймпада' }, ali: { price: 740, url: 'https://aliexpress.com/wholesale?SearchText=EVA+кейс+для+геймпада' } } }
       ]
     }
   ]
@@ -191,3 +176,4 @@ var garageCarsData = [
   { name: 'Nissan Silvia (S15)', series: 'STREET TUNERS', car: 's15', colorHex: '#f59e0b', colorName: 'Sunrise Orange', badge: 'JDM 1:64 — Garage Collection', image: '', cardBg: '' },
   { name: 'Honda NSX (NA1)', series: 'JDM LEGENDS', car: 'nsx', colorHex: '#facc15', colorName: 'Indy Yellow', badge: 'JDM 1:64 — Декор мастерской', image: '', cardBg: '' }
 ];
+

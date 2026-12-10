@@ -12,6 +12,7 @@
   ];
   var SHOPS = [{ key: 'ozon', label: 'OZON' }, { key: 'wb', label: 'WB' }, { key: 'ali', label: 'ALI' }];
   var ACCENT = { sticks: '#38bdf8', grips: '#f59e0b', docks: '#a78bfa', cases: '#22c55e' };
+  function accentOf(it) { return it.accentColor || ACCENT[it.category] || '#38bdf8'; }
 
   var picked = {};          // id -> индекс выбранной расцветки
   var cur = null;           // открытый предмет в drawer
@@ -101,7 +102,7 @@
   // ---------- Сцена ----------
   function objHtml(it) {
     var v = variantOf(it), from = minPrice(v);
-    return '<button type="button" class="obj" data-id="' + esc(it.id) + '" style="--acc-c:' + (ACCENT[it.category] || '#38bdf8') + '" aria-haspopup="dialog" aria-label="' + esc(it.title + ' — осмотреть') + '">' +
+    return '<button type="button" class="obj" data-id="' + esc(it.id) + '" style="--acc-c:' + accentOf(it) + '" aria-haspopup="dialog" aria-label="' + esc(it.title + ' — осмотреть') + '">' +
       '<span class="obj-tag"><b>' + esc(it.title) + '</b><i>' + (from ? 'от ' + money(from) : 'нет цен') + '</i></span>' +
       '<span class="obj-art">' + artHtml(it, v) + '</span>' +
       '<span class="obj-base" aria-hidden="true"></span>' +
@@ -154,12 +155,12 @@
     var sw = it.variants.map(function (x, i) {
       return '<button type="button" class="acc-swatch' + (i === vi ? ' active' : '') + '" role="radio" aria-checked="' + (i === vi) + '" aria-label="' + esc(x.colorName) + '" title="' + esc(x.colorName) + '" data-vi="' + i + '" style="--sw:' + esc(x.colorHex) + '"></button>';
     }).join('');
-    return '<div class="dr-pic" style="--acc-c:' + (ACCENT[it.category] || '#38bdf8') + '">' +
+    return '<div class="dr-pic" style="--acc-c:' + accentOf(it) + '">' +
         '<button type="button" class="dr-nav dr-prev" data-act="prev" aria-label="Предыдущий предмет"' + (list.length < 2 ? ' disabled' : '') + '>‹</button>' +
         '<div class="acc-img" id="dr-img">' + artHtml(it, v) + '</div>' +
         '<button type="button" class="dr-nav dr-next" data-act="next" aria-label="Следующий предмет"' + (list.length < 2 ? ' disabled' : '') + '>›</button>' +
         '<span class="dr-count">' + (idx + 1) + ' / ' + list.length + '</span></div>' +
-      '<div class="dr-body" style="--acc-c:' + (ACCENT[it.category] || '#38bdf8') + '">' +
+      '<div class="dr-body" style="--acc-c:' + accentOf(it) + '">' +
         '<span class="acc-cat">' + esc(tagOf(it.category)) + '</span>' +
         '<h3 class="acc-title" id="dr-title">' + esc(it.title) + '</h3>' +
         '<ul class="acc-compat">' + compat + '</ul>' +
@@ -347,5 +348,7 @@
   }
 
   buildScene();
-  init3D();
+  // разворот тюнинг-журнала (js/magazine.js); Three.js на странице больше не используется
+  if (window.AccMag) garage = window.AccMag.init({ data: D, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
+  if (!garage) init3D();
 })();

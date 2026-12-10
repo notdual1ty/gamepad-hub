@@ -6,6 +6,8 @@
   var T = window.THREE;
   if (!T || !T.OrbitControls) return;
 
+  var TS = 1; // множитель разрешения canvas-текстур карточек (в create(): 2 на десктопе, 1 на мобильных); рисуем в логических координатах через g.scale(TS, TS)
+  var SLOT_NAMES = ['left-hero', 'right-hero', 'center-1-1', 'center-1-2', 'center-1-3', 'center-2-1', 'center-2-2', 'center-2-3']; // имя слота (поле slot в данных) → индекс в SLOTS
   var PAGE_SIZE = 8; // товаров на стойке: 2 hero + 6 в центральной сетке 3×2
   var SLOTS = [];    // крючки: 0,1 — hero слева/справа, 2..7 — центр (ряд 1: x-1.1/0/1.1 на y=4.15, ряд 2 — на y=2.7)
   SLOTS.push({ x: -2.85, y: 4.15, hero: true }, { x: 2.85, y: 4.15, hero: true });
@@ -76,21 +78,22 @@
     var i; for (i = -300; i < 1600; i += 46) { g.beginPath(); g.moveTo(i, 300); g.lineTo(i + 300, 0); g.stroke(); }
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = 'italic 400 112px "Russo One", Impact, "Arial Black", sans-serif';
-    g.shadowColor = 'rgba(255,190,90,.95)'; g.shadowBlur = 44; g.fillStyle = '#fff3d6';
+    // матовые чёткие буквы: тёмная обводка для контраста и лишь слабый тёплый ореол
+    g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#050608'; g.strokeText('TUNING & ACCESSORIES', 800, 132);
+    g.shadowColor = 'rgba(255,170,80,.45)'; g.shadowBlur = 10; g.fillStyle = '#ffe3b0';
     g.fillText('TUNING & ACCESSORIES', 800, 132);
-    g.shadowBlur = 12; g.fillText('TUNING & ACCESSORIES', 800, 132);
-    g.shadowBlur = 0; g.fillStyle = '#38bdf8'; g.font = '700 30px "JetBrains Mono", monospace';
+    g.shadowBlur = 0; g.fillStyle = '#e6a85c'; g.font = '700 30px "JetBrains Mono", monospace';
     g.fillText('GAMEPAD HUB  //  GARAGE  //  ADD-ONS', 800, 248);
     return c;
   }
   function woodCanvas() {
     var c = document.createElement('canvas'); c.width = 512; c.height = 512;
     var g = c.getContext('2d'), i, y;
-    g.fillStyle = '#14171c'; g.fillRect(0, 0, 512, 512);
-    for (i = 0; i < 70; i++) {
+    g.fillStyle = '#3a281c'; g.fillRect(0, 0, 512, 512); // тёмный орех, матовый шпон
+    for (i = 0; i < 110; i++) {
       y = Math.random() * 512;
-      g.strokeStyle = 'rgba(' + (i % 3 ? '255,255,255' : '90,70,50') + ',' + (0.02 + Math.random() * 0.04) + ')';
-      g.lineWidth = 1 + Math.random() * 2;
+      g.strokeStyle = 'rgba(' + (i % 3 ? '120,82,52' : '14,8,4') + ',' + (0.10 + Math.random() * 0.16) + ')';
+      g.lineWidth = 1 + Math.random() * 2.4;
       g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 8 - Math.random() * 16, 340, y + 8 - Math.random() * 16, 512, y + 4 - Math.random() * 8); g.stroke();
     }
     g.fillStyle = 'rgba(0,0,0,.35)'; for (i = 0; i < 512; i += 128) g.fillRect(i, 0, 3, 512);
@@ -114,7 +117,7 @@
   function envCanvas() {
     var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
     var g = c.getContext('2d'), grd = g.createLinearGradient(0, 0, 0, 512), i;
-    grd.addColorStop(0, '#2a3342'); grd.addColorStop(0.5, '#0f131a'); grd.addColorStop(1, '#06070a');
+    grd.addColorStop(0, '#3a3026'); grd.addColorStop(0.5, '#14110d'); grd.addColorStop(1, '#06070a');
     g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
     g.fillStyle = '#fff1d0'; for (i = 0; i < 5; i++) g.fillRect(90 + i * 190, 60, 120, 40);
     g.fillStyle = '#7cc8ff'; g.fillRect(0, 170, 1024, 10);
@@ -125,8 +128,9 @@
   // ---------- картонная подложка (кэшируется по товару+цвету) ----------
   function drawCard(it, v, hero, accent) {
     var W = 640, H = hero ? 1040 : 960;
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var c = document.createElement('canvas'); c.width = W * TS; c.height = H * TS;
     var g = c.getContext('2d'), i, grd, lines, y, chips, x, tw, titlePx;
+    g.scale(TS, TS);
     var RUSSO = '"Russo One", Impact, "Arial Black", sans-serif', MONO = '"JetBrains Mono", Consolas, monospace';
 
     // силуэт: корпус + язычок подвеса
@@ -373,8 +377,9 @@
   }
 
   function drawDecor(d, hero) {
-    var W = 640, H = hero ? 1040 : 960, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var W = 640, H = hero ? 1040 : 960, c = document.createElement('canvas'); c.width = W * TS; c.height = H * TS;
     var g = c.getContext('2d'), i, y, x, grd, lines;
+    g.scale(TS, TS);
     var RUSSO = '"Russo One", Impact, "Arial Black", sans-serif', MONO = '"JetBrains Mono", Consolas, monospace', hot = '#ffd23f';
     g.save(); g.beginPath(); rr(g, 0, 56, W, H - 56, 34); rr(g, W / 2 - 112, 0, 224, 120, 28); g.clip();
     grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#0d3a99'); grd.addColorStop(0.45, '#0a1f5c'); grd.addColorStop(1, '#040816');
@@ -551,7 +556,7 @@
 
     // стойка: задняя панель
     var woodTex = new T.CanvasTexture(woodCanvas()); woodTex.encoding = T.sRGBEncoding; woodTex.wrapS = woodTex.wrapT = T.RepeatWrapping; woodTex.repeat.set(3, 1);
-    var back = new T.Mesh(new T.BoxGeometry(8.1, 3.45, 0.1), new T.MeshStandardMaterial({ map: woodTex, color: 0x7c8494, roughness: 0.85, metalness: 0.05 }));
+    var back = new T.Mesh(new T.BoxGeometry(8.1, 3.45, 0.1), new T.MeshStandardMaterial({ map: woodTex, color: 0xffffff, roughness: 0.75, metalness: 0.02 }));
     back.position.set(0, 2.93, -0.05); back.receiveShadow = true; world.add(back);
     // каркас
     var px = [-4, -1.7, 1.7, 4];
@@ -559,34 +564,35 @@
     var top = new T.Mesh(new T.BoxGeometry(8.28, 0.16, 0.26), metalBlack); top.position.set(0, 4.69, 0.1); top.castShadow = shadows; world.add(top);
     mesh = new T.Mesh(new T.BoxGeometry(8.28, 0.1, 0.22), metalBlack); mesh.position.set(0, 1.27, 0.09); world.add(mesh);
     // LED-планка вдоль верхней перекладины
-    var led = new T.Mesh(new T.BoxGeometry(7.9, 0.035, 0.035), new T.MeshBasicMaterial({ color: 0xffe2a8 })); led.position.set(0, 4.595, 0.19); world.add(led);
-    var glowC = document.createElement('canvas'); glowC.width = 8; glowC.height = 64;
-    var gg = glowC.getContext('2d'), grd = gg.createLinearGradient(0, 0, 0, 64); grd.addColorStop(0, 'rgba(255,214,150,.35)'); grd.addColorStop(1, 'rgba(255,214,150,0)');
-    gg.fillStyle = grd; gg.fillRect(0, 0, 8, 64);
+    var led = new T.Mesh(new T.BoxGeometry(7.9, 0.035, 0.035), new T.MeshBasicMaterial({ color: 0xffcf8b })); led.position.set(0, 4.595, 0.19); world.add(led);
+    // тёплый янтарный свет сверху вниз по задней стенке: плавное затухание (3 опорные точки вместо линейного)
+    var glowC = document.createElement('canvas'); glowC.width = 8; glowC.height = 128;
+    var gg = glowC.getContext('2d'), grd = gg.createLinearGradient(0, 0, 0, 128); grd.addColorStop(0, 'rgba(255,184,108,.42)'); grd.addColorStop(0.35, 'rgba(255,184,108,.14)'); grd.addColorStop(1, 'rgba(255,184,108,0)');
+    gg.fillStyle = grd; gg.fillRect(0, 0, 8, 128);
     var glowTex = new T.CanvasTexture(glowC);
-    var glow = new T.Mesh(new T.PlaneGeometry(7.9, 0.9), new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-    glow.position.set(0, 4.15, 0.16); world.add(glow);
+    var glow = new T.Mesh(new T.PlaneGeometry(7.9, 1.7), new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+    glow.position.set(0, 3.75, 0.16); world.add(glow);
 
     // лайтбокс-вывеска
     var signMat = new T.MeshBasicMaterial({ map: null });
     var box = new T.Mesh(new T.BoxGeometry(5.6, 1.05, 0.36), stdMat(0x0b0d10, 0.5, 0.8, env)); box.position.set(0, 5.5, 0.15); world.add(box);
     var face = new T.Mesh(new T.PlaneGeometry(5.4, 5.4 * 300 / 1600), signMat); face.position.set(0, 5.5, 0.335); world.add(face);
     for (i = -1; i <= 1; i += 2) { mesh = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, 3, 8), metalBlack); mesh.position.set(i * 2.2, 7.2, 0.15); world.add(mesh); }
-    var signGlow = new T.PointLight(0xffd9a0, 0.9, 7, 1.6); signGlow.position.set(0, 5.5, 1.4); world.add(signGlow);
+    var signGlow = new T.PointLight(0xffcf8b, 0.4, 7, 1.6); signGlow.position.set(0, 5.5, 1.4); world.add(signGlow);
 
     // крючки (pegs)
     var pegMat = stdMat(0xb8c2d0, 0.3, 0.95, env), peg;
     // боковые панели стенда (на них висят декоративные блистеры)
     var sideX = [-4.95, 4.95], sp2;
     for (i = 0; i < 2; i++) {
-      sp2 = new T.Mesh(new T.BoxGeometry(1.45, 3.45, 0.1), new T.MeshStandardMaterial({ map: woodTex, color: 0x7c8494, roughness: 0.85, metalness: 0.05 }));
+      sp2 = new T.Mesh(new T.BoxGeometry(1.45, 3.45, 0.1), new T.MeshStandardMaterial({ map: woodTex, color: 0xffffff, roughness: 0.75, metalness: 0.02 }));
       sp2.position.set(sideX[i], 2.93, -0.05); sp2.receiveShadow = true; world.add(sp2);
       mesh = new T.Mesh(new T.BoxGeometry(0.14, 3.55, 0.2), metalBlack); mesh.position.set(sideX[i] * 1.153, 2.93, 0.08); world.add(mesh);
       mesh = new T.Mesh(new T.BoxGeometry(1.6, 0.16, 0.26), metalBlack); mesh.position.set(sideX[i], 4.69, 0.1); world.add(mesh);
       mesh = new T.Mesh(new T.BoxGeometry(1.5, 0.1, 0.22), metalBlack); mesh.position.set(sideX[i], 1.27, 0.09); world.add(mesh);
-      mesh = new T.Mesh(new T.BoxGeometry(1.4, 0.035, 0.035), new T.MeshBasicMaterial({ color: 0xffe2a8 })); mesh.position.set(sideX[i], 4.595, 0.19); world.add(mesh);
-      mesh = new T.Mesh(new T.PlaneGeometry(1.4, 0.9), new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); mesh.position.set(sideX[i], 4.15, 0.16); world.add(mesh);
-      sp2 = new T.SpotLight(0xffd29a, 1.6, 10, 0.9, 0.75, 1); sp2.position.set(sideX[i], 4.55, 0.9); sp2.target.position.set(sideX[i], 2.6, 0); scene.add(sp2); scene.add(sp2.target);
+      mesh = new T.Mesh(new T.BoxGeometry(1.4, 0.035, 0.035), new T.MeshBasicMaterial({ color: 0xffcf8b })); mesh.position.set(sideX[i], 4.595, 0.19); world.add(mesh);
+      mesh = new T.Mesh(new T.PlaneGeometry(1.4, 1.7), new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); mesh.position.set(sideX[i], 3.75, 0.16); world.add(mesh);
+      sp2 = new T.SpotLight(0xffcf8b, 1.6, 10, 0.9, 0.75, 1); sp2.position.set(sideX[i], 4.55, 0.9); sp2.target.position.set(sideX[i], 2.6, 0); scene.add(sp2); scene.add(sp2.target);
     }
     var allPegs = SLOTS.concat(SIDE);
     for (i = 0; i < allPegs.length; i++) {
@@ -668,19 +674,19 @@
     mesh = new T.Mesh(new T.TorusGeometry(0.17, 0.03, 8, 28), stdMat(0x111317, 0.6, 0.1, env)); mesh.rotation.x = Math.PI / 2; mesh.position.set(4.5, shY + 0.03, 0.55); world.add(mesh);
 
     // ===== верстак на переднем плане =====
-    var benchMat = new T.MeshStandardMaterial({ map: woodTex, color: 0xd5dbe5, roughness: 0.7, metalness: 0.1 });
+    var benchMat = new T.MeshStandardMaterial({ map: woodTex, color: 0xa8a8a8, roughness: 0.75, metalness: 0.05 });
     var bench = new T.Mesh(new T.BoxGeometry(7.2, 0.12, 2.3), benchMat); bench.position.set(0, 0.9, 2.9); bench.castShadow = shadows; bench.receiveShadow = true; world.add(bench);
     for (i = -1; i <= 1; i += 2) { mesh = new T.Mesh(new T.BoxGeometry(0.12, 0.84, 2.1), metalBlack); mesh.position.set(i * 3.4, 0.45, 2.9); world.add(mesh); }
     // неоновый коврик
     var mc = document.createElement('canvas'); mc.width = 512; mc.height = 256; var mg = mc.getContext('2d');
-    mg.fillStyle = '#0a1226'; mg.fillRect(0, 0, 512, 256); mg.strokeStyle = 'rgba(80,170,255,.35)'; mg.lineWidth = 1;
+    mg.fillStyle = '#1c1e22'; mg.fillRect(0, 0, 512, 256); mg.strokeStyle = 'rgba(255,255,255,.05)'; mg.lineWidth = 1; // тёмно-серый матовый силикон, едва заметная сетка
     for (i = 0; i < 512; i += 32) { mg.beginPath(); mg.moveTo(i, 0); mg.lineTo(i, 256); mg.stroke(); } for (i = 0; i < 256; i += 32) { mg.beginPath(); mg.moveTo(0, i); mg.lineTo(512, i); mg.stroke(); }
-    mg.strokeStyle = '#38bdf8'; mg.lineWidth = 6; mg.strokeRect(5, 5, 502, 246);
-    var mt = new T.CanvasTexture(mc); mt.encoding = T.sRGBEncoding;
-    var mat = new T.Mesh(new T.PlaneGeometry(4.2, 1.8), new T.MeshStandardMaterial({ map: mt, roughness: 0.85, emissiveMap: mt, emissive: 0x4aa8ff, emissiveIntensity: 0.65 })); mat.rotation.x = -Math.PI / 2; mat.position.set(-0.4, 0.965, 2.8); mat.receiveShadow = true; world.add(mat);
-    var neonM = new T.MeshBasicMaterial({ color: 0x6fd0ff }), nb = [[4.2, 0.02, 0.02, 0, -0.9], [4.2, 0.02, 0.02, 0, 0.9], [0.02, 0.02, 1.8, -2.1, 0], [0.02, 0.02, 1.8, 2.1, 0]];
+    mg.strokeStyle = 'rgba(255,255,255,.09)'; mg.lineWidth = 3; mg.strokeRect(5, 5, 502, 246);
+    var mt = new T.CanvasTexture(mc); mt.encoding = T.sRGBEncoding; mt.anisotropy = 4;
+    var mat = new T.Mesh(new T.PlaneGeometry(4.2, 1.8), new T.MeshStandardMaterial({ map: mt, roughness: 0.92, metalness: 0 })); mat.rotation.x = -Math.PI / 2; mat.position.set(-0.4, 0.965, 2.8); mat.receiveShadow = true; world.add(mat);
+    var neonM = new T.MeshBasicMaterial({ color: 0x2c3036 }), nb =[[4.2, 0.02, 0.02, 0, -0.9], [4.2, 0.02, 0.02, 0, 0.9], [0.02, 0.02, 1.8, -2.1, 0], [0.02, 0.02, 1.8, 2.1, 0]];
     nb.forEach(function (n) { var m2 = new T.Mesh(new T.BoxGeometry(n[0], n[1], n[2]), neonM); m2.position.set(-0.4 + n[3], 0.975, 2.8 + n[4]); world.add(m2); });
-    var neonL = new T.PointLight(0x38bdf8, 1.2, 4.2, 1.6); neonL.position.set(-0.6, 1.35, 2.85); scene.add(neonL);
+    var neonL = new T.PointLight(0xffd9a0, 0.25, 4.2, 1.6); neonL.position.set(-0.6, 1.35, 2.85); scene.add(neonL);
 
     // паяльная станция: блок с LED-дисплеем, регулятор температуры, витой провод, паяльник в подставке
     var st = new T.Group(), ledTex = new T.CanvasTexture(ledCanvas()); ledTex.encoding = T.sRGBEncoding;
@@ -691,7 +697,7 @@
     ob = new T.Mesh(new T.BoxGeometry(0.008, 0.03, 0.01), new T.MeshBasicMaterial({ color: 0xff9a2f })); ob.position.set(0.19, 0.145, 0.236); st.add(ob);
     for (i = 0; i < 2; i++) { ob = new T.Mesh(new T.BoxGeometry(0.05, 0.02, 0.02), stdMat(0x2b313c, 0.4, 0.5, env)); ob.position.set(-0.2 + i * 0.07, 0.04, 0.205); st.add(ob); }
     ob = new T.Mesh(new T.SphereGeometry(0.012, 10, 10), new T.MeshBasicMaterial({ color: 0x34d36c })); ob.position.set(0.24, 0.04, 0.205); st.add(ob);
-    var dispL = new T.PointLight(0xff9a2f, 0.35, 1.2, 2); dispL.position.set(-0.07, 0.15, 0.45); st.add(dispL);
+    var dispL = new T.PointLight(0xff9a2f, 0.15, 1.2, 2); dispL.position.set(-0.07, 0.15, 0.45); st.add(dispL);
     // подставка + паяльник
     var hold = new T.Group();
     ob = new T.Mesh(new T.CylinderGeometry(0.12, 0.13, 0.04, 24), stdMat(0x1a1d23, 0.5, 0.7, env)); ob.position.y = 0.02; hold.add(ob);
@@ -745,8 +751,8 @@
     pad.position.set(-1.7, 0.98, 2.9); pad.rotation.y = 0.55; pad.scale.setScalar(1.15); pad.traverse(function (o) { if (o.isMesh) o.castShadow = shadows; });
     world.add(pad);
     // контурный свет сверху на геймпад
-    var padSpot = new T.SpotLight(0xcfeaff, 1.6, 6, 0.42, 0.8, 1); padSpot.position.set(-2.3, 3.0, 3.8); padSpot.target.position.set(-1.7, 1.1, 2.9); scene.add(padSpot); scene.add(padSpot.target);
-    var rimL = new T.PointLight(0x4cc9ff, 0.7, 2.2, 1.8); rimL.position.set(-1.7, 1.4, 2.6); scene.add(rimL);
+    var padSpot = new T.SpotLight(0xffe2bd, 0.9, 6, 0.42, 0.8, 1); padSpot.position.set(-2.3, 3.0, 3.8); padSpot.target.position.set(-1.7, 1.1, 2.9); scene.add(padSpot); scene.add(padSpot.target);
+    var rimL = new T.PointLight(0xffc88a, 0.2, 2.2, 1.8); rimL.position.set(-1.7, 1.4, 2.6); scene.add(rimL);
     return signMat;
   }
 
@@ -754,6 +760,7 @@
   function create(opts) {
     var canvas = opts.canvas, stage = opts.stage || canvas.parentNode;
     var mobile = window.innerWidth <= 760;
+    TS = mobile ? 1 : 2;
     var renderer;
     try {
       renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !mobile, alpha: false, powerPreference: 'high-performance' });
@@ -780,21 +787,21 @@
     var pm = new T.PMREMGenerator(renderer), envTex = new T.CanvasTexture(envCanvas());
     envTex.mapping = T.EquirectangularReflectionMapping; envTex.encoding = T.sRGBEncoding;
     var env = pm.fromEquirectangular(envTex).texture; pm.dispose(); scene.environment = env;
-    scene.add(new T.HemisphereLight(0x3a4658, 0x050608, 0.55));
+    scene.add(new T.HemisphereLight(0x4a4034, 0x050608, 0.5));
     var sx = [-2.85, 0, 2.85], i, sp;
     for (i = 0; i < 3; i++) {
-      sp = new T.SpotLight(0xffd29a, 2.1, 12, 0.95, 0.75, 1);
+      sp = new T.SpotLight(0xffcf8b, 2.2, 12, 0.95, 0.75, 1);
       sp.position.set(sx[i], 4.55, 0.9); sp.target.position.set(sx[i], 2.6, 0);
       if (shadows) { sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0005; sp.shadow.radius = 4; }
       scene.add(sp); scene.add(sp.target);
     }
-    var rim = new T.PointLight(0x38bdf8, 0.7, 14, 1.5); rim.position.set(-6, 3.2, 3); scene.add(rim);
+    var rim = new T.PointLight(0xffb070, 0.3, 14, 1.5); rim.position.set(-6, 3.2, 3); scene.add(rim);
     var warm = new T.PointLight(0xffa860, 0.5, 9, 1.5); warm.position.set(3.2, 2.2, 3.4); scene.add(warm);
 
     var signMat = addWorkshop(world, env, shadows, scene);
 
     // ----- карточки и стойки (страницы стенда) -----
-    var aniso = mobile ? 2 : 8, texCache = {}, byId = {}, pickables = [], pageOf = {};
+    var aniso = mobile ? 2 : renderer.capabilities.getMaxAnisotropy(), texCache = {}, byId = {}, pickables = [], pageOf = {};
     var items = opts.items.slice();
     items.forEach(function (it, ix) { it.__ix = ix; });
     function rank(it) { return it.featured ? 0 : it.category === 'sticks' ? 1 : 2; }
@@ -804,24 +811,33 @@
     // план стоек: до 8 товаров на стойку — 2 hero (featured / стики) + 6 в центральной сетке 3×2
     var pages = [], pi0, k0;
     for (pi0 = 0; pi0 === 0 || pi0 < items.length; pi0 += PAGE_SIZE) {
-      var chunk = items.slice(pi0, pi0 + PAGE_SIZE), heroes = [null, null], rest = [], h0 = 0;
+      var chunk = items.slice(pi0, pi0 + PAGE_SIZE), heroes = [null, null], rest = [], h0 = 0, free = [], si;
+      // товары с явным слотом (it.slot: left-hero, right-hero, center-R-C) встают ровно на свой крючок
       for (k0 = 0; k0 < chunk.length; k0++) {
-        if (h0 < 2 && (chunk.length > 6 || worthy(chunk[k0]))) heroes[h0++] = chunk[k0]; else rest.push(chunk[k0]);
+        si = SLOT_NAMES.indexOf(chunk[k0].slot);
+        if (si >= 0 && !(si < 2 ? heroes[si] : rest[si - 2])) { if (si < 2) heroes[si] = chunk[k0]; else rest[si - 2] = chunk[k0]; } else free.push(chunk[k0]);
+      }
+      // остальные — по прежней схеме: в свободные hero-слоты (featured / стики), затем в свободные ячейки сетки
+      for (k0 = 0; k0 < free.length; k0++) {
+        while (h0 < 2 && heroes[h0]) h0++;
+        if (h0 < 2 && (chunk.length > 6 || worthy(free[k0]))) heroes[h0++] = free[k0];
+        else { for (si = 0; si < 6 && rest[si]; si++) { /* ищем свободную ячейку */ } rest[si] = free[k0]; }
       }
       pages.push({ index: pages.length, heroes: heroes, rest: rest, built: false, cards: [], group: null, used: 0 });
       chunk.forEach(function (it) { pageOf[it.id] = pages.length - 1; });
     }
-    var useTick = 0, MAX_BUILT = 3;
+    var useTick = 0, MAX_BUILT = mobile ? 3 : 2; // текстуры карточек в 2× — держим в памяти меньше стоек
 
     function variantFor(it) { return it.decor ? { colorHex: it.colorHex, colorName: it.colorName, image: it.image, cardBg: it.cardBg, cardBgWin: it.cardBgWin } : opts.getVariant(it); }
     function accentFor(it, v) {
+      if (it.accentColor) return it.accentColor;
       return lum(v.colorHex) < 0.14 ? (opts.accent && opts.accent[it.category]) || '#38bdf8' : v.colorHex;
     }
     function cardTex(c, v) {
       var key = c.item.id + '|' + v.colorHex + '|' + (c.hero ? 1 : 0), e = texCache[key];
       if (!e) {
         if (c.item.decor) e = drawDecor(c.item, c.hero);
-        else { c.item.__tag = opts.tag ? opts.tag(c.item.category) : c.item.category; e = drawCard(c.item, v, c.hero, accentFor(c.item, v)); }
+        else { c.item.__tag = c.item.tagLabel || (opts.tag ? opts.tag(c.item.category) : c.item.category); e = drawCard(c.item, v, c.hero, accentFor(c.item, v)); }
         e.tex = canvasTex(e.canvas, renderer, aniso); e.canvas = null;
         texCache[key] = e;
       }
@@ -838,6 +854,21 @@
       var cm = new T.MeshStandardMaterial({ map: e.tex, roughness: 0.72, metalness: 0.05, alphaTest: 0.5, side: T.DoubleSide, envMap: env, envMapIntensity: 0.35 });
       var card = new T.Mesh(new T.PlaneGeometry(cw, ch), cm); card.position.y = -holeY; card.castShadow = shadows; card.receiveShadow = true; grp.add(card);
       c.cardMat = cm; c.mats.push({ m: cm, base: new T.Color(1, 1, 1), op: 1 });
+      // мягкая тень на задней стенке (общая текстура, в c.keys не входит — не удаляется при выгрузке стойки)
+      var shk = 'wsh|' + (hero ? 1 : 0), shx = texCache[shk], shH = Math.round(256 * ch / cw);
+      if (!shx) {
+        var sc2 = document.createElement('canvas'), sg2; sc2.width = 256; sc2.height = shH; sg2 = sc2.getContext('2d');
+        sg2.shadowColor = 'rgba(0,0,0,.95)'; sg2.shadowBlur = 22; sg2.shadowOffsetX = 4000; sg2.fillStyle = '#000';
+        sg2.beginPath(); rr(sg2, 36 - 4000, 36, 184, shH - 72, 14); sg2.fill();
+        shx = { tex: canvasTex(sc2, renderer, aniso) }; texCache[shk] = shx;
+      }
+      c.wsh = new T.Mesh(new T.PlaneGeometry(cw * 256 / 184, ch * shH / (shH - 72)), new T.MeshBasicMaterial({ map: shx.tex, transparent: true, opacity: 0.55, depthWrite: false }));
+      c.wsh.position.set(0.03, -holeY - 0.05, 0.004 - c.baseZ); c.wsh.renderOrder = 1; grp.add(c.wsh);
+      // толщина картонной подложки (~3.5 мм при ширине блистера ≈ 11 см): тёмный торец позади лицевой плоскости
+      var cover = it.decor && v.cardBg, topCut = cover ? 0 : 56 / e.H * ch, slab = new T.Mesh(
+        new T.ExtrudeGeometry(rrShape(cw * 0.996, ch - topCut, (cover ? 30 : 34) / e.W * cw), { depth: 0.03, bevelEnabled: false, curveSegments: 6 }),
+        new T.MeshStandardMaterial({ color: 0x2b241c, roughness: 0.9, metalness: 0 }));
+      slab.position.set(0, -holeY - topCut / 2, -0.032); slab.castShadow = shadows; slab.receiveShadow = true; grp.add(slab);
       // контур-подсветка
       var om = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
       var out = new T.Mesh(new T.PlaneGeometry(cw * 1.05, ch * 1.035), om); out.position.set(0, -holeY, -0.006); grp.add(out); c.outMat = om;
@@ -879,7 +910,7 @@
     // Пути — относительные (без ведущего «/»), поэтому работают и локально, и на GitHub Pages. Нет файла — остаётся процедурный fallback.
     var imgCache = {};
     function normPath(pth) { return String(pth || '').replace(/^\s+|\s+$/g, '').replace(/^\/+/, ''); }
-    function loadImg(pth, cb, ecb) {
+    function loadImg(pth, cb, ecb, quiet) { // quiet: 404 — штатная ситуация (PNG товара ещё не добавлен), пишем warn, а не error
       pth = normPath(pth); if (!pth) return;
       var r = imgCache[pth], im;
       if (r) {
@@ -896,7 +927,7 @@
       im = new Image();
       if (/^https?:/i.test(pth)) im.crossOrigin = 'anonymous';
       im.onload = function () { if (window.console && console.log) console.log('[Garage3D] cardBg/image ' + full + ' → loaded (' + im.naturalWidth + '×' + im.naturalHeight + ')'); r.state = 'ok'; r.img = im; r.w = im.naturalWidth || 1; r.h = im.naturalHeight || 1; var l = r.cbs; r.cbs = []; l.forEach(function (fn) { try { fn(r); } catch (e) { if (window.console && console.error) console.error('[Garage3D] ошибка применения текстуры ' + full + ':', e); } }); };
-      im.onerror = function () { r.state = 'fail'; r.cbs = []; var el = r.ecbs; r.ecbs = []; el.forEach(function (fn) { try { fn(r); } catch (e2) { /* не роняем сцену */ } }); if (window.console && console.error) console.error('[Garage3D] cardBg/image ' + full + ' → error (не удалось загрузить: 404 или неверный путь; сайт открыт с ' + window.location.href + ')'); };
+      im.onerror = function () { r.state = 'fail'; r.cbs = []; var el = r.ecbs; r.ecbs = []; el.forEach(function (fn) { try { fn(r); } catch (e2) { /* не роняем сцену */ } }); var em = '[Garage3D] cardBg/image ' + full + ' → error (не удалось загрузить: 404 или неверный путь; сайт открыт с ' + window.location.href + ')' + (quiet ? ' — рисуется процедурная заглушка' : ''); if (window.console) { if (quiet && console.warn) console.warn(em); else if (console.error) console.error(em); } };
       im.src = pth;
     }
     function recTex(r) {
@@ -966,7 +997,7 @@
     }
     function depthTex(c, key, w, h, draw) {
       var x = texCache[key], cv, g;
-      if (!x) { cv = document.createElement('canvas'); cv.width = w; cv.height = h; g = cv.getContext('2d'); draw(g); x = { tex: canvasTex(cv, renderer, aniso) }; texCache[key] = x; }
+      if (!x) { cv = document.createElement('canvas'); cv.width = w * TS; cv.height = h * TS; g = cv.getContext('2d'); g.scale(TS, TS); draw(g); x = { tex: canvasTex(cv, renderer, aniso) }; texCache[key] = x; }
       c.keys[key] = 1;
       return x.tex;
     }
@@ -1025,7 +1056,7 @@
         var ck = 'cov|' + r.path + '|' + (c.hero ? 1 : 0), cx2 = texCache[ck];
         if (!cx2) {
           var CW = e.W, CH = e.H, cvv = document.createElement('canvas'), gg, mm = coverMap(r, e), rd = 30;
-          cvv.width = CW; cvv.height = CH; gg = cvv.getContext('2d');
+          cvv.width = CW * TS; cvv.height = CH * TS; gg = cvv.getContext('2d'); gg.scale(TS, TS);
           gg.save(); gg.beginPath(); rr(gg, 0, 0, CW, CH, rd); gg.clip();
           gg.drawImage(r.img, mm.sx, mm.sy, mm.sw, mm.sh, 0, 0, CW, CH);
           gg.strokeStyle = 'rgba(8,10,14,.95)'; gg.lineWidth = 8; gg.beginPath(); rr(gg, 0, 0, CW, CH, rd); gg.stroke(); // гасит остатки светлой каймы
@@ -1038,7 +1069,7 @@
       var key = 'bg|' + r.path + '|' + (c.hero ? 1 : 0), x = texCache[key];
       if (!x) {
         var W = e.W, H = e.H, cv = document.createElement('canvas'), g, k, dw, dh;
-        cv.width = W; cv.height = H; g = cv.getContext('2d');
+        cv.width = W * TS; cv.height = H * TS; g = cv.getContext('2d'); g.scale(TS, TS);
         g.save(); g.beginPath(); rr(g, 0, 56, W, H - 56, 34); rr(g, W / 2 - 112, 0, 224, 120, 28); g.clip();
         k = Math.max(W / r.w, H / r.h); dw = r.w * k; dh = r.h * k;
         g.drawImage(r.img, (W - dw) / 2, (H - dh) / 2, dw, dh);
@@ -1057,7 +1088,7 @@
       var k = 'st|' + key + '|' + e.W + 'x' + e.H, x = texCache[k];
       if (!x) {
         var W = e.W, H = e.H, cv = document.createElement('canvas'), g = null;
-        cv.width = W; cv.height = H; g = cv.getContext('2d');
+        cv.width = W * TS; cv.height = H * TS; g = cv.getContext('2d'); g.scale(TS, TS);
         g.save(); g.beginPath(); rr(g, 0, 56, W, H - 56, 34); rr(g, W / 2 - 112, 0, 224, 120, 28); g.clip();
         g.fillStyle = bad ? '#2a1214' : '#141922'; g.fillRect(0, 0, W, H); g.restore();
         g.strokeStyle = bad ? 'rgba(248,113,113,.7)' : 'rgba(255,255,255,.18)'; g.lineWidth = 4;
@@ -1094,7 +1125,7 @@
       if (r && r.state === 'ok') showImage(c, r);
       else {
         showProc(c);
-        if (pth) loadImg(pth, function (rec) { if (c.curVar === v && !c.gone) showImage(c, rec); });
+        if (pth) loadImg(pth, function (rec) { if (c.curVar === v && !c.gone) showImage(c, rec); }, null, true);
       }
     }
     // ----- сборка и кэш стоек -----
@@ -1181,10 +1212,10 @@
     var SECTIONS = ['left', 'center', 'right'];
     function viewFor(name) {
       var a = camera.aspect, tx, ty, w, h, az, dist;
-      if (name === 'left') { tx = -2.85; ty = 3.0; w = 2.9; h = 3.6; az = 0.28; }
-      else if (name === 'right') { tx = 2.85; ty = 3.0; w = 2.9; h = 3.6; az = -0.28; }
-      else if (name === 'center') { tx = 0; ty = 3.0; w = 3.9; h = 3.6; az = 0; }
-      else { tx = 0.4; ty = 3.05; w = 14.4; h = 6.6; az = -0.42; }
+      if (name === 'left') { tx = -2.85; ty = 3.0; w = 2.6; h = 3.3; az = 0.26; }
+      else if (name === 'right') { tx = 2.85; ty = 3.0; w = 2.6; h = 3.3; az = -0.26; }
+      else if (name === 'center') { tx = 0; ty = 3.0; w = 3.5; h = 3.3; az = 0; }
+      else { tx = 0.15; ty = 3.3; w = 11.2; h = 5.1; az = -0.34; } // ближе на ~22%, центр смещён вниз-влево: меньше пустоты сверху и справа
       dist = Math.max(h / (2 * fovT), w / (2 * fovT * a));
       return { target: new T.Vector3(tx, ty, 0), pos: new T.Vector3(tx + Math.sin(az) * dist, ty + 0.12 * dist * 0.5, Math.cos(az) * dist) };
     }
@@ -1334,7 +1365,8 @@
       for (j = 0; j < list.length; j++) {
         c = list[j];
         c.hv += ((c === hovered ? 1 : 0) - c.hv) * 0.16; foc = c === focused || c === focusedDecor; c.fv += ((foc ? 1 : 0) - c.fv) * 0.14;
-        c.group.position.z = c.baseZ + Math.max(c.hv * 0.13, c.fv * 0.16);
+        c.group.position.z = c.baseZ + Math.max(c.hv * 0.2, c.fv * 0.2);
+        if (c.wsh) { c.wsh.position.z = 0.004 - c.group.position.z; c.wsh.material.opacity = 0.55 - 0.12 * c.hv; c.wsh.scale.setScalar(1 + 0.07 * c.hv); } // тень остаётся на стенке, при подъёме мягче и шире
         c.group.rotation.z = Math.sin(t * 2.6 + c.phase) * 0.03 * c.hv * (1 - c.fv);
         if (c.imgFade) { c.imMat.opacity = Math.min(1, c.imMat.opacity + 0.06); c.shMat.opacity = c.imMat.opacity * 0.5; if (c.imMat.opacity >= 1) c.imgFade = false; }
         hl = Math.max(c.hv * 0.85, c.fv * 0.7);
