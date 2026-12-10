@@ -4518,7 +4518,7 @@ body.acc-lock { overflow: hidden; }
   width: 100vw; margin-left: calc(50% - 50vw); padding: 28px clamp(10px, 2vw, 32px) 36px; overflow: hidden; /* осознанное исключение из CLAUDE.md для страницы аксессуаров: стол на всю ширину */
   background:
     radial-gradient(ellipse 70% 55% at 50% -8%, rgba(255, 196, 120, 0.30), transparent 62%),
-    url("images/bg/dirt-desk-bg.webp") center / cover no-repeat,
+    url("images/dirt-desk-bg.webp") center / cover no-repeat,
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0 2px, rgba(255, 255, 255, 0.025) 2px 3px, transparent 3px 210px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .03 0 0 0 0 .01 0 0 0 1.1 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(#4a3523, #2b1e13);
