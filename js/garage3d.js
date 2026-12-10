@@ -813,7 +813,7 @@
     }
     var useTick = 0, MAX_BUILT = 3;
 
-    function variantFor(it) { return it.decor ? { colorHex: it.colorHex, colorName: it.colorName, image: it.image, cardBg: it.cardBg } : opts.getVariant(it); }
+    function variantFor(it) { return it.decor ? { colorHex: it.colorHex, colorName: it.colorName, image: it.image, cardBg: it.cardBg, cardBgWin: it.cardBgWin } : opts.getVariant(it); }
     function accentFor(it, v) {
       return lum(v.colorHex) < 0.14 ? (opts.accent && opts.accent[it.category]) || '#38bdf8' : v.colorHex;
     }
@@ -868,6 +868,7 @@
       grp.add(wrap);
       c.proc = wrap; c.win = { bw: bw, bh: bh, bcx: bcx, bcy: bcy, z0: 0.006 + bev, depth: depth }; c.grp = grp;
 
+      c.bub = bub; c.fl = fl; c.bubBase = { w: bw, h: bh };
       bub.userData.card = c; card.userData.card = c;
       c.pick = [card, bub]; c.cw = cw; c.ch = ch; c.holeY = holeY; c.metaE = e;
       applyArt(c, v);
@@ -935,7 +936,105 @@
       c.proc.visible = false; c.imgGroup.visible = true;
     }
     // подложка из cardBg: вписываем картинку в силуэт блистера (язычок, скругления, отверстие подвеса)
+    // ----- обложка машинки: обрезка по контуру карточки и объём блистера -----
+    var COVER_WIN = { x0: 0.07, x1: 0.93, y0: 0.655, y1: 0.965 }; // окно блистера в долях карточки (v.cardBgWin переопределяет)
+    // ищем прямоугольник самой карточки внутри исходника: белые/светлые поля отбрасываются (+2px запаса от каймы)
+    function coverRect(r) {
+      if (r.crop) return r.crop;
+      var cr = { x: 0, y: 0, w: r.w, h: r.h };
+      try {
+        var cv = document.createElement('canvas'), g, d, x, y, i, rc = [], cc = [], x0 = -1, x1 = -1, y0 = -1, y1 = -1;
+        cv.width = r.w; cv.height = r.h; g = cv.getContext('2d'); g.drawImage(r.img, 0, 0);
+        d = g.getImageData(0, 0, r.w, r.h).data;
+        for (y = 0; y < r.h; y++) rc[y] = 0;
+        for (x = 0; x < r.w; x++) cc[x] = 0;
+        for (y = 0; y < r.h; y++) for (x = 0; x < r.w; x++) { i = (y * r.w + x) * 4; if (d[i] + d[i + 1] + d[i + 2] < 690) { rc[y]++; cc[x]++; } }
+        for (y = 0; y < r.h; y++) if (rc[y] > r.w * 0.2) { if (y0 < 0) y0 = y; y1 = y; }
+        for (x = 0; x < r.w; x++) if (cc[x] > r.h * 0.2) { if (x0 < 0) x0 = x; x1 = x; }
+        if (x0 >= 0 && y0 >= 0 && x1 - x0 > r.w * 0.3 && y1 - y0 > r.h * 0.3) cr = { x: x0 + 2, y: y0 + 2, w: x1 - x0 - 3, h: y1 - y0 - 3 };
+      } catch (e) { if (window.console && console.warn) console.warn('[Garage3D] не удалось определить границы карточки ' + r.path + ' (без обрезки):', e); }
+      r.crop = cr;
+      if (window.console && console.log) console.log('[Garage3D] контур карточки ' + r.path + ': x=' + cr.x + ' y=' + cr.y + ' ' + cr.w + '×' + cr.h + ' (исходник ' + r.w + '×' + r.h + ')');
+      return cr;
+    }
+    // какая часть исходника ложится на весь холст (почти та же пропорция — растягиваем, иначе cover)
+    function coverMap(r, e) {
+      var cr = coverRect(r), ca = cr.w / cr.h, ta = e.W / e.H, sw, sh;
+      if (Math.abs(ca / ta - 1) < 0.05) return { sx: cr.x, sy: cr.y, sw: cr.w, sh: cr.h };
+      if (ca > ta) { sh = cr.h; sw = sh * ta; return { sx: cr.x + (cr.w - sw) / 2, sy: cr.y, sw: sw, sh: sh }; }
+      sw = cr.w; sh = sw / ta; return { sx: cr.x, sy: cr.y + (cr.h - sh) / 2, sw: sw, sh: sh };
+    }
+    function depthTex(c, key, w, h, draw) {
+      var x = texCache[key], cv, g;
+      if (!x) { cv = document.createElement('canvas'); cv.width = w; cv.height = h; g = cv.getContext('2d'); draw(g); x = { tex: canvasTex(cv, renderer, aniso) }; texCache[key] = x; }
+      c.keys[key] = 1;
+      return x.tex;
+    }
+    // объём: мягкая тень, приподнятая вставка с окном блистера (параллакс при наклоне) и пластиковый блик поверх пузыря
+    function addCoverDepth(c, r, e, v) {
+      var w = v.cardBgWin || COVER_WIN, k = 'dep|' + r.path + '|' + (c.hero ? 1 : 0), bw = (w.x1 - w.x0) * c.cw, bh = (w.y1 - w.y0) * c.ch;
+      if (c.depthKey === k) return;
+      var cx = ((w.x0 + w.x1) / 2 - 0.5) * c.cw, cy = -((w.y0 + w.y1) / 2 - 0.5) * c.ch - c.holeY, W = c.win;
+      var pw = 512, ph = Math.max(64, Math.round(512 * bh / bw)), rad = Math.round(0.07 / bw * pw), m = coverMap(r, e), mk;
+      if (c.depthGrp) c.grp.remove(c.depthGrp);
+      c.depthKey = k;
+      // сам стеклянный пузырь подгоняем под окно с машинкой на обложке
+      c.bub.scale.set(bw / c.bubBase.w, bh / c.bubBase.h, 1); c.bub.position.x = cx; c.bub.position.y = cy;
+      c.fl.scale.set((bw + 0.05) / (c.bubBase.w + 0.05), (bh + 0.05) / (c.bubBase.h + 0.05), 1); c.fl.position.x = cx; c.fl.position.y = cy;
+      W.bw = bw; W.bh = bh; W.bcx = cx; W.bcy = cy;
+      var grp = new T.Group(), zTop = W.z0 + W.depth + 0.045, sw = Math.round(pw * 1.18), sh = Math.round(ph * 1.16);
+      function mesh(tex, mw, mh, px, py, pz, order, op) {
+        var mt = new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: op, depthWrite: false, alphaTest: 0.01 }), ms = new T.Mesh(new T.PlaneGeometry(mw, mh), mt);
+        ms.position.set(px, py, pz); ms.renderOrder = order; grp.add(ms); return ms;
+      }
+      // 1) тень под вставкой
+      mk = depthTex(c, k + '|s', sw, sh, function (g) {
+        g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 30; g.shadowOffsetX = 4000; g.fillStyle = '#000';
+        g.beginPath(); rr(g, (sw - pw) / 2 - 4000, (sh - ph) / 2, pw, ph, rad); g.fill();
+      });
+      mesh(mk, bw * sw / pw, bh * sh / ph, cx + 0.016, cy - 0.026, 0.007, 2, 0.75);
+      // 2) приподнятая вставка: фрагмент обложки в окне блистера, с кромкой и затемнением вглубь
+      mk = depthTex(c, k + '|i', pw, ph, function (g) {
+        g.save(); g.beginPath(); rr(g, 0, 0, pw, ph, rad); g.clip();
+        g.drawImage(r.img, m.sx + w.x0 * m.sw, m.sy + w.y0 * m.sh, (w.x1 - w.x0) * m.sw, (w.y1 - w.y0) * m.sh, 0, 0, pw, ph);
+        var lg = g.createLinearGradient(0, 0, 0, ph); lg.addColorStop(0, 'rgba(255,255,255,.08)'); lg.addColorStop(0.35, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,.24)');
+        g.fillStyle = lg; g.fillRect(0, 0, pw, ph);
+        g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 10; g.beginPath(); rr(g, 0, 0, pw, ph, rad); g.stroke();
+        g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 2; g.beginPath(); rr(g, 4, 4, pw - 8, ph - 8, rad - 3); g.stroke();
+      });
+      mesh(mk, bw, bh, cx, cy, W.z0 + 0.03, 3, 1);
+      // 3) пластиковый блик на выпуклой крышке пузыря
+      mk = depthTex(c, k + '|g', pw, ph, function (g) {
+        g.save(); g.beginPath(); rr(g, 0, 0, pw, ph, rad); g.clip();
+        var lg = g.createLinearGradient(0, 0, pw, ph * 0.7);
+        lg.addColorStop(0, 'rgba(255,255,255,.30)'); lg.addColorStop(0.24, 'rgba(255,255,255,.08)'); lg.addColorStop(0.32, 'rgba(255,255,255,0)');
+        lg.addColorStop(0.55, 'rgba(255,255,255,0)'); lg.addColorStop(0.62, 'rgba(255,255,255,.11)'); lg.addColorStop(0.7, 'rgba(255,255,255,0)');
+        g.fillStyle = lg; g.fillRect(0, 0, pw, ph);
+        var vg = g.createLinearGradient(0, 0, 0, ph); vg.addColorStop(0, 'rgba(255,255,255,.10)'); vg.addColorStop(0.15, 'rgba(255,255,255,0)'); vg.addColorStop(0.85, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.20)');
+        g.fillStyle = vg; g.fillRect(0, 0, pw, ph);
+        g.strokeStyle = 'rgba(255,255,255,.38)'; g.lineWidth = 6; g.beginPath(); rr(g, 0, 0, pw, ph, rad); g.stroke();
+        g.restore();
+      });
+      mesh(mk, bw, bh, cx, cy, zTop, 6, 1);
+      c.grp.add(grp); c.depthGrp = grp;
+    }
     function composeBg(c, r, e) {
+      if (c.item.decor) {
+        // цельная обложка: контур строго по карточке, без светлых полей исходника и без отверстия подвеса
+        var ck = 'cov|' + r.path + '|' + (c.hero ? 1 : 0), cx2 = texCache[ck];
+        if (!cx2) {
+          var CW = e.W, CH = e.H, cvv = document.createElement('canvas'), gg, mm = coverMap(r, e), rd = 30;
+          cvv.width = CW; cvv.height = CH; gg = cvv.getContext('2d');
+          gg.save(); gg.beginPath(); rr(gg, 0, 0, CW, CH, rd); gg.clip();
+          gg.drawImage(r.img, mm.sx, mm.sy, mm.sw, mm.sh, 0, 0, CW, CH);
+          gg.strokeStyle = 'rgba(8,10,14,.95)'; gg.lineWidth = 8; gg.beginPath(); rr(gg, 0, 0, CW, CH, rd); gg.stroke(); // гасит остатки светлой каймы
+          gg.restore();
+          cx2 = { tex: canvasTex(cvv, renderer, aniso) }; texCache[ck] = cx2;
+        }
+        c.keys[ck] = 1;
+        return cx2;
+      }
       var key = 'bg|' + r.path + '|' + (c.hero ? 1 : 0), x = texCache[key];
       if (!x) {
         var W = e.W, H = e.H, cv = document.createElement('canvas'), g, k, dw, dh;
@@ -985,7 +1084,7 @@
         c.cardMat.map = composeBg(c, rec, e).tex; c.cardMat.needsUpdate = true;
         if (window.console && console.log) console.log('[Garage3D] cardBg применён к карточке «' + (c.item.title || c.item.id) + '»: ' + rec.path);
         // у машинок cardBg — цельная обложка с готовым рисунком: процедурную машинку и слой image убираем
-        if (c.item.decor) { c.coverOnly = true; c.proc.visible = false; if (c.imgGroup) c.imgGroup.visible = false; }
+        if (c.item.decor) { c.coverOnly = true; c.proc.visible = false; if (c.imgGroup) c.imgGroup.visible = false; addCoverDepth(c, rec, e, v); }
       }, function (rec) {
         if (c.curVar !== v || c.gone || !c.item.decor) return;
         c.cardMat.map = statusBg(e, 'err', 'ФАЙЛ НЕ НАЙДЕН', rec.path, true).tex; c.cardMat.needsUpdate = true;
@@ -1008,7 +1107,7 @@
         var kind = cr.car || CAR_KINDS[ix % CAR_KINDS.length];
         return { id: 'car-' + (cr.id || ix), decor: true, car: kind, title: cr.name || cr.title || 'JDM 1:64', badge: cr.badge || 'JDM 1:64 — Garage Collection',
           series: cr.series || 'JDM LEGENDS', colorHex: cr.colorHex || CAR_COLORS[kind] || '#1f5fe0', colorName: cr.colorName || cr.name || '', livery: cr.livery,
-          image: cr.image || '', cardBg: cr.cardBg || '' };
+          image: cr.image || '', cardBg: cr.cardBg || '', cardBgWin: cr.cardBgWin };
       });
     })();
     function cloneDecor(src, suffix) { var d = {}, k; for (k in src) if (src.hasOwnProperty(k)) d[k] = src[k]; d.id = src.id + suffix; return d; }
