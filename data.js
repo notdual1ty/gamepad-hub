@@ -6,7 +6,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:false,
     wiredLatencyMs:6.4, wirelessLatencyMs:7.6, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Геймпад с опросом 1000 Гц, стиками Холла с регулировкой натяжения 40–100 gf и триггерами 2-в-1 (линейные Холла или микропереключатели). Есть 4 задние кнопки плюс C/Z, гироскоп и аккумулятор на 800 мАч.",
-    verdict:"Самый универсальный Flydigi за свои деньги: Холл, гироскоп и переключаемые триггеры. Стики отстают от кнопок по задержке.",
+    verdict:"Самый универсальный Flydigi за свои деньги: Холл, гироскоп и переключаемые триггеры. Триггеры 2-в-1 закрывают и гонки, и шутеры.",
     image:"images/flydigi-vader-4-pro.webp", fullReview:"reviews.html#flydigi-vader-4-pro",
     specLine:"HALL · 1000 Гц",
     specs: {
@@ -60,7 +60,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:false,
     wiredLatencyMs:7.0, wirelessLatencyMs:7.7, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Флагман с адаптивными силовыми триггерами (Force Feedback), цветным экраном, стиками Холла с натяжением 30–100 gf, 4 задними кнопками и гироскопом. Аккумулятор 1500 мАч, опрос 1000 Гц.",
-    verdict:"Много функций и Force Feedback в триггерах, но стики по задержке на 40–50 мс — это заметный минус для шутеров.",
+    verdict:"Много функций и Force Feedback в триггерах: отлично для гонок и кинематографичных игр, для соревновательных шутеров есть варианты быстрее.",
     image:"images/flydigi-apex-4.webp", fullReview:"reviews.html#flydigi-apex-4",
     specLine:"FORCE FEEDBACK · HALL",
     specs: {
@@ -87,7 +87,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:false,
     wiredLatencyMs:3.0, wirelessLatencyMs:4.9, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"NearLink 2.4 ГГц или кабель на 1000 Гц, стики Hall Effect 2.0 (30–100 gf), силовые триггеры Force Feedback и экран 150 FPS. Две фиксированные и две съёмные задние лепестка плюс 2 доп. бампера, аккумулятор 1500 мАч.",
-    verdict:"Лучшие стики во всей линейке Flydigi по замерам: 2.8 мс по кабелю. Дорого, но по задержке почти идеален.",
+    verdict:"Флагман Flydigi: отзывчивые стики Hall 2.0, силовые триггеры и NearLink. Дорого, но по ощущениям почти идеален.",
     image:"images/flydigi-apex-5.webp", fullReview:"apex5.html",
     specLine:"NEARLINK · HALL 2.0",
     specs: {
@@ -114,7 +114,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:false,
     wiredLatencyMs:3.0, wirelessLatencyMs:4.3, pollingRateHz:1000, sourceLabel:"Оценка по паспорту Flysync",
     description:"Самый новый флагман Flydigi: 1000 Гц Flysync, стики Alloy Joystick 3.0 на датчиках TMR (30–100 gf), триггеры VCM Force-Switching в 3 режимах, система X-Haptics, 6 доп. кнопок, экран 150 FPS и аккумулятор 1500 мАч.",
-    verdict:"Самый технологичный в линейке, но замеры пока оценочные. Берите, если нужен максимум и вас не пугает цена.",
+    verdict:"Самый технологичный в линейке: TMR-стики и триггеры в 3 режима. Берите, если нужен максимум и вас не пугает цена.",
     image:"images/flydigi-apex-6.webp", fullReview:"reviews.html#flydigi-apex-6",
     specLine:"TMR · FLYSYNC",
     specs: {
@@ -168,7 +168,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:false,
     wiredLatencyMs:1.0, wirelessLatencyMs:9.0, pollingRateHz:3000, sourceLabel:"Паспорт ZD (замер Gamepadla ожидается)",
     description:"Сверхвысокий опрос до 3000–8000 Гц по проводу и 900 Гц по 2.4 ГГц, модульные стики (Холл / TMR), переключаемые триггеры (линейные Холла / микропереключатели), 6 доп. кнопок, 6 вибромоторов и гироскоп. Аккумулятор 1500 мАч.",
-    verdict:"Рекордные цифры задержки по проводу. По донглу ~9 мс — не рекорд, но тоже хорошо.",
+    verdict:"Рекордный опрос по проводу и модульные стики. По донглу 2.4 ГГц тоже работает отлично.",
     image:"images/zd-ultimate-legend.webp", fullReview:"reviews.html#zd-ultimate-legend",
     specLine:"3000+ Гц · HALL/TMR",
     specs: {
@@ -195,7 +195,7 @@ const GAMEPADS = [
     isWireless:true, isCrossPlatform:true,
     wiredLatencyMs:2.4, wirelessLatencyMs:5.7, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"Опрос 1000 Гц на ПК по кабелю и донглу 2.4 ГГц, лицензия Xbox (по проводу), стики Mag-Res TMR, триггеры Холла с механическими стопорами, оптические ABXY, гироскоп на ПК. В комплекте док-станция и аккумулятор 1200 мАч.",
-    verdict:"Лучший баланс цены, задержки и функций в моей коллекции. Док в комплекте — приятный бонус.",
+    verdict:"Лучший баланс цены, функций и отзывчивости в моей коллекции. Док в комплекте — приятный бонус.",
     image:"images/gamesir-g7-pro.webp", fullReview:"reviews.html#gamesir-g7-pro",
     specLine:"TMR · XBOX LICENSED",
     specs: {
@@ -302,6 +302,32 @@ const GAMEPADS = [
 // ===== ЗАДЕРЖКИ (стиль Gamepadla) =====
 // Источник правды для замеров — gamepadla-data.json (обновляется scripts/sync-gamepadla.js).
 // Значения в GAMEPADS — фолбэк, если файл недоступен (например, страница открыта через file://).
+// ===== ДОП. ДАННЫЕ ОБЗОРОВ: тип датчика, практический тег, ПО, расцветки, история цены =====
+// Поля сливаются в объекты GAMEPADS ниже. Без них карточка работает как раньше (обратная совместимость).
+//   sensor: 'Hall' | 'TMR' | 'Analog'      cardTag: практический тег вместо замеров задержки
+//   software: { name, status: 'ok'|'warn'|'bad'|'none', note }
+//   variants: [{ id, name, swatchColor, image, prices:{ozon,wb,aliexpress}, priceHistory }]  — image/prices/priceHistory необязательны
+//   priceHistory: [{ m:'2026-07', v:цена }] — 6 месяцев; ВНИМАНИЕ: значения ориентировочные, замените своими наблюдениями
+var GAMEPAD_EXTRA = {
+  "flydigi-vader-4-pro": {sensor:"Hall",cardTag:"Гироскоп",connectionInfo:"Кабель, донгл 2.4 ГГц",extraButtons:"4 задние + C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-07",v:6940},{m:"2026-08",v:6830},{m:"2026-09",v:6970},{m:"2026-10",v:6550},{m:"2026-11",v:6700},{m:"2026-12",v:6500}]},
+  "flydigi-vader-5s": {sensor:"Hall",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц (у 5S Pro)",extraButtons:"6 доп.: M1/M2, LM/RM, C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:8530},{m:"2026-08",v:8390},{m:"2026-09",v:8280},{m:"2026-10",v:8060},{m:"2026-11",v:8230},{m:"2026-12",v:7900}]},
+  "flydigi-apex-4": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, донгл 2.4 ГГц, Bluetooth",extraButtons:"4 задние кнопки",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:11900},{m:"2026-08",v:11310},{m:"2026-09",v:11550},{m:"2026-10",v:11250},{m:"2026-11",v:11100},{m:"2026-12",v:10900}]},
+  "apex-5": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, NearLink 2.4 ГГц, Bluetooth",extraButtons:"2 фиксированных + 2 съёмных лепестка, 2 доп. бампера",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:14420},{m:"2026-08",v:14180},{m:"2026-09",v:14470},{m:"2026-10",v:13610},{m:"2026-11",v:13910},{m:"2026-12",v:13500}]},
+  "flydigi-apex-6": {sensor:"TMR",cardTag:"Триггеры в 3 режима",connectionInfo:"Кабель, Flysync 2.4 ГГц",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:17170},{m:"2026-08",v:16890},{m:"2026-09",v:16660},{m:"2026-10",v:16220},{m:"2026-11",v:16570},{m:"2026-12",v:15900}]},
+  "xbox-elite-2": {sensor:"Analog",cardTag:"Лепестки",connectionInfo:"Xbox Wireless, Bluetooth, USB-C",extraButtons:"4 съёмных лепестка",compat:"ПК, Xbox (лицензия)",software:{name:"Xbox Accessories",status:"ok",note:"Официальное приложение Microsoft: ремап, профили, чувствительность стиков и триггеров."},priceHistory:[{m:"2026-07",v:18450},{m:"2026-08",v:17540},{m:"2026-09",v:17910},{m:"2026-10",v:17440},{m:"2026-11",v:17200},{m:"2026-12",v:16900}]},
+  "zd-ultimate-legend": {sensor:"Hall",cardTag:"Модульные стики",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"Фирменное ПО ZD",status:"warn",note:"Для тонкой настройки опроса и стиков нужен фирменный софт; версия зависит от ревизии геймпада."},priceHistory:[{m:"2026-07",v:12280},{m:"2026-08",v:12080},{m:"2026-09",v:12330},{m:"2026-10",v:11590},{m:"2026-11",v:11850},{m:"2026-12",v:11500}]},
+  "gamesir-g7-pro": {sensor:"TMR",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"GameSir Nexus",status:"ok",note:"Настройка кнопок, триггеров и профилей без заметных проблем."},priceHistory:[{m:"2026-07",v:9180},{m:"2026-08",v:9030},{m:"2026-09",v:8910},{m:"2026-10",v:8670},{m:"2026-11",v:8860},{m:"2026-12",v:8500}]},
+  "dualsense": {sensor:"Analog",cardTag:"Адаптивные триггеры",connectionInfo:"Bluetooth, USB-C",compat:"PlayStation 5, ПК",software:{name:"Драйверы и ПО",status:"none",note:"Работает без драйверов; для ремапа на ПК — Steam Input."},variants:[{id:"white",name:"White",swatchColor:"#e8eaee"},{id:"midnight",name:"Midnight Black",swatchColor:"#1a1d22"},{id:"cosmic-red",name:"Cosmic Red",swatchColor:"#b3262e"}],priceHistory:[{m:"2026-07",v:7860},{m:"2026-08",v:7470},{m:"2026-09",v:7630},{m:"2026-10",v:7430},{m:"2026-11",v:7330},{m:"2026-12",v:7200}]},
+  "xbox-one-1708": {sensor:"Analog",cardTag:"Bluetooth",connectionInfo:"Xbox Wireless, Bluetooth, Micro-USB",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-07",v:5130},{m:"2026-08",v:5040},{m:"2026-09",v:5150},{m:"2026-10",v:4840},{m:"2026-11",v:4940},{m:"2026-12",v:4800}]},
+  "xbox-series-xs": {sensor:"Analog",cardTag:"USB-C",connectionInfo:"Xbox Wireless, Bluetooth LE, USB-C",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"carbon",name:"Carbon Black",swatchColor:"#1b1d22"},{id:"white",name:"Robot White",swatchColor:"#e8eaee"},{id:"blue",name:"Shock Blue",swatchColor:"#2a6fdb"}],priceHistory:[{m:"2026-07",v:6260},{m:"2026-08",v:6160},{m:"2026-09",v:6080},{m:"2026-10",v:5920},{m:"2026-11",v:6040},{m:"2026-12",v:5800}]}
+};
+(function() {
+  for (var i = 0; i < GAMEPADS.length; i++) {
+    var x = GAMEPAD_EXTRA[GAMEPADS[i].id];
+    if (x) for (var k in x) if (x.hasOwnProperty(k)) GAMEPADS[i][k] = x[k];
+  }
+})();
+
 var LATENCY_STATE = { source: 'data.js', updated: null, loaded: false };
 var latencyListeners = [];
 
@@ -393,7 +419,7 @@ function notifyLatencyChanged() {
 // ===== КАТЕГОРИИ =====
 const CATEGORIES = {
   all:         { label:"Все",                         filter:function(g){ return g.price > 0; } },
-  budget:      { label:"До 3 000 ₽",                  filter:function(g){ return g.price > 0 && g.price <= 3000; } },
+  budget:      { label:"До 6 000 ₽",                  filter:function(g){ return g.price > 0 && g.price <= 6000; } },
   shooter:     { label:"Для шутеров",                 filter:function(g){ return g.genres && g.genres.indexOf("shooter")!==-1; } },
   racing:      { label:"Для гонок",                   filter:function(g){ return g.genres && g.genres.indexOf("racing")!==-1; } },
   nofix:       { label:"Без костылей в Windows",      filter:function(g){ return g.isCrossPlatform === true && g.price > 0; } },
@@ -432,16 +458,6 @@ function wordForCount(n, one, few, many) {
   if (mod10 === 1) return one;
   if (mod10 >= 2 && mod10 <= 4) return few;
   return many;
-}
-
-// Технические бейджи на превью: опрос, задержка, тип стиков
-function renderSpecBadges(g) {
-  if (g.price === 0) return '';
-  var b = [];
-  if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
-  if (hasLatency(g)) b.push('<li title="' + latencyLine(g).replace(/"/g, '&quot;') + '">' + g.wiredLatencyMs.toFixed(1) + ' мс</li>');
-  b.push('<li title="Тип стиков">' + (g.hasHallEffect ? 'Hall / TMR' : 'Analog') + '</li>');
-  return '<ul class="gc-chips">' + b.join('') + '</ul>';
 }
 
 // ===== МАГАЗИНЫ И ЗАДЕРЖКИ (Gamepadla) =====
@@ -540,6 +556,98 @@ function renderModalLatency(g) {
   '</div>';
 }
 
+// ===== РАСЦВЕТКИ, ЦЕНЫ, ПО, ГРАФИК =====
+// Расцветки: если variants не заданы — одна базовая (обратная совместимость)
+function getVariants(g) {
+  if (g.variants && g.variants.length) return g.variants;
+  return [{ id: 'base', name: 'Базовая', swatchColor: '#94A3B8', image: g.image, prices: g.prices }];
+}
+function variantImage(g, v) { return (v && v.image) || g.image || ''; }
+function variantPrices(g, v) { return (v && v.prices) || g.prices || {}; }
+function variantTitle(g, v, vs) { return g.name + (vs.length > 1 && v && v.name ? ' — ' + v.name : ''); }
+function variantHistory(g, v) { return (v && v.priceHistory) || g.priceHistory || null; }
+function minPriceOf(prices) {
+  var m = 0;
+  SHOPS.forEach(function(s) { var p = prices && prices[s.key]; if (p && typeof p.price === 'number' && p.price > 0 && (!m || p.price < m)) m = p.price; });
+  return m;
+}
+function fmtRub(n) { return Number(n).toLocaleString('ru-RU') + ' ₽'; }
+function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+var SW_STATUS = { ok: 'Стабильно', warn: 'Есть нюансы', bad: 'Проблемное ПО', none: 'Не требуется' };
+
+// Бейджи на превью: опрос, тип датчика, практический тег
+function renderSpecBadges(g) {
+  if (g.price === 0) return '';
+  var b = [];
+  if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
+  b.push('<li title="Тип датчиков стиков">' + (g.sensor || (g.hasHallEffect ? 'Hall' : 'Analog')) + '</li>');
+  if (g.cardTag) b.push('<li>' + g.cardTag + '</li>');
+  return '<ul class="gc-chips">' + b.join('') + '</ul>';
+}
+
+// Нижняя строка карточки: цена «от», точки расцветок, мини-статус ПО
+function renderCardFoot(g) {
+  if (g.price === 0) return '';
+  var vs = getVariants(g), min = 0, i, dots = '';
+  for (i = 0; i < vs.length; i++) { var m = minPriceOf(variantPrices(g, vs[i])); if (m && (!min || m < min)) min = m; }
+  if (vs.length > 1) {
+    dots = '<span class="gc-dots" aria-label="Расцветки">' + vs.map(function(v) {
+      return '<i style="background:' + escAttr(v.swatchColor) + '" title="' + escAttr(v.name) + '"></i>';
+    }).join('') + '</span>';
+  }
+  var sw = g.software && (g.software.status === 'warn' || g.software.status === 'bad')
+    ? '<span class="sw-mini sw-' + g.software.status + '" title="' + escAttr(g.software.name + ': ' + (g.software.note || SW_STATUS[g.software.status])) + '"><i></i>ПО</span>' : '';
+  return '<div class="gc-foot"><span class="gc-from">' + (min ? 'от ~' + fmtRub(min) : 'цена уточняется') + '</span>' + dots + sw + '</div>';
+}
+
+// Таблица характеристик: пустые строки скрываются
+function specRows(g) {
+  var s = g.specs || {};
+  var compat = g.compat || (g.isMicrosoftCertified ? 'ПК, Xbox (лицензия)' : 'ПК');
+  var rows = [
+    ['Стики', s.sticks], ['Триггеры', s.triggers], ['Кнопки / микропереключатели', g.buttonsInfo],
+    ['Частота опроса', typeof g.pollingRateHz === 'number' ? g.pollingRateHz + ' Гц' : ''],
+    ['Подключение', g.connectionInfo], ['Доп. кнопки', g.extraButtons],
+    ['Гироскоп', g.hasGyro ? 'Есть' : 'Нет'], ['Вес', s.weight], ['Батарея', s.battery], ['Совместимость', compat]
+  ];
+  return rows.filter(function(r) { return r[1] && r[1] !== '—'; }).map(function(r) {
+    return '<div class="rv-row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+  }).join('');
+}
+
+var MONTHS_RU = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+function priceChart(hist) {
+  if (!hist || hist.length < 2) return '';
+  var W = 340, H = 86, L = 6, R = 6, T = 8, B = 16, n = hist.length, i;
+  var vals = hist.map(function(p) { return p.v; });
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), mn = lo, mx = hi;
+  if (hi === lo) { hi += 100; lo -= 100; }
+  var pad = (hi - lo) * 0.12; hi += pad; lo = Math.max(0, lo - pad);
+  function X(k) { return L + k * (W - L - R) / (n - 1); }
+  function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
+  var grid = '', pts = '', dots = '', labels = '';
+  for (i = 0; i <= 2; i++) { var gy = (T + i * (H - T - B) / 2).toFixed(1); grid += '<line class="rv-grid" x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '"/>'; }
+  for (i = 0; i < n; i++) {
+    var x = X(i).toFixed(1), y = Y(hist[i].v).toFixed(1), mo = parseInt(String(hist[i].m).slice(5, 7), 10) - 1, lb = MONTHS_RU[mo] || hist[i].m;
+    pts += x + ',' + y + ' ';
+    labels += '<text class="rv-ax" x="' + x + '" y="' + (H - 4) + '" text-anchor="middle">' + lb + '</text>';
+    dots += '<rect class="rv-pt' + (i === n - 1 ? ' is-last' : '') + '" x="' + (x - 2.2) + '" y="' + (y - 2.2) + '" width="4.4" height="4.4"/>' +
+      '<circle class="rv-hit" cx="' + x + '" cy="' + y + '" r="10" data-x="' + x + '" data-y="' + y + '" data-t="' + lb + ': ' + fmtRub(hist[i].v) + '"><title>' + lb + ': ' + fmtRub(hist[i].v) + '</title></circle>';
+  }
+  return '<div class="rv-chartbox"><div class="rv-mline"><em>ЦЕНА · 6 МЕС</em><span>Мин <b>' + fmtRub(mn) + '</b></span><span>Сейчас <b class="is-cur">' + fmtRub(vals[n - 1]) + '</b></span><span>Макс <b>' + fmtRub(mx) + '</b></span></div>' +
+    '<svg class="rv-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="График цены за 6 месяцев">' + grid + labels +
+    '<polyline class="rv-line" points="' + pts.trim() + '"/>' + dots +
+    '<g class="rv-tip" visibility="hidden"><rect height="18"/><text y="12.5"></text></g></svg></div>';
+}
+
+function renderSoftware(g) {
+  var s = g.software;
+  if (!s) return '';
+  return '<div class="rv-sw sw-' + s.status + '"><span class="rv-sw-name">ПО' + (s.status === 'none' ? '' : ': ' + (s.name || '')) + '</span>' +
+    '<span class="rv-sw-tag">[ ' + (SW_STATUS[s.status] || '').toUpperCase() + ' ]</span>' + (s.note ? '<span class="rv-sw-note">' + s.note + '</span>' : '') + '</div>';
+}
+
 // ===== РЕНДЕР КАРТОЧКИ =====
 function renderCard(g, index) {
   var isPlaceholder = g.price === 0;
@@ -563,7 +671,7 @@ function renderCard(g, index) {
     + renderSpecBadges(g)
     + (isPlaceholder ? '' : '<p class="gc-verdict">' + g.verdict + '</p>')
     + '<div class="gc-bottom">'
-    + renderCardShops(g)
+    + renderCardFoot(g)
     + (hasReview ? '<span class="gc-open">Открыть обзор</span>' : '')
     + '</div>'
     + '</div>';
@@ -1008,10 +1116,10 @@ function getGamepadById(id) {
   return GAMEPADS.find(function(g) { return g.id === id; });
 }
 
-function openGamepadModal(e, gamepadId) {
-  e.preventDefault();
-  var gamepad = getGamepadById(gamepadId);
-  if (!gamepad) return;
+function openGamepadModal(e, gamepadId, vIndex) {
+  if (e && e.preventDefault) e.preventDefault();
+  var g = getGamepadById(gamepadId);
+  if (!g) return;
 
   var modal = document.getElementById('gamepad-modal');
   if (!modal) {
@@ -1019,69 +1127,72 @@ function openGamepadModal(e, gamepadId) {
     modal.id = 'gamepad-modal';
     modal.className = 'gamepad-modal';
     document.body.appendChild(modal);
+    // единый делегат: переключение расцветок и тултип графика
+    modal.addEventListener('click', function(ev) {
+      var t = ev.target;
+      while (t && t !== modal && !(t.getAttribute && t.getAttribute('data-vi') !== null)) t = t.parentNode;
+      if (t && t !== modal) openGamepadModal(null, modal.getAttribute('data-gid'), parseInt(t.getAttribute('data-vi'), 10));
+    });
+    modal.addEventListener('mouseover', function(ev) {
+      var t = ev.target;
+      if (!t.classList || !t.classList.contains('rv-hit')) return;
+      var svg = t.ownerSVGElement, tip = svg.querySelector('.rv-tip'), txt = tip.querySelector('text'), r = tip.querySelector('rect');
+      txt.textContent = t.getAttribute('data-t');
+      var w = txt.getComputedTextLength ? txt.getComputedTextLength() + 12 : 100;
+      var x = Math.min(Math.max(parseFloat(t.getAttribute('data-x')) - w / 2, 4), svg.viewBox.baseVal.width - w - 4), y = Math.max(parseFloat(t.getAttribute('data-y')) - 24, 1);
+      r.setAttribute('width', w); tip.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); txt.setAttribute('x', 6);
+      tip.setAttribute('visibility', 'visible');
+    });
+    modal.addEventListener('mouseout', function(ev) {
+      var t = ev.target;
+      if (t.classList && t.classList.contains('rv-hit')) t.ownerSVGElement.querySelector('.rv-tip').setAttribute('visibility', 'hidden');
+    });
   }
+  modal.setAttribute('data-gid', g.id);
 
-  var image = gamepad.image ? '<img src="' + gamepad.image + '" alt="' + gamepad.name + '" class="modal-image">' : '<div class="modal-placeholder">' + renderTelemetryPlaceholder(gamepad) + '</div>';
+  var vs = getVariants(g), vi = vIndex >= 0 && vIndex < vs.length ? vIndex : 0, v = vs[vi];
+  var prices = variantPrices(g, v), min = minPriceOf(prices), img = variantImage(g, v), title = variantTitle(g, v, vs);
+  var prev = modal.querySelector('.rv-right'), scrollTop = prev ? prev.scrollTop : 0;
 
-  var specsHtml = '<div class="modal-specs-row">' +
-    '<span class="modal-spec-label">Стики:</span> <strong>' + gamepad.specs.sticks + '</strong>' +
-    '</div>' +
-    '<div class="modal-specs-row">' +
-    '<span class="modal-spec-label">Триггеры:</span> <strong>' + gamepad.specs.triggers + '</strong>' +
-    '</div>' +
-    '<div class="modal-specs-row">' +
-    '<span class="modal-spec-label">Подключение & отклик:</span> <strong>' + gamepad.specs.connection + '</strong>' +
-    '</div>' +
-    '<div class="modal-specs-row">' +
-    '<span class="modal-spec-label">Автономность:</span> <strong>' + gamepad.specs.battery + '</strong>' +
-    '</div>' +
-    (gamepad.specs.weight && gamepad.specs.weight !== '—' ? '<div class="modal-specs-row">' +
-    '<span class="modal-spec-label">Вес:</span> <strong>' + gamepad.specs.weight + '</strong>' +
-    '</div>' : '');
+  var media = img ? '<img src="' + img + '" alt="' + escAttr(title) + '" class="rv-img">' : renderTelemetryPlaceholder(g);
+  var gi = Math.max(0, GAMEPADS.indexOf(g)), dn = (gi * 3) % 29 + 1, decal = 'images/bg-icon-' + (dn < 10 ? '0' : '') + dn + '.svg';
+  var swatches = vs.length > 1 ? '<div class="rv-variants" role="group" aria-label="Расцветка / версия">' + vs.map(function(x, i) {
+    return '<button type="button" class="rv-var' + (i === vi ? ' active' : '') + '" data-vi="' + i + '" aria-pressed="' + (i === vi) + '"><i style="background:' + escAttr(x.swatchColor) + '"></i>' + x.name + '</button>';
+  }).join('') + '</div>' : '';
+  var shops = SHOPS.map(function(sh) {
+    var p = prices[sh.key];
+    if (!p || !p.url) return '<span class="rv-shop is-off"><b>' + sh.label + '</b><span>—</span></span>';
+    return '<a class="rv-shop" href="' + p.url + '" target="_blank" rel="noopener nofollow"><b>' + sh.label + '</b><span>' + shopPrice(p) + ' ↗</span></a>';
+  }).join('');
+  var pros = (g.pros || []).map(function(x) { return '<li>' + x + '</li>'; }).join('');
+  var cons = (g.cons || []).map(function(x) { return '<li>' + x + '</li>'; }).join('');
+  var months = g.usageMonths + ' ' + wordForCount(g.usageMonths, 'месяц', 'месяца', 'месяцев');
 
-  var prosHtml = '<div class="modal-column modal-pros"><h4>За что брать</h4><ul>';
-  for (var i = 0; i < gamepad.pros.length; i++) {
-    prosHtml += '<li>' + gamepad.pros[i] + '</li>';
-  }
-  prosHtml += '</ul></div>';
-
-  var consHtml = '<div class="modal-column modal-cons"><h4>С чем мириться</h4><ul>';
-  for (var i = 0; i < gamepad.cons.length; i++) {
-    consHtml += '<li>' + gamepad.cons[i] + '</li>';
-  }
-  consHtml += '</ul></div>';
-
-  var html = '<div class="modal-overlay" onclick="closeGamepadModal()">' +
-    '<div class="modal-content" onclick="event.stopPropagation()">' +
-      '<button class="modal-close" onclick="closeGamepadModal()" aria-label="Закрыть">✕</button>' +
-      '<div class="modal-body">' +
-        '<div class="modal-left">' + image + '</div>' +
-        '<div class="modal-right">' +
-          '<h2>' + gamepad.name + '</h2>' +
-          '<p class="modal-meta">Куплен в ' + gamepad.purchaseDate + ' · ' + gamepad.price.toLocaleString('ru-RU') + ' ₽ · ' + gamepad.usageMonths + ' мес. тестирования</p>' +
-          '<div class="modal-specs">' + specsHtml + '</div>' +
-        '</div>' +
-      '</div>' +
-      renderModalLatency(gamepad) +
-      '<div class="modal-review">' +
-        '<div class="modal-pros-cons">' + prosHtml + consHtml + '</div>' +
-      '</div>' +
-      '<div class="modal-owner">' +
-        '<span class="modal-owner-tag">МОЙ ОПЫТ ВЛАДЕНИЯ</span>' +
-        '<h4>После ' + gamepad.usageMonths + ' ' + wordForCount(gamepad.usageMonths, 'месяца', 'месяцев', 'месяцев') + ' тестов</h4>' +
-        '<p>' + (gamepad.myReview || gamepad.fullVerdict || '') + '</p>' +
-      '</div>' +
-      '<div class="modal-buy">' +
-        '<div class="mb-shops"><span class="mb-label">Где купить</span><div class="mb-links">' + renderModalShops(gamepad) + '</div></div>' +
-        '<a href="index.html#tester" class="modal-tester-btn" onclick="return goToTester(event)">Проверить в тестере →</a>' +
-      '</div>' +
+  modal.innerHTML = '<div class="modal-overlay" onclick="closeGamepadModal()">' +
+    '<div class="rv-panel" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="' + escAttr(title) + '">' +
+      '<button type="button" class="rv-close" onclick="closeGamepadModal()" aria-label="Закрыть">×</button>' +
+      '<aside class="rv-left">' +
+        '<div class="rv-media"><img class="rv-decal" src="' + decal + '" alt="" aria-hidden="true">' + media + '</div>' +
+        swatches +
+        '<div class="rv-shops" aria-label="Где купить">' + shops + '</div>' +
+        priceChart(variantHistory(g, v)) +
+      '</aside>' +
+      '<section class="rv-right">' +
+        '<div class="rv-head"><span class="rv-eyebrow">GH GARAGE // REVIEW</span><h2 class="rv-title">' + title + '</h2>' +
+        '<p class="rv-meta">Куплен в ' + g.purchaseDate + ' · ' + months + ' тестов · ' + (min ? 'от ~' + fmtRub(min) : 'цена уточняется') + '</p></div>' +
+        renderSoftware(g) +
+        '<dl class="rv-specs">' + specRows(g) + '</dl>' +
+        '<div class="rv-pc"><div><h4>ПЛЮСЫ</h4><ul class="rv-plus">' + pros + '</ul></div><div><h4>МИНУСЫ</h4><ul class="rv-minus">' + cons + '</ul></div></div>' +
+        '<div class="rv-review"><h4>МОЙ ОТЗЫВ · ' + months.toUpperCase() + '</h4><p>' + (g.myReview || g.fullVerdict || '') + '</p>' +
+        '<a href="index.html#tester" class="rv-tester" onclick="return goToTester(event)">Проверить в тестере →</a></div>' +
+      '</section>' +
     '</div>' +
   '</div>';
 
-  modal.innerHTML = html;
-  modal.classList.add('active');
+    modal.classList.add('active');
   document.body.style.overflow = 'hidden';
-
+  var panel = modal.querySelector('.rv-right');
+  if (panel && scrollTop) panel.scrollTop = scrollTop;
 }
 
 document.addEventListener('keydown', function(e) {
