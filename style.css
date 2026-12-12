@@ -5095,3 +5095,7 @@ html body .hero { position: relative; }
   .tgf-list { flex: none; max-height: 360px; }
 }
 @media (prefers-reduced-motion: reduce) { .tgf-item { transition: none; } }
+
+/* Аксессуары: панель осмотра и подложка выше шапки (z-index 9999) — иначе при 700–1399px кнопка «✕» оказывается под шапкой и не нажимается */
+html body .acc-scrim { z-index: 10002; }
+html body .acc-drawer { z-index: 10003; }

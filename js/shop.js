@@ -155,6 +155,9 @@
       document.getElementById('accessory-room').classList.add('is-shop');
       render();
 
+      // переключатель RU / EN (js/i18n.js) — перерисовка сетки и панели осмотра на выбранном языке, без перезагрузки; обработчики висят на контейнерах и не теряются
+      window.addEventListener('gh:lang', function () { render(); });
+
       return {
         focusItem: function (it) {
           if (list().indexOf(it) === -1) { tab = 'all'; render(); }

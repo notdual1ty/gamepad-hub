@@ -8,11 +8,6 @@
 (function () {
   'use strict';
   var DICT = {
- "Воздух": "Air",
- "Ветер": "Wind",
- "Трасса": "Track",
- "Абсолют": "Overall",
- "Серийные": "Production",
  "')\">Обзор →": "')\">Review →",
  "**Геймпад:**": "**Gamepad:**",
  "**Дисциплина:**": "**Discipline:**",
@@ -55,6 +50,7 @@
  "Hall Effect {n}, натяжение {n}–{n} gf": "Hall Effect {n}, tension {n}–{n} gf",
  "Hall Effect стики": "Hall Effect sticks",
  "Hall {n} · {n}–{n} gf": "Hall 2.0 · 30–100 gf",
+ "KontrolFreek FPS Freek Galaxy — осмотреть": "KontrolFreek FPS Freek Galaxy — inspect",
  "Micro-USB вместо USB-C": "Micro-USB instead of USB-C",
  "NEWS // ИНДУСТРИЯ": "NEWS // INDUSTRY",
  "NearLink {n} ГГц или кабель на {n} Гц, стики Hall Effect {n} ({n}–{n} gf), силовые триггеры Force Feedback и экран {n} FPS. Две фиксированные и две съёмные задние лепестка плюс {n} доп. бампера, аккумулятор {n} мАч.": "NearLink {n} GHz or a cable at {n} Hz, Hall Effect {n} sticks ({n}–{n} gf), Force Feedback force triggers, and a {n} FPS screen. Two fixed and two removable rear paddles plus {n} extra bumpers, {n} mAh battery.",
@@ -124,11 +120,13 @@
  "{n} обзора": "{n} reviews",
  "{n} обзоров": "{n} reviews",
  "{n} октября {n}": "October {n}, {n}",
+ "{n} пары": "{n} pairs",
  "{n} позиции": "{n} items",
  "{n} позиций": "{n} items",
  "{n} позиция": "{n} item",
  "{n} режима триггеров VCM Force-Switching": "{n} VCM Force-Switching trigger modes",
  "{n} часов": "{n} hours",
+ "{n} шт": "{n} pcs",
  "{n}+ Гц · HALL/TMR": "{n}+ Hz · HALL/TMR",
  "{n}-в-{n}: линейные Холла или микропереключатели": "{n}-in-{n}: linear Hall Effect or microswitches",
  "{n}-осевой гироскоп и тачпад": "{n}-axis gyro and touchpad",
@@ -140,6 +138,7 @@
  "· слот": "· slot",
  "Ёмкий аккумулятор": "Large battery",
  "Ёмкий аккумулятор {n} мАч": "Large {n} mAh battery",
+ "Абсолют": "Overall",
  "Автономность": "Battery life",
  "Автономность:": "Battery life:",
  "Адаптивные / Force Feedback триггеры": "Adaptive / Force Feedback triggers",
@@ -152,8 +151,10 @@
  "Аккумулятор {n} мАч": "{n} mAh battery",
  "Аккумулятор {n} мАч, док-станция в комплекте": "{n} mAh battery, dock included",
  "Аккумулятор всего {n} мАч": "Battery is only {n} mAh",
+ "Аксессуары": "Accessories",
  "Аксессуары | Gamepad Hub": "Accessories | Gamepad Hub",
  "Аксессуары для геймпадов": "Gamepad accessories",
+ "Аксессуары и витрина стиков": "Accessories & Stick Showcase",
  "Аксессуары и допы": "Accessories and add-ons",
  "Аксессуары — Gamepad Hub": "Accessories — Gamepad Hub",
  "Актуальные модули стиков ({n}–{n})": "Current stick modules (2025–2026)",
@@ -165,6 +166,7 @@
  "База замеров, обзоров и настроек геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы в первую очередь для гоночных игр серии Forza Horizon.": "Database of gamepad measurements, reviews, and settings. Real latency numbers, an in-browser stick test, and working setups, primarily for the Forza Horizon racing series.",
  "База знаний": "Knowledge Base",
  "База знаний и инструкции": "Knowledge base and guides",
+ "Базовая защита родной резины стиков от стирания.": "Basic protection for the stock stick rubber against wear.",
  "Батарея": "Battery",
  "Батарея встроенная и неменяемая. После {n}-{n} лет активного использования ёмкость падает на {n}-{n}%. В этот момент рекомендуется замена устройства.": "The battery is built in and non-replaceable. After {n}-{n} years of heavy use, capacity drops by {n}-{n}%. At that point, replacing the device is recommended.",
  "Без гироскопа": "No gyro",
@@ -194,19 +196,23 @@
  "В свежем обновлении Steam Input появились улучшенная калибровка гироскопа и новые режимы его работы.": "The latest Steam Input update brings improved gyro calibration and new gyro modes.",
  "В тестере проверьте число кнопок и осей: у копий часто нет гироскопа или адаптивных триггеров.": "In the tester, check the number of buttons and axes: knockoffs often lack a gyro or adaptive triggers.",
  "В шутерах, файтингах и ритм-играх разницу в {n}–{n} мс при опыте можно почувствовать.": "In shooters, fighting games, and rhythm games, with experience you can feel a difference of {n}–{n} ms.",
+ "В этой категории пока пусто.": "Nothing in this category yet.",
  "Ваш контроллер": "Your controller",
  "Вердикт": "Verdict",
  "Вес": "Weight",
  "Вес и пластик: копии заметно легче или шероховатые, швы корпуса неровные.": "Weight and plastic: knockoffs are noticeably lighter or rough, with uneven body seams.",
  "Вес:": "Weight:",
+ "Ветер": "Wind",
  "Вибрация": "Vibration",
  "Вибрация работает везде, не только в фирменных приложениях": "Vibration works everywhere, not just in the official apps",
  "Видео": "Video",
+ "Витрина стиков": "Stick showcase",
  "Включение гиро по касанию стика или по удержанию кнопки.": "Enable the gyro by touching the stick or holding a button.",
  "Включите Steam Input в параметрах контроллера. Это позволит использовать геймпад во всех играх библиотеки, даже тех, которые не знают про Apex {n}.": "Enable Steam Input in the controller settings. This lets you use the gamepad in every game in your library, even ones that don't know about the Apex {n}.",
  "Внешнюю зону ставьте {n}–{n}%, чтобы стик достигал максимума.": "Set the outer zone to {n}–{n}% so the stick reaches its maximum.",
  "Внутренняя и внешняя мёртвая зона, кривые отклика.": "Inner and outer deadzone, response curves.",
  "Вогнутая шляпка (Xbox) фиксирует подушечку пальца": "A concave cap (Xbox) locks the thumb pad in place",
+ "Воздух": "Air",
  "Все": "All",
  "Все контроллеры": "All controllers",
  "Все цены указаны на момент покупки, не рекомендованные": "All prices are as of purchase, not recommended retail",
@@ -218,6 +224,8 @@
  "Высокая стабильность": "High stability",
  "Высокая цена": "High price",
  "Высокая частота опроса": "High polling rate",
+ "Высота": "Height",
+ "Высота: разная: прицел и движение": "Height: varied: aim and movement",
  "Выходят беспроводные донглы с частотой опроса {n} Гц": "Wireless dongles with {n} Hz polling rate are coming out",
  "ГАЙДЫ": "GUIDES",
  "Где встречается:": "Where it is found:",
@@ -240,6 +248,9 @@
  "Готовые модули для апгрейда и топовых сборок, в том числе линейка модульных стиков для ZD Ultimate Legend и кастомных DualSense.": "Ready-made modules for upgrades and top-tier builds, including the modular stick line for the ZD Ultimate Legend and custom DualSense pads.",
  "Готовые наборы от коммьюнити смотрите во вкладке «Forza Hall».": "Ready-made community setups are in the \"Forza Hall\" tab.",
  "Графитовая дуга-резистор и трущийся ползунок: положение считывается по сопротивлению.": "A graphite resistor arc and a sliding wiper: position is read from resistance.",
+ "Грипсы": "Grips",
+ "Грипсы на корпус TalonGames": "TalonGames body grips",
+ "Грипсы на корпус TalonGames — осмотреть": "TalonGames body grips — inspect",
  "Гц": "Hz",
  "Гц (": "Hz (",
  "Да": "Yes",
@@ -251,6 +262,7 @@
  "Дешёвый и проверенный геймпад. Устаревший разъём и {n} Гц — цена возраста.": "A cheap, proven gamepad. The outdated connector and {n} Hz are the price of age.",
  "Дисциплина": "Discipline",
  "Длинные гонки на выносливость (TORA {n}h) и ливреи; важна стабильность отклика стика на изношенной резине.": "Long endurance races (TORA {n}h) and liveries; stick response consistency matters on worn tires.",
+ "Длинные сессии: руки не скользят.": "Long sessions: your hands do not slip.",
  "Для аркад": "For arcade games",
  "Для гонок": "For racing",
  "Для гонок уменьшайте внутреннюю зону руления до {n}–{n}% и правьте линейность.": "For racing, reduce the inner steering deadzone to {n}–{n}% and adjust linearity.",
@@ -266,8 +278,10 @@
  "До {n} часов автономности": "Up to {n} hours of battery life",
  "До {n} часов от аккумулятора": "Up to {n} hours on the battery",
  "Добавить свой сетап": "Add your setup",
+ "Добавляют упругости ходу стика — проще держать идеальную траекторию в поворотах": "Add spring to the stick travel, so it is easier to hold a perfect line through corners",
  "Добавьте свой ник, клуб, модель геймпада и кривые стиков через Pull Request на GitHub или кнопку «Добавить свой сетап».": "Add your nickname, club, gamepad model and stick curves via a Pull Request on GitHub or the \"Add your setup\" button.",
  "Добавьте устройство в Windows: Параметры → Bluetooth → «Беспроводной контроллер».": "Add the device in Windows: Settings → Bluetooth → \"Wireless Controller\".",
+ "Док-станции, кабели и кейсы": "Docks, cables and cases",
  "Док-станция в комплекте": "Dock included",
  "Долгая батарея — {n} часов на одной зарядке": "Long battery life — {n} hours per charge",
  "Донгл {n} ГГц": "{n} GHz dongle",
@@ -300,6 +314,10 @@
  "Если нужна точность для шутеров и кроссплатформенность, лучше доплатить за официальный геймпад Microsoft. Работает везде из коробки.": "If you need shooter accuracy and cross-platform support, it's better to pay extra for the official Microsoft controller. It works everywhere out of the box.",
  "Жанр": "Genre",
  "Жанр: [жанр]": "Genre: [genre]",
+ "Жёсткий кейс EVA": "EVA hard case",
+ "Жёсткий кейс EVA — осмотреть": "EVA hard case — inspect",
+ "Жёсткость": "Stiffness",
+ "Жёсткость: Soft / Med / Hard": "Stiffness: Soft / Med / Hard",
  "За {n} ₽ вы получаете полнофункциональный беспроводной геймпад с вибрацией, приличным временем работы и совместимостью практически со всем софтом. Он не идеален для шутеров и не заменит DualSense для эксклюзивных игр PS{n}, но для всего остального — отличный выбор.": "For {n} ₽ you get a full-featured wireless gamepad with rumble, decent battery life and compatibility with nearly all software. It isn't ideal for shooters and won't replace the DualSense for PS{n} exclusives, but for everything else it's an excellent choice.",
  "За что брать": "Why buy it",
  "Задержка и частота опроса: на что смотреть": "Latency and polling rate: what to look at",
@@ -328,6 +346,7 @@
  "Здесь могли быть ваши настройки": "Your settings could be here",
  "Здесь начинаются проблемы. Стики недостаточно точные для прицеливания на средних и дальних дистанциях. В ближнем бою играть можно, но для соревновательного уровня этот геймпад не подходит.": "This is where the problems start. The sticks aren't accurate enough for aiming at medium and long range. Close combat is playable, but this gamepad isn't suitable for competitive play.",
  "Здесь собраны подробные обзоры и сравнения контроллеров для гоночных игр: от массовых моделей до кастомных решений на датчиках Холла и TMR. В каталоге нет рекламных интеграций и пересказа пресс-релизов: акцент сделан на реальных характеристиках, эргономике и поведении стиков и триггеров в игре.": "Here you'll find detailed reviews and comparisons of controllers for racing games: from mass-market models to custom Hall Effect and TMR builds. The catalog has no ad integrations or press-release rewrites: the focus is on real specs, ergonomics, and how the sticks and triggers behave in game.",
+ "Зелёный": "Green",
  "Значения приведены по паспорту, не по моему замеру": "Values are from the spec sheet, not my own measurement",
  "Золотая середина по цене с Hall Effect стиками. Нет гироскопа, но стики точнее и не будет дрифта.": "The sweet spot on price with Hall Effect sticks. No gyro, but the sticks are more accurate and won't drift.",
  "Игра": "Game",
@@ -372,8 +391,10 @@
  "Канал на Twitch ↗": "Twitch channel ↗",
  "Каталог обзоров": "Reviews Catalog",
  "Каталог проверенных файлов для геймпадов. Все ссылки ведут на официальные источники. Обсуждения ведутся в GitHub Discussions.": "A catalog of verified files for gamepads. All links lead to official sources. Discussions take place in GitHub Discussions.",
+ "Категории аксессуаров": "Accessory categories",
  "Катушки или пластины на плате без постоянных магнитов: подвижная металлическая цель меняет индуктивность или ёмкость.": "Coils or plates on a board with no permanent magnets: a moving metal target changes inductance or capacitance.",
  "Качество пластика среднее": "Average plastic quality",
+ "Кейсы и доки": "Cases & docks",
  "Киберспортивный шутер": "Esports shooter",
  "Киберспортсмены и профессиональные игроки": "Esports athletes and professional players",
  "Классический Xbox One геймпад: опрос {n} Гц, потенциометры ALPS, импульсные виброкурки. Подключение по Micro-USB, Bluetooth или Xbox Wireless донглу, питание от {n}×AA.": "The classic Xbox One gamepad: {n} Hz polling, ALPS potentiometers, impulse rumble motors. Connects via Micro-USB, Bluetooth or the Xbox Wireless dongle, powered by {n}×AA.",
@@ -383,6 +404,9 @@
  "Кнопка Share": "Share button",
  "Кнопки": "Buttons",
  "Кнопки издают звук при нажатии, иногда раздражает": "Buttons make a noise when pressed, which can be annoying",
+ "Кольца Precision Rings (Soft/Med/Hard)": "Precision Rings (Soft/Med/Hard)",
+ "Кольца Precision Rings (Soft/Med/Hard) — осмотреть": "Precision Rings (Soft/Med/Hard) — inspect",
+ "Кольца, накладки и грипсы": "Rings, thumb grips and body grips",
  "Команда": "Team",
  "Команда (ESV, K{n}Z, F{n}R или свой тег)": "Team (ESV, K{n}Z, F{n}R or your own tag)",
  "Комментарий о хвате / настройках": "Comment on grip / settings",
@@ -394,8 +418,14 @@
  "Коммьюнити K{n}Z": "K{n}Z community",
  "Коммьюнити K{n}Z • Топ-тюнер и Rivals": "K{n}Z community • Top tuner and Rivals",
  "Коммьюнити K{n}Z • Чемпион Rivals": "K{n}Z community • Rivals champion",
+ "Комплект": "Set",
+ "Комплект: {n} пары": "Set: {n} pairs",
+ "Комплект: {n} шт": "Set: {n} pcs",
  "Комфорт": "Comfort",
  "Контакты": "Contacts",
+ "Красный": "Red",
+ "Крепление": "Mount",
+ "Крепление: магнит": "Mount: magnet",
  "Кроссплатформенность": "Cross-platform",
  "Культовый автосим с лицензиями, настройкой подвески и аналоговым управлением.": "A cult racing sim with licensed cars, suspension tuning and analog controls.",
  "Куплен": "Bought",
@@ -413,11 +443,14 @@
  "Лицензия Xbox только по проводу": "Xbox licensing only when wired",
  "Лицензия Xbox/PC, работает везде": "Xbox/PC licensed, works everywhere",
  "Личная база": "Personal database",
+ "Личный вердикт / Зачем брать": "My verdict / Why buy",
  "Личный проект Dual{n}ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.": "A personal project by Dual{n}ty. Latency measurements, an online tester, Windows software and community setups.",
+ "Личный проект Dual{n}ty. Честные обзоры геймпадов, онлайн-тестер стиков, гайды для Windows и сетапы комьюнити.": "A personal project by Dual{n}ty. Honest gamepad reviews, an online stick tester, Windows guides and community setups.",
  "Личный проект notdual{n}ty": "A personal project by notdual{n}ty",
  "Личный проект notdual{n}ty. Замеры задержек, онлайн-тестер, софт для Windows и сетапы комьюнити.": "A personal project by notdual{n}ty. Latency measurements, an online tester, Windows software and community setups.",
  "Лучшая работа с DualSense и другими геймпадами с гироскопом.": "Best handling of the DualSense and other gamepads with gyro.",
  "Лучшая тактильная отдача": "Best haptic feedback",
+ "Лучшие базовые накладки: не слетают и защищают родную резину от стирания": "The best basic grips: they stay put and protect the stock rubber from wear",
  "Лучшие стики во всей линейке Flydigi по замерам: {n} мс по кабелю. Дорого, но по задержке почти идеален.": "The best sticks in the entire Flydigi lineup by measurements: {n} ms wired. Expensive, but nearly perfect on latency.",
  "Лучшие тактильные ощущения в классе, но на ПК без Steam Input раскрывается не полностью.": "The best tactile feel in its class, but on PC it doesn't fully shine without Steam Input.",
  "Лучший баланс цены, задержки и функций в моей коллекции. Док в комплекте — приятный бонус.": "The best balance of price, latency and features in my collection. The included dock is a nice bonus.",
@@ -432,14 +465,22 @@
  "Люди с ограниченным бюджетом (до {n} ₽)": "People on a limited budget (up to {n} ₽)",
  "Люди, предпочитающие PlayStation DualSense": "People who prefer the PlayStation DualSense",
  "МОЙ ОПЫТ ВЛАДЕНИЯ": "MY OWNERSHIP EXPERIENCE",
+ "Магнитная док-станция Flydigi": "Flydigi magnetic dock",
+ "Магнитная док-станция Flydigi — осмотреть": "Flydigi magnetic dock — inspect",
  "Максимум кастомизации и фишек": "Maximum customization and features",
  "Маркировка на задней стороне должна быть чёткой и совпадать с коробкой.": "The markings on the back should be sharp and match the box.",
  "Март {n}": "March {n}",
  "Массовый модуль на эффекте Холла: встречается в Flydigi Vader {n} Pro, Apex {n}/{n} и ряде моделей GameSir.": "A mass-market Hall Effect module found in the Flydigi Vader 4 Pro, Apex 4/5 and a number of GameSir models.",
+ "Материал": "Material",
  "Материал липнет к рукам при интенсивной игре": "The material gets sticky in the hands during intense play",
+ "Материал: анодированный металл": "Material: anodized metal",
+ "Материал: жёсткая EVA": "Material: hard EVA",
+ "Материал: силикон": "Material: silicone",
  "Меньше документации и софта, чем у Flydigi": "Less documentation and software than Flydigi",
  "Меньшее энергопотребление — геймпад дольше держит заряд.": "Lower power consumption means the gamepad holds its charge longer.",
  "Мета": "Meta",
+ "Металлические стики Xbox Elite S{n}": "Metal thumbsticks for Xbox Elite S{n}",
+ "Металлические стики Xbox Elite S{n} — осмотреть": "Metal thumbsticks for Xbox Elite S{n} — inspect",
  "Методология тестирования": "Testing methodology",
  "Механика возврата и натяжения": "Return and tension mechanics",
  "Механические стопоры триггеров (микрики)": "Mechanical trigger stops (microswitches)",
@@ -455,6 +496,7 @@
  "Модульные стики Холл / TMR": "Modular Hall / TMR sticks",
  "Модульные стики Холл/TMR": "Modular Hall Effect/TMR sticks",
  "Модульные, Холл или TMR": "Modular, Hall Effect or TMR",
+ "Моды": "Mods",
  "Мотор создаёт активное сопротивление и динамический упор. В наших Flydigi с Force Feedback он стоит в триггерах, а не в стиках.": "A motor creates active resistance and a dynamic stop. In our Flydigi pads with Force Feedback it sits in the triggers, not in the sticks.",
  "Мы сравнили последние ревизии Xbox Wireless Controller и Sony DualSense.": "We compared the latest revisions of the Xbox Wireless Controller and the Sony DualSense.",
  "Мягкий ход: проще микроконтроль и плавная доводка прицела в шутерах.": "Soft travel: easier micro-control and smooth aim fine-tuning in shooters.",
@@ -465,6 +507,8 @@
  "Нажмите каждую кнопку B{n}–B{n}, убедитесь, что нет залипаний и двойных срабатываний.": "Press each button B{n}–B{n} and make sure there is no sticking or double presses.",
  "Названия и применимость даны по информации производителей и сообщества, ревизии модулей отличаются.": "Names and applicability are based on manufacturer and community information; module revisions differ.",
  "Назначение действий клавиатуры на кнопки геймпада. Полезно для старых игр и эмуляторов. Условно-бесплатная (${n}).": "Maps keyboard actions to gamepad buttons. Useful for old games and emulators. Shareware (${n}).",
+ "Накладки Skull & Co. ({n} пары)": "Skull & Co. thumb grips ({n} pairs)",
+ "Накладки Skull & Co. ({n} пары) — осмотреть": "Skull & Co. thumb grips ({n} pairs) — inspect",
  "Например, ESV": "For example, ESV",
  "Настройка": "Setup",
  "Настройка DualSense на ПК без проводов": "Setting up DualSense on PC without wires",
@@ -489,6 +533,7 @@
  "Нет данных замеров": "No measurement data",
  "Нет донгла {n} ГГц, только BT и провод": "No {n} GHz dongle, only BT and Wired",
  "Нет лицензии Xbox": "No Xbox license",
+ "Нет на площадке": "Not available on this marketplace",
  "Нет регулировки натяжения стиков как у Flydigi": "No stick tension adjustment like Flydigi",
  "Нет сенсорной панели для быстрого доступа": "No touchpad for quick access",
  "Низкая задержка стиков (~{n}–{n} мс)": "Low stick latency (~{n}–{n} ms)",
@@ -520,6 +565,7 @@
  "Обновление через USB-C. Улучшает работу адаптивных триггеров в PC-портах, исправляет дрифт стиков на ранних ревизиях.": "Update via USB-C. Improves adaptive trigger behavior in PC ports and fixes stick drift on early revisions.",
  "Обновлено": "Updated",
  "Обсудить": "Discuss",
+ "Обязательный апгрейд: высокий стик на левую ось даёт +{n}% к плавности руления в Forza": "Must-have upgrade: a tall stick on the left axis makes steering in Forza {n}% smoother",
  "Ограничители хода курков": "Trigger travel limiters",
  "Один и тот же угол отклонения датчика на высоком стике ({n} мм) даёт больший ход шляпки под пальцем, чем на низком ({n} мм): на схеме дуга примерно {n} против {n} условных единиц.": "The same sensor deflection angle on a tall stick (11 mm) gives more cap travel under the thumb than on a short one (6 mm): in the diagram the arc is about 23 versus 12 units.",
  "Один из быстрейших игроков в асфальтовых дисциплинах Horizon, ездит на стандартном хвате без помощников.": "One of the fastest players in Horizon's asphalt disciplines, drives with a standard grip and no assists.",
@@ -533,9 +579,11 @@
  "Опрос от {n} Гц": "Polling from {n} Hz",
  "Опрос, Гц": "Polling Rate, Hz",
  "Оптические ABXY": "Optical ABXY",
+ "Оранжевый": "Orange",
  "Ориентировочная цена": "Approximate price",
  "Ориентиры": "Benchmarks",
  "Оси, дрейф и мёртвые зоны проверьте в тестере до первой гонки.": "Check axes, drift and deadzones in the tester before your first race.",
+ "Осмотр товара": "Product inspector",
  "Осмотрите корпус: зазоры, скрип, люфт шляпок стиков.": "Inspect the body: gaps, creaking, stick cap wobble.",
  "Основной жанр": "Main genre",
  "Особенно заметно улучшение в шутерах, где гироскоп помогает точной доводке прицела.": "The improvement is especially noticeable in shooters, where the gyro helps with fine aim adjustment.",
@@ -570,6 +618,7 @@
  "Очень дорогой": "Very expensive",
  "Паспорт ZD (замер Gamepadla ожидается)": "ZD spec sheet (Gamepadla measurement pending)",
  "Переводят стоковый геймпад на бесконтактные датчики с минимальной подстройкой центра.": "They move a stock controller to contactless sensors with minimal center tuning.",
+ "Перевозка в рюкзаке: стики и триггеры не мнутся.": "Carrying it in a backpack: sticks and triggers do not get squashed.",
  "Перейти в каталог обзоров →": "Go to the reviews catalog →",
  "Перейти к обзорам": "Go to reviews",
  "Переключаемые: линейные Холла / микропереключатели": "Switchable: linear Hall Effect / Microswitches",
@@ -578,6 +627,7 @@
  "Плюсы и минусы": "Pros and cons",
  "По донглу опрос только {n} Гц": "Only {n} Hz polling over the dongle",
  "По умолчанию": "Default",
+ "Поворот в гонках: стик возвращается упруже, проще держать траекторию.": "Cornering in racing games: the stick returns more firmly, so the line is easier to hold.",
  "Под такой набор критериев в коллекции ничего нет.": "Nothing in the collection matches these criteria.",
  "Подбор геймпада": "Controller Finder",
  "Подбор геймпада под задачи": "Find a controller for your tasks",
@@ -617,6 +667,8 @@
  "После": "After",
  "После смены режима или прошивки откройте калибровку в joy.cpl.": "After changing the mode or firmware, open calibration in joy.cpl.",
  "Последнее обновление: ноябрь {n} · {n} месяцев использования · Состояние отличное": "Last updated: November {n} · {n} months of use · Condition excellent",
+ "Поставил после гонки — всегда {n}% заряда без возни с кабелем": "Set it down after a race and it is always at {n}% — no cable fuss",
+ "Поставил после гонки — геймпад заряжен без возни с кабелем.": "Set it down after a race and the gamepad is charged — no cable fuss.",
  "Постоянный магнит на оси и полупроводниковый сенсор: считывается изменение магнитного поля.": "A permanent magnet on the axis and a semiconductor sensor: the change of the magnetic field is read.",
  "Потенциометр — это контакт, который трётся о резистивную дорожку, поэтому изнашивается и начинает дрейфовать. Датчик Холла измеряет положение магнита без контакта.": "A potentiometer is a contact that rubs against a resistive track, so it wears out and starts to drift. A Hall Effect sensor measures the magnet's position without contact.",
  "Потенциометр: дёшево, легко заменить, но ресурс ограничен.": "Potentiometer: cheap, easy to replace, but with a limited lifespan.",
@@ -632,6 +684,7 @@
  "Практические советы": "Practical tips",
  "Предложить в общую базу (GitHub) ↗": "Suggest for the shared database (GitHub) ↗",
  "Предложить сетап или правку на GitHub ↗": "Suggest a setup or edit on GitHub ↗",
+ "Предыдущий предмет": "Previous item",
  "Премиальный геймпад Microsoft: потенциометры ALPS с регулировкой натяжения ключом, {n}-позиционные ограничители триггеров, сменные стики и крестовина, {n} съёмных лепестка. До {n} часов автономности.": "Microsoft's premium gamepad: ALPS potentiometers with key-adjustable tension, {n}-position Trigger Locks, swappable sticks and D-pad, {n} removable paddles. Up to {n} hours of battery life.",
  "Признаки копии: вес, маркировка, поведение в тестере.": "Signs of a fake: weight, markings, behavior in the tester.",
  "Приличная автономность ({n} часов)": "Decent battery life ({n} hours)",
@@ -660,6 +713,7 @@
  "Протирайте геймпад микрофиброй раз в неделю. Не используйте влажные салфетки. Стики можно чистить жёсткой щёткой, если они залипают от пыли.": "Wipe the gamepad with microfiber once a week. Don't use wet wipes. You can clean the sticks with a stiff brush if they stick from dust.",
  "Протирайте шляпки стиков спиртовой салфеткой раз в месяц.": "Wipe the stick caps with an alcohol wipe once a month.",
  "Профиль": "Profile",
+ "Профиль: вогнутый, разная высота": "Profile: concave, varied height",
  "Прошивка": "Firmware",
  "Прошивки": "Firmware",
  "Работает в Windows {n} без драйверов (XInput)": "Works in Windows {n} without drivers (XInput)",
@@ -667,6 +721,7 @@
  "Работает везде без драйверов": "Works everywhere without drivers",
  "Разделы": "Sections",
  "Разделы каталога": "Catalog sections",
+ "Расцветка": "Colorway",
  "Расширенные параметры ▴": "Advanced options ▴",
  "Расширенные параметры ▾": "Advanced options ▾",
  "Регулируемое натяжение стиков": "Adjustable stick tension",
@@ -678,6 +733,7 @@
  "Рекордные цифры задержки по проводу. По донглу ~{n} мс — не рекорд, но тоже хорошо.": "Record latency figures over Wired. Over the dongle ~{n} ms — not a record, but also good.",
  "Репозиторий ↗": "Repository ↗",
  "Родной драйвер. Нужен только для RGB-подсветки и макросов. Для базовой работы в Windows не требуется: определяется как XInput.": "Native driver. Only needed for RGB lighting and macros. Not required for basic use in Windows: it's detected as XInput.",
+ "Руль в Forza: высокий стик на левую ось даёт больше плавности на длинных траекториях.": "Steering in Forza: a tall stick on the left axis gives smoother control through long arcs.",
  "С гироскопом": "With gyro",
  "С чем мириться": "What you'll have to live with",
  "Самая высокая цена в каталоге": "Highest price in the catalog",
@@ -689,6 +745,8 @@
  "Сбросить": "Reset",
  "Сбросить фильтры": "Reset filters",
  "Сверхвысокий опрос до {n}–{n} Гц по проводу и {n} Гц по {n} ГГц, модульные стики (Холл / TMR), переключаемые триггеры (линейные Холла / микропереключатели), {n} доп. кнопок, {n} вибромоторов и гироскоп. Аккумулятор {n} мАч.": "Ultra-high polling rate up to {n}–{n} Hz Wired and {n} Hz over {n} GHz, modular sticks (Hall Effect / TMR), switchable triggers (linear Hall Effect / Microswitches), {n} extra buttons, {n} vibration motors and gyro. {n} mAh battery.",
+ "Серебро": "Silver",
+ "Серийные": "Production",
  "Серия Vader {n}S для Xbox и ПК с официальной лицензией Xbox. Стики FORCEFLEX (Холл / TMR) с кольцами натяжения {n}–{n} gf, триггеры FORCESWITCH (клик {n} мм или аналог {n} мм), {n} доп. кнопок и {n} мотора вибрации.": "The Vader {n}S series for Xbox and PC with an official Xbox license. FORCEFLEX sticks (Hall Effect / TMR) with tension rings of {n}–{n} gf, FORCESWITCH triggers (click {n} mm or analog {n} mm), {n} extra buttons and {n} vibration motors.",
  "Сертификат Microsoft": "Microsoft certificate",
  "Сертификация Microsoft": "Microsoft certification",
@@ -698,10 +756,13 @@
  "Скачать": "Download",
  "Скачать / Перейти": "Download / Open",
  "Скрывает физический геймпад от игр и убирает двойной ввод": "Hides the physical gamepad from games and removes double input",
+ "Следующий предмет": "Next item",
  "Сложная калибровка и редкая встречаемость": "Complex calibration and rarely found",
  "Сложно настраивать: много режимов": "Hard to set up: lots of modes",
  "Сменные стики ALPS": "Swappable ALPS sticks",
  "Сменные стики, крестовина и {n} лепестка": "Swappable sticks, D-pad and {n} paddles",
+ "Сменные шляпки Flydigi (набор {n} шт.)": "Flydigi replacement thumb caps ({n}-piece set)",
+ "Сменные шляпки Flydigi (набор {n} шт.) — осмотреть": "Flydigi replacement thumb caps ({n}-piece set) — inspect",
  "Смотреть все обзоры": "See all reviews",
  "Совместимо:": "Compatible:",
  "Совместимость": "Compatibility",
@@ -712,6 +773,7 @@
  "Сортировка по клику на заголовок столбца · Источник замеров:": "Click a column header to sort · Measurements source:",
  "Сортировка:": "Sort:",
  "Сохранить": "Save",
+ "Спасает стики от продавливания и дрейфа при перевозке": "Protects the sticks from crushing and drift during transport",
  "Список релизов недоступен": "Release list unavailable",
  "Сравнение": "Compare",
  "Сравнение задержек": "Latency comparison",
@@ -745,22 +807,29 @@
  "Стики слегка дрейфят при резких движениях. Для casual-игры нормально, но для конкурентного уровня лучше взять Xbox с более точными стиками. Вибрация помогает чувствовать отдачу, но триггеры мягкие, не дают четкого feedback.": "The sticks drift slightly on sharp movements. Fine for casual play, but for competitive level it's better to get an Xbox with more precise sticks. The vibration helps feel recoil, but the triggers are soft and don't give clear feedback.",
  "Стики:": "Sticks:",
  "Стики: {n} мс по кабелю, {n} мс по донглу": "Sticks: {n} ms Wired, {n} ms via dongle",
+ "Сценарий использования": "Use case",
  "Сюжет и универсал": "Story and all-round",
  "ТЕХНИЧЕСКАЯ БАЗА": "TECHNICAL BASE",
  "Те, кто играет в Dark Souls и требует точного управления": "Those who play Dark Souls and demand precise control",
  "Те, кто играет в VR-игры": "Those who play VR games",
  "Те, кто хочет работающий без софта геймпад": "Those who want a gamepad that works without software",
  "Те, кто ценит долгую батарею": "Those who value long battery life",
+ "Текстура": "Texture",
+ "Текстура: цепкая": "Texture: grippy",
  "Теория": "Theory",
  "Тестер геймпада": "Gamepad Tester",
  "Тестирование длится минимум {n} месяца": "Testing lasts at least {n} months",
  "Тесты в играх": "In-game tests",
  "Технические характеристики": "Technical specifications",
+ "Тип": "Type",
  "Тип руления": "Steering type",
  "Тип стиков": "Stick type",
  "Тип стиков и триггеров": "Sticks and triggers",
  "Тип триггеров": "Trigger type",
  "Тип управления": "Control type",
+ "Тип: грипсы на корпус": "Type: body grips",
+ "Тип: кольца под шляпку": "Type: rings under the cap",
+ "Тип: магнитная зарядная док-станция": "Type: magnetic charging dock",
  "Только Windows": "Windows only",
  "Только для Windows": "Windows only",
  "Топ за свои деньги": "Best value",
@@ -769,6 +838,7 @@
  "Точность и линейность на уровне ALPS": "ALPS-level accuracy and linearity",
  "Точность стиков недостаточна для шутеров": "Stick precision is not enough for shooters",
  "Точный проводной контроллер с TMR-стиками и высокой частотой опроса; идеален для микрокоррекций в GT{n} и Rivals.": "A precise Wired controller with TMR sticks and a high Polling Rate; ideal for micro-corrections in GT{n} and Rivals.",
+ "Трасса": "Track",
  "Триггеры Force Feedback": "Force Feedback triggers",
  "Триггеры {n}-в-{n}": "2-in-1 triggers",
  "Триггеры {n}-в-{n}: гонки и шутеры на одном геймпаде": "{n}-in-{n} triggers: racing and shooters on one gamepad",
@@ -778,6 +848,10 @@
  "Тугой возврат: стабильный центр и точность руления в автосимах.": "Stiff return: a stable center and steering accuracy in racing sims.",
  "Туннельный магниторезистор обещает меньший расход энергии и более чистый сигнал у центра.": "Tunnel magnetoresistance promises lower power consumption and a cleaner signal near the center.",
  "Туннельный магниторезистор: ток проходит сквозь барьер, а сопротивление зависит от угла поля. Актуальный стандарт.": "A tunnel magnetoresistor: current passes through a barrier and resistance depends on the field angle. The current standard.",
+ "Тюнинг-шоп: аксессуары": "Tuning shop: accessories",
+ "Тюнинг-шоп: выберите категорию и кликните карточку — справа появятся вердикт, расцветки и цены на маркетплейсах.": "Tuning shop: pick a category and click a card — the verdict, colorways and marketplace prices appear on the right.",
+ "Тяжёлые магнитные шляпки с чётким центром и долговечным анодированием": "Heavy magnetic caps with a crisp center and durable anodizing",
+ "Тяжёлые шляпки для чёткого центра и долгой службы.": "Heavy caps for a crisp center and a long service life.",
  "У Flydigi Apex {n} диапазон {n}–{n} gf, у Vader {n} Pro — {n}–{n} gf. Мягкий ход упрощает микроконтроль в шутерах, тугой возврат даёт точность руления в автосимах.": "The Flydigi Apex 5 offers 30–100 gf, the Vader 4 Pro 40–100 gf. Soft travel eases micro-control in shooters, a stiff return gives steering accuracy in racing sims.",
  "Уберите геймпад от Wi-Fi-роутера и USB {n} портов — они создают помехи.": "Move the gamepad away from the Wi-Fi router and USB {n} ports — they cause interference.",
  "Увеличьте внутреннюю мёртвую зону как временное решение.": "Increase the inner deadzone as a temporary fix.",
@@ -787,6 +861,8 @@
  "Удобный хват для больших и маленьких рук": "A comfortable grip for both large and small hands",
  "Удобство": "Comfort",
  "Универсальная настройка геймпадов: переназначение, гироскоп, профили по играм": "Universal gamepad configuration: remapping, gyro, per-game profiles",
+ "Универсальные": "Universal",
+ "Универсальный": "Universal",
  "Универсальный геймпад с Холлом, гироскопом и переключаемыми триггерами по цене ниже {n} {n} ₽.": "A versatile gamepad with Hall Effect, gyro and switchable triggers for under {n} {n} ₽.",
  "Универсальный и недорогой геймпад. Без изысков, зато без проблем с совместимостью.": "A versatile, inexpensive gamepad. No frills, but no compatibility problems.",
  "Управление": "Controls",
@@ -825,6 +901,7 @@
  "Цветной экран для настроек": "Color screen for settings",
  "Цена": "Price",
  "Цена на момент покупки": "Price at time of purchase",
+ "Цепкая текстура против потных рук на длинных сессиях": "A grippy texture against sweaty hands in long sessions",
  "Цифры задержки у {n}S и {n}S Pro отличаются: смотрите свою модель": "Latency figures differ between the {n}S and {n}S Pro: check your model",
  "Частота опроса": "Polling Rate",
  "Частота опроса — сколько раз в секунду ПК получает состояние геймпада. При {n} Гц это {n} мс между отчётами, при {n} Гц — {n} мс. Задержка — полное время от нажатия до появления отчёта на ПК.": "Polling Rate is how many times per second the PC receives the gamepad state. At {n} Hz that is {n} ms between reports, at {n} Hz — {n} ms. Latency is the full time from the press to the report appearing on the PC.",
@@ -841,10 +918,12 @@
  "Что плохо": "Cons",
  "Что хорошо": "Pros",
  "Чувствителен к магнитным наводкам, например от триггеров": "Sensitive to magnetic interference, for example from triggers",
+ "Чёрный": "Black",
  "Чёткий ноль без программного сглаживания, линейный отклик на уровне ALPS и минимальный инпут-лаг.": "A crisp zero with no software smoothing, ALPS-level linear response and minimal input lag.",
  "Шум фильтруется программно, а это добавляет лаг": "Noise is filtered in software, which adds lag",
  "Шутер": "Shooter",
  "Шутеры (CS{n} / Apex)": "Shooters (CS2 / Apex)",
+ "Шутеры: разная высота стиков под прицеливание и движение.": "Shooters: different stick heights for aiming and movement.",
  "Экран {n} FPS": "{n} FPS screen",
  "Элементы питания AA легко менять": "AA batteries are easy to replace",
  "Эмулятор": "Emulator",
@@ -857,18 +936,26 @@
  "Эталонная линейность и минимальная задержка": "Reference linearity and minimal latency",
  "Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.": "Reference linearity and minimal latency out of the box, but wiper friction inevitably leads to drift after hundreds of hours.",
  "Эталонный по сборке и эргономике геймпад, но потенциометры за такую цену — спорно.": "A benchmark gamepad for build quality and ergonomics, but potentiometers at this price are debatable.",
+ "Эталонный цепкий рельеф и разная высота стиков под прицеливание и движение": "The benchmark in grippy texture, with different stick heights for aiming and movement",
  "Этот проект заполняет этот пробел.": "This project fills that gap.",
  "августе {n}": "August {n}",
  "активен": "active",
+ "анодированный металл": "anodized metal",
  "апреле {n}": "April {n}",
  "в базе": "in the database",
  "в использовании": "in use",
  "в каталоге": "in the catalog",
  "в файле нет нужных моделей": "the file doesn't contain the needed models",
+ "вогнутый, разная высота": "concave, varied height",
  "высокая точность и сменные колпачки.": "high accuracy and swappable caps.",
  "главный выбор тех, кто сам меняет стики в своём геймпаде.": "the main choice for people who swap the sticks in their own controller.",
+ "грипсы на корпус": "body grips",
+ "жёсткая EVA": "hard EVA",
  "июле {n}": "July {n}",
  "классический потенциометрический модуль в Xbox и PlayStation.": "a classic potentiometer module in Xbox and PlayStation pads.",
+ "кольца под шляпку": "rings under the cap",
+ "магнит": "magnet",
+ "магнитная зарядная док-станция": "magnetic charging dock",
  "марте {n}": "March {n}",
  "массовый модуль Холла: часто встречается в наборах для замены.": "a mass-market Hall module: often found in replacement kits.",
  "мес. тестирования": "mo. of testing",
@@ -881,25 +968,32 @@
  "неактивен": "inactive",
  "нелинейная кривая отклика у краёв, которую приходится выравнивать кривыми в ПО.": "a non-linear response curve near the edges that has to be flattened with software curves.",
  "нет замера": "no measurement",
+ "нет цен": "no prices",
  "ноябре {n}": "November {n}",
  "обзор": "review",
  "обзора": "reviews",
  "обзоров": "reviews",
  "октябре {n}": "October {n}",
+ "осмотреть": "inspect",
+ "от {n} {n} ₽": "from {n} {n} ₽",
+ "от {n} ₽": "from {n} ₽",
  "открыто без сервера": "opened without a server",
  "по запросу «": "for query \"",
  "по настройке": "on setup",
  "позиции": "items",
  "позиций": "items",
  "позиция": "item",
+ "разная: прицел и движение": "varied: aim and movement",
  "репозитории на GitHub": "repository on GitHub",
  "референс линейности, с которым сравнивают новые датчики; износ контактной группы со временем.": "the linearity reference that new sensors are compared to; the contact group wears over time.",
  "сентябре {n}": "September {n}",
+ "силикон": "silicone",
  "сменные модули для популярных геймпадов и в самих геймпадах Gulikit.": "replacement modules for popular controllers and in Gulikit controllers themselves.",
  "тестов": "tests",
  "файл недоступен (HTTP": "file unavailable (HTTP",
  "файл повреждён": "file is corrupted",
  "феврале {n}": "February {n}",
+ "цепкая": "grippy",
  "чтения": "read",
  "чёткий центр, низкий лаг, точность на уровне ALPS.": "crisp center, low lag, ALPS-level accuracy.",
  "январе {n}": "January {n}",
@@ -1027,20 +1121,26 @@
     return fb == null ? null : mm[1] + fb + mm[3];
   }
 
+  // оригинал (RU) и перевод (EN) запоминаются на узле: так язык переключается на лету, без перезагрузки
   function doText(node) {
     var t = tr(node.nodeValue);
-    if (t != null && t !== node.nodeValue) node.nodeValue = t;
+    if (t != null && t !== node.nodeValue) { node.__ru = node.nodeValue; node.__en = t; node.nodeValue = t; }
+  }
+  function setAttrEn(el, a, t) {
+    var m = el.__ruAttr || (el.__ruAttr = {});
+    m[a] = { ru: el.getAttribute(a), en: t };
+    el.setAttribute(a, t);
   }
   function doAttrs(el) {
     var i, a, v, t;
     for (i = 0; i < ATTRS.length; i++) {
       a = ATTRS[i];
       v = el.getAttribute(a);
-      if (v && CYR.test(v)) { t = tr(v); if (t != null) el.setAttribute(a, t); }
+      if (v && CYR.test(v)) { t = tr(v); if (t != null) setAttrEn(el, a, t); }
     }
     if (el.nodeName === 'META' && el.getAttribute('name') === 'description') {
       v = el.getAttribute('content');
-      if (v) { t = tr(v); if (t != null) el.setAttribute('content', t); }
+      if (v) { t = tr(v); if (t != null) setAttrEn(el, 'content', t); }
     }
     if (el.nodeName === 'INPUT' && /^(button|submit)$/.test(el.type || '')) {
       v = el.value; if (v && CYR.test(v)) { t = tr(v); if (t != null) el.value = t; }
@@ -1062,11 +1162,44 @@
     while (c) { walk(c); c = c.nextSibling; }
   }
 
+  // вернуть русский оригинал там, где мы подставляли перевод (и только если текст с тех пор не менял сам сайт)
+  function restoreRu() {
+    var w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, null, false), n, els, i, el, a, m;
+    while ((n = w.nextNode())) { if (n.__ru != null && n.nodeValue === n.__en) n.nodeValue = n.__ru; }
+    els = document.documentElement.querySelectorAll('*');
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (el.__ruAttr) for (a in el.__ruAttr) { m = el.__ruAttr[a]; if (el.getAttribute(a) === m.en) el.setAttribute(a, m.ru); }
+      if (el.hasAttribute('data-i18n')) doKeyed(el);
+    }
+  }
+  function syncSwitchers() {
+    var bs = document.querySelectorAll('.lang-switch [data-lang]'), i, on;
+    for (i = 0; i < bs.length; i++) {
+      on = bs[i].getAttribute('data-lang') === lang;
+      bs[i].classList.toggle('active', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function fireLang() {
+    var ev;
+    try { ev = new CustomEvent('gh:lang', { detail: lang }); } catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('gh:lang', false, false, lang); }
+    window.dispatchEvent(ev);
+  }
+  function liveSwitch(next) {
+    lang = next;
+    window.GH_LANG = next;
+    document.documentElement.setAttribute('lang', next);
+    if (next === 'en') { startObserver(); walk(document.documentElement); } else restoreRu();
+    syncSwitchers();
+    fireLang();      // страница может перерисовать свои блоки на выбранном языке
+  }
+  // страница, умеющая перерисоваться сама, ставит window.GH_LIVE_LANG = true — тогда без перезагрузки; остальные — как раньше
   function setLang(next) {
     if (next !== 'ru' && next !== 'en') return;
     try { localStorage.setItem('lang', next); } catch (e) {}
     if (next === lang) return;
-    location.reload();
+    if (window.GH_LIVE_LANG) liveSwitch(next); else location.reload();
   }
   window.setSiteLang = setLang;
 
@@ -1098,10 +1231,11 @@
     if (t && lang === 'en') walk(t);
   }
 
-  if (lang === 'en' && window.MutationObserver) {
-    var busy = false;
-    var obs = new MutationObserver(function (recs) {
-      if (busy) return;
+  var obs = null, OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS }, busy = false;
+  function startObserver() {
+    if (obs || !window.MutationObserver) return;
+    obs = new MutationObserver(function (recs) {
+      if (busy || lang !== 'en') return;
       busy = true;
       obs.disconnect();
       try {
@@ -1116,9 +1250,9 @@
         obs.observe(document.documentElement, OPTS);
       }
     });
-    var OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS };
     obs.observe(document.documentElement, OPTS);
   }
+  if (lang === 'en') startObserver();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

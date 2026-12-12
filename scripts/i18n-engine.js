@@ -92,20 +92,26 @@
     return fb == null ? null : mm[1] + fb + mm[3];
   }
 
+  // оригинал (RU) и перевод (EN) запоминаются на узле: так язык переключается на лету, без перезагрузки
   function doText(node) {
     var t = tr(node.nodeValue);
-    if (t != null && t !== node.nodeValue) node.nodeValue = t;
+    if (t != null && t !== node.nodeValue) { node.__ru = node.nodeValue; node.__en = t; node.nodeValue = t; }
+  }
+  function setAttrEn(el, a, t) {
+    var m = el.__ruAttr || (el.__ruAttr = {});
+    m[a] = { ru: el.getAttribute(a), en: t };
+    el.setAttribute(a, t);
   }
   function doAttrs(el) {
     var i, a, v, t;
     for (i = 0; i < ATTRS.length; i++) {
       a = ATTRS[i];
       v = el.getAttribute(a);
-      if (v && CYR.test(v)) { t = tr(v); if (t != null) el.setAttribute(a, t); }
+      if (v && CYR.test(v)) { t = tr(v); if (t != null) setAttrEn(el, a, t); }
     }
     if (el.nodeName === 'META' && el.getAttribute('name') === 'description') {
       v = el.getAttribute('content');
-      if (v) { t = tr(v); if (t != null) el.setAttribute('content', t); }
+      if (v) { t = tr(v); if (t != null) setAttrEn(el, 'content', t); }
     }
     if (el.nodeName === 'INPUT' && /^(button|submit)$/.test(el.type || '')) {
       v = el.value; if (v && CYR.test(v)) { t = tr(v); if (t != null) el.value = t; }
@@ -127,11 +133,44 @@
     while (c) { walk(c); c = c.nextSibling; }
   }
 
+  // вернуть русский оригинал там, где мы подставляли перевод (и только если текст с тех пор не менял сам сайт)
+  function restoreRu() {
+    var w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, null, false), n, els, i, el, a, m;
+    while ((n = w.nextNode())) { if (n.__ru != null && n.nodeValue === n.__en) n.nodeValue = n.__ru; }
+    els = document.documentElement.querySelectorAll('*');
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (el.__ruAttr) for (a in el.__ruAttr) { m = el.__ruAttr[a]; if (el.getAttribute(a) === m.en) el.setAttribute(a, m.ru); }
+      if (el.hasAttribute('data-i18n')) doKeyed(el);
+    }
+  }
+  function syncSwitchers() {
+    var bs = document.querySelectorAll('.lang-switch [data-lang]'), i, on;
+    for (i = 0; i < bs.length; i++) {
+      on = bs[i].getAttribute('data-lang') === lang;
+      bs[i].classList.toggle('active', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function fireLang() {
+    var ev;
+    try { ev = new CustomEvent('gh:lang', { detail: lang }); } catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('gh:lang', false, false, lang); }
+    window.dispatchEvent(ev);
+  }
+  function liveSwitch(next) {
+    lang = next;
+    window.GH_LANG = next;
+    document.documentElement.setAttribute('lang', next);
+    if (next === 'en') { startObserver(); walk(document.documentElement); } else restoreRu();
+    syncSwitchers();
+    fireLang();      // страница может перерисовать свои блоки на выбранном языке
+  }
+  // страница, умеющая перерисоваться сама, ставит window.GH_LIVE_LANG = true — тогда без перезагрузки; остальные — как раньше
   function setLang(next) {
     if (next !== 'ru' && next !== 'en') return;
     try { localStorage.setItem('lang', next); } catch (e) {}
     if (next === lang) return;
-    location.reload();
+    if (window.GH_LIVE_LANG) liveSwitch(next); else location.reload();
   }
   window.setSiteLang = setLang;
 
@@ -163,10 +202,11 @@
     if (t && lang === 'en') walk(t);
   }
 
-  if (lang === 'en' && window.MutationObserver) {
-    var busy = false;
-    var obs = new MutationObserver(function (recs) {
-      if (busy) return;
+  var obs = null, OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS }, busy = false;
+  function startObserver() {
+    if (obs || !window.MutationObserver) return;
+    obs = new MutationObserver(function (recs) {
+      if (busy || lang !== 'en') return;
       busy = true;
       obs.disconnect();
       try {
@@ -181,9 +221,9 @@
         obs.observe(document.documentElement, OPTS);
       }
     });
-    var OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS };
     obs.observe(document.documentElement, OPTS);
   }
+  if (lang === 'en') startObserver();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

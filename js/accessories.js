@@ -1,6 +1,7 @@
 // Страница «Аксессуары»: интерактивный гаражный стеллаж из ACCESSORIES (js/accessories-data.js), vanilla ES5.
 (function () {
   var D = window.ACCESSORIES;
+  window.GH_LIVE_LANG = true; // RU / EN на этой странице переключается без перезагрузки (см. js/i18n.js)
   var shelvesEl = document.getElementById('accessory-shelves');
   if (!D || !shelvesEl) return;
 
@@ -347,6 +348,7 @@
     syncNav(garage.getSection());
   }
 
+  window.addEventListener('gh:lang', function () { if (cur && drawer) show(cur, false); }); // открытая панель осмотра — на новом языке
   buildScene();
   // «тюнинг-шоп» (js/shop.js): сетка карточек + панель осмотра; на узких экранах клик открывает bottom-sheet (.acc-drawer)
   if (window.AccShop) garage = window.AccShop.init({ data: D, shops: SHOPS, shopOf: shopOf, setVariant: function (id, vi) { picked[id] = vi; }, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
