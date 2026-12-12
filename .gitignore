@@ -2,3 +2,4 @@
 *.session
 *.session-journal
 scripts/__pycache__/
+.env

@@ -1,0 +1,49 @@
+name: Update Telegram feed
+
+# Автообновление ленты сообщества: раз в 2 часа читает ПУБЛИЧНЫЕ страницы t.me/s/gamepadbar и t.me/s/FlydigiRussia
+# и обновляет tg-latest.json. Никаких Telegram-секретов, API_ID и сессий не нужно.
+# Если файл изменился — коммит и push в ту же ветку, GitHub Pages пересоберёт сайт сам.
+#
+# Закрытая «Беседка» (ветки «Новости» и «Kageiyo - анонсы») публично не читается — её посты добавляются вручную
+# в CURATED_POSTS в tg-feed.js.
+#
+# Локально (Windows 11 PowerShell):  py scripts\fetch_tg_feed.py
+# Нужно один раз: Settings -> Actions -> General -> Workflow permissions -> «Read and write permissions».
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"   # каждые 2 часа
+  workflow_dispatch:          # ручной запуск из вкладки Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tg-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch feed
+        run: python scripts/fetch_tg_feed.py       # только стандартная библиотека, pip install не нужен
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- tg-latest.json; then
+            echo "tg-latest.json не изменился"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tg-latest.json
+          git commit -m "chore: update tg-latest.json"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"

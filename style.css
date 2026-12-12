@@ -4871,7 +4871,7 @@ html body .gamepad-modal .rv-panel { display: grid; width: 100%; max-width: 1140
    Сетка: 2 колонки на мобильных, 3 на планшете, 4 на десктопе, 5 — только от 1600px. Отступ 16px.
    Под карточкой: цена + кружки цветов, название (1–2 строки), одна строка вердикта. Фон-логотипы — с низкой прозрачностью, вне текста.
    ===================================================================== */
-:root { --cat-panel: #0f1217; --cat-card: #13171f; --cat-photo: #1c212b; --cat-line: rgba(255, 255, 255, 0.08); --cat-acc: #38bdf8; }
+:root { --cat-panel: #0e1013; --cat-card: #15171b; --cat-photo: #1b1d21; --cat-line: rgba(255, 255, 255, 0.08); --cat-acc: #38bdf8; }
 
 /* подложка: без текстур секций и стекла; фирменный логотип-декаль в углу панели (под тулбаром, не под текстом карточек) */
 html body #reviews.block::before, html body #guides.block::before, html body #view-kb .kb::before { content: none; }
@@ -4926,7 +4926,6 @@ html body #view-catalog a.gamepad-card:hover { transform: translateY(-3px); bord
 html body #view-catalog a.gamepad-card:focus-visible { outline: 2px solid var(--cat-acc); outline-offset: 2px; }
 /* фото-зона: квадрат на светло-графитовой подложке, предмет крупно; фирменный логотип и «гоночная» полоса — за предметом */
 html body #view-catalog .gamepad-card .card-media { position: relative; aspect-ratio: 1 / 1; height: auto; flex: none; background: var(--cat-photo); border: 0; border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-html body #view-catalog .gamepad-card .card-media::after { content: none; }
 html body #view-catalog .gamepad-card .card-media::before { /* два косых «трековых» штриха у нижнего края */
   content: ""; position: absolute; z-index: 0; left: -10%; right: -10%; bottom: 14%; height: 22%; pointer-events: none; opacity: .5; transition: opacity .25s;
   background: repeating-linear-gradient(-62deg, transparent 0 26px, rgba(255, 255, 255, 0.035) 26px 30px, transparent 30px 40px);
@@ -5015,6 +5014,18 @@ html body #view-kb .kb-grid .kb-card.kb-cta { background: transparent; border: 1
 html body #view-kb .kb-grid .kb-card.kb-cta::before { content: none; }
 html body #view-kb .kb-grid .kb-card.kb-cta p { -webkit-line-clamp: 3; }
 
+/* фото-боксы: глубокий графит без синей заливки — мягкая виньетка и тонкая фактура асфальта; логотипы читаются «выгравированными» */
+html body #view-catalog .gamepad-card .card-media, html body .shop-media {
+  background-color: #17181b;
+  background-image: radial-gradient(ellipse 75% 65% at 50% 42%, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0) 70%), linear-gradient(rgba(16, 17, 20, 0.7), rgba(16, 17, 20, 0.7)), url("images/asphalt-texture.webp");
+  background-size: auto, auto, 420px; background-repeat: no-repeat, no-repeat, repeat;
+}
+html body #view-catalog .gamepad-card .card-media::after, html body .shop-media::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 90% 85% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.gc-wm, .shop-media > .shop-wm { opacity: .06; }
+
 /* ---------- мобильные: 2 колонки, плотнее ---------- */
 @media (max-width: 699px) {
   html body .cat-panel, html body .room.is-shop { padding: 12px; }
@@ -5043,43 +5054,44 @@ html body #view-kb .kb-grid .kb-card.kb-cta p { -webkit-line-clamp: 3; }
 }
 
 /* =====================================================================
-   Виджет «Лента Telegram» (hero, справа поверх фона). Один акцент, без цветных рамок и бейджей:
-   вкладки текстом в одну строку, записи — строки-ссылки с тонкими разделителями, список скроллится целиком.
+   «Лента сообщества» (hero, справа поверх фона): список чатов как в мессенджере.
+   Высота привязана к hero: верх — по заголовку, низ — по нижнему краю телеметрии, т.е. ровно над рядом «Разделы каталога»
+   с обычным отступом секций (карточки ниже не перекрываются). Левый край ≈ под «Каталог обзоров».
    ===================================================================== */
 html body .hero { position: relative; }
 .tgf {
-  position: absolute; z-index: 2; top: 24px; right: 0; width: clamp(380px, 33%, 450px); box-sizing: border-box;
-  padding: 16px 18px 6px; background: rgba(12, 14, 18, 0.9); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px;
-  box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.85); color: #e6edf5; text-shadow: none;
+  position: absolute; z-index: 2; top: 24px; right: 0; bottom: 0; width: min(clamp(440px, 48%, 720px), calc(100% - 636px)); box-sizing: border-box;
+  display: flex; flex-direction: column; padding: 16px 18px 8px; background: rgba(12, 13, 16, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.85); color: #e6edf5; text-shadow: none;
 }
-.tgf-head { margin: 0 0 10px; }
-.tgf-title { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
-.tgf-tabs { display: flex; flex-wrap: nowrap; gap: 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-.tgf-tabs::-webkit-scrollbar { display: none; }
-.tgf-tabs button { flex: none; margin: 0 0 -1px; padding: 6px 0 9px; cursor: pointer; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: #94a3b8; font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; white-space: nowrap; transition: color .15s, border-color .15s; }
-.tgf-tabs button:hover { color: #e6edf5; }
-.tgf-tabs button.active { color: #f8fafc; border-bottom-color: #f8fafc; }
-.tgf-tabs button:focus-visible, .tgf-list:focus-visible, .tgf-item:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-
-.tgf-list { display: block; height: 330px; margin-right: -10px; padding-right: 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+.tgf-head { flex: none; display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0 0 4px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.tgf-title { font: 700 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f8fafc; }
+.tgf-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #94a3b8; }
+.tgf-list { flex: 1 1 auto; min-height: 0; display: block; margin-right: -10px; padding-right: 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
 .tgf-list::-webkit-scrollbar { width: 6px; }
 .tgf-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 3px; }
-.tgf-item { display: flex; flex-direction: column; gap: 4px; padding: 13px 4px; text-decoration: none; color: inherit; border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background-color .15s; }
-.tgf-item:last-child { border-bottom: 0; }
-.tgf-item:hover { text-decoration: none; background: rgba(255, 255, 255, 0.04); }
-.tgf-meta { display: flex; align-items: baseline; gap: 6px; min-width: 0; font: 500 12px var(--mono); color: #94a3b8; }
-.tgf-ch { flex: none; font-weight: 600; color: #cbd5e1; }
-.tgf-topic { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tgf-topic::before { content: "\00b7"; margin-right: 6px; }
-.tgf-date { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; }
-.tgf-ttl { font-size: 15px; font-weight: 700; line-height: 1.3; color: #f8fafc; }
-.tgf-item:hover .tgf-ttl { color: #7dd3fc; }
-.tgf-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: #b6c0cf; }
+.tgf-list:focus-visible, .tgf-item:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+.tgf-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 8px; text-decoration: none; color: inherit; border-bottom: 1px solid rgba(255, 255, 255, 0.07); border-radius: 4px; transition: background-color .15s; }
+.tgf-item:last-child { border-bottom-color: transparent; }
+.tgf-item:hover { text-decoration: none; background: rgba(255, 255, 255, 0.05); }
+.tgf-ava { position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 35% 30%, #343840, #1c1e23 70%); box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25); }
+.tgf-ava b { font: 700 13px var(--mono); letter-spacing: .02em; color: #cbd5e1; }
+.tgf-ava img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.tgf-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tgf-row { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.tgf-ch { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 700; color: #f8fafc; text-decoration: none; }
+.tgf-ch:hover { color: #7dd3fc; text-decoration: none; }
+.tgf-date { flex: none; font-size: 12px; color: #8b95a5; font-variant-numeric: tabular-nums; }
+.tgf-ttl { font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+.tgf-text { font-size: 14px; line-height: 1.55; color: #c3ccd9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tgf-open { align-self: flex-start; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #8fa0b6; text-decoration: none; }
+.tgf-open:hover { color: #7dd3fc; text-decoration: none; }
 .tgf-empty { margin: 0; padding: 14px 4px; font-size: 13px; color: #94a3b8; }
 
-/* узкие экраны: виджет уходит под телеметрию на всю ширину */
-@media (max-width: 1023px) {
+/* ниже ~1140px рядом с телеметрией (620px) не хватает места: лента уходит под неё на всю ширину */
+@media (max-width: 1139px) {
   .tgf { position: static; width: auto; margin-top: 16px; }
-  .tgf-list { height: 300px; }
+  .tgf-list { flex: none; max-height: 360px; }
 }
-@media (prefers-reduced-motion: reduce) { .tgf-tabs button, .tgf-item { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tgf-item { transition: none; } }

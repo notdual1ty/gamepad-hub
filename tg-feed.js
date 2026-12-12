@@ -1,117 +1,51 @@
-// Лента Telegram (виджет в hero на index.html). Vanilla ES5, без зависимостей; данные — в стиле data.js / drivers.js.
+// Лента сообщества (виджет в hero на index.html). Vanilla ES5, без зависимостей.
 //
-// Откуда берутся записи:
-//   1) tg-latest.json — автоматически, его пишет scripts/fetch_tg_feed.py (фильтрация рекламы, топики, решения).
+// ГИБРИДНАЯ СХЕМА — в ленте два источника, они объединяются:
+//   1) tg-latest.json — АВТОМАТИЧЕСКИ: «Геймпад Бар» и «FLYDIGI Russia» (публичные t.me/s/…, без ключей и входа).
+//      Его раз в 2 часа обновляет GitHub Action (.github/workflows/update-tg-feed.yml, скрипт scripts/fetch_tg_feed.py).
 //      Нет файла / битый JSON / открыто через file:// — виджет молча покажет только CURATED_POSTS.
-//   2) CURATED_POSTS ниже — ручные «избранные» карточки и «Частые решения» (вкладка «Избранное»).
+//   2) CURATED_POSTS ниже — ВРУЧНУЮ: то, чего нет в публичных каналах (закрытая «Беседка»: ветки «Новости» и «Kageiyo - анонсы»)
+//      и любые избранные посты.
 //
-// Поля записи (одинаковые для JSON и CURATED_POSTS):
-//   id          — уникальная строка
-//   source      — 'gamepadbar' | 'gamepadofftop' | 'flydigirussia'
-//   topicName   — подпись раздела («Новости», «Kageiyo - анонсы», «Частые решения»…)
-//   title       — заголовок (1 строка)
-//   text        — выжимка (1–3 предложения)
-//   date        — 'ГГГГ-ММ-ДД' или ISO-дата
-//   url         — ссылка на сообщение в Telegram
-//   isSolution  — true: карточка-решение (бейдж «РЕШЕНИЕ»)
-//   pinned      — только для CURATED_POSTS: true — всегда выше остальных
+// КАК ДОБАВИТЬ ПОСТ ЗА 10 СЕКУНД: скопируйте блок-шаблон из CURATED_POSTS, вставьте ПЕРВЫМ в массив и заполните 5 полей.
+//   source — откуда: 'gamepadofftop' (Беседка · Новости) | 'kageiyo' (Kageiyo - анонсы) | 'gamepadbar' | 'flydigirussia'
+//   topicName — ветка: 'Новости' или 'Kageiyo - анонсы' (для остальных пусто)
+//   title — заголовок, body — текст поста, url — ссылка на сообщение (в Telegram: ПКМ по сообщению -> «Копировать ссылку»)
+//   date — 'ГГГГ-ММ-ДД' (по ней сортируется лента; пусто — дата не показывается). id — любая уникальная строка.
+// Необязательно: avatar (путь к картинке), isSolution, pinned (поднять наверх), favorite.
 
 var TG_SOURCES = [
-  { key: 'gamepadbar',    name: 'Геймпад Бар',               url: 'https://t.me/gamepadbar' },
-  { key: 'gamepadofftop', name: 'Беседка',                   url: 'https://t.me/gamepadofftop' },
-  { key: 'flydigirussia', name: 'FLYDIGI Russia — Помощь',   url: 'https://t.me/FlydigiRussia' }
-];
-
-// Вкладки виджета: key совпадает с data-src в index.html. match — какие источники показывать.
-var TG_TABS = [
-  { key: 'all' },
-  { key: 'fav' },
-  { key: 'gamepadbar',  match: ['gamepadbar'] },
-  { key: 'news',        match: ['gamepadofftop'] },
-  { key: 'flydigi',     match: ['flydigirussia'] }
+  { key: 'gamepadbar',    name: 'Геймпад Бар',    url: 'https://t.me/gamepadbar',    avatar: 'images/avatars/gamepadbar.jpg' },
+  { key: 'gamepadofftop', name: 'Беседка',        url: 'https://t.me/gamepadofftop', avatar: 'images/avatars/besedka.jpg' },
+  { key: 'kageiyo',       name: 'Kageiyo',        url: 'https://t.me/gamepadofftop', avatar: 'images/avatars/kageiyo.svg' },
+  { key: 'flydigirussia', name: 'FLYDIGI Russia', url: 'https://t.me/FlydigiRussia', avatar: 'images/avatars/flydigi.jpg' }
 ];
 
 // алиасы ключей источника из ручных карточек -> канонический ключ
-var TG_SOURCE_ALIASES = { 'besedka-news': 'gamepadofftop', 'besedka-kageiyo': 'gamepadofftop', 'besedka': 'gamepadofftop', 'flydigi-help': 'flydigirussia', 'flydigi': 'flydigirussia' };
+var TG_SOURCE_ALIASES = { 'besedka-news': 'gamepadofftop', 'besedka': 'gamepadofftop', 'besedka-kageiyo': 'kageiyo', 'kagekiyo': 'kageiyo', 'flydigi-help': 'flydigirussia', 'flydigi': 'flydigirussia' };
 
 var TG_LATEST_URL = 'tg-latest.json';
 
-// ВРУЧНУЮ: избранные посты и «Частые решения».
-//   favorite: true — карточка попадает во вкладку «Избранное» (по умолчанию true); false — только во вкладку своего источника.
-//   date: 'ГГГГ-ММ-ДД' или «ноя 2026» (сортируется по месяцу); любой другой текст («FAQ», «актуально») показывается как есть.
-//   source: 'gamepadbar' | 'gamepadofftop' | 'flydigirussia' (допустимы алиасы — см. TG_SOURCE_ALIASES).
+// ВРУЧНУЮ: посты владельца. Новые — сверху. Нужно СОДЕРЖАНИЕ поста, а не описание раздела.
 var CURATED_POSTS = [
+  // ШАБЛОН (скопируйте, уберите // и заполните):
+  // { id: "novosti-2026-12-12", source: "gamepadofftop", topicName: "Новости", date: "2026-12-12",
+  //   title: "Заголовок новости", body: "Полный текст поста.", url: "https://t.me/gamepadofftop/<topic_id>/<msg_id>" },
+  // { id: "kageiyo-2026-12-12", source: "kageiyo", topicName: "Kageiyo - анонсы", date: "2026-12-12",
+  //   title: "Заголовок анонса", body: "Полный текст поста.", url: "https://t.me/gamepadofftop/<topic_id>/<msg_id>" },
+  // Стартовая запись ветки «Kageiyo - анонсы». Записи ветки «Новости» не выдумываем: они приходят из tg-latest.json (парсер). fallback: true — запись показывается, пока в tg-latest.json (или ниже, вручную)
+  // нет свежего поста той же ветки; потом её заменяют реальные посты. Тексты сюда не выдумываем.
   {
-    id: "gpbar-5030",
-    source: "gamepadbar",
-    channelName: "Геймпад Бар",
-    topicName: "Обзоры",
-    title: "Обзор проектора (пост #5030)",
-    text: "Видеопост в канале «Геймпад Бар»: текстового описания нет, обзор смотрите в Telegram.",
-    date: "ноя 2026",
-    favorite: true,
-    isSolution: false,
+    id: "besedka-kageiyo-start", source: "kageiyo", channelName: "Kageiyo", topicName: "Kageiyo - анонсы", date: "", fallback: true, isSolution: false,
+    title: "Обзор Flydigi Apex 6 Pro",
+    body: "Видеообзор контроллера Flydigi Apex 6 Pro от Kagekiyo: Apex 6 Pro уже в продаже на flydigi.ru, и автор разбирает, что нового в этой модели. Ссылка на видео — в посте FLYDIGI Russia, там же текстовый обзор ZAMHome.",
+    url: "https://t.me/FlydigiRussia/63"
+  },
+  {
+    id: "gpbar-5030", source: "gamepadbar", channelName: "Геймпад Бар", topicName: "", date: "", favorite: true, isSolution: false,
+    title: "Обзор проектора",
+    body: "Видеообзор проектора в канале «Геймпад Бар». Текстового описания в посте нет, смотрите в Telegram.",
     url: "https://t.me/s/gamepadbar/5030"
-  },
-  {
-    id: "gpbar-5034",
-    source: "gamepadbar",
-    channelName: "Геймпад Бар",
-    topicName: "Новинки",
-    title: "Спойлер от Flydigi для владельцев Xbox",
-    text: "Короткий тизер новой разработки Flydigi под Xbox. Подробностей в посте нет — следим за анонсом.",
-    date: "",
-    favorite: true,
-    isSolution: false,
-    url: "https://t.me/gamepadbar/5034"
-  },
-  {
-    id: "besedka-news",
-    source: "besedka-news",
-    channelName: "Беседка",
-    topicName: "Новости",
-    title: "Новости: ветка сообщества",
-    text: "Новости и релизы контроллеров из ветки «Новости» чата Gamepad Offtop.",
-    date: "актуально",
-    favorite: false,
-    isSolution: false,
-    url: "https://t.me/gamepadofftop"
-  },
-  {
-    id: "besedka-kageiyo",
-    source: "besedka-kageiyo",
-    channelName: "Беседка",
-    topicName: "Kageiyo - анонсы",
-    title: "Kageiyo — анонсы",
-    text: "Анонсы и обновления из авторской ветки Kageiyo в сообществе Gamepad Offtop.",
-    date: "актуально",
-    favorite: false,
-    isSolution: false,
-    url: "https://t.me/gamepadofftop"
-  },
-  {
-    id: "flydigi-calibration",
-    source: "flydigi-help",
-    channelName: "FLYDIGI Russia",
-    topicName: "Помощь сообщества",
-    title: "Калибровка стиков и триггеров, Space Station",
-    text: "Типовые решения из чата помощи: перекалибровка после обновлений, проверка донгла и работа софта.",
-    date: "FAQ",
-    favorite: true,
-    isSolution: true,
-    url: "https://t.me/FlydigiRussia"
-  },
-  {
-    id: "flydigi-67",
-    source: "flydigirussia",
-    channelName: "FLYDIGI Russia",
-    topicName: "Инструкции",
-    title: "Каталог и инструкции снова доступны",
-    text: "Мануалы на flydigi.info снова онлайн. Заказы пока оформляются через Ozon, сайт работает как витрина.",
-    date: "",
-    favorite: false,
-    isSolution: true,
-    url: "https://t.me/FlydigiRussia/67"
   }
 ];
 
@@ -119,17 +53,14 @@ var CURATED_POSTS = [
   var root = document.getElementById('tg-feed');
   if (!root) return;
   var listEl = document.getElementById('tgf-list');
-  var countEl = document.getElementById('tgf-count');
-  var tabsEl = document.getElementById('tgf-tabs');
-  if (!listEl || !tabsEl) return;
+  if (!listEl) return;
 
   var MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-  var state = { tab: 'all', auto: [] };
+  var state = { auto: [] };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : ''; }
   function srcByKey(k) { for (var i = 0; i < TG_SOURCES.length; i++) if (TG_SOURCES[i].key === k) return TG_SOURCES[i]; return null; }
-  function tabByKey(k) { for (var i = 0; i < TG_TABS.length; i++) if (TG_TABS[i].key === k) return TG_TABS[i]; return null; }
   // дата для показа: ISO -> «12 дек 2026»; «ноя 2026» и прочий текст — как есть
   function fmtDate(d) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
@@ -148,64 +79,86 @@ var CURATED_POSTS = [
   function normalize(it, curated) {
     if (!it || typeof it !== 'object') return null;
     var raw = String(it.source || ''), url = safeUrl(it.url), s = srcByKey(TG_SOURCE_ALIASES[raw] || raw);
-    if (!url || !(it.text || it.title)) return null;
+    if (!url || !(it.text || it.title || it.body)) return null;
     return {
       id: String(it.id != null ? it.id : url), source: s ? s.key : raw, channelName: it.channelName ? String(it.channelName) : (s ? s.name : 'Telegram'),
       topicName: it.topicName ? String(it.topicName) : (it.tag ? String(it.tag) : ''), title: it.title ? String(it.title) : '',
-      text: it.text ? String(it.text) : '', date: String(it.date || ''), url: url,
-      isSolution: !!it.isSolution, pinned: !!it.pinned, fav: !!curated && it.favorite !== false
+      text: it.text ? String(it.text) : '', body: it.body ? String(it.body) : '', date: String(it.date || ''), url: url, avatar: it.avatar ? String(it.avatar) : (s && s.avatar ? s.avatar : ''),
+      isSolution: !!it.isSolution, pinned: !!it.pinned, fallback: !!it.fallback, fav: !!curated && it.favorite !== false
     };
   }
 
   function all() {
     var out = [], seen = {}, i, n;
     var src = [].concat(CURATED_POSTS.map(function (x) { return normalize(x, true); }), state.auto.map(function (x) { return normalize(x, false); }));
-    for (i = 0; i < src.length; i++) { n = src[i]; if (n && !seen[n.id]) { seen[n.id] = 1; out.push(n); } }
+    for (i = 0; i < src.length; i++) { n = src[i]; if (n && !seen[n.id]) { seen[n.id] = 1; n.ord = out.length; out.push(n); } }
+    // заглушки показываем, только пока в той же ветке нет реальных постов
+    var real = {};
+    for (i = 0; i < out.length; i++) if (!out[i].fallback) real[out[i].source + '|' + out[i].topicName] = 1;
+    out = out.filter(function (x) { return !x.fallback || !real[x.source + '|' + x.topicName]; });
     out.sort(function (a, b) {
       if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
       var ka = sortKey(a.date), kb = sortKey(b.date);
-      return ka < kb ? 1 : ka > kb ? -1 : 0;
+      return ka < kb ? 1 : ka > kb ? -1 : a.ord - b.ord;
     });
-    return out;
+    return interleave(out);
   }
 
-  function visible() {
-    var t = state.tab, tab = tabByKey(t);
-    return all().filter(function (x) {
-      if (t === 'all') return true;
-      if (t === 'fav') return x.fav;
-      return !!(tab && tab.match && tab.match.indexOf(x.source) !== -1);
-    });
+  // чтобы один канал не забивал ленту сплошным потоком: закреплённые сверху, дальше по кругу по веткам
+  // (Геймпад Бар / Новости / Kageiyo / FLYDIGI), внутри ветки — от новых к старым
+  function interleave(list) {
+    var head = [], groups = [], idx = {}, res, i, g, more = true;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].pinned) { head.push(list[i]); continue; }
+      g = list[i].source + '|' + list[i].topicName;
+      if (idx[g] == null) { idx[g] = groups.length; groups.push([]); }
+      groups[idx[g]].push(list[i]);
+    }
+    res = head;
+    for (g = 0; more; g++) {
+      more = false;
+      for (i = 0; i < groups.length; i++) if (groups[i][g]) { res.push(groups[i][g]); more = true; }
+    }
+    return res;
   }
 
+  // инициалы источника для «аватара»: «Геймпад Бар» -> ГБ, «FLYDIGI Russia» -> FR
+  function initials(name) {
+    var w = String(name || '').replace(/[^A-Za-z\u0410-\u044f\u0401\u04510-9 ]/g, '').split(' '), r = '', i;
+    for (i = 0; i < w.length && r.length < 2; i++) if (w[i]) r += w[i].charAt(0).toUpperCase();
+    return r || 'TG';
+  }
+
+  // название строки: «Канал · ветка»; если ветка уже начинается с названия канала («Kageiyo - анонсы») — только ветка
+  function headOf(x) {
+    var c = x.channelName, t = x.topicName;
+    if (!t) return c;
+    return t.toLowerCase().indexOf(c.toLowerCase()) === 0 ? t : c + ' \u00b7 ' + t;
+  }
+
+  // аватар: <img> (круг, object-fit: cover); если файла нет — onerror убирает картинку, остаётся кружок с монограммой
+  function avatarHtml(x) {
+    return '<span class="tgf-ava" data-src="' + esc(x.source) + '">' +
+      (x.avatar ? '<img src="' + esc(x.avatar) + '" alt="" loading="lazy" draggable="false" onerror="this.parentNode.removeChild(this)">' : '') +
+      '<b>' + esc(initials(x.channelName)) + '</b></span>';
+  }
+
+  // живая лента как список чатов Telegram: аватар слева; справа сверху «канал · ветка» (ссылка на пост) и дата; ниже — текст поста ПОЛНОСТЬЮ.
+  // Прокручивается сам контейнер ленты.
   function render() {
-    var l = visible(), i, x, html = '';
+    var l = all(), i, x, html = '', ttl;
     for (i = 0; i < l.length; i++) {
       x = l[i];
-      html += '<a class="tgf-item" href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' +
-        '<span class="tgf-meta"><b class="tgf-ch">' + esc(x.channelName) + '</b>' + (x.topicName ? '<span class="tgf-topic">' + esc(x.topicName) + '</span>' : '') +
-        '<time class="tgf-date">' + esc(fmtDate(x.date)) + '</time></span>' +
-        (x.title ? '<span class="tgf-ttl">' + esc(x.title) + ' <span aria-hidden="true">\u2197</span></span>' : '') +
-        (x.text ? '<span class="tgf-text">' + esc(x.text) + '</span>' : '') + '</a>';
+      ttl = x.title && (!x.body || x.body.indexOf(x.title) !== 0) ? '<span class="tgf-ttl">' + esc(x.title) + '</span>' : '';
+      html += '<div class="tgf-item" data-id="' + esc(x.id) + '">' + avatarHtml(x) +
+        '<div class="tgf-body">' +
+          '<div class="tgf-row"><a class="tgf-ch" href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' + esc(headOf(x)) + '</a><time class="tgf-date">' + esc(fmtDate(x.date)) + '</time></div>' +
+          ttl + '<span class="tgf-text">' + esc(x.body || x.text) + '</span>' +
+          '<a class="tgf-open" href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">Открыть в Telegram \u2197</a>' +
+        '</div></div>';
     }
-    listEl.innerHTML = html || '<p class="tgf-empty">В этой вкладке пока пусто.</p>';
-    listEl.scrollTop = 0;
-    if (countEl) countEl.textContent = l.length;
-    var bs = tabsEl.getElementsByTagName('button');
-    for (i = 0; i < bs.length; i++) {
-      var on = bs[i].getAttribute('data-src') === state.tab;
-      bs[i].classList.toggle('active', on);
-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
+    listEl.innerHTML = html || '<p class="tgf-empty">Пока нет сообщений.</p>';
   }
-
-  tabsEl.addEventListener('click', function (e) {
-    var b = e.target, s;
-    while (b && b !== tabsEl && !(b.getAttribute && b.getAttribute('data-src'))) b = b.parentNode;
-    if (!b || b === tabsEl) return;
-    s = b.getAttribute('data-src');
-    if (s !== state.tab) { state.tab = s; render(); }
-  });
 
   // подгрузка tg-latest.json: любая ошибка (нет файла, file://, не JSON) — тихо игнорируется
   window.tgFeedLoad = function (url, cb) {
@@ -213,7 +166,9 @@ var CURATED_POSTS = [
     function finish(v) { if (!done) { done = true; if (cb) cb(v); } }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open('GET', url || TG_LATEST_URL, true);
+      // защита от кэша браузера/CDN: каждый раз новый параметр
+      var u = url || TG_LATEST_URL;
+      xhr.open('GET', u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + new Date().getTime(), true);
       xhr.timeout = 5000;
       xhr.onreadystatechange = function () {
         if (xhr.readyState !== 4) return;
@@ -229,8 +184,14 @@ var CURATED_POSTS = [
 
   render();
   window.tgFeedLoad(TG_LATEST_URL, function (items) {
-    if (!items || !items.length) return;
+    if (!items || !items.length) return;      // нет файла / пусто — остаются встроенные посты
     state.auto = items;
     render();
   });
+  // долго открытая вкладка: подтягиваем свежий JSON раз в 15 минут (при ошибке ничего не меняется)
+  setInterval(function () {
+    window.tgFeedLoad(TG_LATEST_URL, function (items) {
+      if (items && items.length) { state.auto = items; render(); }
+    });
+  }, 15 * 60 * 1000);
 })();

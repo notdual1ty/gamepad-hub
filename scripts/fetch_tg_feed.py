@@ -2,75 +2,52 @@
 """
 Сбор ленты Telegram для виджета на главной: scripts/fetch_tg_feed.py  ->  tg-latest.json (в корне сайта).
 
-Источники:
-  1. «Геймпад Бар» (@gamepadbar)       — посты канала; реклама и посты не по теме геймпадов отбрасываются.
-  2. «Беседка» (t.me/gamepadofftop)    — только два топика: «Новости» и «Kageiyo - анонсы» (ID задаются ниже).
-  3. «FLYDIGI Russia — Помощь»         — не поток вопросов: только закреплённые, сообщения с файлами/прошивками
-                                         и развёрнутые ответы-решения по ключевым словам.
+БЕЗ Telethon, API_ID, номера телефона и сессий: читаются только публичные веб-страницы каналов
+https://t.me/s/<канал>. Нужен только стандартный Python 3.8+ (внешние библиотеки не требуются).
 
-=== README (Windows 11 / PowerShell) =======================================================
-1. Установите зависимость (один раз):
-       py -m pip install telethon
-2. Получите API_ID и API_HASH: https://my.telegram.org -> API development tools -> создать приложение.
-   НЕ вписывайте их в файл, если репозиторий публичный — задайте переменные окружения в текущей сессии PowerShell:
-       $env:TG_API_ID   = "1234567"
-       $env:TG_API_HASH = "0123456789abcdef0123456789abcdef"
-   (Постоянно: [Environment]::SetEnvironmentVariable("TG_API_ID","1234567","User") и то же для TG_API_HASH.)
-3. Как получить ID топиков «Беседки» — любой из способов:
-   а) Запустите:  py scripts\\fetch_tg_feed.py --list-topics    — скрипт выведет «ID  название» всех топиков;
-   б) в Telegram Desktop/Web: ПКМ по топику -> «Копировать ссылку» -> t.me/gamepadofftop/<ЭТО_И_ЕСТЬ_TOPIC_ID>.
-   Впишите числа в TOPICS ниже (0 = топик отключён).
-4. Первый запуск попросит номер телефона и код из Telegram (интерактивно) — запускайте в обычном окне PowerShell:
-       py scripts\\fetch_tg_feed.py
-   Дальше вход сохранён в файле scripts\\tg_session.session (он в .gitignore — НЕ публикуйте его: это доступ к аккаунту).
-5. Проверка фильтров без сети и без Telegram:   py scripts\\fetch_tg_feed.py --selftest
-6. Автозапуск по расписанию (пример, каждые 3 часа):
-       schtasks /Create /SC HOURLY /MO 3 /TN "GamepadHub TG feed" /TR "py D:\\GitHub\\gamepad-hub\\scripts\\fetch_tg_feed.py"
-   Затем закоммитьте обновлённый tg-latest.json.
-=============================================================================================
+Источники:
+  1. «Геймпад Бар» (t.me/s/gamepadbar)    — реклама (erid, реклама, ИНН, промокоды, партнёрские ссылки) и посты не про геймпады отбрасываются.
+  2. «FLYDIGI Russia» (t.me/s/FlydigiRussia) — официальный канал; реклама отбрасывается.
+
+«Беседка» (ветки «Новости» и «Kageiyo - анонсы») — закрытая группа с топиками, публичной веб-страницы у неё нет.
+Эти посты добавляются вручную в CURATED_POSTS в tg-feed.js (шаблон — в комментарии в начале того файла).
+
+Запуск (Windows 11 PowerShell):
+    py scripts\\fetch_tg_feed.py            # собрать tg-latest.json
+    py scripts\\fetch_tg_feed.py --selftest # проверить фильтры без сети
+Автообновление: .github/workflows/update-tg-feed.yml (секреты не нужны).
 """
 import argparse
-import asyncio
+import html
 import io
 import json
 import os
 import re
 import sys
 import tempfile
+import time
+from html.parser import HTMLParser
+from urllib.request import Request, urlopen
 
 # ============================== НАСТРОЙКИ ==============================
-API_ID = int(os.environ.get("TG_API_ID") or 0)
-API_HASH = os.environ.get("TG_API_HASH") or ""
-
-SESSION_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tg_session")
-
-# Источник 1: «Геймпад Бар»
-GAMEPADBAR_CHANNEL = "gamepadbar"
-GAMEPADBAR_NEW_TAGS = ["#новинка", "#новинки", "#новое"]   # посты с этими тегами получают раздел «Новинки», остальные — «Канал»
-
-# Источник 2: «Беседка» (форум-группа) — ID топиков. 0 = отключено. Узнать: --list-topics (см. README выше)
-BESEDKA_CHAT = "gamepadofftop"
-TOPICS = [
-    {"id": 0, "name": "Новости"},               # TODO: впишите TOPIC_ID топика «Новости»
-    {"id": 0, "name": "Kageiyo - анонсы"},      # TODO: впишите TOPIC_ID топика «Kageiyo - анонсы»
-]
-
-# Источник 3: «FLYDIGI Russia — Помощь». Username/ссылка/числовой ID группы помощи (при необходимости поправьте)
-FLYDIGI_HELP_CHAT = "FlydigiRussia"
-SOLUTION_KEYWORDS = ["прошивка", "прошивк", "калибровка", "калибровк", "space station", "сброс", "инструкция", "донгл"]
-SOLUTION_MIN_LEN = 220                  # «развёрнутый ответ»: минимум символов вместе с ключевым словом
-FILE_EXTENSIONS = (".zip", ".rar", ".7z", ".exe", ".msi", ".bin", ".apk", ".pdf", ".img", ".dfu")
-
-# Общие лимиты
-SCAN_LIMIT = 400            # сколько последних сообщений просматривать в каждом источнике
-KEEP_PER_SOURCE = 30        # сколько записей оставить на источник
+PAGES_PER_CHANNEL = 3       # сколько страниц t.me/s/ (по ~20 постов) читать на канал
+KEEP_PER_SOURCE = 20        # сколько записей оставить на источник
 TITLE_MAX = 90
 TEXT_MAX = 360
+BODY_MAX = 2000
+MIN_TEXT = 15               # короче — считаем постом без текста (картинка/видео без подписи)
+SOLUTION_KEYWORDS = ["прошивка", "прошивк", "калибровка", "калибровк", "space station", "сброс", "инструкция", "донгл"]
+GAMEPADBAR_NEW_TAGS = ["#новинка", "#новинки", "#новое"]
+
+# source — ключ источника в tg-feed.js (TG_SOURCES); avatar — путь к локальной картинке
+CHANNELS = [
+    {"source": "gamepadbar",    "channel": "gamepadbar",    "name": "Геймпад Бар",    "avatar": "images/avatars/gamepadbar.jpg", "strict_topic": True},
+    {"source": "flydigirussia", "channel": "FlydigiRussia", "name": "FLYDIGI Russia", "avatar": "images/avatars/flydigi.jpg",    "strict_topic": False},
+]
 
 OUTPUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tg-latest.json")
+UA = "Mozilla/5.0 (compatible; GamepadHubFeed/1.0; +https://github.com/notdual1ty/gamepad-hub)"
 # =======================================================================
-
-SRC_BAR, SRC_BESEDKA, SRC_FLYDIGI = "gamepadbar", "gamepadofftop", "flydigirussia"
 
 # ---- фильтры рекламы и тематики (чистые функции, проверяются --selftest) ----
 AD_PATTERNS = [
@@ -86,6 +63,7 @@ TOPIC_KEYWORDS = [
     "геймпад", "джойстик", "джойпад", "контроллер", "gamepad", "controller", "joystick", "стик", "триггер",
     "dualsense", "dualshock", "xbox", "playstation", "switch", "flydigi", "8bitdo", "gulikit", "razer wolverine",
     "hall", "холл", "tmr", "дрейф", "drift", "вибрац", "прошивк", "steam input", "ps5", "ps4",
+    "scuf", "gamesir", "vader", "apex", "периферия", "клавиатур", "мыш", "руль",
 ]
 URL_RE = re.compile(r"https?://[^\s)>\]]+", re.IGNORECASE)
 
@@ -106,7 +84,7 @@ def is_ad(text):
 
 
 def is_on_topic(text):
-    """True, если в тексте есть слова по теме геймпадов (для «Геймпад Бар»)."""
+    """True, если в тексте есть слова по теме геймпадов/периферии."""
     low = (text or "").lower()
     return any(k in low for k in TOPIC_KEYWORDS)
 
@@ -116,20 +94,9 @@ def has_solution_keyword(text):
     return any(k in low for k in SOLUTION_KEYWORDS)
 
 
-def is_flydigi_keeper(text, pinned, has_file, file_name=""):
-    """Решает, брать ли сообщение из чата помощи: закреплённое / файл-прошивка / развёрнутое решение."""
-    text = (text or "").strip()
-    if pinned:
-        return True
-    if has_file and (has_solution_keyword(text) or (file_name or "").lower().endswith(FILE_EXTENSIONS)):
-        return True
-    if len(text) >= SOLUTION_MIN_LEN and has_solution_keyword(text):
-        return True
-    return False
-
-
 def clean(text):
-    text = re.sub(r"[ \t]+", " ", text or "")
+    text = re.sub(r"[ \t ]+", " ", text or "")
+    text = re.sub(r" *\n *", "\n", text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
@@ -149,88 +116,132 @@ def split_title_text(text):
     return title, rest
 
 
-def make_url(username, msg_id, topic_id=None, chat_id=None):
-    if username:
-        return "https://t.me/%s/%s/%s" % (username, topic_id, msg_id) if topic_id else "https://t.me/%s/%s" % (username, msg_id)
-    cid = str(chat_id or "").replace("-100", "", 1)      # приватные группы: t.me/c/<id>[/<topic>]/<msg>
-    return "https://t.me/c/%s/%s/%s" % (cid, topic_id, msg_id) if topic_id else "https://t.me/c/%s/%s" % (cid, msg_id)
+# ----------------------------- разбор t.me/s/<канал> -----------------------------
+class PageParser(HTMLParser):
+    """Достаёт из публичной страницы канала посты: id, ISO-дата, текст (с переносами строк)."""
+
+    def __init__(self):
+        HTMLParser.__init__(self, convert_charrefs=True)
+        self.posts = []
+        self.cur = None
+        self.text_depth = 0      # >0, пока мы внутри div с текстом поста (вложенные div считаем)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        if tag == "div" and "tgme_widget_message" in cls and a.get("data-post"):
+            self.cur = {"post": a["data-post"], "date": "", "text": []}
+            self.posts.append(self.cur)
+            self.text_depth = 0
+            return
+        if self.cur is None:
+            return
+        if self.text_depth:
+            if tag == "div":
+                self.text_depth += 1
+            elif tag == "br":
+                self.cur["text"].append("\n")
+            return
+        if tag == "div" and "js-message_text" in cls:
+            self.text_depth = 1
+        elif tag == "time" and a.get("datetime") and not self.cur["date"]:
+            self.cur["date"] = a["datetime"]
+
+    def handle_endtag(self, tag):
+        if self.text_depth and tag == "div":
+            self.text_depth -= 1
+            if self.text_depth == 0:
+                self.cur["text"].append("\n")
+
+    def handle_data(self, data):
+        if self.cur is not None and self.text_depth:
+            self.cur["text"].append(data)
 
 
-def record(source, topic_name, msg, url, is_solution, topic_id=None):
-    title, text = split_title_text(msg.message or "")
+def parse_page(markup):
+    p = PageParser()
+    p.feed(markup)
+    out = []
+    for it in p.posts:
+        m = re.match(r"^([^/]+)/(\d+)$", it["post"])
+        if m:
+            out.append({"id": int(m.group(2)), "date": it["date"], "text": clean("".join(it["text"]))})
+    return out
+
+
+def http_get(url):
+    req = Request(url, headers={"User-Agent": UA, "Accept-Language": "ru,en;q=0.8"})
+    last = None
+    for attempt in range(3):            # разовые сетевые сбои (DNS, таймаут) переживаем повтором
+        try:
+            with urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last = e
+            time.sleep(2 * (attempt + 1))
+    raise last
+
+
+def fetch_channel_posts(channel):
+    """Последние посты канала (страницы t.me/s/<канал>?before=<id>), от новых к старым. Печатает диагностику."""
+    posts, before = {}, None
+    for page in range(PAGES_PER_CHANNEL):
+        url = "https://t.me/s/%s" % channel + ("?before=%d" % before if before else "")
+        items = parse_page(http_get(url))
+        print("  [%s] страница %d: %d постов (%s)" % (channel, page + 1, len(items), url))
+        if not items:
+            break
+        for it in items:
+            posts[it["id"]] = it
+        new_before = min(it["id"] for it in items)
+        if before is not None and new_before >= before:
+            break
+        before = new_before
+        time.sleep(1)
+    return [posts[k] for k in sorted(posts, reverse=True)]
+
+
+def record(ch, post, topic, is_solution):
+    title, text = split_title_text(post["text"])
     return {
-        "id": "%s-%s-%s" % (source, topic_id or 0, msg.id),
-        "source": source,
-        "topicName": topic_name,
+        "id": "%s-%s" % (ch["source"], post["id"]),
+        "source": ch["source"],
+        "channelName": ch["name"],
+        "avatar": ch["avatar"],
+        "topicName": topic,
         "title": title,
         "text": text,
-        "date": msg.date.isoformat(),
-        "url": url,
+        "body": clean(post["text"])[:BODY_MAX],
+        "date": post["date"],
+        "url": "https://t.me/%s/%s" % (ch["channel"], post["id"]),
         "isSolution": bool(is_solution),
     }
 
 
-# ---------------------------- сбор по источникам ----------------------------
-async def fetch_gamepadbar(client):
-    ent = await client.get_entity(GAMEPADBAR_CHANNEL)
-    out = []
-    async for m in client.iter_messages(ent, limit=SCAN_LIMIT):
-        text = m.message or ""
-        if not text.strip() or getattr(m, "action", None):
+def collect(ch):
+    posts = fetch_channel_posts(ch["channel"])
+    out, st = [], {"empty": 0, "ads": 0, "off": 0}
+    for p in posts:
+        text = p["text"]
+        if len(text) < MIN_TEXT:
+            st["empty"] += 1
             continue
-        if is_ad(text) or not is_on_topic(text):
+        if is_ad(text):
+            st["ads"] += 1
+            continue
+        if ch["strict_topic"] and not is_on_topic(text):
+            st["off"] += 1
             continue
         low = text.lower()
-        topic = "Новинки" if any(t in low for t in GAMEPADBAR_NEW_TAGS) else "Канал"
-        out.append(record(SRC_BAR, topic, m, make_url(ent.username or GAMEPADBAR_CHANNEL, m.id), False))
+        if ch["source"] == "gamepadbar":
+            topic = "Новинки" if any(t in low for t in GAMEPADBAR_NEW_TAGS) else ""
+        else:
+            topic = ""
+        out.append(record(ch, p, topic, ch["source"] == "flydigirussia" and has_solution_keyword(text)))
         if len(out) >= KEEP_PER_SOURCE:
             break
-    return out
-
-
-async def fetch_besedka(client):
-    ent = await client.get_entity(BESEDKA_CHAT)
-    out = []
-    for t in TOPICS:
-        if not t["id"]:
-            print("  [besedka] топик «%s» пропущен: TOPIC_ID не задан (см. --list-topics)" % t["name"])
-            continue
-        n = 0
-        async for m in client.iter_messages(ent, limit=SCAN_LIMIT, reply_to=t["id"]):
-            text = m.message or ""
-            if m.id == t["id"] or getattr(m, "action", None) or len(text.strip()) < 15 or is_ad(text):
-                continue
-            out.append(record(SRC_BESEDKA, t["name"], m, make_url(ent.username or BESEDKA_CHAT, m.id, topic_id=t["id"], chat_id=ent.id), False, topic_id=t["id"]))
-            n += 1
-            if n >= KEEP_PER_SOURCE:
-                break
-    return out
-
-
-async def fetch_flydigi(client):
-    from telethon.tl.types import InputMessagesFilterPinned
-    ent = await client.get_entity(FLYDIGI_HELP_CHAT)
-    pinned_ids = set()
-    async for m in client.iter_messages(ent, limit=50, filter=InputMessagesFilterPinned()):
-        pinned_ids.add(m.id)
-    out, seen = [], set()
-    async for m in client.iter_messages(ent, limit=SCAN_LIMIT):
-        if m.id in seen or getattr(m, "action", None):
-            continue
-        text = m.message or ""
-        fname = (m.file.name or "") if getattr(m, "file", None) else ""
-        has_file = bool(getattr(m, "document", None)) and not (getattr(m, "sticker", None) or getattr(m, "voice", None) or getattr(m, "gif", None))
-        if is_ad(text) or not is_flydigi_keeper(text, m.id in pinned_ids, has_file, fname):
-            continue
-        if not text.strip() and not fname:
-            continue
-        seen.add(m.id)
-        rec = record(SRC_FLYDIGI, "Закреплено" if m.id in pinned_ids else "Решение", m, make_url(getattr(ent, "username", None) or None, m.id, chat_id=ent.id), True)
-        if not rec["title"] and fname:
-            rec["title"] = fname
-        out.append(rec)
-        if len(out) >= KEEP_PER_SOURCE:
-            break
+    print("  [%s] прочитано %d, без текста %d, реклама %d, не по теме %d, прошло фильтр %d"
+          % (ch["source"], len(posts), st["empty"], st["ads"], st["off"], len(out)))
     return out
 
 
@@ -253,31 +264,21 @@ def save(items):
     os.replace(tmp, OUTPUT_PATH)        # атомарно: сайт никогда не увидит половину файла
 
 
-async def run(list_topics):
-    from telethon import TelegramClient
-    if not API_ID or not API_HASH:
-        sys.exit("Не заданы TG_API_ID / TG_API_HASH. См. README в начале файла (PowerShell: $env:TG_API_ID = \"...\").")
-    async with TelegramClient(SESSION_NAME, API_ID, API_HASH) as client:
-        if list_topics:
-            from telethon.tl.functions.channels import GetForumTopicsRequest
-            ent = await client.get_entity(BESEDKA_CHAT)
-            res = await client(GetForumTopicsRequest(channel=ent, offset_date=None, offset_id=0, offset_topic=0, limit=100))
-            print("Топики %s:" % BESEDKA_CHAT)
-            for t in res.topics:
-                print("  %-8s %s" % (t.id, getattr(t, "title", "")))
-            return
-        prev = load_previous()
-        result = []
-        for key, fn in ((SRC_BAR, fetch_gamepadbar), (SRC_BESEDKA, fetch_besedka), (SRC_FLYDIGI, fetch_flydigi)):
-            try:
-                items = await fn(client)
-                print("  [%s] записей: %d" % (key, len(items)))
-            except Exception as e:      # один упавший источник не стирает прошлые данные
-                items = [x for x in prev if x.get("source") == key]
-                print("  [%s] ОШИБКА: %s — оставлены прошлые записи (%d)" % (key, e, len(items)))
-            result.extend(items)
-        save(result)
-        print("Готово: %d записей -> %s" % (len(result), OUTPUT_PATH))
+def run():
+    prev = load_previous()
+    result, failed = [], 0
+    for ch in CHANNELS:
+        try:
+            items = collect(ch)
+        except Exception as e:      # один упавший источник не стирает прошлые данные
+            failed += 1
+            items = [x for x in prev if x.get("source") == ch["source"]]
+            print("  [%s] ОШИБКА: %s — оставлены прошлые записи (%d)" % (ch["source"], e, len(items)))
+        result.extend(items)
+    if failed == len(CHANNELS):
+        sys.exit("Все источники недоступны — tg-latest.json не изменён.")
+    save(result)
+    print("Готово: %d записей -> %s" % (len(result), OUTPUT_PATH))
 
 
 # --------------------------------- самопроверка ---------------------------------
@@ -290,29 +291,30 @@ def selftest():
     assert not is_ad("Вышла прошивка 1.2 для Apex 4, ссылка https://t.me/FlydigiRussia/12")
     assert not is_ad("Обзор Vader 5S: стики Hall, опрос 1000 Гц")
     assert is_on_topic("Flydigi Vader 5S: новый контроллер") and not is_on_topic("Скидки на холодильники")
-    long_fix = "Если стики дрейфуют, сделайте калибровку в Space Station: " + "подробно " * 30
-    assert is_flydigi_keeper(long_fix, False, False)
-    assert not is_flydigi_keeper("Ребята, а как сбросить?", False, False)
-    assert is_flydigi_keeper("Закреплённое правило", True, False)
-    assert is_flydigi_keeper("", False, True, "Apex4_v1.2.zip")
-    assert not is_flydigi_keeper("", False, True, "photo.jpg")
-    assert make_url("gamepadofftop", 77, topic_id=5) == "https://t.me/gamepadofftop/5/77"
-    assert make_url("gamepadbar", 9) == "https://t.me/gamepadbar/9"
-    assert make_url(None, 9, chat_id=-1001234) == "https://t.me/c/1234/9"
     t, x = split_title_text("Заголовок\nОписание " * 1)
     assert t == "Заголовок" and x.startswith("Описание")
+    sample = ('<div class="tgme_widget_message_wrap"><div class="tgme_widget_message js-widget_message" data-post="chan/42">'
+              '<div class="tgme_widget_message_text js-message_text" dir="auto">Первая строка<br/>Вторая &amp; третья '
+              '<i class="emoji"><b>x</b></i></div>'
+              '<span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/chan/42">'
+              '<time datetime="2026-12-09T11:41:31+00:00" class="time">11:41</time></a></span></div></div>'
+              '<div class="tgme_widget_message_wrap"><div class="tgme_widget_message js-widget_message" data-post="chan/41">'
+              '<time datetime="2026-12-08T10:00:00+00:00">10:00</time></div></div>')
+    ps = parse_page(sample)
+    assert [p["id"] for p in ps] == [42, 41], ps
+    assert ps[0]["text"].startswith("Первая строка\nВторая & третья") and ps[0]["date"].startswith("2026-12-09"), ps[0]
+    assert ps[1]["text"] == "" and ps[1]["date"].startswith("2026-12-08")
     print("selftest OK")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Сбор ленты Telegram -> tg-latest.json")
-    ap.add_argument("--list-topics", action="store_true", help="показать ID топиков «Беседки» и выйти")
-    ap.add_argument("--selftest", action="store_true", help="проверить фильтры без сети")
+    ap = argparse.ArgumentParser(description="Сбор публичных каналов Telegram -> tg-latest.json (без авторизации)")
+    ap.add_argument("--selftest", action="store_true", help="проверить фильтры и разбор HTML без сети")
     a = ap.parse_args()
     if a.selftest:
         selftest()
         return
-    asyncio.run(run(a.list_topics))
+    run()
 
 
 if __name__ == "__main__":
