@@ -4809,3 +4809,277 @@ a.rv-shop:hover { border-color: rgba(56, 189, 248, 0.6); text-decoration: none; 
   .rv-right { overflow: visible; }
   .rv-specs, .rv-pc { grid-template-columns: 1fr; }
 }
+
+/* --- обзор: посадка по центру, фактура асфальта, строгий график --- */
+.gamepad-modal .modal-overlay { box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100%; padding: 16px; overflow: hidden; align-items: center; justify-content: center; }
+html body .gamepad-modal .rv-panel { box-sizing: border-box; flex: 0 1 auto; width: 100%; max-width: 1160px; min-width: 0; max-height: 90vh; margin: 0 auto; overflow: hidden; border-radius: 0; border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: #0c0d0f;
+  background-image: linear-gradient(rgba(12, 13, 15, 0.86), rgba(12, 13, 15, 0.86)), url("images/asphalt-texture.webp"); background-size: auto, 420px; background-repeat: no-repeat, repeat; }
+.rv-left, .rv-right { min-width: 0; }
+.rv-specs, .rv-pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.rv-row dd, .rv-sw-note, .rv-review p, .rv-pc li { overflow-wrap: anywhere; }
+/* внутренние блоки: та же фактура с более лёгким оверлеем */
+.rv-sw, .rv-chart, .rv-shop, .rv-var { background-image: linear-gradient(rgba(12, 13, 15, 0.55), rgba(12, 13, 15, 0.55)), url("images/asphalt-texture.webp"); background-size: auto, 420px; background-repeat: no-repeat, repeat; }
+.rv-var.active { background-image: linear-gradient(rgba(56, 189, 248, 0.12), rgba(56, 189, 248, 0.12)), url("images/asphalt-texture.webp"); }
+/* вотермарк за контроллером */
+.rv-decal { inset: 0; right: auto; bottom: auto; width: 100%; height: 100%; object-fit: contain; opacity: .07; }
+/* график: тонкая линия, мелкие точки без обводки и свечения */
+.rv-line { stroke-width: 1; filter: none; }
+.rv-pt { fill: #38bdf8; stroke: none; filter: none; }
+.rv-pt.is-last { fill: #e6f6ff; }
+.rv-chart-empty { display: flex; align-items: center; justify-content: center; height: 86px; border: 1px dashed rgba(255, 255, 255, 0.2); font: 600 10px var(--mono); letter-spacing: .08em; color: #64748b; text-align: center; padding: 0 12px; }
+@media (max-width: 860px) {
+  html body .gamepad-modal .rv-panel { overflow-y: auto; }
+  .rv-specs, .rv-pc { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- обзор: мягкие 4px, окно по центру, скролл внутри панели --- */
+html body .gamepad-modal .modal-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 16px; overflow: hidden; }
+html body .gamepad-modal .rv-panel { display: grid; width: 100%; max-width: 1140px; max-height: 90vh; margin: 0; overflow-x: hidden; overflow-y: auto; border-radius: 4px; clip-path: none; border: 1px solid rgba(255, 255, 255, 0.15); }
+.rv-left, .rv-right { overflow: visible; }
+.rv-media, .rv-var, .rv-shop, .rv-sw, .rv-chart, .rv-chart-empty, .rv-close, .rv-tester, .rv-metrics div { border-radius: 4px; clip-path: none; }
+.rv-media { overflow: hidden; }
+.rv-decal { opacity: .04; }
+.rv-ref { stroke: #38bdf8; stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
+@media (max-width: 860px) {
+  html body .gamepad-modal .rv-panel { display: block; }
+  .rv-left { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+}
+
+/* --- обзор: единая подложка и типографика (Russo One / Barlow / JetBrains Mono) --- */
+.rv-panel { --rv-sans: "Barlow", "Segoe UI", Roboto, Arial, sans-serif; font-family: var(--rv-sans); }
+.rv-title { font-family: var(--font-racing); font-weight: 400; }
+.rv-eyebrow, .rv-meta, .rv-sw-name, .rv-sw-tag, .rv-row dt, .rv-shop, .rv-shop b, .rv-var, .rv-mline, .rv-mline b, .rv-pc h4, .rv-review h4, .rv-tester, .rv-ax, .rv-tip text { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rv-row dd, .rv-sw-note, .rv-pc li, .rv-review p { font-family: var(--rv-sans); font-size: 14px; line-height: 1.45; letter-spacing: .005em; }
+.rv-row dd { font-weight: 500; }
+.rv-row dt { font-size: 10px; }
+.rv-pc li { font-size: 13.5px; }
+.rv-review p { font-size: 14px; line-height: 1.55; }
+/* единая подложка блоков: асфальт + тёмный оверлей, рамка 1px */
+.rv-sw, .rv-chart, .rv-shop, .rv-var, .rv-media, .rv-metrics div { border: 1px solid rgba(255, 255, 255, 0.15); background-image: linear-gradient(rgba(12, 13, 15, 0.5), rgba(12, 13, 15, 0.5)), url("images/asphalt-texture.webp"); background-size: auto, 420px; background-repeat: no-repeat, repeat; background-color: transparent; }
+.rv-var.active, a.rv-shop:hover { border-color: #38bdf8; }
+.rv-var.active { background-image: linear-gradient(rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.14)), url("images/asphalt-texture.webp"); }
+.rv-row, .rv-review { border-color: rgba(255, 255, 255, 0.15); }
+/* мягкий технический декор вместо крупного логотипа */
+.rv-decal { inset: auto 6px 6px auto; width: 34%; height: 56%; opacity: .03; }
+/* график */
+.rv-line { stroke: #38bdf8; stroke-width: 1.4; fill: none; }
+.rv-chart { height: 86px; }
+
+/* =====================================================================
+   КАТАЛОГИ (обзоры / аксессуары / база знаний): матовая подложка, крупная карточка «как на Ozon», фирменная графика
+   Сетка: 2 колонки на мобильных, 3 на планшете, 4 на десктопе, 5 — только от 1600px. Отступ 16px.
+   Под карточкой: цена + кружки цветов, название (1–2 строки), одна строка вердикта. Фон-логотипы — с низкой прозрачностью, вне текста.
+   ===================================================================== */
+:root { --cat-panel: #0f1217; --cat-card: #13171f; --cat-photo: #1c212b; --cat-line: rgba(255, 255, 255, 0.08); --cat-acc: #38bdf8; }
+
+/* подложка: без текстур секций и стекла; фирменный логотип-декаль в углу панели (под тулбаром, не под текстом карточек) */
+html body #reviews.block::before, html body #guides.block::before, html body #view-kb .kb::before { content: none; }
+html body .cat-panel, html body .room.is-shop {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--cat-panel); background-image: none; border: 1px solid var(--cat-line); border-radius: 4px; padding: 20px; box-sizing: border-box;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html body .cat-panel::before, html body .room.is-shop::before {
+  display: block; content: ""; position: absolute; z-index: -1; right: -30px; top: -34px; width: 340px; height: 230px; pointer-events: none; opacity: .05;
+  background: url("images/skull_team_react.svg") right top / contain no-repeat; filter: brightness(0) invert(1);
+}
+html body .cat-panel::after, html body .room.is-shop::after {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 120px; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, var(--cat-acc) 0 70%, transparent 70% 76%, rgba(255, 255, 255, 0.35) 76% 100%); opacity: .8; /* гоночная метка-«сплит» */
+}
+html body #view-catalog h1.section-title { margin: 0 0 14px; }
+html body #view-kb .kb { padding-top: 0; padding-bottom: 0; }
+html body #view-kb .kb > .section-title { margin-top: 8px; }
+
+/* компактная панель: [поиск ............][сортировка] / [чипсы фильтров ......] */
+.cat-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 18px; }
+html body .cat-bar .search { flex: 1 1 320px; max-width: none; margin: 0; padding: 0 0 0 12px; height: 36px; border-radius: 2px; background: #12151b; border: 1px solid #2a2f3a; }
+html body .cat-bar .search input { font-size: 14px; min-width: 0; color: #e6edf5; }
+html body .cat-bar .search button { width: 36px; height: 34px; border-radius: 0; background: transparent; box-shadow: none; }
+.cat-bar .sort-bar { flex: 0 0 auto; margin: 0; gap: 8px; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; }
+html body .cat-bar .sort-select { height: 36px; padding: 0 10px; border-radius: 2px; background: #12151b; border: 1px solid #2a2f3a; color: #e6edf5; font: 500 13px var(--mono); text-transform: none; letter-spacing: 0; max-width: 260px; }
+.cat-bar .quick-filters { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+html body .cat-bar .filter-tag, html body #view-kb .kb-chip { padding: 5px 11px; font-size: 11.5px; line-height: 1.3; border-radius: 2px; letter-spacing: .04em; }
+html body .cat-bar .filter-tag { background: #12151b; border: 1px solid #2a2f3a; color: #c7ccd6; }
+html body .cat-bar .filter-tag:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; background: #161a22; }
+html body .cat-bar .filter-tag.active, html body .cat-bar .filter-tag.active:hover { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: #f8fafc; }
+html body #view-kb .kb-toolbar { gap: 8px 12px; margin: 0 0 18px; align-items: center; }
+html body #view-kb .kb-search { flex: 1 1 240px; max-width: 320px; height: 32px; padding: 0 12px; box-sizing: border-box; }
+html body #view-kb .kb-chips { gap: 6px; }
+html body #view-kb .kb-chip { background: #12151b; border-color: #2a2f3a; color: #c7ccd6; }
+html body #view-kb .kb-chip:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; background: #161a22; }
+html body #view-kb .kb-chip.active, html body #view-kb .kb-chip.active:hover { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: #f8fafc; box-shadow: none; }
+
+/* ---------- Каталог обзоров: 2 / 3 / 4 / 5 (от 1600px) ---------- */
+html body #view-catalog .gamepad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+@media (min-width: 700px) { html body #view-catalog .gamepad-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { html body #view-catalog .gamepad-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { html body #view-catalog .gamepad-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+html body #view-catalog .gamepad-card {
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 4px; text-decoration: none; color: inherit;
+  background: var(--cat-card); background-image: none; border: 1px solid var(--cat-line); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+html body #view-catalog a.gamepad-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.55); background: var(--cat-card); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.85); }
+html body #view-catalog a.gamepad-card:focus-visible { outline: 2px solid var(--cat-acc); outline-offset: 2px; }
+/* фото-зона: квадрат на светло-графитовой подложке, предмет крупно; фирменный логотип и «гоночная» полоса — за предметом */
+html body #view-catalog .gamepad-card .card-media { position: relative; aspect-ratio: 1 / 1; height: auto; flex: none; background: var(--cat-photo); border: 0; border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+html body #view-catalog .gamepad-card .card-media::after { content: none; }
+html body #view-catalog .gamepad-card .card-media::before { /* два косых «трековых» штриха у нижнего края */
+  content: ""; position: absolute; z-index: 0; left: -10%; right: -10%; bottom: 14%; height: 22%; pointer-events: none; opacity: .5; transition: opacity .25s;
+  background: repeating-linear-gradient(-62deg, transparent 0 26px, rgba(255, 255, 255, 0.035) 26px 30px, transparent 30px 40px);
+}
+html body #view-catalog a.gamepad-card:hover .card-media::before { opacity: 1; }
+.gc-wm { position: absolute; z-index: 0; right: -6%; top: -2%; width: 54%; max-height: 60%; object-fit: contain; opacity: .05; filter: brightness(0) invert(1); pointer-events: none; user-select: none; }
+html body #view-catalog .gamepad-card .card-media img.gamepad-image { position: relative; z-index: 1; width: 100%; height: 100%; padding: 6%; box-sizing: border-box; object-fit: contain; mix-blend-mode: normal; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)); transition: transform .35s ease; }
+html body #view-catalog a.gamepad-card:hover .card-media img.gamepad-image { transform: scale(1.05); }
+/* один бейдж на фото (тип датчика) */
+html body #view-catalog .gc-chips { position: absolute; z-index: 2; top: 10px; left: 10px; margin: 0; gap: 4px; flex-wrap: nowrap; overflow: hidden; pointer-events: none; }
+html body #view-catalog .gc-chips li { padding: 3px 7px; font: 700 10.5px/1.4 var(--mono); letter-spacing: .05em; white-space: nowrap; border-radius: 2px; color: #7dd3fc; background: rgba(11, 13, 16, 0.82); border: 1px solid rgba(56, 189, 248, 0.4); }
+html body #view-catalog .gc-chips li:nth-child(n+2) { display: none; }
+/* под фото: крупная цена + кружки → название → вердикт (1 строка) */
+html body #view-catalog .gamepad-card .gc-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; background: transparent; border: 0; }
+html body #view-catalog .gc-foot { order: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin: 0; }
+html body #view-catalog .gc-from { font: 700 22px/1.15 var(--mono); letter-spacing: -.02em; color: #f8fafc; white-space: nowrap; }
+.gc-aside { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+html body #view-catalog .gc-dots { gap: 7px; }
+html body #view-catalog .gc-dots i { position: relative; width: 14px; height: 14px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.4); }
+html body #view-catalog .gc-dots i::after { content: ""; position: absolute; inset: -5px; }
+html body #view-catalog .gc-dots i.is-on { box-shadow: 0 0 0 2px var(--cat-card), 0 0 0 3px var(--cat-acc); }
+html body #view-catalog .sw-mini { margin-left: 0; font-size: 0; gap: 0; } /* индикатор ПО — только точка (текст в подсказке) */
+html body #view-catalog .sw-mini i { width: 8px; height: 8px; }
+html body #view-catalog .gamepad-card .gc-body h3 { order: 2; margin: 0; min-height: 2.6em; font-size: 16px; line-height: 1.3; font-weight: 700; color: #f8fafc; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body #view-catalog .gamepad-card .gc-verdict { order: 3; display: block; margin: 0; padding: 0; border: 0; background: none; font-size: 13px; line-height: 1.4; color: rgba(226, 232, 240, 0.62);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; }
+
+/* ---------- Аксессуары: 4 колонки; панель осмотра 300px только от 1400px, ниже — выезжающая панель по клику ---------- */
+html body .room.is-shop { margin: 0; }
+html body .shop-bar { margin: 0 0 14px; padding-bottom: 10px; }
+html body .shop-tabs button { padding: 5px 11px; font-size: 11px; }
+html body .shop-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1400px) { html body .shop-layout { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (max-width: 1399px) { html body .shop-insp { display: none; } }
+html body .shop-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 700px) { html body .shop-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { html body .shop-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+html body .shop-card { min-height: 0; padding: 0; gap: 0; background: var(--cat-card); background-image: none; border: 1px solid var(--cat-line); border-radius: 4px; text-align: left; }
+html body .shop-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.55); }
+html body .shop-card.is-sel { border-color: var(--cat-acc); box-shadow: inset 0 0 0 1px var(--cat-acc); clip-path: none; }
+html body .shop-card.is-sel::before, html body .shop-card.is-sel::after { content: none; }
+.shop-media { position: relative; display: block; flex: none; aspect-ratio: 1 / 1; overflow: hidden; background: var(--cat-photo); }
+.shop-media > .shop-wm { right: -6%; top: -2%; bottom: auto; width: 54%; max-height: 60%; opacity: .05; z-index: 0; }
+.shop-media:has(.shop-pic:not(.has-img)) > .shop-wm { display: none; } /* без фото уже есть силуэт-заглушка */
+html body .shop-media .shop-pic { position: absolute; z-index: 1; inset: 0; min-height: 0; flex: none; }
+html body .shop-media .shop-img { inset: 7%; width: 86%; height: 86%; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)); }
+.shop-badges { position: absolute; z-index: 3; top: 10px; left: 10px; display: flex; gap: 4px; overflow: hidden; pointer-events: none; }
+html body .shop-badges .shop-badge { padding: 3px 7px; border-radius: 2px; font: 700 10.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: none; white-space: nowrap; color: #7dd3fc; background: rgba(11, 13, 16, 0.82); border: 1px solid rgba(56, 189, 248, 0.4); }
+html body .shop-badges .shop-badge:nth-child(n+2) { display: none; }
+.shop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 18px 0; }
+html body .shop-card .shop-price { font: 700 20px/1.15 var(--mono); letter-spacing: -.02em; color: #f8fafc; }
+.shop-dots { display: inline-flex; align-items: center; gap: 7px; }
+.shop-dots i { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); }
+.shop-dots i.is-on { box-shadow: 0 0 0 2px var(--cat-card), 0 0 0 3px var(--cat-acc); }
+html body .shop-card .shop-name { padding: 8px 18px 0; min-height: 0; font: 400 15px/1.25 var(--font-racing); }
+.shop-verdict { display: block; padding: 6px 18px 18px; font-size: 13px; line-height: 1.4; color: rgba(226, 232, 240, 0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- База знаний: крупные плитки «категория → заголовок → описание» ---------- */
+html body #view-kb .kb-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; margin: 0; }
+@media (min-width: 640px) { html body #view-kb .kb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { html body #view-kb .kb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { html body #view-kb .kb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+html body #view-kb .kb-grid .kb-card {
+  position: relative; gap: 12px; padding: 24px 26px 26px; min-height: 210px; height: 100%; border-radius: 4px; background: var(--cat-card); background-image: none; border: 1px solid var(--cat-line); box-shadow: none; overflow: hidden;
+  -webkit-backdrop-filter: none; backdrop-filter: none; transition: border-color .18s ease, transform .18s ease;
+}
+html body #view-kb .kb-grid .kb-card::before { /* гоночная метка слева, при наведении — акцент */
+  content: ""; position: absolute; z-index: 1; left: 0; top: 24px; width: 3px; height: 28px; background: rgba(255, 255, 255, 0.28); transition: background .18s, height .18s;
+}
+html body #view-kb .kb-grid .kb-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.55); box-shadow: none; }
+html body #view-kb .kb-grid .kb-card:hover::before { background: var(--cat-acc); height: 44px; }
+html body #view-kb .kb-grid .kb-card:focus-visible { outline: 2px solid var(--cat-acc); outline-offset: 2px; }
+html body #view-kb .kb-grid .kb-card.is-feature { grid-column: auto; padding: 24px 26px 26px; }
+/* фоновый значок: фирменная графика в правом нижнем углу, мягко и под текстом (существующие правила .kb-art i) */
+html body #view-kb .kb-grid .kb-card > .kb-art { display: block; }
+html body #view-kb .kb-grid .kb-card > .kb-art i { opacity: .05; }
+html body #view-kb .kb-grid .kb-card > .kb-art i, html body #view-kb .kb-grid .kb-card.is-feature > .kb-art i { width: 34%; max-width: 34%; height: 60%; }
+html body #view-kb .kb-grid .kb-card > *:not(.kb-art) { position: relative; z-index: 1; }
+html body #view-kb .kb-grid .kb-tag { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+html body #view-kb .kb-tag-num { display: none; }
+html body #view-kb .kb-tag-name { padding: 3px 9px; border-radius: 2px; }
+html body #view-kb .kb-tag-time { margin-left: auto; }
+html body #view-kb .kb-grid .kb-card h3, html body #view-kb .kb-grid .kb-card.is-feature h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html body #view-kb .kb-grid .kb-card p, html body #view-kb .kb-grid .kb-card.is-feature p { margin: 0; max-width: none; flex-grow: 0; font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body #view-kb .kb-grid .kb-card.kb-cta { background: transparent; border: 1px dashed rgba(255, 255, 255, 0.2); justify-content: center; }
+html body #view-kb .kb-grid .kb-card.kb-cta::before { content: none; }
+html body #view-kb .kb-grid .kb-card.kb-cta p { -webkit-line-clamp: 3; }
+
+/* ---------- мобильные: 2 колонки, плотнее ---------- */
+@media (max-width: 699px) {
+  html body .cat-panel, html body .room.is-shop { padding: 12px; }
+  html body .cat-panel::before, html body .room.is-shop::before { width: 220px; height: 150px; }
+  .cat-bar { gap: 8px; margin-bottom: 14px; }
+  html body .cat-bar .search { flex: 1 1 55%; }
+  .cat-bar .sort-bar { flex: 1 1 35%; }
+  .cat-bar .sort-bar label { display: none; }
+  html body .cat-bar .sort-select { width: 100%; max-width: none; }
+  .cat-bar .quick-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cat-bar .quick-filters::-webkit-scrollbar { display: none; }
+  .cat-bar .filter-tag { flex: none; white-space: nowrap; }
+  html body #view-kb .kb-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 0 100%; }
+  html body #view-kb .kb-chip { flex: none; white-space: nowrap; }
+  html body #view-catalog .gamepad-card .gc-body { padding: 12px; gap: 6px; }
+  html body #view-catalog .gc-from, html body .shop-card .shop-price { font-size: 16px; }
+  html body #view-catalog .gc-dots i, .shop-dots i { width: 12px; height: 12px; }
+  html body #view-catalog .gamepad-card .gc-body h3 { font-size: 14px; }
+  .shop-row { padding: 12px 12px 0; } html body .shop-card .shop-name { padding: 6px 12px 0; font-size: 12.5px; } .shop-verdict { padding: 4px 12px 12px; font-size: 12px; }
+  html body #view-kb .kb-grid .kb-card { padding: 18px 18px 20px; min-height: 0; }
+  html body #view-kb .kb-grid .kb-card h3 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #view-catalog .gamepad-card, html body #view-catalog .card-media img, html body .shop-card, html body #view-kb .kb-grid .kb-card { transition: none; }
+  html body #view-catalog a.gamepad-card:hover, html body .shop-card:hover, html body #view-kb .kb-grid .kb-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   Виджет «Лента Telegram» (hero, справа поверх фона). Один акцент, без цветных рамок и бейджей:
+   вкладки текстом в одну строку, записи — строки-ссылки с тонкими разделителями, список скроллится целиком.
+   ===================================================================== */
+html body .hero { position: relative; }
+.tgf {
+  position: absolute; z-index: 2; top: 24px; right: 0; width: clamp(380px, 33%, 450px); box-sizing: border-box;
+  padding: 16px 18px 6px; background: rgba(12, 14, 18, 0.9); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px;
+  box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.85); color: #e6edf5; text-shadow: none;
+}
+.tgf-head { margin: 0 0 10px; }
+.tgf-title { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+.tgf-tabs { display: flex; flex-wrap: nowrap; gap: 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.tgf-tabs::-webkit-scrollbar { display: none; }
+.tgf-tabs button { flex: none; margin: 0 0 -1px; padding: 6px 0 9px; cursor: pointer; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: #94a3b8; font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; white-space: nowrap; transition: color .15s, border-color .15s; }
+.tgf-tabs button:hover { color: #e6edf5; }
+.tgf-tabs button.active { color: #f8fafc; border-bottom-color: #f8fafc; }
+.tgf-tabs button:focus-visible, .tgf-list:focus-visible, .tgf-item:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+.tgf-list { display: block; height: 330px; margin-right: -10px; padding-right: 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+.tgf-list::-webkit-scrollbar { width: 6px; }
+.tgf-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 3px; }
+.tgf-item { display: flex; flex-direction: column; gap: 4px; padding: 13px 4px; text-decoration: none; color: inherit; border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background-color .15s; }
+.tgf-item:last-child { border-bottom: 0; }
+.tgf-item:hover { text-decoration: none; background: rgba(255, 255, 255, 0.04); }
+.tgf-meta { display: flex; align-items: baseline; gap: 6px; min-width: 0; font: 500 12px var(--mono); color: #94a3b8; }
+.tgf-ch { flex: none; font-weight: 600; color: #cbd5e1; }
+.tgf-topic { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tgf-topic::before { content: "\00b7"; margin-right: 6px; }
+.tgf-date { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; }
+.tgf-ttl { font-size: 15px; font-weight: 700; line-height: 1.3; color: #f8fafc; }
+.tgf-item:hover .tgf-ttl { color: #7dd3fc; }
+.tgf-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: #b6c0cf; }
+.tgf-empty { margin: 0; padding: 14px 4px; font-size: 13px; color: #94a3b8; }
+
+/* узкие экраны: виджет уходит под телеметрию на всю ширину */
+@media (max-width: 1023px) {
+  .tgf { position: static; width: auto; margin-top: 16px; }
+  .tgf-list { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .tgf-tabs button, .tgf-item { transition: none; } }

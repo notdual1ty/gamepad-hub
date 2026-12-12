@@ -307,19 +307,20 @@ const GAMEPADS = [
 //   sensor: 'Hall' | 'TMR' | 'Analog'      cardTag: практический тег вместо замеров задержки
 //   software: { name, status: 'ok'|'warn'|'bad'|'none', note }
 //   variants: [{ id, name, swatchColor, image, prices:{ozon,wb,aliexpress}, priceHistory }]  — image/prices/priceHistory необязательны
-//   priceHistory: [{ m:'2026-07', v:цена }] — 6 месяцев; ВНИМАНИЕ: значения ориентировочные, замените своими наблюдениями
+//   priceHistory: [{ m:'2026-07', v:цена }, ...] — по одной точке в месяц (до 6), порядок от старой к новой. Сейчас у каждой модели только текущая цена:
+//   добавляйте реальные точки ПЕРЕД последней. Если массив пуст или в нём одна точка, график показывает текущую цену пунктиром. Мин / Сейчас / Макс считаются из этого массива автоматически (у варианта может быть свой priceHistory).
 var GAMEPAD_EXTRA = {
-  "flydigi-vader-4-pro": {sensor:"Hall",cardTag:"Гироскоп",connectionInfo:"Кабель, донгл 2.4 ГГц",extraButtons:"4 задние + C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-07",v:6940},{m:"2026-08",v:6830},{m:"2026-09",v:6970},{m:"2026-10",v:6550},{m:"2026-11",v:6700},{m:"2026-12",v:6500}]},
-  "flydigi-vader-5s": {sensor:"Hall",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц (у 5S Pro)",extraButtons:"6 доп.: M1/M2, LM/RM, C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:8530},{m:"2026-08",v:8390},{m:"2026-09",v:8280},{m:"2026-10",v:8060},{m:"2026-11",v:8230},{m:"2026-12",v:7900}]},
-  "flydigi-apex-4": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, донгл 2.4 ГГц, Bluetooth",extraButtons:"4 задние кнопки",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:11900},{m:"2026-08",v:11310},{m:"2026-09",v:11550},{m:"2026-10",v:11250},{m:"2026-11",v:11100},{m:"2026-12",v:10900}]},
-  "apex-5": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, NearLink 2.4 ГГц, Bluetooth",extraButtons:"2 фиксированных + 2 съёмных лепестка, 2 доп. бампера",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:14420},{m:"2026-08",v:14180},{m:"2026-09",v:14470},{m:"2026-10",v:13610},{m:"2026-11",v:13910},{m:"2026-12",v:13500}]},
-  "flydigi-apex-6": {sensor:"TMR",cardTag:"Триггеры в 3 режима",connectionInfo:"Кабель, Flysync 2.4 ГГц",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-07",v:17170},{m:"2026-08",v:16890},{m:"2026-09",v:16660},{m:"2026-10",v:16220},{m:"2026-11",v:16570},{m:"2026-12",v:15900}]},
-  "xbox-elite-2": {sensor:"Analog",cardTag:"Лепестки",connectionInfo:"Xbox Wireless, Bluetooth, USB-C",extraButtons:"4 съёмных лепестка",compat:"ПК, Xbox (лицензия)",software:{name:"Xbox Accessories",status:"ok",note:"Официальное приложение Microsoft: ремап, профили, чувствительность стиков и триггеров."},priceHistory:[{m:"2026-07",v:18450},{m:"2026-08",v:17540},{m:"2026-09",v:17910},{m:"2026-10",v:17440},{m:"2026-11",v:17200},{m:"2026-12",v:16900}]},
-  "zd-ultimate-legend": {sensor:"Hall",cardTag:"Модульные стики",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"Фирменное ПО ZD",status:"warn",note:"Для тонкой настройки опроса и стиков нужен фирменный софт; версия зависит от ревизии геймпада."},priceHistory:[{m:"2026-07",v:12280},{m:"2026-08",v:12080},{m:"2026-09",v:12330},{m:"2026-10",v:11590},{m:"2026-11",v:11850},{m:"2026-12",v:11500}]},
-  "gamesir-g7-pro": {sensor:"TMR",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"GameSir Nexus",status:"ok",note:"Настройка кнопок, триггеров и профилей без заметных проблем."},priceHistory:[{m:"2026-07",v:9180},{m:"2026-08",v:9030},{m:"2026-09",v:8910},{m:"2026-10",v:8670},{m:"2026-11",v:8860},{m:"2026-12",v:8500}]},
-  "dualsense": {sensor:"Analog",cardTag:"Адаптивные триггеры",connectionInfo:"Bluetooth, USB-C",compat:"PlayStation 5, ПК",software:{name:"Драйверы и ПО",status:"none",note:"Работает без драйверов; для ремапа на ПК — Steam Input."},variants:[{id:"white",name:"White",swatchColor:"#e8eaee"},{id:"midnight",name:"Midnight Black",swatchColor:"#1a1d22"},{id:"cosmic-red",name:"Cosmic Red",swatchColor:"#b3262e"}],priceHistory:[{m:"2026-07",v:7860},{m:"2026-08",v:7470},{m:"2026-09",v:7630},{m:"2026-10",v:7430},{m:"2026-11",v:7330},{m:"2026-12",v:7200}]},
-  "xbox-one-1708": {sensor:"Analog",cardTag:"Bluetooth",connectionInfo:"Xbox Wireless, Bluetooth, Micro-USB",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-07",v:5130},{m:"2026-08",v:5040},{m:"2026-09",v:5150},{m:"2026-10",v:4840},{m:"2026-11",v:4940},{m:"2026-12",v:4800}]},
-  "xbox-series-xs": {sensor:"Analog",cardTag:"USB-C",connectionInfo:"Xbox Wireless, Bluetooth LE, USB-C",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"carbon",name:"Carbon Black",swatchColor:"#1b1d22"},{id:"white",name:"Robot White",swatchColor:"#e8eaee"},{id:"blue",name:"Shock Blue",swatchColor:"#2a6fdb"}],priceHistory:[{m:"2026-07",v:6260},{m:"2026-08",v:6160},{m:"2026-09",v:6080},{m:"2026-10",v:5920},{m:"2026-11",v:6040},{m:"2026-12",v:5800}]}
+  "flydigi-vader-4-pro": {sensor:"Hall",cardTag:"Гироскоп",connectionInfo:"Кабель, донгл 2.4 ГГц",extraButtons:"4 задние + C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-12",v:6500}]},
+  "flydigi-vader-5s": {sensor:"Hall",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц (у 5S Pro)",extraButtons:"6 доп.: M1/M2, LM/RM, C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:7900}]},
+  "flydigi-apex-4": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, донгл 2.4 ГГц, Bluetooth",extraButtons:"4 задние кнопки",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:10900}]},
+  "apex-5": {sensor:"Hall",cardTag:"Force Feedback",connectionInfo:"Кабель, NearLink 2.4 ГГц, Bluetooth",extraButtons:"2 фиксированных + 2 съёмных лепестка, 2 доп. бампера",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:13500}]},
+  "flydigi-apex-6": {sensor:"TMR",cardTag:"Триггеры в 3 режима",connectionInfo:"Кабель, Flysync 2.4 ГГц",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:15900}]},
+  "xbox-elite-2": {sensor:"Analog",cardTag:"Лепестки",connectionInfo:"Xbox Wireless, Bluetooth, USB-C",extraButtons:"4 съёмных лепестка",compat:"ПК, Xbox (лицензия)",software:{name:"Xbox Accessories",status:"ok",note:"Официальное приложение Microsoft: ремап, профили, чувствительность стиков и триггеров."},priceHistory:[{m:"2026-12",v:16900}]},
+  "zd-ultimate-legend": {sensor:"Hall",cardTag:"Модульные стики",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"Фирменное ПО ZD",status:"warn",note:"Для тонкой настройки опроса и стиков нужен фирменный софт; версия зависит от ревизии геймпада."},priceHistory:[{m:"2026-12",v:11500}]},
+  "gamesir-g7-pro": {sensor:"TMR",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"GameSir Nexus",status:"ok",note:"Настройка кнопок, триггеров и профилей без заметных проблем."},priceHistory:[{m:"2026-12",v:8500}]},
+  "dualsense": {sensor:"Analog",cardTag:"Адаптивные триггеры",connectionInfo:"Bluetooth, USB-C",compat:"PlayStation 5, ПК",software:{name:"Драйверы и ПО",status:"none",note:"Работает без драйверов; для ремапа на ПК — Steam Input."},variants:[{id:"white",name:"White",swatchColor:"#e8eaee"},{id:"midnight",name:"Midnight Black",swatchColor:"#1a1d22"},{id:"cosmic-red",name:"Cosmic Red",swatchColor:"#b3262e"}],priceHistory:[{m:"2026-12",v:7200}]},
+  "xbox-one-1708": {sensor:"Analog",cardTag:"Bluetooth",connectionInfo:"Xbox Wireless, Bluetooth, Micro-USB",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-12",v:4800}]},
+  "xbox-series-xs": {sensor:"Analog",cardTag:"USB-C",connectionInfo:"Xbox Wireless, Bluetooth LE, USB-C",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"carbon",name:"Carbon Black",swatchColor:"#1b1d22"},{id:"white",name:"Robot White",swatchColor:"#e8eaee"},{id:"blue",name:"Shock Blue",swatchColor:"#2a6fdb"}],priceHistory:[{m:"2026-12",v:5800}]}
 };
 (function() {
   for (var i = 0; i < GAMEPADS.length; i++) {
@@ -576,29 +577,31 @@ function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').r
 
 var SW_STATUS = { ok: 'Стабильно', warn: 'Есть нюансы', bad: 'Проблемное ПО', none: 'Не требуется' };
 
-// Бейджи на превью: опрос, тип датчика, практический тег
+// Бейджи в углу фото: максимум 2 (тип датчика + частота опроса); без цены — не выводим
 function renderSpecBadges(g) {
   if (g.price === 0) return '';
   var b = [];
-  if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
   b.push('<li title="Тип датчиков стиков">' + (g.sensor || (g.hasHallEffect ? 'Hall' : 'Analog')) + '</li>');
-  if (g.cardTag) b.push('<li>' + g.cardTag + '</li>');
-  return '<ul class="gc-chips">' + b.join('') + '</ul>';
+  if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
+  else if (g.cardTag) b.push('<li>' + g.cardTag + '</li>');
+  return '<ul class="gc-chips">' + b.slice(0, 2).join('') + '</ul>';
 }
 
-// Нижняя строка карточки: цена «от», точки расцветок, мини-статус ПО
+// Строка цены: «от ~N ₽» слева; справа — расцветки (hover/клик меняет фото) и индикатор ПО
 function renderCardFoot(g) {
   if (g.price === 0) return '';
   var vs = getVariants(g), min = 0, i, dots = '';
   for (i = 0; i < vs.length; i++) { var m = minPriceOf(variantPrices(g, vs[i])); if (m && (!min || m < min)) min = m; }
   if (vs.length > 1) {
-    dots = '<span class="gc-dots" aria-label="Расцветки">' + vs.map(function(v) {
-      return '<i style="background:' + escAttr(v.swatchColor) + '" title="' + escAttr(v.name) + '"></i>';
+    dots = '<span class="gc-dots" role="group" aria-label="Расцветки">' + vs.map(function(v, k) {
+      var img = variantImage(g, v);
+      return '<i' + (k === 0 ? ' class="is-on"' : '') + (img ? ' data-img="' + escAttr(img) + '"' : '') + ' style="background:' + escAttr(v.swatchColor) + '" title="' + escAttr(v.name) + '"></i>';
     }).join('') + '</span>';
   }
-  var sw = g.software && (g.software.status === 'warn' || g.software.status === 'bad')
-    ? '<span class="sw-mini sw-' + g.software.status + '" title="' + escAttr(g.software.name + ': ' + (g.software.note || SW_STATUS[g.software.status])) + '"><i></i>ПО</span>' : '';
-  return '<div class="gc-foot"><span class="gc-from">' + (min ? 'от ~' + fmtRub(min) : 'цена уточняется') + '</span>' + dots + sw + '</div>';
+  var s = g.software, sw = s && s.status && s.status !== 'none'
+    ? '<span class="sw-mini sw-' + s.status + '" title="' + escAttr(s.name + ': ' + (s.note || SW_STATUS[s.status])) + '"><i></i>ПО</span>' : '';
+  return '<div class="gc-foot"><span class="gc-from">' + (min ? 'от ~' + fmtRub(min) : 'цена уточняется') + '</span>' +
+    (dots || sw ? '<span class="gc-aside">' + dots + sw + '</span>' : '') + '</div>';
 }
 
 // Таблица характеристик: пустые строки скрываются
@@ -617,8 +620,19 @@ function specRows(g) {
 }
 
 var MONTHS_RU = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-function priceChart(hist) {
-  if (!hist || hist.length < 2) return '';
+function priceChart(hist, cur) {
+  // fallback: если в истории меньше 2 точек, достраиваем до двух: прошлый месяц и текущий месяц с актуальной ценой варианта
+  hist = (hist || []).filter(function(p) { return p && typeof p.v === 'number' && p.v > 0; });
+  var synth = false;
+  if (hist.length < 2) {
+    var d = new Date(), pd = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+    var ym = function(x) { return x.getFullYear() + '-' + (x.getMonth() < 9 ? '0' : '') + (x.getMonth() + 1); };
+    var cv = cur || (hist.length ? hist[hist.length - 1].v : 0);
+    if (!cv) return '';
+    var lastP = hist[hist.length - 1];
+    hist = (lastP && lastP.m !== ym(d)) ? [lastP, { m: ym(d), v: cv }] : [{ m: ym(pd), v: cv }, { m: ym(d), v: cv }];
+    synth = true;
+  }
   var W = 340, H = 86, L = 6, R = 6, T = 8, B = 16, n = hist.length, i;
   var vals = hist.map(function(p) { return p.v; });
   var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), mn = lo, mx = hi;
@@ -632,10 +646,10 @@ function priceChart(hist) {
     var x = X(i).toFixed(1), y = Y(hist[i].v).toFixed(1), mo = parseInt(String(hist[i].m).slice(5, 7), 10) - 1, lb = MONTHS_RU[mo] || hist[i].m;
     pts += x + ',' + y + ' ';
     labels += '<text class="rv-ax" x="' + x + '" y="' + (H - 4) + '" text-anchor="middle">' + lb + '</text>';
-    dots += '<rect class="rv-pt' + (i === n - 1 ? ' is-last' : '') + '" x="' + (x - 2.2) + '" y="' + (y - 2.2) + '" width="4.4" height="4.4"/>' +
+    dots += '<rect class="rv-pt' + (i === n - 1 ? ' is-last' : '') + '" x="' + (x - 1.6) + '" y="' + (y - 1.6) + '" width="3.2" height="3.2"/>' +
       '<circle class="rv-hit" cx="' + x + '" cy="' + y + '" r="10" data-x="' + x + '" data-y="' + y + '" data-t="' + lb + ': ' + fmtRub(hist[i].v) + '"><title>' + lb + ': ' + fmtRub(hist[i].v) + '</title></circle>';
   }
-  return '<div class="rv-chartbox"><div class="rv-mline"><em>ЦЕНА · 6 МЕС</em><span>Мин <b>' + fmtRub(mn) + '</b></span><span>Сейчас <b class="is-cur">' + fmtRub(vals[n - 1]) + '</b></span><span>Макс <b>' + fmtRub(mx) + '</b></span></div>' +
+  return '<div class="rv-chartbox"><div class="rv-mline"><em>' + (synth ? 'ЦЕНА · ИСТОРИИ ПОКА НЕТ' : 'ЦЕНА · ' + n + ' МЕС') + '</em><span>Мин <b>' + fmtRub(mn) + '</b></span><span>Сейчас <b class="is-cur">' + fmtRub(vals[n - 1]) + '</b></span><span>Макс <b>' + fmtRub(mx) + '</b></span></div>' +
     '<svg class="rv-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="График цены за 6 месяцев">' + grid + labels +
     '<polyline class="rv-line" points="' + pts.trim() + '"/>' + dots +
     '<g class="rv-tip" visibility="hidden"><rect height="18"/><text y="12.5"></text></g></svg></div>';
@@ -660,20 +674,15 @@ function renderCard(g, index) {
     media = renderTelemetryPlaceholder(g);
   }
 
-  var metaLine = isPlaceholder
-    ? 'Данные не заполнены'
-    : 'Куплен в ' + g.purchaseDate + ' · ' + g.usageMonths + ' ' + wordForCount(g.usageMonths, 'месяц', 'месяца', 'месяцев') + ' в использовании';
-
-  var inner = '<div class="card-media">' + media + '</div>'
+  // порядок: фото + бейджи → цена и расцветки → название → вердикт в 1 строку (дата покупки и срок — только в полном обзоре)
+  // фирменный фоновый значок (images/bg-icon-NN.svg), мягкая прозрачность, под предметом
+  var wmN = ((index || 0) * 3) % 29 + 1;
+  var wm = '<img class="gc-wm" src="images/bg-icon-' + (wmN < 10 ? '0' : '') + wmN + '.svg" alt="" aria-hidden="true" loading="lazy" draggable="false">';
+  var inner = '<div class="card-media">' + wm + media + renderSpecBadges(g) + '</div>'
     + '<div class="card-info gc-body">'
-    + '<h3>' + g.name + '</h3>'
-    + '<p class="gc-meta">' + metaLine + '</p>'
-    + renderSpecBadges(g)
-    + (isPlaceholder ? '' : '<p class="gc-verdict">' + g.verdict + '</p>')
-    + '<div class="gc-bottom">'
     + renderCardFoot(g)
-    + (hasReview ? '<span class="gc-open">Открыть обзор</span>' : '')
-    + '</div>'
+    + '<h3>' + g.name + '</h3>'
+    + '<p class="gc-verdict">' + (isPlaceholder ? 'Данные не заполнены' : g.verdict) + '</p>'
     + '</div>';
 
   var cardClass = 'gamepad-card';
@@ -696,6 +705,26 @@ function renderGamepads(list, containerId) {
     return;
   }
   container.innerHTML = list.map(function(g, i) { return renderCard(g, i); }).join('');
+  bindCardDots(container);
+}
+
+// Точки расцветок на карточке: hover/клик меняет фото, не открывая обзор (делегирование, один раз на контейнер)
+function bindCardDots(container) {
+  if (container._dotsBound) return;
+  container._dotsBound = true;
+  function pick(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-img') || !t.closest) return false;
+    var card = t.closest('.gamepad-card'), im = card && card.querySelector('img.gamepad-image');
+    if (!im) return false;
+    var src = t.getAttribute('data-img');
+    if (im.getAttribute('src') !== src) im.setAttribute('src', src);
+    var sibs = t.parentNode.children;
+    for (var i = 0; i < sibs.length; i++) sibs[i].classList.toggle('is-on', sibs[i] === t);
+    return true;
+  }
+  container.addEventListener('mouseover', pick);
+  container.addEventListener('click', function(e) { if (pick(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 
 // ===== ФИЛЬТРАЦИЯ =====
@@ -1062,7 +1091,7 @@ function renderGuides() {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       var art = '<i style="background-image:url(images/' + ART_POOL[(idx * 3) % ART_POOL.length] + '.svg)"></i>'; // строго 1 значок на карточку
-      return '<a class="kb-card' + (idx === 0 ? ' is-feature' : '') + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
+      return '<a class="kb-card" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
         '<span class="kb-art" aria-hidden="true">' + art + '</span>' +
         '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
@@ -1175,7 +1204,7 @@ function openGamepadModal(e, gamepadId, vIndex) {
         '<div class="rv-media"><img class="rv-decal" src="' + decal + '" alt="" aria-hidden="true">' + media + '</div>' +
         swatches +
         '<div class="rv-shops" aria-label="Где купить">' + shops + '</div>' +
-        priceChart(variantHistory(g, v)) +
+        priceChart(variantHistory(g, v), min) +
       '</aside>' +
       '<section class="rv-right">' +
         '<div class="rv-head"><span class="rv-eyebrow">GH GARAGE // REVIEW</span><h2 class="rv-title">' + title + '</h2>' +

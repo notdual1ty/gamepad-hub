@@ -8,7 +8,7 @@
     { id: 'mods', label: 'Моды' },
     { id: 'cases', label: 'Кейсы и доки' }
   ];
-  var NARROW = 900;   // ниже — панель осмотра скрыта, клик открывает bottom-sheet
+  var NARROW = 1400; // ниже — панель осмотра скрыта, клик открывает bottom-sheet
   var ICONS = 29;     // images/bg-icon-01.svg .. bg-icon-29.svg (паддок-графика)
   // группа фильтра: по бейджу tagLabel (STICKS / GRIPS / RINGS / MODS / DOCK / CASE), иначе по category
   function groupOf(it) {
@@ -53,13 +53,20 @@
       }
 
       // ---------- карточка ----------
+      // фото + 1–2 бейджа → цена и расцветки → название → вердикт в 1 строку
+      function dotsHtml(it) {
+        var cur = UI.variantOf(it);
+        if (!it.variants || it.variants.length < 2) return '';
+        return it.variants.map(function (x) { return '<i' + (x === cur ? ' class="is-on"' : '') + ' style="background:' + UI.esc(x.colorHex) + '" title="' + UI.esc(x.colorName) + '"></i>'; }).join('');
+      }
       function cardHtml(it) {
+        var c = (it.compatibility || [])[0];
         return '<button type="button" class="shop-card' + (it === sel ? ' is-sel' : '') + '" data-id="' + UI.esc(it.id) + '" aria-pressed="' + (it === sel) + '">' +
-          '<img class="shop-wm" src="' + iconOf(it) + '" alt="" aria-hidden="true" loading="lazy" draggable="false">' +
-          '<span class="shop-top"><i class="shop-badge">' + UI.esc(badgeOf(it)) + '</i><span class="shop-price">' + UI.esc(priceOf(it)) + '</span></span>' +
-          '<span class="shop-pic">' + photoHtml(it, UI.variantOf(it)) + '</span>' +
+          '<span class="shop-media"><img class="shop-wm" src="' + iconOf(it) + '" alt="" aria-hidden="true" loading="lazy" draggable="false"><span class="shop-pic">' + photoHtml(it, UI.variantOf(it)) + '</span>' +
+            '<span class="shop-badges"><i class="shop-badge">' + UI.esc(badgeOf(it)) + '</i>' + (c ? '<i class="shop-badge">' + UI.esc(c) + '</i>' : '') + '</span></span>' +
+          '<span class="shop-row"><span class="shop-price">' + UI.esc(priceOf(it)) + '</span><span class="shop-dots" aria-hidden="true">' + dotsHtml(it) + '</span></span>' +
           '<span class="shop-name">' + UI.esc(it.title) + '</span>' +
-          '<span class="shop-compat">' + UI.esc(compatOf(it)) + '</span>' +
+          '<span class="shop-verdict">' + UI.esc(it.verdict || compatOf(it)) + '</span>' +
         '</button>';
       }
 
@@ -116,9 +123,10 @@
         renderInsp();
       }
       function refreshCard(it) {
-        var c = cardsEl.querySelector('.shop-card[data-id="' + it.id + '"]'), p = c && c.querySelector('.shop-pic'), pr = c && c.querySelector('.shop-price');
+        var c = cardsEl.querySelector('.shop-card[data-id="' + it.id + '"]'), p = c && c.querySelector('.shop-pic'), pr = c && c.querySelector('.shop-price'), dt = c && c.querySelector('.shop-dots');
         if (p) { p.className = 'shop-pic'; p.innerHTML = photoHtml(it, UI.variantOf(it)); UI.bindImgErrors(p); }
         if (pr) pr.textContent = priceOf(it);
+        if (dt) dt.innerHTML = dotsHtml(it);
       }
 
       // ---------- события ----------

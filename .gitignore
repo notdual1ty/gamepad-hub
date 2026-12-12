@@ -1,0 +1,4 @@
+# Telegram: сессия = доступ к аккаунту, не публиковать
+*.session
+*.session-journal
+scripts/__pycache__/

@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=63">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=71">
   <script src="js/i18n.js?v=1"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -100,6 +100,17 @@
         </div>
         <div class="rl-rubber" aria-hidden="true"></div>
       </div>
+      <aside class="tgf" id="tg-feed" aria-label="Лента и избранное из Telegram">
+        <div class="tgf-head"><span class="tgf-title">Лента Telegram</span></div>
+        <div class="tgf-tabs" id="tgf-tabs" role="group" aria-label="Источник">
+          <button type="button" class="active" data-src="all" aria-pressed="true">Все</button>
+          <button type="button" data-src="fav" aria-pressed="false">Избранное</button>
+          <button type="button" data-src="gamepadbar" aria-pressed="false" title="Геймпад Бар">Геймпад Бар</button>
+          <button type="button" data-src="news" aria-pressed="false" title="Беседка: Новости и Kageiyo - анонсы">Беседка</button>
+          <button type="button" data-src="flydigi" aria-pressed="false" title="FLYDIGI Russia: решения и инструкции">Flydigi</button>
+        </div>
+        <div class="tgf-list" id="tgf-list" tabindex="0" aria-label="Сообщения"></div>
+      </aside>
     </section>
 
 
@@ -163,10 +174,20 @@
     <section class="block" id="reviews">
       <span class="about-eyebrow">GH GARAGE // REVIEWS</span>
       <h1 class="section-title" id="reviews-title">Каталог обзоров</h1>
+      <div class="cat-panel">
+      <div class="cat-bar">
       <form class="search" id="catalog-search" action="#catalog" method="get">
         <input id="catalog-search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
         <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
+      <div class="sort-bar">
+        <label for="sort-select">Сортировка:</label>
+        <select id="sort-select" class="sort-select">
+          <option value="">По умолчанию</option>
+          <option value="latency">Задержка: чем меньше, тем лучше</option>
+          <option value="polling">Частота опроса: чем выше, тем лучше</option>
+        </select>
+      </div>
       <div class="quick-filters" style="margin-bottom:0">
         <button class="filter-tag active" data-filter="all">Все</button>
         <button class="filter-tag" data-filter="budget">До 6 000 ₽</button>
@@ -177,21 +198,16 @@
         <button class="filter-tag" data-filter="hall">Холл и TMR</button>
         <button class="filter-tag" data-filter="highpoll">Опрос от 1000 Гц</button>
       </div>
-      <div class="sort-bar">
-        <label for="sort-select">Сортировка:</label>
-        <select id="sort-select" class="sort-select">
-          <option value="">По умолчанию</option>
-          <option value="latency">Задержка: чем меньше, тем лучше</option>
-          <option value="polling">Частота опроса: чем выше, тем лучше</option>
-        </select>
       </div>
       <div id="gamepad-list" class="gamepad-grid"></div>
+      </div>
     </section>
     </div>
 
     <div id="view-kb" class="view" hidden>
     <section id="guides" class="block kb">
       <h2 class="section-title">База знаний и инструкции</h2>
+      <div class="cat-panel">
       <div class="kb-toolbar">
         <input type="search" id="kb-search" class="kb-search" placeholder="Поиск по базе знаний…" aria-label="Поиск по базе знаний">
         <div class="kb-chips" id="kb-chips">
@@ -204,6 +220,7 @@
         </div>
       </div>
       <div class="kb-grid" id="kb-grid"></div>
+      </div>
     </section>
     </div>
 
@@ -647,10 +664,11 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=34"></script>
+  <script src="data.js?v=39"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
   <script src="pitwall.js?v=3"></script>
+  <script src="tg-feed.js?v=4"></script>
   <script src="gamepad-tester.js?v=9"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
