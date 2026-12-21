@@ -3,25 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>if(/^#(tester|gamepad-tester)$/.test(location.hash))location.replace("tester.html");</script>
   <title>Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы</title>
-  <meta name="yandex-verification" content="5574fac7477d3062" />
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
   <link rel="canonical" href="https://gamepad-hub.ru/">
   <meta property="og:title" content="Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы">
   <meta property="og:description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
-  <meta property="og:url" content="https://gamepad-hub.ru/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://gamepad-hub.ru/">
+  <meta property="og:image" content="https://gamepad-hub.ru/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gamepad Hub — обзоры геймпадов и тестер стиков">
   <meta property="og:site_name" content="Gamepad Hub">
-  <meta name="description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы">
+  <meta name="twitter:description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
+  <meta name="twitter:image" content="https://gamepad-hub.ru/images/og-cover.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Gamepad Hub","url":"https://gamepad-hub.ru/","inLanguage":["ru","en"],"description":"Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon."}
+  </script>
+  <meta name="yandex-verification" content="5574fac7477d3062" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=76">
-  <script src="js/i18n.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=79">
+  <script src="js/i18n.js?v=8"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -41,7 +56,7 @@
       <a href="#kb" data-tab="kb" data-i18n="nav.kb">База знаний</a>
       <a href="#forza" data-tab="forza">Forza Hall</a>
       <a href="#testing" data-tab="testing" data-i18n="nav.compare">Стики</a>
-      <a href="#tester" data-tab="tester" data-i18n="nav.tester">Тестер геймпада</a>
+      <a href="tester.html" data-i18n="nav.tester">Тестер геймпада</a>
       <a href="accesories.html" data-link="accessories">Аксессуары</a>
       </nav>
     </div>
@@ -59,7 +74,7 @@
         <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
       <div class="hero-actions">
-        <a href="#tester" class="hero-cta">Открыть тестер геймпада →</a>
+        <a href="tester.html" class="hero-cta">Открыть тестер геймпада →</a>
       </div>
       </div>
      </div>
@@ -115,6 +130,17 @@
         <a href="#catalog" data-cat="highpoll" class="cat"><span class="cat-name">Высокая частота опроса</span><span class="cat-count" id="count-highpoll">—</span></a>
         <a href="accesories.html" class="cat"><span class="cat-name">Аксессуары и допы</span><span class="cat-count" id="count-accessories">—</span></a>
       </div>
+    </section>
+
+    <section class="block" id="tester-cta" aria-label="Тестер геймпада">
+      <a class="tcta" href="tester.html">
+        <span class="tcta-txt">
+          <span class="tcta-eyebrow">GH TOOLS // DIAGNOSTICS</span>
+          <span class="tcta-title">Тестер стиков и геймпада</span>
+          <span class="tcta-sub">Дрифт, мёртвые зоны, Circularity Error, кнопки, триггеры и вибрация — прямо в браузере.</span>
+        </span>
+        <span class="tcta-go">Открыть тестер →</span>
+      </a>
     </section>
 
     <section class="block widgets" id="widgets">
@@ -393,7 +419,7 @@
           <p>Классический потенциометрический референс в оригинальных Xbox Series, Elite Series 2 и DualSense.</p>
           <p>Эталонная линейность и минимальная задержка из коробки, но трение ползунка неизбежно приводит к дрейфу спустя сотни часов.</p>
         </article>
-        <a class="stk-card stk-mod stk-cta" href="#tester">
+        <a class="stk-card stk-mod stk-cta" href="tester.html">
           <span class="stk-chip-tag">DIAGNOSTICS</span>
           <h4>Проверьте свои стики</h4>
           <p>Оцените дрейф, мёртвые зоны и точность возврата в центр прямо в браузере.</p>
@@ -529,81 +555,6 @@
       <div class="fh-grid" id="fh-grid"></div>
     </section>
 
-    <section id="view-tester" class="view gt-view" hidden>
-      <div class="gt-head">
-        <span class="about-eyebrow">GH TOOLS // DIAGNOSTICS</span>
-        <h1 class="section-title gt-h1">Тестер геймпада</h1>
-      </div>
-      <div class="gt-panel">
-      <div class="gp-status" id="gp-status" role="status" aria-live="polite"></div>
-      <div class="gt-slots" id="gt-slots"></div>
-      <div class="gt-wait" id="gt-wait">Подключите геймпад по USB или Bluetooth и нажмите любую кнопку.</div>
-      <div class="gt-grid idle" id="gt-grid">
-        <div class="gt-left" id="gt-left" hidden>
-          <div class="gt-title"><strong id="gt-name">—</strong><span>Стандартная раскладка</span></div>
-          <div class="gt-status" id="gt-status"></div>
-          <div class="gt-btns" id="gt-btns"></div>
-          <div class="gt-sticks">
-            <div><div class="gt-cap">L STICK</div><canvas id="gt-lc" width="240" height="240"></canvas><div class="gt-axes" id="gt-lv"></div></div>
-            <div><div class="gt-cap">R STICK</div><canvas id="gt-rc" width="240" height="240"></canvas><div class="gt-axes" id="gt-rv"></div></div>
-          </div>
-          <div class="gt-actions">
-            <button type="button" id="gt-circ">Test Circularity</button>
-            <button type="button" id="gt-vib1">Vibration, 1 sec</button>
-            <button type="button" id="gt-vibinf">Vibration, infinite</button>
-          </div>
-        </div>
-        <div class="gt-right">
-          <div class="gt-skin" id="gt-skin">
-          <svg id="gt-svg" class="apex" viewBox="0 0 400 290" aria-label="Flydigi Apex 6">
-            <defs>
-              <pattern id="ap-grip" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(52)"><path d="M0 3.5H7" stroke="rgba(255,255,255,.14)" stroke-width="1" fill="none"/></pattern>
-              <clipPath id="cp-lt"><rect x="58" y="6" width="60" height="30" rx="14"/></clipPath>
-              <clipPath id="cp-rt"><rect x="282" y="6" width="60" height="30" rx="14"/></clipPath>
-            </defs>
-            <rect class="p tg" id="s-b6" x="58" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b6f" x="58" y="36" width="60" height="0" clip-path="url(#cp-lt)"/>
-            <rect class="p tg" id="s-b7" x="282" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b7f" x="282" y="36" width="60" height="0" clip-path="url(#cp-rt)"/>
-            <text class="t tl" x="88" y="19">LT</text><text class="t tl" x="312" y="19">RT</text>
-            <text class="pc" id="s-lt-pct" x="88" y="30">0%</text><text class="pc" id="s-rt-pct" x="312" y="30">0%</text>
-            <rect class="p tg" id="s-b4" x="58" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="88" y="49.6">LB</text>
-            <rect class="p tg" id="s-b5" x="282" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="312" y="49.6">RB</text>
-            <path class="ap-body" d="M96 62C150 54 250 54 304 62C336 66 352 80 362 112C376 156 388 214 376 252C368 276 344 282 328 266C316 252 304 238 280 236Q200 224 120 236C96 238 84 252 72 266C56 282 32 276 24 252C12 214 24 156 38 112C48 80 64 66 96 62z"/>
-            <path class="ap-grip" d="M34 140C24 180 20 222 28 250C38 274 62 274 74 258C84 244 92 236 104 232C92 200 70 166 34 140z"/>
-            <path class="ap-grip" d="M366 140C376 180 380 222 372 250C362 274 338 274 326 258C316 244 308 236 296 232C308 200 330 166 366 140z"/>
-            <path class="led" d="M30 182C26 210 28 234 34 250"/><path class="led" d="M370 182C374 210 372 234 366 250"/>
-            <circle class="p hm" id="s-b16" cx="200" cy="82" r="11"/><circle class="gl-dot" cx="200" cy="82" r="2.4"/>
-            <circle class="p sm" id="s-b8" cx="180" cy="108" r="6.5"/><path class="gl" d="M177.5 106.5h4v3h-4zM179 105.5h3.5v2.6"/>
-            <circle class="p sm" id="s-b9" cx="220" cy="108" r="6.5"/><path class="gl" d="M217 106h6M217 108h6M217 110h6"/>
-            <rect class="prof" x="192" y="128" width="16" height="6" rx="3"/>
-            <path class="dash" d="M194 178V192M200 178V192M206 178V192"/>
-            <circle class="ring" cx="108" cy="106" r="26"/><circle class="ring2" cx="108" cy="106" r="20"/>
-            <g id="s-ls"><circle class="stk" cx="108" cy="106" r="15"/><circle class="tex" cx="108" cy="106" r="15"/><circle class="p" id="s-b10" cx="108" cy="106" r="6"/></g>
-            <polyline class="trail" id="s-ltr" points=""/><circle class="sdot" id="s-ldot" cx="108" cy="106" r="2.4"/>
-            <circle class="ring" cx="252" cy="188" r="26"/><circle class="ring2" cx="252" cy="188" r="20"/>
-            <g id="s-rs"><circle class="stk" cx="252" cy="188" r="15"/><circle class="tex" cx="252" cy="188" r="15"/><circle class="p" id="s-b11" cx="252" cy="188" r="6"/></g>
-            <polyline class="trail" id="s-rtr" points=""/><circle class="sdot" id="s-rdot" cx="252" cy="188" r="2.4"/>
-            <path class="dp-tick" d="M178.7 192.3L183.7 193.0M176.5 200.6L179.3 201.8M172.2 208.1L174.6 209.9M166.1 214.2L169.1 218.1M158.6 218.5L159.8 221.3M150.3 220.7L150.7 223.7M141.7 220.7L141.0 225.7M133.4 218.5L132.2 221.3M125.9 214.2L124.1 216.6M119.8 208.1L115.9 211.1M115.5 200.6L112.7 201.8M113.3 192.3L110.3 192.7M113.3 183.7L108.3 183.0M115.5 175.4L112.7 174.2M119.8 167.9L117.4 166.1M125.9 161.8L122.9 157.9M133.4 157.5L132.2 154.7M141.7 155.3L141.3 152.3M150.3 155.3L151.0 150.3M158.6 157.5L159.8 154.7M166.1 161.8L167.9 159.4M172.2 167.9L176.1 164.9M176.5 175.4L179.3 174.2M178.7 183.7L181.7 183.3"/>
-            <path class="dp-oct" d="M135.3 162.1L156.7 162.1L171.9 177.3L171.9 198.7L156.7 213.9L135.3 213.9L120.1 198.7L120.1 177.3z"/>
-            <path class="p dp" id="s-b12" d="M143.3 180.5L137.4 164.5L154.6 164.5L148.7 180.5z"/>
-            <path class="dd" id="s-dd-ne" d="M149.4 180.7L156.6 165.3L168.7 177.4L153.3 184.6z"/>
-            <path class="p dp" id="s-b15" d="M153.5 185.3L169.5 179.4L169.5 196.6L153.5 190.7z"/>
-            <path class="dd" id="s-dd-se" d="M153.3 191.4L168.7 198.6L156.6 210.7L149.4 195.3z"/>
-            <path class="p dp" id="s-b13" d="M148.7 195.5L154.6 211.5L137.4 211.5L143.3 195.5z"/>
-            <path class="dd" id="s-dd-sw" d="M142.6 195.3L135.4 210.7L123.3 198.6L138.7 191.4z"/>
-            <path class="p dp" id="s-b14" d="M138.5 190.7L122.5 196.6L122.5 179.4L138.5 185.3z"/>
-            <path class="dd" id="s-dd-nw" d="M138.7 184.6L123.3 177.4L135.4 165.3L142.6 180.7z"/>
-            <circle class="dpad-c" cx="146" cy="188" r="4"/>
-            <circle class="p ay" id="s-b3" cx="292" cy="90" r="10"/><text class="t" x="292" y="93.5">Y</text>
-            <circle class="p ax" id="s-b2" cx="275" cy="107" r="10"/><text class="t" x="275" y="110.5">X</text>
-            <circle class="p ab" id="s-b1" cx="309" cy="107" r="10"/><text class="t" x="309" y="110.5">B</text>
-            <circle class="p aa" id="s-b0" cx="292" cy="124" r="10"/><text class="t" x="292" y="127.5">A</text>
-          </svg>
-          <div class="gt-skin-wait" id="gt-skin-wait">Ожидание подключения контроллера...</div>
-          </div>
-        </div>
-      </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -630,6 +581,7 @@
         <a href="#kb">База знаний</a>
         <a href="#forza">Forza Hall</a>
         <a href="#testing">Стики</a>
+        <a href="tester.html">Тестер геймпада</a>
         <a href="accesories.html">Аксессуары</a>
       </nav>
       <nav class="footer-col" aria-label="Разделы">
@@ -657,11 +609,11 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=39"></script>
+  <script src="data.js?v=40"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
   <script src="pitwall.js?v=3"></script>
-  <script src="youtube-feed.js?v=1"></script>
+  <script src="youtube-feed.js?v=2"></script>
   <script src="gamepad-tester.js?v=9"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>

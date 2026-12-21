@@ -1,24 +1,6 @@
 {
-  "updatedAt": "2026-12-21T18:42:38.659Z",
+  "updatedAt": "2026-12-21T18:47:34.965Z",
   "items": [
-    {
-      "videoId": "4hyYfm-R-pE",
-      "title": "Saturday Funday w/ @AmericanBloodTV  | GameSir",
-      "publishedAt": "2026-12-21T00:14:22+00:00",
-      "url": "https://www.youtube.com/watch?v=4hyYfm-R-pE",
-      "thumbnail": "https://i.ytimg.com/vi/4hyYfm-R-pE/hqdefault.jpg",
-      "channelName": "GameSir",
-      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
-    },
-    {
-      "videoId": "bVyyqGV01Qk",
-      "title": "Saturday Funday w/ @AmericanBloodTV  | GameSir",
-      "publishedAt": "2026-12-19T20:43:38+00:00",
-      "url": "https://www.youtube.com/watch?v=bVyyqGV01Qk",
-      "thumbnail": "https://i.ytimg.com/vi/bVyyqGV01Qk/hqdefault.jpg",
-      "channelName": "GameSir",
-      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
-    },
     {
       "videoId": "VPMTrQxQRNA",
       "title": "GameSir G7 Pro 8K PC Phantom Blade Zero Edition | Journey Far, Wonder As One",
@@ -108,6 +90,24 @@
       "thumbnail": "https://i.ytimg.com/vi/j4xzSKLqKuk/hqdefault.jpg",
       "channelName": "EasySMX",
       "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
+    },
+    {
+      "videoId": "uWqrDIr2f88",
+      "title": "Introduce EasySMX X01 Multiplatform Wired Gaming Controller",
+      "publishedAt": "2026-12-03T15:30:37+00:00",
+      "url": "https://www.youtube.com/watch?v=uWqrDIr2f88",
+      "thumbnail": "https://i.ytimg.com/vi/uWqrDIr2f88/hqdefault.jpg",
+      "channelName": "EasySMX",
+      "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
+    },
+    {
+      "videoId": "KJxvR1F-kf4",
+      "title": "Fix Joy-Con 2 Drift with GuliKit TMR Magnetic Joysticks | New Colors Available!",
+      "publishedAt": "2026-12-02T13:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=KJxvR1F-kf4",
+      "thumbnail": "https://i.ytimg.com/vi/KJxvR1F-kf4/hqdefault.jpg",
+      "channelName": "GuliKit",
+      "channelUrl": "https://www.youtube.com/channel/UCqHdBQuF6AnMoLhEi5Fq9tQ"
     }
   ]
 }

@@ -161,6 +161,47 @@ var ACCESSORIES = {
   ]
 };
 
+// Английские версии карточек (ключ — id товара): title, subtitle, useCase, verdict, compatibility, specs[{k,v}], colors[] (в порядке variants), bullets/pros/cons при наличии.
+// Подмешиваются в item.en; страница берёт их при выбранном EN (см. loc() в js/accessories.js). Новая карточка без записи здесь — в EN покажет RU-текст.
+var ACCESSORIES_EN = {
+  'flydigi-caps-set6': { title: 'Flydigi replacement thumbstick caps (6-pack)', subtitle: 'Tall stick for the left axis', compatibility: ['Vader 4 Pro', 'Apex 4–5'],
+    specs: [{ k: 'Set', v: '6 pcs' }, { k: 'Profile', v: 'concave, varying height' }],
+    useCase: 'Steering in Forza: a tall left stick gives smoother control on long arcs.',
+    verdict: 'A must-have upgrade: a tall left stick makes steering in Forza about 30% smoother', colors: ['Black'] },
+  'kontrolfreek-galaxy': { title: 'KontrolFreek FPS Freek Galaxy', subtitle: 'Thumbstick caps for aiming', compatibility: ['PS5', 'Xbox'],
+    specs: [{ k: 'Set', v: '2 pairs' }, { k: 'Height', v: 'varies: aiming and movement' }],
+    useCase: 'Shooters: different stick heights for aiming and movement.',
+    verdict: 'The benchmark grippy texture, with different stick heights for aiming and movement', colors: ['Galaxy'] },
+  'skull-co-grips': { title: 'Skull & Co. thumb grips (3 pairs)', subtitle: 'Thumbstick grips', compatibility: ['Xbox', 'DualSense'],
+    specs: [{ k: 'Set', v: '3 pairs' }, { k: 'Material', v: 'silicone' }],
+    useCase: 'Basic protection for the stock stick rubber against wear.',
+    verdict: 'The best basic grips: they stay put and protect the stock rubber from wearing off', colors: ['Red'] },
+  'precision-rings': { title: 'Precision Rings (Soft/Med/Hard)', subtitle: 'Stick tension rings', compatibility: ['Universal'],
+    specs: [{ k: 'Stiffness', v: 'Soft / Med / Hard' }, { k: 'Type', v: 'rings under the cap' }],
+    useCase: 'Cornering in racing games: the stick returns more firmly, so it is easier to hold the line.',
+    verdict: 'They add spring to the stick travel — easier to hold the perfect line through corners', colors: ['Green'] },
+  'xbox-elite-s2-metal': { title: 'Xbox Elite S2 metal thumbsticks', subtitle: 'Magnetic caps', compatibility: ['Xbox Elite 1', 'Xbox Elite 2'],
+    specs: [{ k: 'Material', v: 'anodized metal' }, { k: 'Mount', v: 'magnet' }],
+    useCase: 'Heavy caps for a crisp center and long service life.',
+    verdict: 'Heavy magnetic caps with a crisp center and durable anodizing', colors: ['Silver'] },
+  'talongames-grips': { title: 'TalonGames body grips', subtitle: 'Body grip covers', compatibility: ['Flydigi', 'Xbox', 'PS5'],
+    specs: [{ k: 'Type', v: 'body grips' }, { k: 'Texture', v: 'tacky' }],
+    useCase: 'Long sessions: your hands do not slip.',
+    verdict: 'Tacky texture against sweaty hands in long sessions', colors: ['Orange'] },
+  'flydigi-magnetic-dock': { title: 'Flydigi magnetic dock', subtitle: 'Cable-free charging', compatibility: ['Vader', 'Apex'],
+    specs: [{ k: 'Type', v: 'magnetic charging dock' }],
+    useCase: 'Set it down after a race — the gamepad is charged with no cable fuss.',
+    verdict: 'Set it down after a race — always at 100% with no cable fuss', colors: ['Black'] },
+  'eva-hard-case': { title: 'EVA hard case', subtitle: 'For carrying a gamepad', compatibility: ['Universal'],
+    specs: [{ k: 'Material', v: 'hard EVA' }],
+    useCase: 'Carrying in a backpack: sticks and triggers do not get crushed.',
+    verdict: 'Protects the sticks from crushing and drift during transport', colors: ['Black'] }
+};
+(function () {
+  var i, it;
+  for (i = 0; i < ACCESSORIES.items.length; i++) { it = ACCESSORIES.items[i]; if (ACCESSORIES_EN[it.id]) it.en = ACCESSORIES_EN[it.id]; }
+})();
+
 // Декоративные блистеры с JDM-машинками 1:64 (не товары). Заполняют пустые ячейки стенда и боковые секции по кругу.
 //   name, series        — название и серия на подложке
 //   image               — машинка на прозрачном фоне (PNG/WebP) → assets/img/blisters/cars/<slug>.webp

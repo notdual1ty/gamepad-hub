@@ -51,7 +51,8 @@ var HARDWARE_KEYWORDS = ['controller', 'dualsense', 'dualshock', 'gamepad', 'eli
   'dock', 'charging', 'adapter', 'dongle', 'кейс', 'стик', 'геймпад', 'контроллер'];
 // Чёрный список (для всех каналов): любое совпадение — ролик отбрасывается.
 var IGNORE_WORDS = ['#shorts', 'shorts', 'live', 'stream', 'podcast', 'chill night', 'come hang', 'ps5 games', 'patch',
-  'launch trailer', 'release date', 'mods', 'community spotlight', 'wrap up', 'gameplay', 'walkthrough', 'giveaway', 'winner'];
+  'launch trailer', 'release date', 'mods', 'community spotlight', 'wrap up', 'gameplay', 'walkthrough', 'giveaway', 'winner',
+  'saturday funday', 'funday', 'hang out', 'watch party', 'live stream', 'vod', 'replay'];
 
 // Слово/фраза ищется с границей в начале (не внутри другого слова: «live» не сработает на «deliver»),
 // окончания допускаются: «controller» найдёт «controllers», «геймпад» — «геймпады».

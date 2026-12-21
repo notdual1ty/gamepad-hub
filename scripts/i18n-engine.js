@@ -109,7 +109,7 @@
       v = el.getAttribute(a);
       if (v && CYR.test(v)) { t = tr(v); if (t != null) setAttrEn(el, a, t); }
     }
-    if (el.nodeName === 'META' && el.getAttribute('name') === 'description') {
+    if (el.nodeName === 'META' && (el.getAttribute('name') === 'description' || /^(og|twitter):/.test(el.getAttribute('property') || el.getAttribute('name') || ''))) {
       v = el.getAttribute('content');
       if (v) { t = tr(v); if (t != null) setAttrEn(el, 'content', t); }
     }
@@ -170,7 +170,24 @@
     if (next !== 'ru' && next !== 'en') return;
     try { localStorage.setItem('lang', next); } catch (e) {}
     if (next === lang) return;
-    if (window.GH_LIVE_LANG) liveSwitch(next); else location.reload();
+    if (window.GH_LIVE_LANG) { liveSwitch(next); return; }
+    saveState();
+    location.reload();
+  }
+  // Страницы без «живой» перерисовки перезагружаются: перед этим сообщаем им (gh:beforelang — сохранить фильтры/выбор)
+  // и запоминаем позицию прокрутки, чтобы после перезагрузки пользователь остался там же.
+  function saveState() {
+    var ev;
+    try { ev = new CustomEvent('gh:beforelang', { detail: lang }); } catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('gh:beforelang', false, false, lang); }
+    try { window.dispatchEvent(ev); } catch (e) {}
+    try { sessionStorage.setItem('gh_lang_scroll', JSON.stringify({ u: location.pathname + location.hash, y: window.pageYOffset || 0 })); } catch (e) {}
+  }
+  function restoreScroll() {
+    var st = null;
+    try { st = JSON.parse(sessionStorage.getItem('gh_lang_scroll') || 'null'); sessionStorage.removeItem('gh_lang_scroll'); } catch (e) {}
+    if (!st || st.u !== location.pathname + location.hash || !st.y) return;
+    var go = function () { window.scrollTo(0, st.y); };
+    if (document.readyState === 'complete') setTimeout(go, 50); else window.addEventListener('load', function () { setTimeout(go, 50); });
   }
   window.setSiteLang = setLang;
 
@@ -197,6 +214,7 @@
 
   function start() {
     mountSwitchers();
+    restoreScroll();
     if (lang === 'en') walk(document.documentElement);
     var t = document.querySelector('title');
     if (t && lang === 'en') walk(t);

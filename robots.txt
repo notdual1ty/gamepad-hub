@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# служебные файлы, не страницы сайта
+Disallow: /scripts/
+Disallow: /gamepad-template.html
+Disallow: /header-snippet.html
 
 Sitemap: https://gamepad-hub.ru/sitemap.xml

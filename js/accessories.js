@@ -7,10 +7,19 @@
 
   // Ярусы стеллажа: какие категории на какой полке
   var SHELVES = [
-    { id: 'sticks', title: 'Витрина стиков', cats: ['sticks'], podium: true },
-    { id: 'grips', title: 'Кольца, накладки и грипсы', cats: ['grips'] },
-    { id: 'docks', title: 'Док-станции, кабели и кейсы', cats: ['docks', 'cases'] }
+    { id: 'sticks', cats: ['sticks'], podium: true },
+    { id: 'grips', cats: ['grips'] },
+    { id: 'docks', cats: ['docks', 'cases'] }
   ];
+  function T(k) { return window.GH_T ? window.GH_T(k) : k; }
+  // Локализованные поля карточки: при EN берём it.en (js/accessories-data.js), иначе/если нет — RU-оригинал
+  function loc(it) {
+    var e = window.GH_LANG === 'en' && it.en ? it.en : {};
+    return { title: e.title || it.title, subtitle: e.subtitle || it.subtitle, useCase: e.useCase || it.useCase, verdict: e.verdict || it.verdict,
+      compatibility: e.compatibility || it.compatibility || [], specs: e.specs || it.specs || [], pros: e.pros || it.pros };
+  }
+  function colorOf(it, v) { var e = window.GH_LANG === 'en' && it.en && it.en.colors, i = it.variants.indexOf(v); return (e && e[i]) || v.colorName; }
+  function fromPrice(v) { var m = minPrice(v); return m ? T('acc.from') + ' ' + money(m) : T('acc.noprice'); }
   var SHOPS = [{ key: 'ozon', label: 'OZON' }, { key: 'wb', label: 'WB' }, { key: 'ali', label: 'ALI' }];
   var ACCENT = { sticks: '#38bdf8', grips: '#f59e0b', docks: '#a78bfa', cases: '#22c55e' };
   function accentOf(it) { return it.accentColor || ACCENT[it.category] || '#38bdf8'; }
@@ -102,9 +111,9 @@
 
   // ---------- Сцена ----------
   function objHtml(it) {
-    var v = variantOf(it), from = minPrice(v);
-    return '<button type="button" class="obj" data-id="' + esc(it.id) + '" style="--acc-c:' + accentOf(it) + '" aria-haspopup="dialog" aria-label="' + esc(it.title + ' — осмотреть') + '">' +
-      '<span class="obj-tag"><b>' + esc(it.title) + '</b><i>' + (from ? 'от ' + money(from) : 'нет цен') + '</i></span>' +
+    var v = variantOf(it);
+    return '<button type="button" class="obj" data-id="' + esc(it.id) + '" style="--acc-c:' + accentOf(it) + '" aria-haspopup="dialog" aria-label="' + esc(loc(it).title + ' — ' + T('acc.inspect')) + '">' +
+      '<span class="obj-tag"><b>' + esc(loc(it).title) + '</b><i>' + fromPrice(v) + '</i></span>' +
       '<span class="obj-art">' + artHtml(it, v) + '</span>' +
       '<span class="obj-base" aria-hidden="true"></span>' +
       '</button>';
@@ -113,7 +122,7 @@
     shelvesEl.innerHTML = SHELVES.map(function (sh, i) {
       var items = D.items.filter(function (x) { return shelfOf(x) === sh; });
       return '<div class="shelf' + (sh.podium ? ' has-podium' : '') + '" data-shelf="' + sh.id + '">' +
-        '<div class="shelf-label"><span>0' + (i + 1) + '</span>' + esc(sh.title) + '</div>' +
+        '<div class="shelf-label"><span>0' + (i + 1) + '</span>' + esc(T('acc.shelf.' + sh.id)) + '</div>' +
         '<div class="shelf-items">' + items.map(objHtml).join('') + '</div>' +
         '<div class="shelf-board" aria-hidden="true"></div></div>';
     }).join('');
@@ -130,7 +139,7 @@
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-labelledby', 'dr-title');
     drawer.setAttribute('aria-hidden', 'true');
-    drawer.innerHTML = '<button type="button" class="dr-close" data-act="close" aria-label="Закрыть">✕</button><div class="dr-inner" id="dr-inner"></div>';
+    drawer.innerHTML = '<button type="button" class="dr-close" data-act="close" aria-label="' + esc(T('acc.close')) + '">✕</button><div class="dr-inner" id="dr-inner"></div>';
     document.body.appendChild(scrim);
     document.body.appendChild(drawer);
     scrim.addEventListener('click', closeDrawer);
@@ -144,31 +153,32 @@
   function shopsHtml(v) {
     return SHOPS.map(function (s) {
       var p = shopOf(v, s.key);
-      if (!p) return '<span class="acc-shop acc-shop-' + s.key + ' is-off" aria-disabled="true" title="Нет на площадке"><b>' + s.label + '</b><span>—</span></span>';
+      if (!p) return '<span class="acc-shop acc-shop-' + s.key + ' is-off" aria-disabled="true" title="' + esc(T('acc.off')) + '"><b>' + s.label + '</b><span>—</span></span>';
       return '<a class="acc-shop acc-shop-' + s.key + '" href="' + esc(p.url) + '" target="_blank" rel="noopener nofollow sponsored"><b>' + s.label + '</b><span>' + money(p.price) + '</span></a>';
     }).join('');
   }
 
   function drawerHtml(it) {
     var v = variantOf(it), list = shelfList(it), idx = list.indexOf(it), vi = picked[it.id] || 0;
-    var compat = (it.compatibility || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
-    var specs = (it.specs || []).map(function (s) { return '<div><dt>' + esc(s.k) + '</dt><dd>' + esc(s.v) + '</dd></div>'; }).join('');
+    var L = loc(it);
+    var compat = L.compatibility.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    var specs = L.specs.map(function (s) { return '<div><dt>' + esc(s.k) + '</dt><dd>' + esc(s.v) + '</dd></div>'; }).join('');
     var sw = it.variants.map(function (x, i) {
-      return '<button type="button" class="acc-swatch' + (i === vi ? ' active' : '') + '" role="radio" aria-checked="' + (i === vi) + '" aria-label="' + esc(x.colorName) + '" title="' + esc(x.colorName) + '" data-vi="' + i + '" style="--sw:' + esc(x.colorHex) + '"></button>';
+      return '<button type="button" class="acc-swatch' + (i === vi ? ' active' : '') + '" role="radio" aria-checked="' + (i === vi) + '" aria-label="' + esc(colorOf(it, x)) + '" title="' + esc(colorOf(it, x)) + '" data-vi="' + i + '" style="--sw:' + esc(x.colorHex) + '"></button>';
     }).join('');
     return '<div class="dr-pic" style="--acc-c:' + accentOf(it) + '">' +
-        '<button type="button" class="dr-nav dr-prev" data-act="prev" aria-label="Предыдущий предмет"' + (list.length < 2 ? ' disabled' : '') + '>‹</button>' +
+        '<button type="button" class="dr-nav dr-prev" data-act="prev" aria-label="' + esc(T('acc.prev')) + '"' + (list.length < 2 ? ' disabled' : '') + '>‹</button>' +
         '<div class="acc-img" id="dr-img">' + artHtml(it, v) + '</div>' +
-        '<button type="button" class="dr-nav dr-next" data-act="next" aria-label="Следующий предмет"' + (list.length < 2 ? ' disabled' : '') + '>›</button>' +
+        '<button type="button" class="dr-nav dr-next" data-act="next" aria-label="' + esc(T('acc.next')) + '"' + (list.length < 2 ? ' disabled' : '') + '>›</button>' +
         '<span class="dr-count">' + (idx + 1) + ' / ' + list.length + '</span></div>' +
       '<div class="dr-body" style="--acc-c:' + accentOf(it) + '">' +
         '<span class="acc-cat">' + esc(tagOf(it.category)) + '</span>' +
-        '<h3 class="acc-title" id="dr-title">' + esc(it.title) + '</h3>' +
+        '<h3 class="acc-title" id="dr-title">' + esc(L.title) + '</h3>' +
         '<ul class="acc-compat">' + compat + '</ul>' +
         '<dl class="acc-specs">' + specs + '</dl>' +
-        '<p class="acc-use"><b>Сценарий использования</b>' + esc(it.useCase) + '</p>' +
-        '<p class="acc-verdict"><b>Вердикт</b>' + esc(it.verdict) + '</p>' +
-        '<div class="acc-colors"><div class="acc-swatches" role="radiogroup" aria-label="Расцветка">' + sw + '</div><span class="acc-colorname" id="dr-color">' + esc(v.colorName) + '</span></div>' +
+        '<p class="acc-use"><b>' + esc(T('acc.use')) + '</b>' + esc(L.useCase) + '</p>' +
+        '<p class="acc-verdict"><b>' + esc(T('acc.verdict')) + '</b>' + esc(L.verdict) + '</p>' +
+        '<div class="acc-colors"><div class="acc-swatches" role="radiogroup" aria-label="' + esc(T('acc.colorway')) + '">' + sw + '</div><span class="acc-colorname" id="dr-color">' + esc(colorOf(it, v)) + '</span></div>' +
         '<div class="acc-shops" id="dr-shops">' + shopsHtml(v) + '</div>' +
       '</div>';
   }
@@ -230,7 +240,7 @@
       sws[i].classList.toggle('active', i === vi);
       sws[i].setAttribute('aria-checked', i === vi ? 'true' : 'false');
     }
-    document.getElementById('dr-color').textContent = v.colorName;
+    document.getElementById('dr-color').textContent = colorOf(it, v);
     document.getElementById('dr-shops').innerHTML = shopsHtml(v);
     var img = document.getElementById('dr-img');
     img.classList.add('is-switching');
@@ -244,7 +254,7 @@
     var obj = shelvesEl.querySelector('.obj[data-id="' + it.id + '"]');
     if (obj) {
       obj.querySelector('.obj-art').innerHTML = artHtml(it, v);
-      obj.querySelector('.obj-tag i').textContent = minPrice(v) ? 'от ' + money(minPrice(v)) : 'нет цен';
+      obj.querySelector('.obj-tag i').textContent = fromPrice(v);
       bindImgErrors(obj);
     }
   }
@@ -297,7 +307,7 @@
         onHover: function (it, x, y) {
           if (!it) { tip.hidden = true; return; }
           var v = it.decor ? null : variantOf(it), m = v ? minPrice(v) : 0, r = stage.getBoundingClientRect();
-          tip.innerHTML = it.decor ? '<b>' + esc(it.title) + '</b><i>' + esc(it.badge) + '</i>' : '<b>' + esc(it.title) + '</b><i>' + (m ? 'от ' + money(m) : 'нет цен') + '</i>';
+          tip.innerHTML = it.decor ? '<b>' + esc(it.title) + '</b><i>' + esc(it.badge) + '</i>' : '<b>' + esc(loc(it).title) + '</b><i>' + (m ? T('acc.from') + ' ' + money(m) : T('acc.noprice')) + '</i>';
           tip.hidden = false;
           tip.style.left = Math.min(r.width - tip.offsetWidth - 8, Math.max(8, x - r.left + 16)) + 'px';
           tip.style.top = Math.max(8, y - r.top - tip.offsetHeight - 12) + 'px';
@@ -309,7 +319,7 @@
     document.body.classList.add('acc-3d');
     garage.onReady = function () { loading.hidden = true; };
     function syncPager(n) {
-      pageEl.textContent = 'Стойка ' + (n + 1) + ' / ' + garage.pageCount;
+      pageEl.textContent = (window.GH_LANG === 'en' ? 'Rack ' : 'Стойка ') + (n + 1) + ' / ' + garage.pageCount;
       document.getElementById('garage-prev').disabled = n <= 0;
       document.getElementById('garage-next').disabled = n >= garage.pageCount - 1;
     }
@@ -348,9 +358,12 @@
     syncNav(garage.getSection());
   }
 
-  window.addEventListener('gh:lang', function () { if (cur && drawer) show(cur, false); }); // открытая панель осмотра — на новом языке
+  window.addEventListener('gh:lang', function () {
+    buildScene();
+    if (drawer) { drawer.querySelector('.dr-close').setAttribute('aria-label', T('acc.close')); if (cur) show(cur, false); }
+  }); // открытая панель осмотра — на новом языке
   buildScene();
   // «тюнинг-шоп» (js/shop.js): сетка карточек + панель осмотра; на узких экранах клик открывает bottom-sheet (.acc-drawer)
-  if (window.AccShop) garage = window.AccShop.init({ data: D, shops: SHOPS, shopOf: shopOf, setVariant: function (id, vi) { picked[id] = vi; }, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
+  if (window.AccShop) garage = window.AccShop.init({ data: D, shops: SHOPS, shopOf: shopOf, setVariant: function (id, vi) { picked[id] = vi; }, shopsHtml: shopsHtml, esc: esc, money: money, minPrice: minPrice, variantOf: variantOf, loc: loc, colorOf: colorOf, T: T, artHtml: artHtml, bindImgErrors: bindImgErrors, accentOf: accentOf, tagOf: tagOf, itemById: itemById, openDrawer: openDrawer, closeDrawer: closeDrawer, isOpen: function () { return !!cur; } });
   if (!garage) init3D();
 })();

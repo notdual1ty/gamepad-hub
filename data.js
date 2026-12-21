@@ -88,7 +88,7 @@ const GAMEPADS = [
     wiredLatencyMs:3.0, wirelessLatencyMs:4.9, pollingRateHz:1000, sourceLabel:"Gamepadla",
     description:"NearLink 2.4 ГГц или кабель на 1000 Гц, стики Hall Effect 2.0 (30–100 gf), силовые триггеры Force Feedback и экран 150 FPS. Две фиксированные и две съёмные задние лепестка плюс 2 доп. бампера, аккумулятор 1500 мАч.",
     verdict:"Флагман Flydigi: отзывчивые стики Hall 2.0, силовые триггеры и NearLink. Дорого, но по ощущениям почти идеален.",
-    image:"images/flydigi-apex-5.webp", fullReview:"apex5.html",
+    image:"images/flydigi-apex-5.webp", fullReview:"gamepad-apex5.html",
     specLine:"NEARLINK · HALL 2.0",
     specs: {
       sticks: "Hall Effect 2.0, натяжение 30–100 gf",
@@ -813,10 +813,26 @@ window.setCatalogFilter = function(opts) {
   renderCatalog();
 };
 
+// Смена языка перезагружает страницу (js/i18n.js): фильтр, запрос и сортировка каталога переживают перезагрузку через sessionStorage.
+window.addEventListener('gh:beforelang', function () {
+  try { sessionStorage.setItem('gh_catalog', JSON.stringify({ q: catalogState.q, cat: catalogState.cat, sort: catalogState.sort || '' })); } catch (e) {}
+});
+
 function init() {
   var params = new URLSearchParams(window.location.search);
   catalogState.q = params.get('q') || '';
   catalogState.cat = params.get('cat') || 'all';
+  var kept = null;
+  try { kept = JSON.parse(sessionStorage.getItem('gh_catalog') || 'null'); sessionStorage.removeItem('gh_catalog'); } catch (e) { kept = null; }
+  if (kept && !params.get('q') && !params.get('cat')) {
+    catalogState.q = String(kept.q || '');
+    catalogState.cat = kept.cat || 'all';
+    if (kept.sort === 'latency' || kept.sort === 'polling') {
+      catalogState.sort = kept.sort;
+      var sortSel = document.getElementById('sort-select');
+      if (sortSel) sortSel.value = kept.sort;
+    }
+  }
   if (!CATEGORIES[catalogState.cat]) catalogState.cat = 'all';
 
   renderCatalog();
@@ -1130,7 +1146,7 @@ function openGuideModal(e, id) {
           '<h2>' + g.title + '</h2>' +
           '<p class="modal-meta">' + g.tag + ' · ' + g.time + ' чтения</p>' +
           '<div class="guide-text">' + g.body + '</div>' +
-          '<a href="reviews.html#tester" class="modal-tester-btn" onclick="return goToTester(event)">Открыть тестер геймпада →</a>' +
+          '<a href="tester.html" class="modal-tester-btn" onclick="return goToTester(event)">Открыть тестер геймпада →</a>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -1213,7 +1229,7 @@ function openGamepadModal(e, gamepadId, vIndex) {
         '<dl class="rv-specs">' + specRows(g) + '</dl>' +
         '<div class="rv-pc"><div><h4>ПЛЮСЫ</h4><ul class="rv-plus">' + pros + '</ul></div><div><h4>МИНУСЫ</h4><ul class="rv-minus">' + cons + '</ul></div></div>' +
         '<div class="rv-review"><h4>МОЙ ОТЗЫВ · ' + months.toUpperCase() + '</h4><p>' + (g.myReview || g.fullVerdict || '') + '</p>' +
-        '<a href="index.html#tester" class="rv-tester" onclick="return goToTester(event)">Проверить в тестере →</a></div>' +
+        '<a href="tester.html" class="rv-tester" onclick="return goToTester(event)">Проверить в тестере →</a></div>' +
       '</section>' +
     '</div>' +
   '</div>';
@@ -1229,10 +1245,9 @@ document.addEventListener('keydown', function(e) {
 });
 
 function goToTester(e) {
-  if (!document.getElementById('view-tester')) return true; // на другой странице — обычный переход по ссылке
-  e.preventDefault();
+  if (e) e.preventDefault();
   closeGamepadModal();
-  location.hash = '#tester';
+  location.href = 'tester.html'; // тестер — отдельная страница
   return false;
 }
 
