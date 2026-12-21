@@ -178,11 +178,11 @@
   }
   var LVL = ['#16A34A', '#D97706', '#DC2626'];
   function stickDiag(name, i, e) {
-    var ri = restInfo(i), sh = shapeInfo(secs[i]), h = '<div class="gt-d"><strong>' + name + '</strong>';
+    var ri = restInfo(i), sh = shapeInfo(secs[i]), h = '<div class="gt-d"><strong>' + name + '</strong><div class="gt-r">';
     h += ri ? 'Покой: дрифт <b>' + (ri.drift * 100).toFixed(1) + '%</b>, шум до <b style="color:' + LVL[ri.lvl] + '">' + (ri.noise * 100).toFixed(1) + '%</b> → мёртвая зона <b>' + (ri.recPct < 1 ? '&lt; 1% / норма' : '≥ ' + ri.recPct + '%') + '</b>'
       : 'Покой: отпустите стик на ~2 сек (стик в покое — замер идёт)';
-    h += '<br>Форма: ' + (!circ && !sh.n ? 'нажмите Test Circularity и обведите стик по краю' : sh.ok ? '<b style="color:' + LVL[sh.cls] + '">' + sh.kind + '</b> (σ ' + (sh.sd * 100).toFixed(1) + '%)' + (sh.hint ? '<br>' + sh.hint : '') + '<br>' + (sh.dz || (ri ? '' : 'В процессе замера покоя...')) : (sh.corners ? 'недостаточно данных (нет углов)' : 'недостаточно данных — обведите круг (' + sh.n + '/60 секторов)'));
-    return h + '</div>';
+    h += '</div><div class="gt-r">Форма: ' + (!circ && !sh.n ? 'нажмите Test Circularity и обведите стик по краю' : sh.ok ? '<b style="color:' + LVL[sh.cls] + '">' + sh.kind + '</b> (σ ' + (sh.sd * 100).toFixed(1) + '%)' + (sh.hint ? '<br>' + sh.hint : '') + '<br>' + (sh.dz || (ri ? '' : 'В процессе замера покоя...')) : (sh.corners ? 'недостаточно данных (нет углов)' : 'недостаточно данных — обведите круг (' + sh.n + '/60 секторов)'));
+    return h + '</div></div>';
   }
   function verdict(i, e) {
     var ri = restInfo(i), sh = shapeInfo(secs[i]), lvl = 0, parts = [];
@@ -289,6 +289,10 @@
     for (var i = 0; i < 360; i++) if (s[i] > 0) { sum += Math.abs(1 - s[i]); n++; }
     return n ? sum / n : -1;
   }
+  function axRow(label, v) {
+    var c = Math.max(-1, Math.min(1, v)), l = c < 0 ? 50 + c * 50 : 50, w = Math.abs(c) * 50;
+    return '<div class="gt-ax">' + label + ': ' + fmt(v) + '<span class="gt-bar"><u style="left:' + l.toFixed(1) + '%;width:' + w.toFixed(1) + '%"></u></span></div>';
+  }
   function errHtml(e) {
     return AVG_ERR + (e < 0 ? '—' : '<b style="color:' + errColor(e) + '">' + (e * 100).toFixed(1) + '%</b>');
   }
@@ -343,8 +347,8 @@
     sampleRest(0, lx, ly); sampleRest(1, rx, ry);
     if (circ) { sector(secs[0], lx, ly); sector(secs[1], rx, ry); }
     var le = avgErr(secs[0]), re = avgErr(secs[1]);
-    $('gt-lv').innerHTML = 'AXIS 0: ' + fmt(lx) + '<br>AXIS 1: ' + fmt(ly) + '<br>' + errHtml(le);
-    $('gt-rv').innerHTML = 'AXIS 2: ' + fmt(rx) + '<br>AXIS 3: ' + fmt(ry) + '<br>' + errHtml(re);
+    $('gt-lv').innerHTML = axRow('AXIS 0', lx) + axRow('AXIS 1', ly) + '<div class="gt-ae">' + errHtml(le) + '</div>';
+    $('gt-rv').innerHTML = axRow('AXIS 2', rx) + axRow('AXIS 3', ry) + '<div class="gt-ae">' + errHtml(re) + '</div>';
     if ((frameN++ & 7) === 0) {
       var dh = stickDiag('L STICK', 0, le) + stickDiag('R STICK', 1, re);
       if (dh !== diagKey) { diagKey = dh; $('gt-diag').innerHTML = dh; }

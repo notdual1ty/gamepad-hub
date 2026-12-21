@@ -32,8 +32,12 @@
   }
   function bindTabLink(a) {
     a.addEventListener('click', function(e) {
+      var h = (this.getAttribute('href') || '').replace('#', '');
+      // нет такого экрана/якоря — не блокируем штатное поведение браузера
+      if (h !== 'tester' && TABS.indexOf(h) === -1 && !/^(reviews|guides|in-testing|categories|hero)$/.test(h)) return;
+      var target = views[h] || document.getElementById(h);
+      if (h !== 'tester' && !target && !/^(reviews|guides|in-testing|categories|hero)$/.test(h)) return;
       e.preventDefault();
-      var h = this.getAttribute('href').replace('#', '');
       if (h === 'tester') { location.href = TESTER_URL; return; }
       if (location.hash === '#' + h) showTab(h); else location.hash = h;
     });

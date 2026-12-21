@@ -74,15 +74,39 @@
           <div class="gt-model" id="gt-model"></div>
           <div class="gt-btns" id="gt-btns"></div>
           <div class="gt-sticks">
-            <div><div class="gt-cap">L STICK</div><canvas id="gt-lc" width="240" height="240"></canvas><div class="gt-axes" id="gt-lv"></div></div>
-            <div><div class="gt-cap">R STICK</div><canvas id="gt-rc" width="240" height="240"></canvas><div class="gt-axes" id="gt-rv"></div></div>
+            <div><div class="gt-cap">L STICK</div><canvas id="gt-lc" width="240" height="240"></canvas><div class="gt-axes" id="gt-lv"></div><div class="gt-abars"><div class="gt-abar" data-ax="0"><i></i></div><div class="gt-abar" data-ax="1"><i></i></div></div></div>
+            <div><div class="gt-cap">R STICK</div><canvas id="gt-rc" width="240" height="240"></canvas><div class="gt-axes" id="gt-rv"></div><div class="gt-abars"><div class="gt-abar" data-ax="2"><i></i></div><div class="gt-abar" data-ax="3"><i></i></div></div></div>
           </div>
+          <style>
+            .gt-sticks > div{background:rgba(12,14,20,.88)!important}
+            .gt-abars{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+            .gt-abar{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+            .gt-abar::before{content:"";position:absolute;left:50%;top:-3px;width:1px;height:10px;background:rgba(255,255,255,.6)}
+            .gt-abar i{position:absolute;top:0;left:50%;height:100%;width:0;background:#4fc3f7;border-radius:2px}
+          </style>
+          <script>
+          (function(){
+            var bars=document.querySelectorAll(".gt-abar");
+            function tick(){
+              var pads=navigator.getGamepads?navigator.getGamepads():[],p=null,i;
+              for(i=0;i<pads.length;i++){if(pads[i]&&pads[i].connected){p=pads[i];break;}}
+              for(i=0;i<bars.length;i++){
+                var v=p?p.axes[+bars[i].getAttribute("data-ax")]||0:0,f=bars[i].firstChild;
+                v=Math.max(-1,Math.min(1,v));
+                f.style.width=Math.abs(v)*50+"%";
+                f.style.left=(v<0?50+v*50:50)+"%";
+              }
+              requestAnimationFrame(tick);
+            }
+            tick();
+          })();
+          </script>
           <div class="gt-diag" id="gt-diag"></div>
           <div class="gt-actions">
             <button type="button" id="gt-circ">Test Circularity</button>
-            <button type="button" id="gt-shot">Скриншот</button>
             <button type="button" id="gt-vib1">Vibration, 1 sec</button>
             <button type="button" id="gt-vibinf">Vibration, infinite</button>
+            <button type="button" id="gt-shot">Скриншот</button>
           </div>
         </div>
         <div class="gt-right">
@@ -95,9 +119,7 @@
             </defs>
             <rect class="p tg" id="s-b6" x="58" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b6f" x="58" y="36" width="60" height="0" clip-path="url(#cp-lt)"/>
             <rect class="p tg" id="s-b7" x="282" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b7f" x="282" y="36" width="60" height="0" clip-path="url(#cp-rt)"/>
-            <path class="gs" d="M62 28.5H114M62 21H114M62 13.5H114" clip-path="url(#cp-lt)"/><path class="gs" d="M286 28.5H338M286 21H338M286 13.5H338" clip-path="url(#cp-rt)"/>
-            <text class="gsl" x="55" y="30">25</text><text class="gsl" x="55" y="22.5">50</text><text class="gsl" x="55" y="15">75</text>
-            <text class="gsl" x="345" y="30">25</text><text class="gsl" x="345" y="22.5">50</text><text class="gsl" x="345" y="15">75</text>
+            <path class="gs" d="M122 6V36M120.5 6H123.5M120.5 36H123.5" /><path class="gs" d="M278 6V36M276.5 6H279.5M276.5 36H279.5" />
             <text class="t tl" x="88" y="19">LT</text><text class="t tl" x="312" y="19">RT</text>
             <text class="pc" id="s-lt-pct" x="88" y="30">0%</text><text class="pc" id="s-rt-pct" x="312" y="30">0%</text>
             <rect class="p tg" id="s-b4" x="58" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="88" y="49.6">LB</text>
