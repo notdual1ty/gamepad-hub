@@ -27,7 +27,7 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://gamepad-hub.ru"><img src="images/readme-home.png" alt="Главная"></a><br>
-      <sub><b>Главная</b> — поиск, телеметрия и «Лента сообщества» из Telegram</sub>
+      <sub><b>Главная</b> — поиск, телеметрия и блок «Новые видео производителей» (YouTube)</sub>
     </td>
     <td width="50%" align="center">
       <a href="https://gamepad-hub.ru/#catalog"><img src="images/readme-catalog.png" alt="Каталог обзоров"></a><br>
@@ -71,10 +71,10 @@
 | Разметка и стили | Vanilla HTML5, CSS3 (CSS-переменные, перспектива, параллакс) |
 | Скрипты | JavaScript ES5 в IIFE, без фреймворков и сборщика |
 | Графика и ввод | HTML5 `<canvas>`, Gamepad API, WebAssembly (эмуляция ретро-платформ) |
-| Данные | `data.js` (обзоры), `drivers.js` (драйверы), `tg-latest.json` (лента) |
+| Данные | `data.js` (обзоры), `drivers.js` (драйверы), `data/youtube-releases.json` (видео производителей) |
 | Хостинг и автоматизация | GitHub Pages + GitHub Actions |
 
-**Автообновление ленты.** [Workflow](.github/workflows/update-tg-feed.yml) раз в 2 часа читает публичные страницы `t.me/s/gamepadbar` и `t.me/s/FlydigiRussia` скриптом [`scripts/fetch_tg_feed.py`](scripts/fetch_tg_feed.py), фильтрует рекламу и коммитит `tg-latest.json`. Подробности: [`scripts/README_TG.md`](scripts/README_TG.md).
+**Автообновление ленты.** [Workflow](.github/workflows/youtube-feed.yml) раз в 6 часов читает RSS официальных YouTube-каналов (Flydigi, GameSir, 8BitDo, Xbox, PlayStation) скриптом [`scripts/fetch-youtube.js`](scripts/fetch-youtube.js) и коммитит `data/youtube-releases.json`. Список каналов — массив `CHANNELS` в скрипте.
 
 **Данные из `data.js`.** Новый обзор добавляется в массив `GAMEPADS`, карточки рисуются существующими функциями. HTML с данными не правится.
 
