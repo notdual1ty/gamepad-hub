@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:29:35.448Z",
+  "updatedAt": "2026-12-24T22:36:04.360Z",
   "items": [
     {
       "videoId": "5ZjvOhl8cA0",
@@ -9,15 +9,6 @@
       "thumbnail": "https://i.ytimg.com/vi/5ZjvOhl8cA0/hqdefault.jpg",
       "channelName": "EasySMX",
       "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
-    },
-    {
-      "videoId": "VPMTrQxQRNA",
-      "title": "GameSir G7 Pro 8K PC Phantom Blade Zero Edition | Journey Far, Wonder As One",
-      "publishedAt": "2026-12-17T07:39:58+00:00",
-      "url": "https://www.youtube.com/watch?v=VPMTrQxQRNA",
-      "thumbnail": "https://i.ytimg.com/vi/VPMTrQxQRNA/hqdefault.jpg",
-      "channelName": "GameSir",
-      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
     },
     {
       "videoId": "gameuGGpN6w",
@@ -108,6 +99,15 @@
       "thumbnail": "https://i.ytimg.com/vi/KJxvR1F-kf4/hqdefault.jpg",
       "channelName": "GuliKit",
       "channelUrl": "https://www.youtube.com/channel/UCqHdBQuF6AnMoLhEi5Fq9tQ"
+    },
+    {
+      "videoId": "V39TF3No13w",
+      "title": "Your Controller Has a Wishlist | KontrolFreek",
+      "publishedAt": "2026-12-01T21:53:09+00:00",
+      "url": "https://www.youtube.com/watch?v=V39TF3No13w",
+      "thumbnail": "https://i.ytimg.com/vi/V39TF3No13w/hqdefault.jpg",
+      "channelName": "KontrolFreek",
+      "channelUrl": "https://www.youtube.com/channel/UCXvhJmqkKXI6fvWtv9uEUcw"
     }
   ]
 }
