@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-29T14:44:25.914Z",
+  "updatedAt": "2026-12-29T23:15:10.883Z",
   "items": [
+    {
+      "videoId": "rQSttYjVq0U",
+      "title": "Introducing the XBOX Wireless Controller - Lunar New Year Special Edition",
+      "publishedAt": "2026-12-29T17:00:19+00:00",
+      "url": "https://www.youtube.com/watch?v=rQSttYjVq0U",
+      "thumbnail": "https://i.ytimg.com/vi/rQSttYjVq0U/hqdefault.jpg",
+      "channelName": "Xbox",
+      "channelUrl": "https://www.youtube.com/channel/UCjBp_7RuDBUYbd1LegWEJ8g"
+    },
     {
       "videoId": "FZBs7dFKaGw",
       "title": "New Product Launch丨FLYDIGI APEX 6 Pro Gaming Controller",
@@ -99,15 +108,6 @@
       "thumbnail": "https://i.ytimg.com/vi/o1IX0oahaL4/hqdefault.jpg",
       "channelName": "Nacon",
       "channelUrl": "https://www.youtube.com/channel/UC6CGQMMnnUwwjeK0ujkeF6Q"
-    },
-    {
-      "videoId": "j4xzSKLqKuk",
-      "title": "EasySMX E03 Gaming Headset — Official Reveal",
-      "publishedAt": "2026-12-04T15:30:25+00:00",
-      "url": "https://www.youtube.com/watch?v=j4xzSKLqKuk",
-      "thumbnail": "https://i.ytimg.com/vi/j4xzSKLqKuk/hqdefault.jpg",
-      "channelName": "EasySMX",
-      "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
     }
   ]
 }
