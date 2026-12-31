@@ -1,4 +1,113 @@
 {
-  "updatedAt": "2026-12-31T05:35:21.474Z",
-  "items": []
+  "updatedAt": "2026-12-31T14:04:38.358Z",
+  "items": [
+    {
+      "videoId": "u6V1RydpPo0",
+      "title": "New Product Launch丨FLYDIGI APEX 6 Pro Phantom Blade Zero Edition",
+      "publishedAt": "2026-12-31T12:22:37+00:00",
+      "url": "https://www.youtube.com/watch?v=u6V1RydpPo0",
+      "thumbnail": "https://i.ytimg.com/vi/u6V1RydpPo0/hqdefault.jpg",
+      "channelName": "Flydigi",
+      "channelUrl": "https://www.youtube.com/channel/UCOmYSdcJMAL4Lt017fCs4WA"
+    },
+    {
+      "videoId": "z29HDuKq1yo",
+      "title": "Introducing GameSir Project Tarantula 2.",
+      "publishedAt": "2026-12-31T12:00:17+00:00",
+      "url": "https://www.youtube.com/watch?v=z29HDuKq1yo",
+      "thumbnail": "https://i.ytimg.com/vi/z29HDuKq1yo/hqdefault.jpg",
+      "channelName": "GameSir",
+      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
+    },
+    {
+      "videoId": "_rcnDmm9VnA",
+      "title": "EasySMX Dune 8K Usage Tutorial",
+      "publishedAt": "2026-12-31T07:11:26+00:00",
+      "url": "https://www.youtube.com/watch?v=_rcnDmm9VnA",
+      "thumbnail": "https://i.ytimg.com/vi/_rcnDmm9VnA/hqdefault.jpg",
+      "channelName": "EasySMX",
+      "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
+    },
+    {
+      "videoId": "rQSttYjVq0U",
+      "title": "Introducing the XBOX Wireless Controller - Lunar New Year Special Edition",
+      "publishedAt": "2026-12-29T17:00:19+00:00",
+      "url": "https://www.youtube.com/watch?v=rQSttYjVq0U",
+      "thumbnail": "https://i.ytimg.com/vi/rQSttYjVq0U/hqdefault.jpg",
+      "channelName": "Xbox",
+      "channelUrl": "https://www.youtube.com/channel/UCjBp_7RuDBUYbd1LegWEJ8g"
+    },
+    {
+      "videoId": "FZBs7dFKaGw",
+      "title": "New Product Launch丨FLYDIGI APEX 6 Pro Gaming Controller",
+      "publishedAt": "2026-12-29T13:13:16+00:00",
+      "url": "https://www.youtube.com/watch?v=FZBs7dFKaGw",
+      "thumbnail": "https://i.ytimg.com/vi/FZBs7dFKaGw/hqdefault.jpg",
+      "channelName": "Flydigi",
+      "channelUrl": "https://www.youtube.com/channel/UCOmYSdcJMAL4Lt017fCs4WA"
+    },
+    {
+      "videoId": "3Yipf_pP8vc",
+      "title": "End of Abyss is so much fun! w/ @GameTechTalk | GameSir",
+      "publishedAt": "2026-12-28T05:33:44+00:00",
+      "url": "https://www.youtube.com/watch?v=3Yipf_pP8vc",
+      "thumbnail": "https://i.ytimg.com/vi/3Yipf_pP8vc/hqdefault.jpg",
+      "channelName": "GameSir",
+      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
+    },
+    {
+      "videoId": "4hyYfm-R-pE",
+      "title": "Happy Holidays w/ @AmericanBloodTV  | GameSir",
+      "publishedAt": "2026-12-26T21:12:17+00:00",
+      "url": "https://www.youtube.com/watch?v=4hyYfm-R-pE",
+      "thumbnail": "https://i.ytimg.com/vi/4hyYfm-R-pE/hqdefault.jpg",
+      "channelName": "GameSir",
+      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
+    },
+    {
+      "videoId": "WXQN_O6fshA",
+      "title": "Merry Christmas from all of us at GameSir! ❤️",
+      "publishedAt": "2026-12-25T18:00:40+00:00",
+      "url": "https://www.youtube.com/watch?v=WXQN_O6fshA",
+      "thumbnail": "https://i.ytimg.com/vi/WXQN_O6fshA/hqdefault.jpg",
+      "channelName": "GameSir",
+      "channelUrl": "https://www.youtube.com/channel/UCNDccbcXX0SqzXNLShdBK2g"
+    },
+    {
+      "videoId": "5ZjvOhl8cA0",
+      "title": "EasySMX E03 Gaming Headset User Guide",
+      "publishedAt": "2026-12-24T03:33:44+00:00",
+      "url": "https://www.youtube.com/watch?v=5ZjvOhl8cA0",
+      "thumbnail": "https://i.ytimg.com/vi/5ZjvOhl8cA0/hqdefault.jpg",
+      "channelName": "EasySMX",
+      "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
+    },
+    {
+      "videoId": "gameuGGpN6w",
+      "title": "Introducing the 8BitDo Retro 68HE Gaming Keyboard",
+      "publishedAt": "2026-12-16T16:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=gameuGGpN6w",
+      "thumbnail": "https://i.ytimg.com/vi/gameuGGpN6w/hqdefault.jpg",
+      "channelName": "8BitDo",
+      "channelUrl": "https://www.youtube.com/channel/UCq8DaEJTsIzrh0O6nIVzKoQ"
+    },
+    {
+      "videoId": "hMDveAKqN90",
+      "title": "Introduce EasySMX E03 Multi-mode Wireless Gaming Headset",
+      "publishedAt": "2026-12-15T15:30:30+00:00",
+      "url": "https://www.youtube.com/watch?v=hMDveAKqN90",
+      "thumbnail": "https://i.ytimg.com/vi/hMDveAKqN90/hqdefault.jpg",
+      "channelName": "EasySMX",
+      "channelUrl": "https://www.youtube.com/channel/UC22V9yNxi2VxSpvzm9xA7dQ"
+    },
+    {
+      "videoId": "3tRTsuprmpU",
+      "title": "Introducing the eXtremeRate LUNA MAX Micro Whole Clicky Kit for PS5 Controller.",
+      "publishedAt": "2026-12-15T14:00:10+00:00",
+      "url": "https://www.youtube.com/watch?v=3tRTsuprmpU",
+      "thumbnail": "https://i.ytimg.com/vi/3tRTsuprmpU/hqdefault.jpg",
+      "channelName": "eXtremeRate",
+      "channelUrl": "https://www.youtube.com/channel/UC5pnPWFRe7ujojFdhPjKfjw"
+    }
+  ]
 }
