@@ -163,10 +163,10 @@
       "en": {"title":"KontrolFreek FPS Freek Inferno","category":"Caps","summary":"Tall overlays with a spiral pattern."},
       "compatibility": [{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"},{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"},{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],
       "specifications": {"sku":null,"diameterMm":null,"fitDiameterMm":null,"heightMm":null,"addedHeightMm":9.9,"leftHeightMm":null,"rightHeightMm":null,"surface":["concave"],"material":null,"texture":{"ru":"Спираль","en":"Spiral"},"hardness":null,"quantity":2,"type":"overlay","mount":"clipOn"},
-      "variants": [{"name":"PS5 / PS4","compatibility":[{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"}],"specifications":{}},{"name":"Xbox Series X|S / Xbox One","compatibility":[{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"}],"specifications":{}},{"name":"Switch Pro","compatibility":[{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],"specifications":{}}],
+      "variants": [{"name":"PS5 / PS4","compatibility":[{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"}],"specifications":{}},{"name":"Xbox Series X|S / Xbox One","compatibility":[{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"}],"specifications":{"sku":"2040-XBX"}},{"name":"Switch Pro","compatibility":[{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],"specifications":{}}],
       "colors": [{"ru":"Красный с чёрным","en":"Red and black"}],
       "display": {"modelType":"galaxy","modelPath":null,"rotation":[0,0,0],"scale":1,"mountingType":"hook","displayCount":1,"inspectionRotation":[0.06,-0.18,0],"color":12136494,"photo":"images/accessories/kontrolfreek-inferno.jpg","photoSource":"https://www.kontrolfreek.com/cdn/shop/products/Inferno-XB-PackShot-1024x841_1200x.jpg?v=1704729504&width=640"},
-      "sources": [{"url":"https://www.kontrolfreek.com/products/fps-freek-inferno","kind":"manufacturer","verifiedAt":"2026-12-31"},{"url":"https://www.kontrolfreek.com/blogs/kfb/press-release-2016-designs","kind":"manufacturer","verifiedAt":"2026-12-31"}],
+      "sources": [{"url":"https://www.kontrolfreek.com/products/fps-freek-inferno","kind":"manufacturer","verifiedAt":"2026-12-31"},{"url":"https://www.kontrolfreek.com/blogs/kfb/press-release-2016-designs","kind":"manufacturer","verifiedAt":"2026-12-31"},{"url":"https://www.maxgaming.com/en/kontrolfreek-2/fps-freek-inferno-xbox-series-xbox-one","kind":"seller","verifiedAt":"2027-01-01"}],
       "marketplaces": [{"store":"ozon","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"wildberries","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"yandex","url":null,"price":null,"currency":"RUB","verifiedAt":null}]
     },
     {
@@ -178,11 +178,11 @@
       "en": {"title":"KontrolFreek FPS Freek Edge","category":"Caps","summary":"A convex left overlay and a taller hybrid right overlay."},
       "compatibility": [{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"},{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"},{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],
       "specifications": {"sku":null,"diameterMm":null,"fitDiameterMm":null,"heightMm":null,"addedHeightMm":null,"leftHeightMm":null,"rightHeightMm":null,"surface":["convex","hybrid"],"material":null,"texture":{"ru":"Лазерная гравировка","en":"Laser etching"},"hardness":null,"quantity":2,"type":"overlay","mount":"clipOn"},
-      "variants": [{"name":"PS5 / PS4","compatibility":[{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"}],"specifications":{}},{"name":"Xbox Series X|S / Xbox One","compatibility":[{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"}],"specifications":{}},{"name":"Switch Pro","compatibility":[{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],"specifications":{}}],
+      "variants": [{"name":"PS5 / PS4","compatibility":[{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"}],"specifications":{}},{"name":"Xbox Series X|S / Xbox One","compatibility":[{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"}],"specifications":{"sku":"2155-XBX"}},{"name":"Switch Pro","compatibility":[{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],"specifications":{}}],
       "controllerSpecifications": [{"model":"DualShock 4","leftHeightMm":5.96,"rightHeightMm":10.49},{"model":"Xbox One","leftHeightMm":5.92,"rightHeightMm":10.63}],
       "colors": [{"ru":"Синий","en":"Blue"}],
       "display": {"modelType":"galaxy","modelPath":null,"rotation":[0,0,0],"scale":1,"mountingType":"hook","displayCount":1,"inspectionRotation":[0.06,-0.18,0],"color":2657230,"photo":"images/accessories/kontrolfreek-edge.jpg","photoSource":"https://www.kontrolfreek.com/cdn/shop/products/edge-jewlery.jpg?v=1628186440&width=640"},
-      "sources": [{"url":"https://www.kontrolfreek.com/products/fps-freek-edge","kind":"manufacturer","verifiedAt":"2026-12-31"}],
+      "sources": [{"url":"https://www.kontrolfreek.com/products/fps-freek-edge","kind":"manufacturer","verifiedAt":"2026-12-31"},{"url":"https://www.maxgaming.com/en/kontrolfreek-2/fps-freek-edge-xbox-series-xbox-one","kind":"seller","verifiedAt":"2027-01-01"}],
       "marketplaces": [{"store":"ozon","url":"https://www.ozon.ru/product/nasadki-na-stiki-fps-kontrolfreek-edge-dlya-geympada-sony-ps4-ps5-xbox-360-nakladki-12-769403380/","price":1657,"currency":"RUB","verifiedAt":"2026-12-31","models":["DualSense","DualShock 4"],"condition":"regular"},{"store":"wildberries","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"yandex","url":null,"price":null,"currency":"RUB","verifiedAt":null}]
     },
     {
@@ -222,10 +222,10 @@
       "ru": {"title":"eXtremeRate EDGE Sticks","category":"Стики","summary":"Комплект из шести сменных шляпок и двух баз."},
       "en": {"title":"eXtremeRate EDGE Sticks","category":"Sticks","summary":"A kit with six interchangeable caps and two bases."},
       "compatibility": [{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"},{"manufacturer":"Microsoft","model":"Xbox Elite Series 1"},{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],
-      "specifications": {"sku":null,"diameterMm":null,"fitDiameterMm":null,"heightMm":null,"addedHeightMm":null,"leftHeightMm":null,"rightHeightMm":null,"surface":null,"material":"PC / TPE","texture":null,"hardness":null,"quantity":6,"type":"replacement","mount":"replacementBase"},
+      "specifications": {"sku":"AGLX3M004","diameterMm":null,"fitDiameterMm":null,"heightMm":null,"addedHeightMm":null,"leftHeightMm":null,"rightHeightMm":null,"surface":null,"material":"PC / TPE","texture":null,"hardness":null,"quantity":6,"type":"replacement","mount":"replacementBase"},
       "colors": [{"ru":"Карминовый","en":"Carmine red"}],
       "display": {"modelType":"caps","modelPath":null,"rotation":[0,0,0],"scale":1,"mountingType":"hook","displayCount":1,"inspectionRotation":[0.06,-0.18,0],"color":10824502,"photo":"images/accessories/extremerate-edge-sticks.jpg","photoSource":"https://www.extremerate.com/cdn/shop/files/eXtremeRateEDGESticksReplacementInterchangeableThumbsticksforXboxSeriesXS_XboxCore_XboxOneXS_XboxEliteV1_NSSwitchProController-CarmineRed-1.jpg?v=1700795000&width=640"},
-      "sources": [{"url":"https://www.extremerate.com/products/extremerate-edge-sticks-replacement-interchangeable-thumbsticks-for-xbox-series-x-s-xbox-core-xbox-one-x-s-xbox-elite-v1-ns-switch-pro-controller-carmine-red","kind":"manufacturer","verifiedAt":"2026-12-31"}],
+      "sources": [{"url":"https://www.extremerate.com/products/extremerate-edge-sticks-replacement-interchangeable-thumbsticks-for-xbox-series-x-s-xbox-core-xbox-one-x-s-xbox-elite-v1-ns-switch-pro-controller-carmine-red","kind":"manufacturer","verifiedAt":"2027-01-01"}],
       "marketplaces": [{"store":"ozon","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"wildberries","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"yandex","url":null,"price":null,"currency":"RUB","verifiedAt":null}]
     },
     {
@@ -292,11 +292,11 @@
       "model": "Precision Rings Mixed",
       "ru": {"title":"KontrolFreek Precision Rings Mixed","category":"Грипсы","summary":"Кольца устанавливаются вокруг основания стиков и добавляют сопротивление."},
       "en": {"title":"KontrolFreek Precision Rings Mixed","category":"Grips","summary":"Rings sit around the stick base to add resistance."},
-      "compatibility": [],
-      "specifications": {"sku":null,"mount":"stickBase","material":"GripTek™","hardness":{"ru":"Мягкие, средние и жёсткие","en":"Soft, medium and hard"}},
+      "compatibility": [{"manufacturer":"Sony","model":"DualSense"},{"manufacturer":"Sony","model":"DualShock 4"},{"manufacturer":"Microsoft","model":"Xbox Series X|S"},{"manufacturer":"Microsoft","model":"Xbox One"},{"manufacturer":"Nintendo","model":"Nintendo Switch Pro"}],
+      "specifications": {"sku":"4005-MIX","mount":"stickBase","material":"GripTek™","hardness":{"ru":"Мягкие, средние и жёсткие","en":"Soft, medium and hard"}},
       "colors": [{"ru":"Зелёный","en":"Green"},{"ru":"Фиолетовый","en":"Purple"},{"ru":"Чёрный","en":"Black"}],
       "display": {"modelType":"rings","modelPath":null,"rotation":[0,0,0],"scale":1,"mountingType":"hook","displayCount":1,"inspectionRotation":[0.06,-0.18,0],"color":4352336,"photo":"images/accessories/kontrolfreek-precision-rings.jpg","photoSource":"https://www.kontrolfreek.com/cdn/shop/products/SixPackMuiltiPackandJewel_826d6321-f69a-4c84-a682-37933b8ed599_1200x.jpg?v=1762199308&width=640"},
-      "sources": [{"url":"https://www.kontrolfreek.com/products/precision-rings","kind":"manufacturer","verifiedAt":"2026-12-31"}],
+      "sources": [{"url":"https://www.kontrolfreek.com/products/precision-rings","kind":"manufacturer","verifiedAt":"2026-12-31"},{"url":"https://www.kontrolfreek.com/blogs/kfb/the-one-change-littlemann17-made-to-increase-his-hitting-for-mlb-the-show","kind":"manufacturer","verifiedAt":"2027-01-01"},{"url":"https://www.kontrolfreek.com/blogs/kfb/gamer-gift-guide-2020","kind":"manufacturer","verifiedAt":"2027-01-01"},{"url":"https://www.maxgaming.com/en/ps5-thumbstick-grips/precision-rings-mixed-6-pack","kind":"seller","verifiedAt":"2027-01-01"}],
       "marketplaces": [{"store":"ozon","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"wildberries","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"yandex","url":null,"price":null,"currency":"RUB","verifiedAt":null}]
     },
     {
@@ -335,10 +335,10 @@
       "ru": {"title":"TALONGAMES Controller Grips – Classic","category":"Грипсы","summary":"Самоклеящиеся накладки для рукояток DualSense."},
       "en": {"title":"TALONGAMES Controller Grips – Classic","category":"Grips","summary":"Adhesive grip panels for DualSense handles."},
       "compatibility": [{"manufacturer":"Sony","model":"DualSense"}],
-      "specifications": {"sku":null,"mount":"adhesive"},
+      "specifications": {"sku":"TC11-PS5-QT","mount":"adhesive"},
       "colors": [{"ru":"Чёрный","en":"Black"}],
       "display": {"modelType":"skin","modelPath":null,"rotation":[0,0,0],"scale":1,"mountingType":"hook","displayCount":1,"inspectionRotation":[0.06,-0.18,0],"color":4082775,"photo":"images/accessories/talongames-classic-grips.jpg","photoSource":"https://us.maxgaming.com/bilder/artiklar/39044.jpg?m=1775547358"},
-      "sources": [{"url":"https://us.maxgaming.com/us/-143/talongames-controller-grips-for-ps5-dualsense-controller-classic-version-black","kind":"retailer","verifiedAt":"2026-12-31"}],
+      "sources": [{"url":"https://us.maxgaming.com/us/-143/talongames-controller-grips-for-ps5-dualsense-controller-classic-version-black","kind":"retailer","verifiedAt":"2027-01-01"}],
       "marketplaces": [{"store":"ozon","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"wildberries","url":null,"price":null,"currency":"RUB","verifiedAt":null},{"store":"yandex","url":null,"price":null,"currency":"RUB","verifiedAt":null}]
     },
     {

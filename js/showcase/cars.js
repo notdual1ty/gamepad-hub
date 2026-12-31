@@ -19,9 +19,8 @@ export function diecast(k,m,car,item){
   const {T,box,pipe,mesh,own,drum,ring,face}=k;
   const {waist,roof,axles,pillar}=castings[item.id];
   const pickup=item.id==='hw-datsun',sky=item.id==='hw-skyline',crx=item.id==='hw-crx';
-  const paint=m.standard(item.display.color,.42,.25,{envMapIntensity:1.55});
-  const glass=m.standard(0x192737,.27,.12,{envMapIntensity:1.8});
-  const chrome=m.standard(0xcfd4d9,.74,.24);
+  const paint=m.finish('enamel',item.display.color,{envMap:m.env});
+  const {autoGlass:glass,alloy:chrome,carTire}=m;
   const red=m.standard(0xcb1417,.16,.22),amber=m.standard(0xff9f16,.17,.22);
   const tail=waist[0][0],nose=waist.at(-1)[0];
   function shell(rows,material){
@@ -76,8 +75,8 @@ export function diecast(k,m,car,item){
       }
       pipe(car,sky?paint:m.black,arc,sky?.014:.006);
       const wheel=(mat,z,r,h,n=36)=>drum(car,mat,x,-.095,s*z,r,h,r,n).rotation.x=Math.PI/2;
-      wheel(m.rubber,.176,.1,.074);
-      ring(car,m.black,x,-.095,s*.209,.085,.014);
+      wheel(carTire,.176,.1,.074);
+      ring(car,carTire,x,-.095,s*.209,.085,.014);
       wheel(m.black,.217,.074,.009);
       const alloy=sky?m.gold:crx?chrome:m.steel;
       ring(car,alloy,x,-.095,s*.224,.068,.005);
@@ -96,7 +95,10 @@ export function diecast(k,m,car,item){
     }
     else box(car,m.white,nose+.003,crx?-.039:-.024,s*.118,.012,.026,.077,.005);
     box(car,amber,nose-.014,-.056,s*.147,.062,.015,.029,.004);
-    if(!sky)box(car,red,tail-.006,pickup?-.061:.007,s*.108,.02,.046,.118,.007);
+    if(!sky){
+      box(car,red,tail-.006,pickup?-.061:.007,s*.108,.02,.046,.118,.007);
+      box(car,amber,tail-.017,pickup?-.06:.004,s*.156,.007,.029,.026,.004);
+    }
     if(!pickup)box(car,m.rubber,tail+.026,-.058,s*.158,.098,.039,.037,.008);
   }
   box(car,m.black,nose,-.029,0,.005,.048,.162);

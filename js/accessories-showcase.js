@@ -5,7 +5,8 @@ const copy = {
     title:'Аксессуары', categories:'Категории', all:'Все', list:'Список', stage:'Стеллаж с аксессуарами',
     devices:'Модель контроллера', any:'Все устройства', prev:'Предыдущий товар', next:'Следующий товар',
     back:'К витрине', flip:'Перевернуть', reset:'Сбросить ракурс', unpack:'Снять упаковку', pack:'Вернуть упаковку', link:'К товару', buy:'Где купить',
-    loading:'Загрузка витрины…', error:'Не удалось загрузить каталог.', fallback:'Режим 2D',
+    loading:'Загрузка каталога…', assets:'Загрузка ресурсов 3D…', building:'Сборка витрины…',
+    rendering:'Подготовка первого кадра…', error:'Не удалось загрузить каталог.', retry:'Повторить', fallback:'Режим 2D',
     hint:'ЛКМ — вращение · ПКМ или Shift + ЛКМ — сдвиг · Клик, затем колесо — масштаб · ← → и Enter — выбор',
     touch:'Включите «Обзор» для вращения. Два пальца — сдвиг и масштаб. Смахните без режима для смены секции.',
     inspect:'Тяните для вращения · Колесо — масштаб · Клик или Esc — к витрине',
@@ -21,7 +22,8 @@ const copy = {
     title:'Accessories', categories:'Categories', all:'All', list:'Product list', stage:'Accessory rack',
     devices:'Controller model', any:'All devices', prev:'Previous product', next:'Next product',
     back:'Back to rack', flip:'Flip over', reset:'Reset view', unpack:'Unpack', pack:'Repack', link:'View product', buy:'Where to buy',
-    loading:'Loading showcase…', error:'Could not load the catalog.', fallback:'2D mode',
+    loading:'Loading catalog…', assets:'Loading 3D assets…', building:'Building the showcase…',
+    rendering:'Preparing the first frame…', error:'Could not load the catalog.', retry:'Retry', fallback:'2D mode',
     hint:'Drag to orbit · Right drag or Shift + drag to pan · Click then scroll to zoom · ← → and Enter to select',
     touch:'Enable Orbit to rotate. Use two fingers to pan and zoom. Swipe when Orbit is off to switch bays.',
     inspect:'Drag to rotate · Wheel to zoom · Click or Esc to return', pinch:'Drag to rotate · Pinch to zoom · Tap to return', flat:'Select a product on the rack',
@@ -365,6 +367,11 @@ function back(){
   else navigate();
   stage.focus({preventScroll:true});
 }
+function progress(key){
+  const status=$('.rack-status p');
+  status.dataset.label=key;
+  status.textContent=t(key);
+}
 function fallback(error){
   if(disposed) return;
   if(error) console.warn('3D:',error);
@@ -384,8 +391,7 @@ function fallback(error){
   });
   stage.replaceChildren(frame);
   $('.rack-status').hidden=false;
-  $('.rack-status').dataset.label='fallback';
-  $('.rack-status').textContent=t('fallback');
+  progress('fallback');
   navigate();
 }
 const actions={
@@ -455,22 +461,28 @@ function click(e){
 }
 
 async function start(){
-  if(initializing) return;
+  if(initializing || disposed) return;
   initializing=true;
   lazy.disconnect();
+  $('.rack-retry').hidden=true;
+  progress('loading');
+  const sceneModule=import('./showcase/scene.js');
+  sceneModule.catch(()=>{}); // The catalog can fail before the module is awaited.
   try{
     const response=await fetch('data/accessories-showcase.json',{signal:abort.signal});
     if(!response.ok) throw new Error(response.status);
     catalog=await response.json();
     if(!catalog.items?.length) throw new Error('Empty catalog');
-    items=catalog.items;filter('','');
   }catch(error){
-    $('.rack-status').dataset.label='error';
-    $('.rack-status').textContent=t('error');
+    if(disposed) return;
+    initializing=false;
+    progress('error');
+    $('.rack-retry').hidden=false;
     return;
   }
   try{
-    const {createScene}=await import('./showcase/scene.js');
+    progress('assets');
+    const {createScene}=await sceneModule;
     const cars=catalog.rack.decor ? catalog.rack.slots.filter(s=>s.decor==='car').map(seat=>{
       const {id,model,number,color,sku}=seat;
       const title='Hot Wheels · '+model;
@@ -481,13 +493,14 @@ async function start(){
         display:{modelType:'car',color,rotation:[0,0,0],inspectionRotation:[.09,-.22,0]}};
     }) : [];
     items=catalog.items.concat(cars);
-    scene=await createScene(stage,{...catalog,items},{hover:showTip,state:change,fallback});
+    scene=await createScene(stage,{...catalog,items,lang,signal:abort.signal},{hover:showTip,state:change,fallback,progress});
+    if(disposed){scene.dispose();return;}
     filter(category,platform);
     scene.language(lang);
-    if(disposed){scene.dispose();return;}
     viewport.dataset.mode='3d';
     $('.rack-status').hidden=true;
   }catch(error){fallback(error);}
+  if(disposed) return;
   for(const control of loaders) control.inert=false;
   device.addEventListener('change',()=>filter(category,device.value),{signal:abort.signal});
   filterPanel.addEventListener('change',event=>{
@@ -515,6 +528,7 @@ const lazy=new IntersectionObserver(entries=>{
   if(entries.some(entry=>entry.isIntersecting)) start();
 },{rootMargin:'180px'});
 lazy.observe(main);
+$('.rack-retry').addEventListener('click',start,{signal:abort.signal});
 // Defer the site's large footer background until it enters the viewport.
 const footer=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting) return;

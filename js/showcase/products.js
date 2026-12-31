@@ -50,19 +50,22 @@ function originalCard(c,img,W,H,[refW,refH,x,y,w,h,base],ink){
   // Extend the edge artwork through the model area; no white studio surround,
   // printed hanger hole, loose item or old pocket is carried over.
   c.fillStyle=base;c.fillRect(0,0,W,H);
-  const top=70,artHeight=Math.min(H*.54,W*h/w);
+  const top=70,scale=Math.min(W/w,H*.58/h),artWidth=w*scale,artHeight=h*scale;
   c.globalAlpha=.22;
   c.drawImage(img,x*sx,(y+h-4)*sy,w*sx,4*sy,0,top+artHeight,W,H-top-artHeight);
   c.globalAlpha=1;
-  c.drawImage(img,x*sx,y*sy,w*sx,h*sy,0,top,W,artHeight);
+  c.drawImage(img,x*sx,y*sy,w*sx,h*sy,(W-artWidth)/2,top,artWidth,artHeight);
   c.fillStyle=ink;c.fillRect(0,H-15,W,15);
 }
 
-function print(m,item,kind,back,photo) {
+function print(m,item,kind,back,photo,initialLanguage) {
   const {w,h,paper,ink}=packs[kind];
   const canvas=m.paint(Math.round(w*432),Math.round(h*432),()=>{});
   const map=m.texture(canvas);
+  let printedLanguage;
   function language(lang){
+    if(lang===printedLanguage) return;
+    printedLanguage=lang;
     const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
     const model=item.model?.[lang] || item.model || item[lang].title;
     const limit=W-48;
@@ -136,11 +139,43 @@ function print(m,item,kind,back,photo) {
     if(!car && !kit) m.wear(c,W,H,.12);
     map.needsUpdate=true;
   }
-  language('ru');
+  language(initialLanguage);
   return {map,language};
 }
 
-function blister(k,m,wrapper,item,kind,photo) {
+// A single open thermoform: flat flange, drawn walls, rolled shoulder and face.
+function pocket(k,parent,material,w,h,y,depth,radius){
+  const positions=[],indices=[],segments=7,ringSize=4*(segments+1);
+  const section=[
+    [0,.004], [.013,.008], [.027,.026], [.047,depth*.76],
+    [.065,depth*.91], [.088,depth*.982], [.114,depth], [.147,depth+.003]
+  ];
+  for(const [inset,z] of section){
+    const a=w/2-inset,b=h/2-inset,r=radius-inset*.44;
+    for(let corner=0;corner<4;corner++){
+      const x=corner===0||corner===3?a-r:r-a;
+      const offset=corner<2?b-r:r-b;
+      for(let j=0;j<=segments;j++){
+        const angle=(corner+j/segments)*Math.PI/2;
+        positions.push(x+Math.cos(angle)*r,offset+Math.sin(angle)*r,z);
+      }
+    }
+  }
+  for(let i=0;i<section.length-1;i++)for(let j=0;j<ringSize;j++){
+    const a=i*ringSize+j,b=i*ringSize+(j+1)%ringSize;
+    indices.push(a,b,a+ringSize,b,b+ringSize,a+ringSize);
+  }
+  const end=(section.length-1)*ringSize;
+  positions.push(0,0,depth+.003);
+  for(let j=0;j<ringSize;j++)indices.push(end+j,end+(j+1)%ringSize,end+ringSize);
+  const geometry=k.own(new k.T.BufferGeometry());
+  geometry.setAttribute('position',new k.T.Float32BufferAttribute(positions,3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return k.mesh(parent,geometry,material,0,y,0);
+}
+
+function blister(k,m,wrapper,item,kind,photo,lang) {
   const {T,own,mesh,box}=k;
   const {w,h}=packs[kind],a=w/2,b=h/2;
   const shape=new T.Shape();
@@ -160,7 +195,7 @@ function blister(k,m,wrapper,item,kind,photo) {
   for(let i=0;i<position.count;i++){
     uv.setXY(i,.5+position.getX(i)/w*(normal.getZ(i)<0?-1:1),.5+position.getY(i)/h);
   }
-  const frontArt=print(m,item,kind,false,photo),rearArt=print(m,item,kind,true);
+  const frontArt=print(m,item,kind,false,photo,lang),rearArt=print(m,item,kind,true,null,lang);
   const car=kind==='car';
   const front=car?m.standard(0xffffff,.08,.68,{map:frontArt.map,...m.worn}):m.finish('paper',0xffffff,{map:frontArt.map});
   const back=car?m.standard(0xffffff,.08,.77,{map:rearArt.map}):m.finish('paper',0xffffff,{map:rearArt.map});
@@ -168,27 +203,21 @@ function blister(k,m,wrapper,item,kind,photo) {
   geo.clearGroups();
   geo.addGroup(0,count/2,1);geo.addGroup(count/2,count/2,0);
   geo.addGroup(count,position.count-count,2);
-  const card=mesh(wrapper,geo,[front,back,m.steel],0,0,-.03);
+  const card=mesh(wrapper,geo,[front,back,car?m.steel:m.paperEdge],0,0,-.03);
   const cover=car?own(new T.MeshPhysicalMaterial({
     color:0x9ca9b9,transparent:true,opacity:.042,roughness:.23,metalness:.08,
     depthWrite:false,clearcoat:.17,clearcoatRoughness:.12,envMapIntensity:.64
-  })):m.pet(kind==='grips'?.105:.065);
+  })):m.pet(kind==='grips'?.075:.061);
   const pouch=kind==='grips',wide=kind==='galaxy',carton=kind==='battery';
   const sw=w-(pouch ? .022 : .08);
   const sh=car ? .48 : pouch ? .78 : wide ? .79 : carton ? .92 : 1.01;
-  const y=car?-.372:-.18, depth=car?.48:.338;
+  const y=car?-.372:-.18, depth=car?.48:carton?.408:.348;
   if(car) cover.opacity=.09;
-  const shell=box(wrapper,cover,0,y,depth/2,sw,sh,depth,carton ? .024 : .075,7);
-  const rim=m.clearRim;
-  for(const s of [-1,1]){
-    box(wrapper,rim,(sw/2-.034)*s,y,depth-.04,.007,sh*.78,.008);
-    box(wrapper,rim,0,y+s*(sh/2-.035),depth-.025,sw*.81,.008,.006);
-  }
-  if(carton){
-    const trim=m.standard(0xd9d8d1,.04,.68,m.worn);
+  const shell=pocket(k,wrapper,cover,sw+(car?.02:0),sh,y,depth,carton?.095:.123);
+  if(car){
+    const rim=m.clearRim;
     for(const s of [-1,1]){
-      box(wrapper,trim,s*(sw/2-.022),y,.156,.074,sh,.366,.01);
-      box(wrapper,trim,0,y+s*(sh/2-.022),.156,sw,.06,.366,.01);
+      box(wrapper,rim,sw/2*s,y,.028,.012,sh*.74,.007);
     }
   }
   const stock=new T.Group();
@@ -217,6 +246,79 @@ function sharedTread(m){
     treadBySurface.set(m,{sticks,panels:diamondTread(m,62,62)});
   }
   return treadBySurface.get(m);
+}
+
+const reliefBySurface=new WeakMap();
+function capRelief(m,pattern){
+  if(!reliefBySurface.has(m)) reliefBySurface.set(m,new Map());
+  const maps=reliefBySurface.get(m);
+  if(maps.has(pattern)) return maps.get(pattern);
+  const map=m.texture(m.paint(160,160,(c,w,h)=>{
+    const mid=w/2;
+    c.fillStyle='#858585';c.fillRect(0,0,w,h);
+    c.lineJoin='round';c.lineCap='round';
+    if(pattern==='omni'){
+      c.fillStyle='#464646';
+      for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+        if(x*x+y*y>7) continue;
+        c.save();c.translate(mid+x*21,mid+y*21);
+        c.rotate((x+y)%2*Math.PI/2);
+        for(let i=-1;i<=1;i++)c.fillRect(-8,5*i-1,16,2);
+        c.restore();
+      }
+    }else if(pattern==='dots'){
+      c.fillStyle='#c9c9c9';
+      for(let row=-4;row<=4;row++)for(let col=-4;col<=4;col++){
+        const x=col*10+(row%2?5:0),y=row*9;
+        if(x*x+y*y>1850) continue;
+        c.beginPath();c.arc(mid+x,mid+y,2.4,0,Math.PI*2);c.fill();
+      }
+    }else if(pattern==='skull'){
+      c.fillStyle='#b2b2b2';c.beginPath();
+      c.ellipse(mid,mid-3,18,16,0,0,Math.PI*2);c.fill();
+      c.fillRect(mid-9,mid+4,18,12);
+      c.fillStyle='#737373';
+      for(const x of [mid-7,mid+7]){
+        c.beginPath();c.arc(x,mid-1,4,0,Math.PI*2);c.fill();
+      }
+    }else{
+      const spiral=pattern==='inferno',count=spiral?8:6;
+      c.strokeStyle='#414141';
+      c.lineWidth=spiral?3.5:3;
+      for(let i=0;i<count;i++){
+        const angle=i*2*Math.PI/count;
+        c.save();c.translate(mid,mid);c.rotate(angle);
+        c.beginPath();
+        if(spiral){c.moveTo(5,0);c.bezierCurveTo(23,1,44,21,48,49);}
+        else{
+          c.moveTo(13,-6);c.lineTo(27,-13);c.lineTo(31,-3);
+          c.lineTo(50,-5);c.lineTo(61,1);c.lineTo(50,7);c.lineTo(31,4);c.lineTo(27,13);c.lineTo(13,6);
+        }
+        c.stroke();c.restore();
+      }
+    }
+  }),false);
+  maps.set(pattern,map);
+  return map;
+}
+
+function planarCapUV(geometry,r){
+  const {position,uv}=geometry.attributes;
+  for(let i=0;i<position.count;i++)
+    uv.setXY(i,.5+position.getX(i)/(2*r),.5+position.getZ(i)/(2*r));
+}
+
+// Transform the original smooth normals with the shear instead of re-faceting
+// the triangulated cap when bending a flat pattern over a curved product.
+function bendZ(geometry,offset,slope,ySlope=0){
+  const {position,normal}=geometry.attributes;
+  for(let i=0;i<position.count;i++){
+    const x=position.getX(i),y=position.getY(i),z=normal.getZ(i);
+    position.setZ(i,position.getZ(i)+offset(x,y));
+    const nx=normal.getX(i)-z*slope(x),ny=normal.getY(i)-z*ySlope;
+    const length=Math.hypot(nx,ny,z)||1;
+    normal.setXYZ(i,nx/length,ny/length,z/length);
+  }
 }
 
 function metalSticks(k,m,part,item){
@@ -254,6 +356,7 @@ function sticks(k,m,part,wrapper,stock,type,item) {
   const {id,specifications:spec}=item;
   const gear=id==='extremerate-thumbsgear-v3',edge=id==='extremerate-edge-sticks';
   const star=id==='kontrolfreek-edge',omni=id==='kontrolfreek-omni',inferno=id==='kontrolfreek-inferno';
+  const galaxy=id==='kontrolfreek-galaxy';
   const raised=id==='playvital-raised-dots',razor=id==='playvital-razor-thumbs',skull=id==='skull-co-pro-thumb-grip';
   const kit=id==='thumb-grips',clip=spec.mount==='clipOn',cap=spec.type==='replacement';
   const rows=raised?5:type==='caps'?Math.min(4,Math.ceil((spec.quantity||6)/2)):1;
@@ -266,22 +369,30 @@ function sticks(k,m,part,wrapper,stock,type,item) {
   const knurl=textured?m.finish('silicone',pigment,gripRelief):top;
   const greenPad=skull?m.finish('silicone',0x54a84b):null;
   const greenTread=skull?m.finish('silicone',greenPad.color,gripRelief):null;
+  const pattern=omni?'omni':inferno?'inferno':galaxy?'galaxy':skull?'skull':raised||kit?'dots':null;
+  const bump=pattern?capRelief(m,pattern):null;
+  const marked=bump?m.finish('silicone',pigment,{bumpMap:bump,bumpScale:clip?.006:.0032}):top;
+  const greenMarked=skull?m.finish('silicone',greenPad.color,{bumpMap:bump,bumpScale:.0018}):null;
+  const lathe=points=>own(new T.LatheGeometry(points.map(([a,b])=>new T.Vector2(a*r,b*r)),48));
+  const stemMaterial=gear||edge?m.finish('matte',pigment):null;
+  const collars=new Map();
   for(let row=0;row<rows;row++){
     const tall=rows>1?1-row/(rows-1):0;
-    const dome=gear?row===0||row===2:edge?row<2:raised?row<3:kit?row===0||row===3:
+    const dome=gear?row===0:edge?row<2:raised?row<3:kit?row===0||row===3:
       razor||spec.surface?.includes('convex') && row!==1;
     const studded=raised&&row<3 || (kit && row===3);
-    const rim=.42, middle=dome?rim+.16:rim-.11;
-    const shape=points=>own(new T.LatheGeometry(points.map(([a,b])=>new T.Vector2(a*r,b*r)),48));
-    const skin=shape([[.79,.04],[.96,.1],[1,.18],[1,.32],[.975,.39],[.92,rim],[.82,rim]]);
-    const pad=shape([[.82,rim],[.72,rim],[.57,rim+(middle-rim)*.49],[.36,middle],[0,middle]]);
+    const rim=dome&&(gear||edge)?.34:.42, middle=dome?rim+.16:rim-.11;
+    const skin=lathe([[.79,.04],[.96,.1],[1,.18],[.99,rim-.08],[.92,rim],[.82,rim]]);
+    const pad=lathe([[.82,rim],[.72,rim],[.57,rim+(middle-rim)*.49],[.36,middle],[0,middle]]);
+    planarCapUV(pad,r);
+    const altPad=gear&&row===2?lathe([[.82,rim],[.72,rim+.04],[.57,rim+.11],[.36,rim+.16],[0,rim+.16]]):null;
     if(star||razor){
       const positions=pad.attributes.position;
       for(let i=0;i<positions.count;i++){
         const x=positions.getX(i),z=positions.getZ(i),radius=Math.hypot(x,z)/r;
         const angle=Math.atan2(z,x);
-        const groove=Math.max(0,Math.cos(angle*8-radius*2.6))**4;
-        const depth=Math.sin(Math.PI*Math.min(1,radius/.72))*groove*r*.14;
+        const groove=Math.max(0,Math.cos(angle*(star?8:7)-radius*(star?3.2:.9)))**4;
+        const depth=Math.sin(Math.PI*Math.min(1,radius/.82))*groove*r*(star?.2:.084);
         positions.setY(i,positions.getY(i)-depth);
       }
       pad.computeVertexNormals();
@@ -289,89 +400,60 @@ function sticks(k,m,part,wrapper,stock,type,item) {
     const stem=gear||cap;
     const bottom=stem?-.69-.64*tall:raised?[-1.02,-.64,-.26,-1.02,-.64][row]:
       razor||skull?-.21-.68*tall:kit&&row===2?-.68:-.29;
-    const skirt=shape(clip||cap?
+    const skirt=lathe(clip||cap?
       [[0,.09],[.43,.09],[.46,-.01],[.82,.04],[.87,.14]]:
       [[0,.09],[.58,.09],[.76,.04],[.78,bottom+.12],[.62,bottom+.06],[.66,bottom],
         [.82,bottom],[.9,bottom+.09],[.85,.04],[.94,.13]]);
     for(const side of [-1,1]){
       const x=side*(raised?(row<3?.139:.385):kit?.162:gear?.183:edge?.196:.226);
-      const y=raised?(row<3?(1-row)*.31:(3.5-row)*.36):(row-(rows-1)/2)*(rows>3?.234:.317);
+      const stack=(row-(rows-1)/2)*(rows>3?.234:.317);
+      const y=raised?(row<3?(1-row)*.31:(3.5-row)*.36):gear||edge?-stack:stack;
       const p=group(part,x,y,0);
       p.rotation.x=stem?.42:Math.PI/2;
       if(clip) p.rotation.x=1.22;
       if(razor||raised||skull) p.rotation.x=.82;
       if(kit) p.rotation.z=side*.095;
       mesh(p,skin,knurl,0,0,0);
-      mesh(p,pad,top,0,0,0);
+      const texturedTop=omni||inferno||galaxy||skull||studded;
+      mesh(p,altPad&&side>0?altPad:pad,texturedTop?marked:top,0,0,0);
       mesh(p,skirt,clip?m.black:top,0,0,0);
       if(!star&&!razor&&!skull) ring(p,light,0,r*rim,0,r*.806,r*.027).rotation.x=Math.PI/2;
       if(clip){
         const h=omni?.16:inferno||side>0?.48:star?.19:.31;
-        const mount=id==='kontrolfreek-galaxy'||omni?m.white:m.plastic;
-        drum(p,mount,0,-r*h/2,0,r*.64,r*h,r*.53,36);
+        const mount=galaxy||omni?m.white:m.plastic;
+        if(!collars.has(h)) collars.set(h,lathe([[.46,.04],[.47,-h],[.61,-h],[.654,-h+.055],[.63,.045],[.46,.04]]));
+        mesh(p,collars.get(h),mount,0,0,0);
         for(let i=0;i<3;i++){
           const a=Math.PI*2*i/3;
           box(p,mount,Math.cos(a)*r*.687,-r*(h+.12),Math.sin(a)*r*.687,r*.15,r*.35,r*.39,.009).rotation.y=-a;
           box(p,mount,Math.cos(a)*r*.632,-r*(h+.275),Math.sin(a)*r*.632,r*.18,r*.068,r*.34,.006).rotation.y=-a;
         }
       }else if(gear||edge){
-        const shaft=shape([[.32,.04],[.32,bottom],[.51,bottom],[.51,.07]]);
-        mesh(p,shaft,top,0,0,0);
-        for(let i=0;i<4;i++){
-          const a=Math.PI*i/2;
-          box(p,top,Math.cos(a)*r*.41,r*(bottom-.072),Math.sin(a)*r*.41,.017,.024,.022,.004).rotation.y=-a;
+        const shaft=lathe([[.33,.04],[.33,bottom],[.49,bottom],[.516,bottom+.08],[.516,.07]]);
+        mesh(p,shaft,stemMaterial,0,0,0);
+        for(let i=0;i<6;i++){
+          const a=Math.PI*i/3;
+          box(p,top,Math.cos(a)*r*.44,r*(bottom-.068),Math.sin(a)*r*.44,.012,.020,.019,.004).rotation.y=-a;
         }
       }else ring(p,top,0,bottom*r,0,r*.702,r*.047).rotation.x=Math.PI/2;
-      if(studded){
-        for(let j=0;j<3;j++)for(let i=0;i<1+j*8;i++){
-          const a=i*Math.PI*2/(1+j*8);
-          drum(p,light,Math.cos(a)*r*j*.24,(j===2?(middle+rim)/2:middle)*r,Math.sin(a)*r*j*.24,r*.062,r*.092,r*.052,8);
-        }
-      }else if(raised){
+      if(raised&&!studded){
         for(let i=0;i<4;i++){
           const a=Math.PI*i/2;
           drum(p,light,Math.cos(a)*r*.69,r*(rim-.024),Math.sin(a)*r*.69,r*.047,r*.05,r*.039,8);
         }
-      }else if(omni){
-        for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
-          if(x*x+y*y>7) continue;
-          const across=(x+y)%2!==0;
-          for(let offset=-1;offset<=1;offset++){
-            const dx=x*.257+(across?offset*.059:0),dz=y*.257+(across?0:offset*.059);
-            const weave=box(p,light,r*dx,r*(middle+.022),r*dz,r*.21,r*.022,r*.032,.002);
-            weave.rotation.y=across?Math.PI/2:0;
-          }
-        }
-      }else if(id==='kontrolfreek-galaxy'){
-        for(let i=0;i<8;i++){
-          const a=i*Math.PI/4;
-          const points=[[.14,0],[.28,.22],[.45,0],[.65,.21],[.72,-.025]]
-            .map(([radius,offset])=>[Math.cos(a+offset)*radius*r,r*(middle+.12*radius),Math.sin(a+offset)*radius*r]);
-          k.pipe(p,top,points,r*.028);
-        }
-      }else if(inferno){
-        for(let i=0;i<6;i++){
-          const points=[];
-          for(let j=0;j<6;j++){
-            const t=j/5,a=i*Math.PI/3+t*1.32;
-            points.push([Math.cos(a)*r*(.12+t*.6),r*(middle+(rim-middle)*Math.max(0,t-.4)/.6+.012),Math.sin(a)*r*(.12+t*.6)]);
-          }
-          k.pipe(p,light,points,r*.044);
-        }
       }else if(kit && row===0){
         const map=m.texture(m.paint(256,64,c=>m.text(c,'GAMESIR',5,52,54,'#ccccd0',246)));
         face(p,m.standard(0xffffff,0,.72,{map,alphaTest:.5}),0,r*(middle+.012),0,r*.88,r*.24).rotation.x=-Math.PI/2;
-      }else if(!stem && !skull && !razor && !clip){
+      }else if(!stem && !skull && !razor && !clip && !studded){
         for(let i=1;i<=3;i++)ring(p,light,0,r*(i<3?middle:(middle+rim)/2),0,r*i*.18,r*.016).rotation.x=Math.PI/2;
       }
       if(skull && side===1){
-        for(const piece of p.children)piece.material=piece.material===knurl?greenTread:greenPad;
+        for(const piece of p.children)piece.material=piece.material===knurl?greenTread:piece.material===marked?greenMarked:greenPad;
       }
       for(const piece of [...p.children]) part.attach(piece);
       part.remove(p);
       const px=x+part.position.x,py=y+part.position.y;
       face(wrapper,m.shade,px,py,.008,r*2.52,r*2.52);
-      if(!stem)ring(wrapper,m.clearRim,px,py,.31,r*1.04,.006);
       drum(stock,top,px,py,.133,r,.21).rotation.x=Math.PI/2;
     }
   }
@@ -381,65 +463,84 @@ function sticks(k,m,part,wrapper,stock,type,item) {
     drum(base,top,0,0,0,.105,.115,.073,40);
     drum(base,m.dark,0,.058,0,.057,.006);
     ring(base,top,0,.059,0,.061,.012).rotation.x=Math.PI/2;
+    drum(base,top,0,.082,0,.035,.045,.032,20);
+    for(let i=0;i<3;i++){
+      const a=i*Math.PI*2/3;
+      box(base,top,Math.cos(a)*.034,.077,Math.sin(a)*.034,.018,.036,.027,.005).rotation.y=-a;
+    }
   }
   k.batch(part);
 }
 
 function battery(k,m,p,item) {
-  const {box,face,ring,drum,group,pipe}=k;
+  const {box,face,drum,group,pipe}=k;
   const {quantity,sku,capacityMah}=item.specifications;
   const pair=quantity===2, xbox=item.brand==='Microsoft';
   const label=m.texture(m.paint(384,162,(c,w,h)=>{
-    c.fillStyle='#212226';c.fillRect(0,0,w,h);
-    m.text(c,xbox?'XBOX':item.brand,14,62,54,m.chalk,352);
-    m.text(c,sku||item.brand,16,104,27,'#bfc4c7',352,true);
-    if(capacityMah)m.text(c,capacityMah+' mAh',16,139,23,'#bfc4c7',352,true);
-  }));
-  const print=m.standard(0xffffff,.07,.61,{map:label});
-  const cell=group(p);
-  const housing=xbox?m.plastic:m.standard(0x489c63,.05,.5);
-  for(const s of [-1,1]){
-    drum(cell,housing,0,s*.088,0,.101,.592,.101,36).rotation.z=Math.PI/2;
-    box(cell,housing,s*.292,0,0,.029,.332,.178,.014);
-    box(cell,m.dark,s*.304,.026,-.036,.022,.21,.062,.007);
-    box(cell,m.gold,s*.316,.089,-.033,.004,.046,.048);
-    box(cell,m.black,s*.309,-.083,.054,.018,.072,.036);
-    box(cell,m.plastic,s*.261,-.177,-.02,.049,.04,.063,.006);
-    for(let i=0;i<5;i++)box(cell,m.steel,s*.248,.014-i*.024,-.1,.068,.011,.008,.003);
-    ring(cell,m.steel,s*.248,.113,-.103,.016,.005);
-    box(cell,m.black,s*.248,.113,-.109,.021,.005,.004);
-  }
-  box(cell,housing,0,0,0,.576,.331,.197,.025,5);
-  box(cell,m.dark,0,0,0,.62,.365,.019,.009);
-  box(cell,m.black,0,.119,.099,.313,.094,.014,.006);
-  for(let i=-1;i<=1;i++)box(cell,m.gold,i*.087,.119,.108,.055,.061,.009,.004);
-  if(!xbox){
-    box(cell,m.edge,0,-.191,0,.122,.017,.058,.008);
-    box(cell,m.black,0,-.201,0,.103,.005,.04,.002);
-    box(cell,m.steel,0,-.205,0,.071,.004,.009);
-  }
-  face(cell,print,0,-.039,.103,.463,.195);
-  face(cell,print,0,-.007,-.103,.38,.16).rotation.y=Math.PI;
-  for(let i=0;i<3;i++) box(cell,m.steel,0,-.114-i*.015,-.103,.32,.005,.004);
-  k.batch(cell);
-  cell.position.set(xbox?-.097:-.11,pair?.21:.06,0);
-  if(pair){const second=cell.clone();second.position.y=-.21;p.add(second);}
-  if(!xbox){
-    const doors=group(p,.315,pair?0:.027,0);
-    for(let j=0;j<(pair?4:2);j++){
-      const offset=(j%2-.5)*.406,z=pair?(.5-Math.floor(j/2))*.095:0;
-      for(const s of [-1,1]){
-        box(doors,m.plastic,s*.108,offset,z,.093,.37,.056,.025);
-        box(doors,m.plastic,0,offset+s*.111,z,.254,.149,.061,.023);
-        box(doors,m.dark,s*.095,offset-.18,z-.034,.049,.041,.045,.009);
-      }
-      for(let i=0;i<3;i++)box(doors,m.steel,0,offset-.082-i*.023,z+.032,.102,.008,.004);
+    if(xbox){
+      m.text(c,'XBOX',90,108,77,'#131416',222);
+    }else{
+      c.fillStyle='#303236';c.fillRect(0,0,w,h);
+      m.text(c,item.brand,14,61,48,m.chalk,352);
+      m.text(c,sku,16,101,25,'#bfc4c7',352,true);
+      m.text(c,capacityMah+' mAh',16,138,25,'#bfc4c7',352,true);
     }
-    k.batch(doors);
+  }));
+  const print=m.finish('matte',0xffffff,{map:label,alphaTest:.5});
+  const cell=group(p);
+  if(xbox){
+    box(cell,m.dark,0,0,0,.325,.578,.163,.049,7);
+    box(cell,m.plastic,0,.006,.013,.314,.56,.15,.046,7);
+    box(cell,m.black,0,.287,-.012,.21,.018,.116,.008);
+    box(cell,m.dark,0,.301,-.012,.082,.022,.074,.006);
+    face(cell,print,0,0,.09,.38,.16).rotation.z=-Math.PI/2;
+    cell.position.set(-.022,.088,0);
+  }else{
+    const housing=m.finish('molded',0x71a967);
+    box(cell,housing,0,0,0,.515,.267,.165,.075,9);
+    box(cell,housing,0,-.121,-.009,.143,.086,.102,.018);
+    box(cell,m.dark,0,.008,0,.52,.008,.164,.004);
+    for(const y of [-.045,.05])box(cell,m.edge,-.26,y,-.007,.014,.041,.041,.004);
+    face(cell,print,0,.025,.084,.359,.138);
+    box(cell,m.dark,0,.014,-.085,.106,.066,.007,.006);
+    for(let i=-1;i<=1;i++)box(cell,m.gold,i*.026,.014,-.09,.018,.045,.006,.002);
+    const port=group(cell,0,-.166,-.01);
+    port.rotation.x=Math.PI/2;
+    usbSocket(k,m,port,0,0,.007);
+    drum(cell,m.dark,.087,-.162,-.012,.009,.011);
+    cell.position.set(-.191,pair?.225:.066,0);
+    if(pair){
+      const second=cell.clone();
+      second.position.y=-.078;
+      p.add(second);
+    }
+    // Both covers have a real pass-through opening and a rear latch.
+    const {T,own,mesh}=k;
+    for(let version=0;version<2;version++){
+      const outline=new T.Shape();
+      const top=version?.133:.118;
+      outline.moveTo(-.137,-.124);outline.quadraticCurveTo(-.153,-.124,-.153,-.106);
+      outline.lineTo(-.153,top);outline.lineTo(-.072,top);outline.lineTo(-.06,top+.023);
+      outline.lineTo(.06,top+.023);outline.lineTo(.072,top);outline.lineTo(.153,top);
+      outline.lineTo(.153,-.106);outline.quadraticCurveTo(.153,-.124,.137,-.124);
+      outline.closePath();
+      const opening=new T.Path();
+      opening.moveTo(-.041,-.028);opening.lineTo(-.041,.033);opening.lineTo(.041,.033);
+      opening.lineTo(.041,-.028);opening.closePath();outline.holes.push(opening);
+      const panel=own(new T.ExtrudeGeometry(outline,{depth:.021,bevelSize:.006,bevelThickness:.006,bevelSegments:2}));
+      bendZ(panel,x=>-1.5*x*x,x=>-3*x);
+      for(let row=0;row<(pair?2:1);row++){
+        const door=group(p,.288,(version?-.078:.225)-(pair?0:.084),row?-.072:.021);
+        door.rotation.y=version?.19:-.16;
+        mesh(door,panel,m.plastic,0,0,0);
+        box(door,m.dark,0,-.131,-.009,.066,.037,.023,.009);
+        for(const x of [-.108,.108])box(door,m.dark,x,.105,-.027,.049,.026,.045,.006);
+      }
+    }
   }
   if(pair||xbox){
-    const cable=group(p,0,pair?0:-.272,pair?.128:0);
-    if(pair) cable.rotation.z=Math.PI/2;
+    const cable=group(p,0,pair?-.335:-.31,.064);
+    cable.scale.set(1,pair?.63:.9,1);
     for(let i=0;i<3;i++){
       const r=.057+i*.017;
       pipe(cable,m.rubber,[[0,r,0],[.195,r,0],[.24,0,0],[.195,-r,0],[-.195,-r,0],[-.24,0,0],[-.195,r,0],[0,r,0]],.009);
@@ -490,7 +591,7 @@ function classicCase(k,m,p){
     normal.setXYZ(i,axis.x,axis.y,axis.z);
     normal.setXYZ(last,axis.x,axis.y,axis.z);
   }
-  const cloth=m.finish('fabric',0x353639);
+  const cloth=m.finish('eva',0x353639);
   mesh(p,shell,cloth,0,0,0);
   const seam=Array.from({length:65},(_,i)=>{
     const angle=Math.PI*i/32;
@@ -503,7 +604,7 @@ function classicCase(k,m,p){
   slider.rotation.z=.19;
   box(slider,m.dark,.011,0,0,.076,.056,.041,.016);
   ring(slider,m.edge,.063,0,.013,.024,.007);
-  box(slider,m.dark,.136,0,.016,.143,.044,.024,.011);
+  box(slider,m.finish('paintedMetal',0x2a2b2d),.136,0,.016,.143,.044,.024,.011);
   const logo=m.texture(m.paint(96,96,c=>{
     c.fillStyle='#494a4d';
     for(const [x,y] of [[0,0],[1,0],[0,1],[1,1],[2,1],[0,2],[1,2]]){
@@ -521,7 +622,7 @@ function hardCase(k,m,p,item) {
   const cloth=m.finish('fabric',gamesir?0x202124:0x262733);
   const shell=k.own(new k.T.SphereGeometry(1,80,48));
   const pos=shell.attributes.position;
-  const curve=v=>Math.sign(v)*Math.pow(Math.abs(v),.48);
+  const curve=v=>Math.sign(v)*Math.pow(Math.abs(v),gamesir?.41:.52);
   for(let i=0;i<pos.count;i++){
     const y=curve(pos.getY(i)),z=curve(pos.getZ(i));
     pos.setXYZ(i,.785*curve(pos.getX(i))*(1-(gamesir?.055:.18)*y),.565*y,.366*z*(1-.12*y));
@@ -533,8 +634,8 @@ function hardCase(k,m,p,item) {
     const a=i*Math.PI/48,y=curve(Math.sin(a));
     seam.push([.785*curve(Math.cos(a))*(1-(gamesir?.055:.18)*y),.565*y,0]);
   }
-  pipe(p,m.black,seam,.024);
-  pipe(p,m.plastic,seam.map(([x,y])=>[x,y,.026]),.01);
+  pipe(p,m.finish('fabric',0x18191b),seam,.023);
+  for(const z of [-.023,.024]) pipe(p,m.dark,seam.map(([x,y])=>[x*.998,y*.998,z]),.0085);
   if(!gamesir){
     pipe(p,cloth,[[-.56,.441,0],[-.747,.525,0],[-.691,.72,0],[-.51,.477,0]],.025);
     ring(p,m.edge,-.61,.408,.023,.025,.007);
@@ -547,12 +648,12 @@ function hardCase(k,m,p,item) {
     face(p,m.standard(0xffffff,.2,.6,{map:logo,alphaTest:.5}),0,-.045,.375,.235,.235);
     return;
   }
-  const strap=pipe(p,m.rubber,[[.611,.492,0],[.824,.39,0],[.948,-.035,0],[.893,-.33,0],[.777,-.306,0]],.02);
-  strap.scale.z=2.3;
-  ring(p,m.steel,.719,.358,.024,.036,.009);
-  box(p,m.black,.753,.273,.036,.044,.154,.018,.009).rotation.z=.34;
+  const strap=pipe(p,cloth,[[.611,.492,0],[.824,.39,0],[.948,-.035,0],[.893,-.33,0],[.777,-.306,0]],.013);
+  strap.scale.z=3;
+  ring(p,m.edge,.708,.37,.025,.025,.006);
+  box(p,m.dark,.74,.306,.032,.039,.096,.018,.009).rotation.z=.40;
   const logo=m.texture(m.paint(512,96,c=>{
-    c.drawImage(m.art['gamesir-universal'],347,64,368,53,0,0,512,96);
+    c.drawImage(m.art['gamesir-universal'],390,65,363,52,0,0,512,96);
     const pixels=c.getImageData(0,0,512,96);
     for(let i=0;i<pixels.data.length;i+=4){
       pixels.data[i+3]=255-pixels.data[i];
@@ -561,6 +662,12 @@ function hardCase(k,m,p,item) {
     c.putImageData(pixels,0,0);
   }));
   face(p,m.standard(0xffffff,.12,.58,{map:logo,alphaTest:.5}),0,-.045,.375,.664,.126);
+  const hatch=k.group(p,0,.13,-.355);
+  hatch.rotation.set(-.14,Math.PI,0,'YXZ');
+  const seal=m.finish('rubber',0x101114);
+  box(hatch,seal,0,0,0,.222,.155,.026,.032);
+  box(hatch,m.finish('rubber',0x292a2d),0,.003,.013,.195,.129,.014,.026);
+  box(hatch,seal,0,-.036,.02,.072,.022,.005,.01);
 }
 
 function dockProfile(k,parent,material,depth,bevel,outline){
@@ -630,7 +737,7 @@ function sonyDock(k,m,p){
     cheek.position.z+=side*.242;
     cheek.rotation.x=side*.16;
   }
-  dockProfile(k,p,m.dark,.414,.028,s=>{
+  dockProfile(k,p,m.finish('gloss',0x1e2025,{roughness:.36}),.414,.028,s=>{
     s.moveTo(-.774,-.405);s.lineTo(.774,-.405);
     s.lineTo(.756,.142);s.quadraticCurveTo(.734,.185,.695,.18);
     s.lineTo(.568,.18);s.quadraticCurveTo(.526,.178,.507,.121);
@@ -690,7 +797,7 @@ function dock(k,m,p,item){
 function adhesiveGrips(k,m,part){
   const {T,own,mesh}=k;
   const rubber=m.finish('silicone',0x303235,{bumpMap:sharedTread(m).panels,bumpScale:.003});
-  const adhesive=m.standard(0x222326,0,.91);
+  const adhesive=m.finish('rubber',0x222326,{bumpScale:0});
   // Front panels taper around the handle. The rear wraps turn inward under the
   // trigger and leave a fork at the heel, as in the installed DualSense photo.
   const front=new T.Shape();
@@ -717,10 +824,8 @@ function adhesiveGrips(k,m,part){
     for(let i=0;i<position.count;i++){
       const x=position.getX(i),y=position.getY(i);
       uv.setXY(i,.5+x,.5+y);
-      // Shallow shaping to suggest the installed curve without a thick shell.
-      position.setZ(i,position.getZ(i)+.022-.8*(x+.035)**2+.028*y);
     }
-    sheet.computeVertexNormals();
+    bendZ(sheet,(x,y)=>.022-.8*(x+.035)**2+.028*y,x=>-1.6*(x+.035),.028);
     const faceCount=sheet.groups[0].count/2;
     sheet.clearGroups();
     sheet.addGroup(0,faceCount,0);
@@ -733,10 +838,95 @@ function adhesiveGrips(k,m,part){
   }
 }
 
-function controllerShell(k,m,p,item){
-  const {T,mesh,box,own,ring,drum}=k;
-  const paddles=item.display.modelType==='paddles';
-  const skin=item.specifications.mount==='bodyCover';
+function guardianSkin(k,m,p){
+  const {T,own,mesh,group}=k;
+  const outline=new T.Shape();
+  outline.moveTo(-.229,.304);
+  outline.bezierCurveTo(-.333,.333,-.451,.308,-.491,.252);
+  outline.bezierCurveTo(-.553,.146,-.614,-.026,-.603,-.188);
+  outline.bezierCurveTo(-.599,-.335,-.535,-.416,-.428,-.42);
+  outline.bezierCurveTo(-.382,-.42,-.379,-.376,-.351,-.303);
+  outline.bezierCurveTo(-.313,-.208,-.308,-.135,-.243,-.13);
+  outline.lineTo(.243,-.13);
+  outline.bezierCurveTo(.308,-.135,.313,-.208,.351,-.303);
+  outline.bezierCurveTo(.379,-.376,.382,-.42,.428,-.42);
+  outline.bezierCurveTo(.535,-.416,.599,-.335,.603,-.188);
+  outline.bezierCurveTo(.614,-.026,.553,.146,.491,.252);
+  outline.bezierCurveTo(.451,.308,.333,.333,.229,.304);
+  outline.bezierCurveTo(.193,.294,.209,.107,.166,.094);
+  outline.lineTo(-.166,.094);
+  outline.bezierCurveTo(-.209,.107,-.193,.294,-.229,.304);
+  outline.closePath();
+  const front=outline.clone(),rear=outline.clone();
+  function hole(shape,x,y,rx,ry=rx){
+    const path=new T.Path();
+    path.absellipse(x,y,rx,ry,0,Math.PI*2,true);
+    shape.holes.push(path);
+  }
+  for(const s of [-1,1]){
+    const x=s*.367,y=.134,d=.132;
+    const keys=new T.Path();
+    keys.moveTo(x-.023,y+d-.013);keys.quadraticCurveTo(x,y+d+.009,x+.023,y+d-.013);
+    keys.lineTo(x+d-.013,y+.023);keys.quadraticCurveTo(x+d+.009,y,x+d-.013,y-.023);
+    keys.lineTo(x+.023,y-d+.013);keys.quadraticCurveTo(x,y-d-.009,x-.023,y-d+.013);
+    keys.lineTo(x-d+.013,y-.023);keys.quadraticCurveTo(x-d-.009,y,x-d+.013,y+.023);
+    keys.closePath();front.holes.push(keys);
+    hole(front,s*.27,.246,.013,.024);
+    hole(front,s*.168,-.032,.094);
+    hole(rear,s*.381,.252,.078,.034);
+  }
+  hole(front,0,-.013,.028);hole(front,0,-.076,.033,.011);
+  for(const x of [-.033,-.011,.011,.033])hole(front,x,.059,.006);
+  hole(rear,0,-.057,.032,.011);
+  hole(rear,.074,-.021,.009);
+  const relief=m.texture(m.paint(256,192,(c,w,h)=>{
+    c.fillStyle='#858585';c.fillRect(0,0,w,h);
+    c.fillStyle='#3d3d3d';
+    for(const s of [-1,1])for(let row=0;row<8;row++)for(let col=0;col<4;col++){
+      if(Math.abs(row-3.5)+col>5.5) continue;
+      c.beginPath();c.arc(w/2+s*(85+col*5),86+row*6,1.8,0,Math.PI*2);c.fill();
+    }
+  }),false);
+  const grip=m.finish('silicone',0x252629,{bumpMap:relief,bumpScale:.004});
+  const rearGrip=m.finish('silicone',0x252629);
+  const depthAt=x=>.073+.057*Math.min(1,Math.abs(x)/.51)**2;
+  for(const [shape,side,material] of [[front,1,grip],[rear,-1,rearGrip]]){
+    const panel=own(new T.ExtrudeGeometry(shape,{depth:.012,bevelSize:.003,bevelThickness:.003,
+      bevelSegments:2,curveSegments:12}));
+    const {position,uv}=panel.attributes;
+    for(let i=0;i<position.count;i++){
+      const x=position.getX(i),y=position.getY(i);
+      uv.setXY(i,.5+x/1.24,.52+y/.84);
+    }
+    bendZ(panel,x=>side*depthAt(x),x=>Math.abs(x)<.51?side*.114*x/(.51*.51):0);
+    mesh(p,panel,material,0,0,0);
+  }
+  const wall=[],segments=outline.getPoints(8);
+  for(let i=1;i<segments.length;i++){
+    const a=segments[i-1],b=segments[i];
+    if((a.y+b.y)*.5>.24&&Math.abs((a.x+b.x)*.5)>.27) continue;
+    const af=[a.x,a.y,depthAt(a.x)+.006],ab=[a.x,a.y,-depthAt(a.x)+.006];
+    const bf=[b.x,b.y,depthAt(b.x)+.006],bb=[b.x,b.y,-depthAt(b.x)+.006];
+    wall.push(...af,...ab,...bf,...bf,...ab,...bb);
+  }
+  const edge=own(new T.BufferGeometry());
+  edge.setAttribute('position',new T.Float32BufferAttribute(wall,3));
+  edge.computeVertexNormals();
+  mesh(p,edge,m.finish('silicone',0x202124,{side:T.DoubleSide}),0,0,0);
+  const profile=[[0,.019],[.052,.019],[.066,.013],[.069,-.022],[.08,-.022],[.089,-.012],
+    [.089,.015],[.081,.031],[.064,.037],[.035,.029],[0,.029]];
+  const cap=own(new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),40));
+  planarCapUV(cap,.089);
+  const capGrip=m.finish('silicone',0x252629,{bumpMap:capRelief(m,'dots'),bumpScale:.0032});
+  for(const side of [-1,1]){
+    const tip=group(p,side*.206,-.29,.073);
+    tip.rotation.x=1.10;
+    mesh(tip,cap,capGrip,0,0,0);
+  }
+}
+
+function remapKit(k,m,p){
+  const {T,mesh,box,own,drum}=k;
   const outline=new T.Shape();
   outline.moveTo(0,.27);
   outline.lineTo(.31,.304);
@@ -748,22 +938,14 @@ function controllerShell(k,m,p,item){
   outline.bezierCurveTo(-.62,-.419,-.55,-.094,-.52,.025);
   outline.bezierCurveTo(-.49,.19,-.47,.32,-.31,.304);
   outline.lineTo(0,.27);
-  const surface=paddles?m.dark:m.rubber;
-  if(skin){
-    const touchpad=new T.Path();
-    touchpad.moveTo(-.15,.095);touchpad.lineTo(.15,.095);
-    touchpad.lineTo(.21,.235);touchpad.lineTo(-.21,.235);touchpad.closePath();
-    outline.holes.push(touchpad);
-    for(const s of [-1,1])for(const [x,y,r] of [[.155,-.016,.093],[.349,.132,.107]]){
-      const cut=new T.Path();cut.absarc(s*x,y,r,0,Math.PI*2);outline.holes.push(cut);
-      ring(p,m.plastic,s*x,y,.07,r+.013,.009);
-    }
+  for(const side of [-1,1]){
+    const cut=new T.Path();
+    cut.absellipse(side*.366,.225,.087,.06,0,Math.PI*2,true);
+    outline.holes.push(cut);
   }
-  if(skin||paddles){
-    const g=own(new T.ExtrudeGeometry(outline,{depth:.112,bevelThickness:.014,bevelSize:.012,bevelSegments:3}));
-    mesh(p,g,surface,0,0,-.056);
-  }
-  const flake=paddles?m.texture(m.paint(256,256,(c,w,h)=>{
+  const g=own(new T.ExtrudeGeometry(outline,{depth:.091,bevelThickness:.011,bevelSize:.009,bevelSegments:3}));
+  mesh(p,g,m.dark,0,0,-.055);
+  const flake=m.texture(m.paint(256,256,(c,w,h)=>{
     c.fillStyle='#18191b';c.fillRect(0,0,w,h);
     for(let i=0;i<1300;i++){
       const x=(i*89+i*i*3)%w,y=(i*177+i*i*7)%h;
@@ -771,16 +953,11 @@ function controllerShell(k,m,p,item){
       c.beginPath();c.moveTo(x,y);c.lineTo(x+2+i%8,y-3);
       c.lineTo(x+1,y+2+i%5);c.lineTo(x-3,y+1);c.fill();
     }
-  })):null;
-  const gripMaterial=paddles?m.standard(0xffffff,.09,.75,{map:flake}):surface;
+  }));
+  const gripMaterial=m.finish('matte',0xffffff,{map:flake});
   for(const s of [-1,1]){
     const handle=box(p,gripMaterial,s*.421,-.132,0,.196,.518,.184,.087,7);
     handle.rotation.z=s*.25;
-    if(skin) for(const side of [-1,1])for(let i=0;i<8;i++){
-      const y=.013-i*.048;
-      box(p,m.plastic,s*(.389-y*.25),y,side*.092,.093,.008,.007,.003).rotation.z=s*.25;
-    }
-    if(!paddles)continue;
     box(p,m.black,s*.259,.272,0,.179,.092,.146,.039);
     box(p,m.black,s*.136,-.064,.122,.091,.206,.066,.025).rotation.z=s*-.18;
     box(p,m.plastic,s*.234,-.076,.108,.112,.202,.063,.026).rotation.z=s*.52;
@@ -789,26 +966,14 @@ function controllerShell(k,m,p,item){
       box(p,m.edge,s*x,.214,-.115,.018,.005,.004);
     }
   }
-  if(skin) for(const side of [-1,1]){
-    const cap=k.group(p,side*.237,-.297,.106);
-    cap.rotation.x=1.09;
-    drum(cap,m.plastic,0,0,0,.08,.043,.085,32);
-    ring(cap,m.rubber,0,.025,0,.07,.012).rotation.x=Math.PI/2;
-    for(let i=0;i<12;i++){
-      const a=i*Math.PI/6;
-      drum(cap,m.rubber,Math.cos(a)*.044,.023,Math.sin(a)*.044,.007,.013,.005,8);
-    }
-  }
-  if(paddles){
-    box(p,m.plastic,0,.065,.103,.461,.218,.064,.023);
-    box(p,m.steel,0,.093,.137,.107,.04,.008,.004);
-    box(p,m.black,0,.044,.138,.049,.01,.006);
-    const pcb=m.standard(0x26272b);
-    box(p,pcb,0,.02,-.081,.407,.224,.022,.008);
-    box(p,m.black,0,.043,-.104,.094,.084,.025,.009);
-    for(let i=0;i<10;i++)box(p,m.gold,(i-4.5)*.021,-.054,-.096,.014,.052,.007);
-    for(const s of [-1,1])box(p,m.dark,s*.149,.035,-.106,.048,.083,.029,.008);
-  }
+  box(p,m.plastic,0,.065,.103,.461,.218,.064,.023);
+  box(p,m.dark,0,.091,.137,.107,.035,.008,.004);
+  box(p,m.black,0,.044,.138,.049,.01,.006);
+  const pcb=m.finish('matte',0x26272b);
+  box(p,pcb,0,.02,-.081,.407,.224,.022,.008);
+  box(p,m.black,0,.043,-.104,.094,.084,.025,.009);
+  for(let i=0;i<10;i++)box(p,m.gold,(i-4.5)*.021,-.054,-.096,.014,.052,.007);
+  for(const s of [-1,1])box(p,m.dark,s*.149,.035,-.106,.048,.083,.029,.008);
 }
 
 function specialty(k,m,part,item) {
@@ -817,7 +982,7 @@ function specialty(k,m,part,item) {
   if(type==='rings'){
     const foam=item.id==='kontrolfreek-precision-rings';
     const palette=(foam?[0x70a13d,0x8264a6,0x22262a]:[0x264f9f,0x6844af,0x922d29])
-      .map(color=>m.standard(color,.02,.83,{...m.worn,normalScale:new T.Vector2(.97,.97)}));
+      .map(color=>m.finish(foam?'foam':'silicone',color));
     const section=foam?
       [[.058,-.044],[.116,-.044],[.125,-.036],[.125,.036],[.116,.044],[.058,.044],[.053,.035],[.053,-.035],[.058,-.044]]:
       [[.058,-.014],[.101,-.019],[.12,-.012],[.125,0],[.118,.014],[.102,.021],[.068,.022],[.057,.011],[.058,-.014]];
@@ -826,8 +991,10 @@ function specialty(k,m,part,item) {
       const x=side*.19,y=(1-i)*.29;
       mesh(part,gasket,palette[i],x,y,0).rotation.x=foam?Math.PI/2:1.04;
     }
-  }else if(type==='skin'||type==='paddles'){
-    controllerShell(k,m,part,item);
+  }else if(type==='skin'){
+    guardianSkin(k,m,part);
+  }else if(type==='paddles'){
+    remapKit(k,m,part);
   }else if(type==='module'){
     box(part,m.dark,0,-.177,0,.507,.141,.49,.056,7);
     box(part,m.black,0,-.242,0,.531,.028,.503,.013);
@@ -854,21 +1021,53 @@ function specialty(k,m,part,item) {
   k.batch(part);
 }
 
-export async function makeProduct(k,m,item,kind=item.display.modelType) {
+const hasPackage=type=>!['dock','case','module'].includes(type);
+
+function productBounds(T,root){
+  // r147's Box3.setFromObject does not account for individual instances.
+  const bounds=new T.Box3(),box=new T.Box3(),matrix=new T.Matrix4();
+  root.updateMatrixWorld(true);
+  root.traverse(node=>{
+    if(!node.isMesh) return;
+    if(!node.geometry.boundingBox) node.geometry.computeBoundingBox();
+    const local=node.geometry.boundingBox;
+    if(!node.isInstancedMesh) bounds.union(box.copy(local).applyMatrix4(node.matrixWorld));
+    else for(let i=0;i<node.count;i++){
+      node.getMatrixAt(i,matrix);
+      bounds.union(box.copy(local).applyMatrix4(matrix.premultiply(node.matrixWorld)));
+    }
+  });
+  return bounds;
+}
+
+export async function loadPackagePhotos(items,signal){
+  const paths=[...new Set(items.filter(item=>hasPackage(item.display.modelType) && item.id!=='thumb-grips')
+    .map(item=>item.display.photo).filter(Boolean))];
+  const photos=new Map();
+  const queue=paths.values();
+  async function decode(){
+    for(const path of queue){
+      if(signal.aborted) return;
+      const img=new Image();
+      img.src=path;
+      try {await img.decode();photos.set(path,img);}
+      catch { /* Printed title remains usable. */ }
+    }
+  }
+  // Keep the shared art and navigation from competing with an entire rack of photos.
+  await Promise.all(Array.from({length:Math.min(4,paths.length)},decode));
+  return photos;
+}
+
+export async function makeProduct(k,m,item,kind=item.display.modelType,photo,lang='ru') {
   const {modelPath,modelType:type}=item.display;
   const root=new k.T.Group();
   const part=k.group(root);
-  const packaged=!['dock','case','module'].includes(type);
+  const packaged=hasPackage(type);
   const wrapper=k.group(root);
   let stock,language,dockBounds;
   if (packaged) {
-    let photo;
-    if(item.display.photo && item.id!=='thumb-grips'){
-      const img=new Image();
-      img.src=item.display.photo;
-      try{await img.decode();photo=img;}catch{ /* Printed title remains usable. */ }
-    }
-    ({stock,language}=blister(k,m,wrapper,item,kind,photo));
+    ({stock,language}=blister(k,m,wrapper,item,kind,photo,lang));
     part.position.set(item.id==='thumb-grips'?-.13:0,-.18,.15);
     if(type==='car') {
       part.position.set(0,-.372,.241);
@@ -908,22 +1107,17 @@ export async function makeProduct(k,m,item,kind=item.display.modelType) {
   root.traverse(node=>{if(node.isMesh && !node.material.transparent) node.castShadow=true;});
   const dims=type==='dock' ? [1.59,.86,0] : type==='case' ? [1.86,1.22,.69] : type==='module' ? [.56,.56,0] :
     [packs[kind].w,packs[kind].h,packs[kind].h/2-.106];
-  const bare=new k.T.Vector3();
+  const partBox=productBounds(k.T,part);
+  const bare=partBox.getSize(new k.T.Vector3());
+  const inspectionFit=box=>({
+    center:box.getCenter(new k.T.Vector3()),
+    half:box.getSize(new k.T.Vector3()).multiplyScalar(.5)
+  });
+  const bareBounds=inspectionFit(partBox);
+  bareBounds.center.sub(part.position);
+  let packBounds=bareBounds;
   if(packaged){
-    // Three r147's Box3.setFromObject doesn't account for individual instances.
-    const bounds=new k.T.Box3(),box=new k.T.Box3(),matrix=new k.T.Matrix4();
-    part.updateMatrixWorld(true);
-    part.traverse(node=>{
-      if(!node.isMesh)return;
-      if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
-      const local=node.geometry.boundingBox;
-      if(!node.isInstancedMesh) bounds.union(box.copy(local).applyMatrix4(node.matrixWorld));
-      else for(let i=0;i<node.count;i++){
-        node.getMatrixAt(i,matrix);
-        bounds.union(box.copy(local).applyMatrix4(matrix.premultiply(node.matrixWorld)));
-      }
-    });
-    bounds.getSize(bare);
+    packBounds=inspectionFit(productBounds(k.T,wrapper).union(partBox));
   }
-  return {root,stock,language,packaged,bare,dockBounds,w:dims[0],h:dims[1],holeY:dims[2]};
+  return {root,stock,language,packaged,bare,bareBounds,packBounds,dockBounds,w:dims[0],h:dims[1],holeY:dims[2]};
 }

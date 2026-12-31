@@ -1,7 +1,7 @@
 import {kit} from './geometry.js';
 import {surfaces} from './surfaces.js';
 import {buildRack} from './rack.js';
-import {makeProduct} from './products.js';
+import {loadPackagePhotos,makeProduct} from './products.js';
 
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function smooth(v,from,to) {
@@ -9,8 +9,9 @@ function smooth(v,from,to) {
   return x*x*(3-2*x);
 }
 
-export async function createScene(stage,{items,rack:layout},events) {
+export async function createScene(stage,{items,rack:layout,lang,signal},events) {
   await import('../vendor/three.min.js');
+  signal.throwIfAborted();
   const T=window.THREE;
   // r147 uses legacy linear hex colors by default. Our paints and decals use sRGB.
   T.ColorManagement.legacyMode=false;
@@ -49,7 +50,7 @@ export async function createScene(stage,{items,rack:layout},events) {
   const models=new Map();
   let hover=null,picked=null,queued=null,rack,half;
   let step=0,direction=0,yaw=0,pitch=0,zoom=1,unpacked=false;
-  let width,height,compact,small,veil,pixelRatio,homeDistance;
+  let width,height,compact,small,veil,pixelRatio,homeDistance,density;
   const view=new T.Vector3(),target=new T.Vector3();
   // Radius is measured horizontally. Freeze this orbit for the whole reversible pick.
   const orbit={x:0,y:4.5,z:0,r:18,az:0,tilt:0};
@@ -57,7 +58,12 @@ export async function createScene(stage,{items,rack:layout},events) {
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const resize=new ResizeObserver(measure);
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();});
+  const observer=new IntersectionObserver(([entry])=>{
+    if(visible===entry.isIntersecting) return;
+    visible=entry.isIntersecting;
+    if(visible) wake();
+    else sleep();
+  });
   const span=2*Math.tan(camera.fov*Math.PI/360);
   const point=new T.Vector3(),rotation=new T.Quaternion(),euler=new T.Euler();
   const corner=new T.Vector3();
@@ -76,7 +82,7 @@ export async function createScene(stage,{items,rack:layout},events) {
     stage.parentElement.style.setProperty('--model-center',modelCenter+'px');
   }
 
-  function dockDistance(bounds,xSlope,ySlope){
+  function fitDistance(bounds,xSlope,ySlope){
     const halfWidth=span*modelWidth*.445/height;
     const halfHeight=span*modelHeight*.445/height;
     let distance=0;
@@ -95,6 +101,8 @@ export async function createScene(stage,{items,rack:layout},events) {
   }
 
   function measure(){
+    if(width===stage.clientWidth && height===stage.clientHeight && density===devicePixelRatio) return;
+    density=devicePixelRatio;
     const reframe=!width || Math.abs(width-stage.clientWidth)>20 || Math.abs(height-stage.clientHeight)>32;
     width=stage.clientWidth; height=stage.clientHeight;
     if(!width || !height) return;
@@ -117,7 +125,7 @@ export async function createScene(stage,{items,rack:layout},events) {
       navigate();
       Object.assign(orbit,goal);
     }
-    wake();
+    if(canvas.isConnected) wake();
   }
   function chooseSlot(id){
     return locations.filter(s=>s.item.id===id)
@@ -240,6 +248,7 @@ export async function createScene(stage,{items,rack:layout},events) {
     }
     const pull=smooth(step,.6,1);
     positionCamera(pull);
+    fill.intensity=.22+.12*pull;
     veil.visible=pull>0;
     veil.material.opacity=.7*pull;
     for(const slot of locations){
@@ -274,12 +283,15 @@ export async function createScene(stage,{items,rack:layout},events) {
         size.x+=(slot.bare.x-size.x)*bare;
         size.y+=(slot.bare.y-size.y)*bare;
       }
-      const depth=slot.dockBounds?dockDistance(slot.dockBounds,xSlope,ySlope)/zoom:
-        Math.max(size.y/modelHeight,size.x/modelWidth)*height/.87/span/zoom+(unpacked?slot.bareDepth:.28);
+      const bounds=slot.dockBounds||(bare>.9?slot.bareBounds:slot.packBounds);
+      const minimum=fitDistance(bounds,xSlope,ySlope);
+      const distance=slot.dockBounds?minimum:Math.max(minimum,
+        Math.max(size.y/modelHeight,size.x/modelWidth)*height/.87/span+(unpacked?slot.bareDepth:.28));
+      const depth=distance/zoom;
       const z=Math.min(view.z-3.05,depth);
-      const scale=slot.dockBounds?Math.min(1,z/depth):1;
+      const scale=Math.min(1,z/depth);
       point.set(view.x+xSlope*z,view.y+ySlope*z,view.z-z);
-      if(slot.dockBounds) point.sub(corner.copy(slot.dockBounds.center).applyQuaternion(rotation).multiplyScalar(scale));
+      point.sub(corner.copy(bounds.center).applyQuaternion(rotation).multiplyScalar(scale));
       root.position.lerp(point,pull);
       root.scale.setScalar(slot.scale+(scale-slot.scale)*pull);
       root.quaternion.copy(slot.start).slerp(rotation,pull);
@@ -290,7 +302,9 @@ export async function createScene(stage,{items,rack:layout},events) {
   function render(now){
     raf=0;
     if(disposed || !visible || document.hidden) return;
-    const dt=last?Math.min((now-last)/1000,.14):1/60;
+    // Keep extraction and return responsive on slow frames. Sleep resets
+    // the clock, so a hidden tab never advances the animation on resume.
+    const dt=last?Math.min((now-last)/1000,.35):1/60;
     last=now;
     const moving=animate(dt);
     const quality=moving?Math.min(pixelRatio,Math.sqrt((low?640000:1600000)/(width*height))):pixelRatio;
@@ -302,16 +316,26 @@ export async function createScene(stage,{items,rack:layout},events) {
   function wake(){
     if(!raf && visible && !document.hidden && !disposed) raf=requestAnimationFrame(render);
   }
+  function sleep(){
+    cancelAnimationFrame(raf);
+    raf=last=0;
+  }
+  function onVisibilityChange(){
+    if(document.hidden) sleep();
+    else wake();
+  }
   function lost(e){e.preventDefault();events.fallback();}
   function dispose() {
     if(disposed)return;
     disposed=true;
-    cancelAnimationFrame(raf);
+    sleep();
     resize.disconnect();observer.disconnect();
-    document.removeEventListener('visibilitychange',wake);
+    document.removeEventListener('visibilitychange',onVisibilityChange);
     canvas.removeEventListener('webglcontextlost',lost);
     light.shadow.dispose();
-    k.dispose();renderer.dispose();canvas.remove();
+    k.dispose();renderer.dispose();
+    if(!gl.isContextLost()) renderer.forceContextLoss();
+    canvas.remove();
   }
   function pack(only){
     if(!picked?.packaged) return;
@@ -321,12 +345,18 @@ export async function createScene(stage,{items,rack:layout},events) {
     reset();
   }
   try {
-    const m=await surfaces(k,renderer);
+    const artReady=surfaces(k,renderer);
+    const photosReady=loadPackagePhotos(items,signal);
+    const m=await artReady;
+    signal.throwIfAborted();
     const productMaterials={...m,...m.product};
     scene.background=new T.Color(0x282829); scene.environment=m.env;
     rack=buildRack(k,m,scene,layout);
     const reserve=k.group(scene);
     const byId=new Map(items.map(item=>[item.id,item]));
+    const photos=await photosReady;
+    signal.throwIfAborted();
+    events.progress('building');
     for(const seat of layout.slots){
       if(seat.bay>=sections) continue;
       const item=byId.get(seat.product ?? seat.id);
@@ -341,7 +371,8 @@ export async function createScene(stage,{items,rack:layout},events) {
         continue;
       }
       const key=item.id+':'+(seat.packaging||d.modelType);
-      if(!models.has(key)) models.set(key,await makeProduct(k,item.display.modelType==='car'?m:productMaterials,item,seat.packaging));
+      if(!models.has(key)) models.set(key,await makeProduct(k,item.display.modelType==='car'?m:productMaterials,
+        item,seat.packaging,photos.get(d.photo),lang));
       const model=models.get(key);
       const root=model.root.clone();
       root.traverse(node=>{if(node.isInstancedMesh) k.own(node);});
@@ -351,7 +382,8 @@ export async function createScene(stage,{items,rack:layout},events) {
       const hook=mountingType==='hook';
       const slot={root,item,hook,scale,part,wrapper,packaged:model.packaged,partHome:part.position.clone(),
         origin:root.position.clone(),start:root.quaternion.clone(),over:0,
-        dims:new T.Vector2(model.w,model.h),bare:model.bare,bareDepth:model.bare.z/2,dockBounds:model.dockBounds};
+        dims:new T.Vector2(model.w,model.h),bare:model.bare,bareDepth:model.bare.z/2,
+        dockBounds:model.dockBounds,bareBounds:model.bareBounds,packBounds:model.packBounds};
       slot.shadow=rack.mount(item,mount,model);
       locations.push(slot);
       // Invisible ray volume follows the product. Rear stock shares the front SKU.
@@ -380,10 +412,12 @@ export async function createScene(stage,{items,rack:layout},events) {
     function filter(matches){
       setHover(null);
       if(queued && !matches.includes(queued.item)) queued=null;
+      let dirty=false;
       for(const slot of locations){
         const dim=!matches.includes(slot.item);
         if(dim===!!slot.dim) continue;
         slot.dim=dim;
+        dirty=true;
         slot.root.traverse(node=>{
           if(!node.isMesh) return;
           if(dim){
@@ -394,12 +428,19 @@ export async function createScene(stage,{items,rack:layout},events) {
       }
       if(small && matches.length && !picked && !locations.some(s=>!s.dim && Math.abs(s.origin.x-orbit.x)<spacing/2)){
         const seat=chooseSlot(matches[0].id);
-        if(seat) goal.x=center(Math.round(seat.origin.x/spacing+(sections-1)/2));
+        if(seat){
+          const x=center(Math.round(seat.origin.x/spacing+(sections-1)/2));
+          dirty ||= x!==goal.x;
+          goal.x=x;
+        }
       }
-      wake();
+      if(dirty) wake();
     }
     k.batch(reserve);
     rack.finish();
+    events.progress('rendering');
+    await new Promise(resolve=>setTimeout(resolve,0));
+    signal.throwIfAborted();
     veil=k.face(scene,k.own(new T.MeshBasicMaterial({color:0x07080a,transparent:true,opacity:0,depthWrite:false})),0,4,2.76,90,35);
     measure();
     renderer.shadowMap.autoUpdate=false;
@@ -409,11 +450,16 @@ export async function createScene(stage,{items,rack:layout},events) {
     if(gl.isContextLost()) throw new Error('WebGL context lost');
     stage.replaceChildren(canvas);
     resize.observe(stage);observer.observe(stage);
-    document.addEventListener('visibilitychange',wake);
+    document.addEventListener('visibilitychange',onVisibilityChange);
     canvas.addEventListener('webglcontextlost',lost);
     return {navigate,pointAt,hit,select,back,reset,pack,dispose,filter,
       flip(){if(picked && !direction){yaw+=Math.PI;pitch=0;wake();}},
-      language(lang){for(const model of models.values()) model.language?.(lang);wake();},
+      language(next){
+        if(next===lang) return;
+        lang=next;
+        for(const model of models.values()) model.language?.(next);
+        wake();
+      },
       rotate(dx,dy){
         if(picked){
           if(!direction){yaw+=dx;pitch+=dy;}

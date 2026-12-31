@@ -199,19 +199,30 @@ export async function surfaces(k, renderer) {
   }),false);
   textile.repeat.set(20,20);
   const finishes={
-    matte:[0,.59,.79], silicone:[0,.79,.51], metal:[.78,.24,1.27],
-    fabric:[0,.88,.40], paper:[0,.93,.25]
+    matte:[0,.59,.79], gloss:[0,.27,.87], silicone:[0,.79,.51], rubber:[0,.87,.38],
+    foam:[0,.96,.25], fabric:[0,.88,.40], eva:[0,.84,.39], paper:[0,.93,.25],
+    paintedMetal:[.3,.52,.62], aluminum:[.78,.34,1.09], metal:[.84,.22,1.27],
+    contact:[.73,.32,1.05], enamel:[.28,.31,1.23], autoGlass:[0,.21,.94], tire:[0,.91,.27]
+  };
+  const relief={
+    molded:{bumpMap:grain,bumpScale:.00065},
+    rubber:{bumpMap:grain,bumpScale:.00087},
+    foam:{bumpMap:grain,bumpScale:.0046},
+    fabric:{bumpMap:textile,bumpScale:.002},
+    eva:{bumpMap:textile,bumpScale:.00125}
   };
   function finish(type,color,maps={}){
-    const [metalness,roughness,envMapIntensity]=finishes[type];
-    const relief=type==='fabric'?{bumpMap:textile,bumpScale:.002}:{};
-    return standard(color,metalness,roughness,{envMap:productEnv,envMapIntensity,...relief,...maps});
+    const [metalness,roughness,envMapIntensity]=finishes[type==='molded'?'matte':type];
+    const options={color,metalness,roughness,envMap:productEnv,envMapIntensity,...relief[type],...maps};
+    return own(new T.MeshStandardMaterial(options));
   }
+  const clear=new Map();
   function pet(opacity){
-    return own(new T.MeshPhysicalMaterial({
-      color:0xaebbc9,metalness:0,roughness:.34,transparent:true,opacity,depthWrite:false,
-      envMap:productEnv,envMapIntensity:.82,clearcoat:.38,clearcoatRoughness:.21
-    }));
+    if(!clear.has(opacity)) clear.set(opacity,own(new T.MeshPhysicalMaterial({
+      color:0xbfcbd7,metalness:0,roughness:.29,transparent:true,opacity,depthWrite:false,
+      envMap:productEnv,envMapIntensity:1.04,clearcoat:.51,clearcoatRoughness:.17
+    })));
+    return clear.get(opacity);
   }
   const product={
     finish,pet,
@@ -219,11 +230,16 @@ export async function surfaces(k, renderer) {
     white:finish('matte',0xb7b9ba,{roughness:.61}),
     dark:finish('matte',0x181a1d,{roughness:.58}),
     black:finish('matte',0x0c0d0f,{roughness:.7}),
-    rubber:finish('silicone',0x1d1e20),
-    steel:finish('metal',0x535962,{roughness:.42}),
+    rubber:finish('rubber',0x1d1e20),
+    steel:finish('aluminum',0x535962,{roughness:.42}),
     edge:finish('metal',0xb6bac1),
+    gold:finish('contact',0xd1ae64),
+    paperEdge:finish('paper',0xaaa79c),
     clearRim:pet(.37)
   };
+  const carTire=finish('tire',0x141517,{envMap:env});
+  const autoGlass=finish('autoGlass',0x19232b,{envMap:env});
+  const alloy=finish('aluminum',0xcfd4d9,{envMap:env});
   return {steel,dark,edge,black,rubber,plastic,white,accent,gold,clearRim,concrete,sign,board,shade,env,
-    art,paint,texture,standard,wear,stamp,text,stripes,cross,lime,chalk,worn,finish,pet,product};
+    art,paint,texture,standard,wear,stamp,text,stripes,cross,lime,chalk,worn,finish,pet,product,carTire,autoGlass,alloy};
 }

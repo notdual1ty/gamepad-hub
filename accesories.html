@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://gamepad-hub.ru/accesories.html?lang=en">
   <link rel="stylesheet" href="style.css?v=79">
   <script src="js/i18n.js?v=8"></script>
-  <link rel="stylesheet" href="css/accessories-showcase.css?v=7">
+  <link rel="stylesheet" href="css/accessories-showcase.css?v=8">
 </head>
 <body data-wall="tech" class="showcase-page">
   <header>
@@ -41,7 +41,10 @@
     </div>
     <div class="rack-viewport" data-mode="loading" data-state="overview">
       <div class="rack-stage" tabindex="0" role="group" data-aria="stage" aria-describedby="rack-hint"></div>
-      <p class="rack-status" role="status" data-label="loading">Загрузка витрины…</p>
+      <div class="rack-status">
+        <p role="status" data-label="loading">Загрузка витрины…</p>
+        <button type="button" class="rack-retry" data-label="retry" hidden>Повторить</button>
+      </div>
       <div class="rack-tools">
         <button type="button" data-action="prev" data-aria="prev">‹</button>
         <button type="button" data-action="orbit" aria-pressed="false" data-aria="orbit" data-label="orbit"></button>
@@ -117,6 +120,6 @@
       <div class="footer-bottom"><span>© 2026 Gamepad Hub. Все права защищены.</span><span class="footer-note">Личный проект notdual1ty</span></div>
     </div>
   </footer>
-  <script type="module" src="js/accessories-showcase.js?v=7"></script>
+  <script type="module" src="js/accessories-showcase.js?v=8"></script>
 </body>
 </html>
