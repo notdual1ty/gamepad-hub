@@ -42,7 +42,10 @@
             </form>
             <section id="d-search-panel" class="d-search-panel" popover="manual" hidden aria-label="Результаты поиска" data-en-label="Search results">
               <div class="d-search-mobile-bar" hidden>
-                <button class="d-search-close" type="button" data-en="Close search">Закрыть поиск</button>
+                <button class="d-search-close" type="button">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+                  <span data-en="Close search">Закрыть поиск</span>
+                </button>
               </div>
               <div class="d-search-scroll">
                 <p class="d-search-status" role="status"></p>
@@ -239,7 +242,9 @@
     </div>
 
     <section class="d-garage" aria-labelledby="d-garage-title">
-      <img class="d-garage-photo" src="assets/rack-scene-angle.jpg" alt="" width="1579" height="879" loading="lazy" decoding="async">
+      <img class="d-garage-photo" src="assets/rack-scene-angle.jpg"
+        srcset="assets/home-d-garage-compact.webp 960w, assets/rack-scene-angle.jpg 1579w"
+        sizes="(width < 768px) 100vw, (width < 1200px) 61vw, min(58vw, calc(50vw + 112px))" alt="" width="1579" height="879" loading="lazy" decoding="async">
       <div class="wrap d-garage-inner">
         <div class="d-garage-copy">
           <h2 id="d-garage-title" data-en="Accessory garage">Гараж аксессуаров</h2>
@@ -256,14 +261,17 @@
           <h3 id="d-dz-title" data-en="Dead zone demo">Демонстрация мёртвых зон</h3>
           <p data-en="Simplified radial model. Games may process input differently. This demo does not change controller settings.">Упрощённая радиальная модель. Игры могут обрабатывать ввод иначе. Демонстрация не меняет настройки контроллера.</p>
           <div class="d-dz-plots">
-            <svg class="d-dz-pad" data-dz-pad viewBox="0 0 160 160" aria-hidden="true">
-              <circle class="d-plot-edge" cx="80" cy="80" r="68"/>
-              <circle class="d-dz-outer" data-dz-outer-ring cx="80" cy="80" r="54.4"/>
-              <circle class="d-dz-inner" data-dz-inner-ring cx="80" cy="80" r="13.6"/>
-              <path class="d-grid-line" d="M12 80h136M80 12v136"/>
-              <line class="d-dz-vector" data-dz-vector x1="80" y1="80" x2="80" y2="80"/>
-              <circle class="d-dz-input" data-dz-pointer cx="80" cy="80" r="6"/>
-            </svg>
+            <div class="d-dz-pad" data-dz-pad aria-hidden="true">
+              <svg viewBox="0 0 160 160">
+                <circle class="d-plot-edge" cx="80" cy="80" r="68"/>
+                <circle class="d-dz-outer" data-dz-outer-ring cx="80" cy="80" r="54.4"/>
+                <circle class="d-dz-inner" data-dz-inner-ring cx="80" cy="80" r="13.6"/>
+                <path class="d-grid-line" d="M12 80h136M80 12v136"/>
+                <line class="d-dz-vector" data-dz-vector x1="80" y1="80" x2="80" y2="80"/>
+                <circle class="d-dz-input" data-dz-pointer cx="80" cy="80" r="6"/>
+              </svg>
+              <span class="d-dz-grab" data-dz-grab></span>
+            </div>
             <svg class="d-dz-graph" viewBox="0 0 170 160" aria-hidden="true">
               <path class="d-grid-line" d="M26 27h128M26 51h128M26 75h128M26 99h128M58 27v96m32-96v96m32-96v96m32-96v96"/>
               <path class="d-plot-edge" d="M26 27v96h128"/>
@@ -307,7 +315,7 @@
 
     <section class="d-forza" aria-labelledby="d-forza-title">
       <div class="wrap d-forza-inner">
-        <figure class="d-forza-image" data-d-forza-swipe><img src="../images/teamreact3.png" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="d-forza-image" data-d-forza-swipe><img src="assets/home-d-forza.webp" width="1472" height="920" alt="" loading="lazy" decoding="async"></figure>
         <div class="d-forza-copy" tabindex="0">
           <h2 id="d-forza-title">Forza Hall</h2>
           <div class="d-driver">

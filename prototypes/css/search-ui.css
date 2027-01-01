@@ -92,14 +92,30 @@
 .d-search-keys span:not(:last-child) { margin-inline-end: var(--s3); }
 
 .d-search-lock { overflow: hidden; overscroll-behavior: none; }
-.d-search-full { height: var(--search-height); width: var(--search-width); }
+.d-search-full {
+  height: var(--search-height, 100vh);
+  height: var(--search-height, 100dvh);
+}
 .d-search-mobile-bar {
   display: flex;
+  flex: none;
   justify-content: flex-end;
-  padding: max(env(safe-area-inset-top), var(--s2)) var(--s4) 0;
+  padding-inline: var(--s2);
+  border-bottom: 1px solid var(--line);
 }
-.d-search-close { padding: var(--s2) var(--s3); font-weight: 650; }
-.d-search-full form { padding: 0 var(--s4) var(--s3); background: var(--d-panel); border-bottom: 1px solid var(--line); }
+.d-search-close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  font-weight: 650;
+}
+.d-search-close svg { width: var(--s4); height: var(--s4); fill: none; stroke: currentColor; stroke-width: 2; }
+.d-search-full .d-search-mobile-bar {
+  padding: max(env(safe-area-inset-top), var(--s2)) var(--s4) 0;
+  border-bottom: 0;
+}
+.d-search-full form { flex: none; padding: 0 var(--s4) var(--s3); background: var(--d-panel); border-bottom: 1px solid var(--line); }
 .d-search-full .d-search-scroll { flex: 1; padding-bottom: env(safe-area-inset-bottom); }
 
 @media (min-width: 768px) {

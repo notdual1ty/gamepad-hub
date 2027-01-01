@@ -12,7 +12,8 @@ const viewport = panel.querySelector(".d-search-scroll");
 const status = panel.querySelector(".d-search-status");
 const results = panel.querySelector(".d-search-results");
 const more = panel.querySelector(".d-search-more");
-const mobile = matchMedia("(width < 768px)");
+const narrow = matchMedia("(width < 768px)");
+const touch = matchMedia("(any-pointer: coarse)");
 const visual = window.visualViewport;
 const directLimit = 8;
 const relatedLimit = 5;
@@ -42,7 +43,7 @@ let expanded = false;
 let restoredFocus = false;
 let mobileOpen = false;
 let open = false;
-let unlockPage;
+let previousPosition;
 let visibleRows = [];
 let lastInput = "";
 
@@ -262,6 +263,12 @@ function placePanel() {
   const left = visual?.offsetLeft ?? 0;
   const width = visual?.width ?? document.documentElement.clientWidth;
   const height = visual?.height ?? window.innerHeight;
+  // Once expanded, keep the same panel and result list until dismissed.
+  const availableHeight = height * (visual?.scale ?? 1);
+  if (!mobileOpen && (narrow.matches || (touch.matches && availableHeight <= 500))) {
+    expandPanel();
+  }
+  mobileBar.hidden = !mobileOpen && !touch.matches;
   const rect = form.querySelector(".search-field").getBoundingClientRect();
   if (!mobileOpen && (rect.bottom < top || rect.top > top + height)) {
     hide();
@@ -274,35 +281,31 @@ function placePanel() {
   const size = mobileOpen ? width : Math.min(rect.width, width);
   panel.style.setProperty("--search-width", size + "px");
   panel.style.setProperty("--search-left", (mobileOpen ? left : Math.min(Math.max(rect.left, left), left + width - size)) + "px");
-  panel.style.setProperty("--search-height", (mobileOpen ? height : Math.max(80, Math.min(544, putAbove ? above : below))) + "px");
+  if (mobileOpen && !visual) panel.style.removeProperty("--search-height");
+  else panel.style.setProperty("--search-height", (mobileOpen ? height : Math.max(80, Math.min(544, putAbove ? above : below))) + "px");
   panel.style.setProperty("--search-top", (mobileOpen ? top : putAbove ? rect.top - gap : rect.bottom + gap) + "px");
   panel.classList.toggle("d-search-above", putAbove);
+}
+
+function expandPanel() {
+  const focused = document.activeElement;
+  slot.style.minHeight = form.getBoundingClientRect().height + "px";
+  mobileOpen = true;
+  document.documentElement.classList.add("d-search-lock");
+  panel.classList.add("d-search-full");
+  mobileBar.after(form);
+  if (form.contains(focused)) focused.focus({preventScroll: true});
 }
 
 function show() {
   if (open) return false;
   open = true;
-  mobileOpen = mobile.matches;
-  if (mobileOpen) {
-    const bounds = form.getBoundingClientRect();
-    const x = window.scrollX;
-    const y = window.scrollY;
-    slot.style.minHeight = bounds.height + "px";
-    document.documentElement.classList.add("d-search-lock");
-    unlockPage = () => {
-      document.documentElement.classList.remove("d-search-lock");
-      slot.style.minHeight = "";
-      window.scrollTo({left: x, top: y, behavior: "instant"});
-    };
-    mobileBar.hidden = false;
-    mobileBar.after(form);
-    panel.classList.add("d-search-full");
-  }
+  previousPosition = {left: window.scrollX, top: window.scrollY};
   panel.hidden = false;
   panel.inert = false;
+  panel.showPopover?.();
   placePanel();
   if (!open) return false;
-  panel.showPopover?.();
   submit.setAttribute("aria-expanded", "true");
   if (mobileOpen) field.focus({preventScroll: true});
   update({reset: true});
@@ -320,9 +323,12 @@ function hide({restore = false} = {}) {
   if (mobileOpen) {
     slot.prepend(form);
     panel.classList.remove("d-search-full");
-    mobileBar.hidden = true;
-    unlockPage();
-    unlockPage = undefined;
+    document.documentElement.classList.remove("d-search-lock");
+    slot.style.minHeight = "";
+  }
+  mobileBar.hidden = true;
+  if (mobileOpen || (restore && touch.matches)) {
+    window.scrollTo({...previousPosition, behavior: "instant"});
   }
   if (restore) {
     restoredFocus = true;
@@ -434,5 +440,6 @@ window.addEventListener("resize", placePanel);
 new ResizeObserver(placePanel).observe(slot.closest(".a-copy"));
 visual?.addEventListener("resize", placePanel);
 visual?.addEventListener("scroll", placePanel);
-mobile.addEventListener("change", () => hide({restore:true}));
+narrow.addEventListener("change", placePanel);
+touch.addEventListener("change", placePanel);
 window.addEventListener("pagehide", () => hide());

@@ -93,15 +93,24 @@ import {readSource} from "./source-cache.mjs";
     let selected = -1;
     let animation;
     let portraitAnimation;
+    const optimizedThumbnails = new Set([
+      "flydigi-apex-5", "flydigi-apex-4", "flydigi-apex-6", "flydigi-vader-4-pro",
+      "flydigi-vader-5s", "gamesir-g7-pro", "dualsense", "xbox-elite-2",
+      "xbox-one-1708", "xbox-series-xs", "zd-ultimate-legend"
+    ]);
     const choices = models.map((model, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.dModel = "";
       button.setAttribute("aria-controls","d-selection");
       const image = new Image();
-      image.src = `../${model.image}`;
+      const filename = model.image.slice("images/".length);
       image.alt = "";
       image.loading = "lazy";
+      image.decoding = "async";
+      image.src = optimizedThumbnails.has(filename.slice(0, -".webp".length))
+        ? `assets/home-d-thumb-${filename}`
+        : `../${model.image}`;
       const label = document.createElement("span");
       label.textContent = titleFor(model);
       button.append(image, label);

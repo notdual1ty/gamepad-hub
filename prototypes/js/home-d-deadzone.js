@@ -5,6 +5,7 @@
   const find = selector => demo.querySelector(selector);
   const form = find("form");
   const pad = find("[data-dz-pad]");
+  const grab = find("[data-dz-grab]");
   const input = find("[data-dz-input]");
   const inner = find("#d-dz-inner");
   const outer = find("#d-dz-outer");
@@ -25,7 +26,7 @@
   const graphY = ratio => 123 - 96 * ratio;
   const clamp = value => Math.max(0, Math.min(1, value));
   let angle = 0;
-  let activePointer = null;
+  let gesture;
 
   function render() {
     // Slider limits preserve a gap of at least one percentage point.
@@ -38,8 +39,12 @@
 
     innerRing.setAttribute("r", radius * low);
     outerRing.setAttribute("r", radius * high);
-    pointer.setAttribute("cx", center + Math.cos(angle) * r * radius);
-    pointer.setAttribute("cy", center + Math.sin(angle) * r * radius);
+    const x = center + Math.cos(angle) * r * radius;
+    const y = center + Math.sin(angle) * r * radius;
+    pointer.setAttribute("cx", x);
+    pointer.setAttribute("cy", y);
+    grab.style.left = x / 1.6 + "%";
+    grab.style.top = y / 1.6 + "%";
     vector.setAttribute("x2", center + Math.cos(angle) * output * radius);
     vector.setAttribute("y2", center + Math.sin(angle) * output * radius);
 
@@ -56,30 +61,58 @@
 
   function movePointer(event) {
     const bounds = pad.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) * 160 / bounds.width - center;
-    const y = (event.clientY - bounds.top) * 160 / bounds.height - center;
+    const x = (event.clientX - bounds.left - gesture.offsetX) * 160 / bounds.width - center;
+    const y = (event.clientY - bounds.top - gesture.offsetY) * 160 / bounds.height - center;
     if (x || y) angle = Math.atan2(y, x);
     input.value = Math.round(100 * clamp(Math.hypot(x, y) / radius));
     render();
   }
 
   pad.addEventListener("pointerdown", event => {
-    if (activePointer !== null || event.button !== 0) return;
-    activePointer = event.pointerId;
-    pad.setPointerCapture(activePointer);
-    movePointer(event);
+    if (gesture || !event.isPrimary || event.button !== 0) return;
+    const grabbed = event.pointerType !== "mouse" && event.target === grab;
+    const marker = grab.getBoundingClientRect();
+    gesture = {
+      id: event.pointerId,
+      drag: grabbed || event.pointerType === "mouse",
+      startX: event.clientX,
+      startY: event.clientY,
+      startTime: event.timeStamp,
+      offsetX: grabbed ? event.clientX - (marker.left + marker.width / 2) : 0,
+      offsetY: grabbed ? event.clientY - (marker.top + marker.height / 2) : 0,
+      moved: false
+    };
+    pad.setPointerCapture(gesture.id);
+    if (event.pointerType === "mouse") movePointer(event);
   });
+  function trackMovement(event) {
+    gesture.moved ||= Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) > 8;
+  }
   pad.addEventListener("pointermove", event => {
-    if (event.pointerId === activePointer) movePointer(event);
+    if (gesture?.id !== event.pointerId) return;
+    trackMovement(event);
+    if (gesture.drag) movePointer(event);
   });
-  pad.addEventListener("lostpointercapture", event => {
-    if (event.pointerId === activePointer) activePointer = null;
+  pad.addEventListener("pointerup", event => {
+    if (gesture?.id !== event.pointerId) return;
+    trackMovement(event);
+    const bounds = pad.getBoundingClientRect();
+    const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+      event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+    if (gesture.drag || (inside && !gesture.moved && event.timeStamp - gesture.startTime < 350)) movePointer(event);
+    gesture = undefined;
   });
+  function cancelGesture(event) {
+    if (gesture?.id === event.pointerId) gesture = undefined;
+  }
+  pad.addEventListener("pointercancel", cancelGesture);
+  pad.addEventListener("lostpointercapture", cancelGesture);
 
   form.addEventListener("input", render);
   form.addEventListener("reset", event => {
     event.preventDefault();
-    if (activePointer !== null) pad.releasePointerCapture(activePointer);
+    if (gesture && pad.hasPointerCapture(gesture.id)) pad.releasePointerCapture(gesture.id);
+    gesture = undefined;
     angle = 0;
     inner.max = Number(outer.defaultValue) - 1;
     outer.min = Number(inner.defaultValue) + 1;
