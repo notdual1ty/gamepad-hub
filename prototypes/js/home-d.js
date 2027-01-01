@@ -19,13 +19,51 @@ import {readSource} from "./source-cache.mjs";
   onLanguage(localizeMetadata);
 
   const format = number => String(number).padStart(2, "0");
+  const technicalValue = (ru, en = ru) => ({ru, en, technical: true});
+  const resolveValue = value => {
+    if (value && typeof value === "object") {
+      if (Array.isArray(value.parts)) return {parts: value.parts.map(resolveValue)};
+      return {text: t(value.ru, value.en ?? value.ru), technical: Boolean(value.technical)};
+    }
+    if (typeof value === "string") {
+      const [ru, en = ru] = value.split("|");
+      return {text: t(ru, en), technical: false};
+    }
+    return {text: value == null ? "" : String(value), technical: false};
+  };
+  const isPresent = value => {
+    if (value == null) return false;
+    if (Array.isArray(value.parts)) return value.parts.some(isPresent);
+    if (value && typeof value === "object" && Object.prototype.hasOwnProperty.call(value, "text")) return isPresent(value.text);
+    if (typeof value === "string") return value.trim() !== "" && value !== "\u2014";
+    return true;
+  };
+  function appendValue(node, value) {
+    if (!isPresent(value)) return;
+    if (value && typeof value === "object" && Object.prototype.hasOwnProperty.call(value, "text")) {
+      const span = document.createElement("span");
+      span.textContent = value.text;
+      if (value.technical) span.className = "is-technical";
+      node.append(span);
+      return;
+    }
+    const resolved = resolveValue(value);
+    if (resolved.parts) {
+      resolved.parts.forEach(part => appendValue(node, part));
+      return;
+    }
+    const span = document.createElement("span");
+    span.textContent = resolved.text;
+    if (resolved.technical) span.className = "is-technical";
+    node.append(span);
+  }
   function rows(list, values) {
-    list.replaceChildren(...values.filter(([, value]) => value != null && value !== "" && value !== "—").map(([label, value]) => {
+    list.replaceChildren(...values.filter(([, value]) => isPresent(value)).map(([label, value]) => {
       const row = document.createElement("div");
       const term = document.createElement("dt");
       const detail = document.createElement("dd");
       term.textContent = label;
-      detail.textContent = value;
+      appendValue(detail, value);
       row.append(term, detail);
       return row;
     }));
@@ -126,8 +164,13 @@ import {readSource} from "./source-cache.mjs";
       link.firstElementChild.textContent = review ? t("Открыть обзор ↗","Open review ↗") : t("Открыть карточку ↗","Open model card ↗");
       const labels = [t("Стики","Sticks"),t("Триггеры","Triggers"),t("Подключение","Connection"),t("Опрос","Polling"),t("Платформы","Platforms")];
       rows(by("[data-d-passport]"), (specs[model.id] || []).map((value, i) => {
+        if (i !== 3) return [labels[i], value];
+        if (!isPresent(value)) return [labels[i], null];
         const [ru, en = ru] = value.split("|");
-        return [labels[i], t(ru,en)];
+        const [frequencyRu, ...restRu] = ru.split(" \u00b7 ");
+        const [frequencyEn, ...restEn] = en.split(" \u00b7 ");
+        const rest = restRu.length ? {ru:` \u00b7 ${restRu.join(" \u00b7 ")}`, en:` \u00b7 ${restEn.join(" \u00b7 ")}`} : null;
+        return [labels[i], {parts:[technicalValue(frequencyRu, frequencyEn), rest]}];
       }));
     }
     function select(index, focus = false) {
@@ -190,11 +233,12 @@ import {readSource} from "./source-cache.mjs";
       by("[data-d-team]").textContent = [driver.game,driver.team].filter(Boolean).join(" · ");
       icon.hidden = !teamIcons[driver.team];
       if (!icon.hidden) icon.src = driver.team === "K1Z" ? teamIcons.K1Z : `../assets/teams/${teamIcons[driver.team]}`;
-      rows(by("[data-d-setup]"),[
+      const setup = by("[data-d-setup]");
+      rows(setup,[
         [t("Геймпад","Controller"),driver.gamepad],
         [t("Руление","Steering"),driver.steering === "Simulation" ? t("Симуляция","Simulation") : driver.steering === "Стандартное" ? t("Стандартное","Standard") : ""],
-        [t("Мёртвая зона · внутр. / внеш.","Dead zone · inner / outer"),steeringInside != null && steeringOutside != null ? `${steeringInside} / ${steeringOutside}` : ""],
-        [t("Линейность руления","Steering linearity"),linearity]
+        [t("Мёртвая зона · внутр. / внеш.","Dead zone · inner / outer"),steeringInside != null && steeringOutside != null ? technicalValue(`${steeringInside} / ${steeringOutside}`) : null],
+        [t("Линейность руления","Steering linearity"),linearity != null ? technicalValue(linearity) : null]
       ]);
       by("[data-d-driver-position]").textContent = `${format(current+1)} / ${format(drivers.length)}`;
     }

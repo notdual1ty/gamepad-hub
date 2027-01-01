@@ -12,6 +12,32 @@
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/home-a.css">
   <link rel="stylesheet" href="css/home-d.css">
+  <link rel="stylesheet" href="css/surface-system.css">
+  <link rel="stylesheet" href="css/palette-system.css">
+  <link rel="stylesheet" href="css/typography-system.css">
+  <script>
+    const query = new URLSearchParams(location.search);
+    const requestedSurface = query.get("surface");
+    const requestedPalette = query.get("palette");
+    const requestedType = query.get("type");
+    document.documentElement.dataset.surface = ["a", "b", "c", "d", "e", "f", "rc2"].includes(requestedSurface) ? requestedSurface : "e";
+    document.documentElement.dataset.palette = ["original", "blue", "turquoise", "lime"].includes(requestedPalette) ? requestedPalette : "blue";
+    document.documentElement.dataset.type = ["original", "evolution", "editorial", "motorsport"].includes(requestedType) ? requestedType : "editorial";
+    const legacyFonts = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Russo+One&display=swap";
+    const fontSources = {
+      original: legacyFonts,
+      evolution: legacyFonts,
+      editorial: "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Russo+One&display=swap",
+      motorsport: "https://fonts.googleapis.com/css2?family=Exo+2:wght@800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    };
+    if (fontSources[document.documentElement.dataset.type]) {
+      const fontLink = document.createElement("link");
+      fontLink.rel = "stylesheet";
+      fontLink.href = fontSources[document.documentElement.dataset.type];
+      fontLink.dataset.typographyFonts = document.documentElement.dataset.type;
+      document.head.append(fontLink);
+    }
+  </script>
   <script src="js/shared.js" defer></script>
   <link rel="stylesheet" href="css/search-ui.css">
   <script type="module" src="js/home-d.js"></script>
@@ -60,6 +86,12 @@
       </div>
     </section>
     <section class="d-collection" aria-labelledby="d-collection-title">
+      <div class="surface-stamps surface-stamps-collection" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-intrax stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
       <div class="wrap">
         <div class="d-section-head">
           <h2 id="d-collection-title" data-en="My Collection">Моя коллекция</h2>
@@ -256,6 +288,11 @@
     </section>
 
     <div class="wrap d-editorial">
+      <div class="surface-stamps surface-stamps-editorial" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-japan stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
       <article class="d-story" aria-labelledby="d-story-title">
         <section class="d-deadzone" data-d-deadzone aria-labelledby="d-dz-title">
           <h3 id="d-dz-title" data-en="Dead zone demo">Демонстрация мёртвых зон</h3>
@@ -314,6 +351,12 @@
     </div>
 
     <section class="d-forza" aria-labelledby="d-forza-title">
+      <div class="surface-stamps surface-stamps-forza" aria-hidden="true">
+        <span class="surface-stamp stamp-skull stamp-primary"></span>
+        <span class="surface-stamp stamp-react stamp-secondary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
       <div class="wrap d-forza-inner">
         <figure class="d-forza-image" data-d-forza-swipe><img src="assets/home-d-forza.webp" width="1472" height="920" alt="" loading="lazy" decoding="async"></figure>
         <div class="d-forza-copy" tabindex="0">

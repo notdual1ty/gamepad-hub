@@ -313,6 +313,6 @@
         modelTitle.scrollIntoView({block: "start"});
       }
     }));
-    if (en) features.textContent = choices[0].dataset.featuresEn;
+    if (lang === "en") features.textContent = choices[0].dataset.featuresEn;
   }
 }());

@@ -1,0 +1,159 @@
+/* V2.8.2C: semantic typography experiment for the homepage prototype. */
+:root {
+  --type-display-family: var(--display);
+  --type-body-family: var(--body);
+  --type-mono-family: var(--mono);
+  --type-size-display: clamp(3rem, 5vw, 3.75rem);
+  --type-size-h1: clamp(2.5rem, 4.4vw, 3.5rem);
+  --type-size-h2: clamp(1.75rem, 2.6vw, 2.125rem);
+  --type-size-h3: 1.25rem;
+  --type-size-lead: 1.0625rem;
+  --type-size-body: 1rem;
+  --type-size-ui: .9375rem;
+  --type-size-label: .875rem;
+  --type-size-caption: .8125rem;
+  --type-size-technical: .875rem;
+  --type-size-numeric: .9375rem;
+  --type-size-metadata: .75rem;
+  --type-leading-display: .98;
+  --type-leading-heading: 1.1;
+  --type-leading-body: 1.55;
+  --type-leading-ui: 1.35;
+  --type-leading-caption: 1.4;
+  --type-tracking-display: 0;
+  --type-tracking-label: .02em;
+  --type-tracking-metadata: .03em;
+}
+
+:root[data-type="evolution"] {
+  --display: "Russo One", "Arial Black", Arial, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --type-size-display: clamp(3rem, 5vw, 3.75rem);
+  --type-size-h1: clamp(2.5rem, 4.4vw, 3.5rem);
+  --type-size-h2: clamp(1.75rem, 2.6vw, 2.125rem);
+}
+
+:root[data-type="editorial"] {
+  --display: "Russo One", "Arial Black", Arial, sans-serif;
+  --body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --type-size-display: clamp(3rem, 5vw, 3.75rem);
+  --type-size-h1: clamp(2.5rem, 4.4vw, 3.5rem);
+  --type-size-h2: clamp(1.75rem, 2.6vw, 2.125rem);
+  --type-size-body: 1.03125rem;
+  --type-leading-body: 1.58;
+}
+
+:root[data-type="motorsport"] {
+  --display: "Exo 2", "Arial Black", Arial, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --type-size-display: clamp(3rem, 5vw, 3.75rem);
+  --type-size-h1: clamp(2.5rem, 4.4vw, 3.5rem);
+  --type-size-h2: clamp(1.75rem, 2.6vw, 2.125rem);
+  --type-size-body: 1rem;
+  --type-leading-body: 1.52;
+  --type-tracking-display: .01em;
+}
+
+:root:not([data-type="original"]) body.concept-d {
+  font-family: var(--type-body-family);
+  font-size: var(--type-size-body);
+  line-height: var(--type-leading-body);
+}
+:root:not([data-type="original"]) body.concept-d h1,
+:root:not([data-type="original"]) body.concept-d h2,
+:root:not([data-type="original"]) body.concept-d h3 {
+  font-family: var(--type-display-family);
+  line-height: var(--type-leading-heading);
+  letter-spacing: var(--type-tracking-display);
+}
+:root:not([data-type="original"]) body.concept-d h1 { font-size: var(--type-size-h1); }
+:root:not([data-type="original"]) body.concept-d h2 { font-size: var(--type-size-h2); }
+:root:not([data-type="original"]) body.concept-d h3 { font-size: var(--type-size-h3); }
+:root:not([data-type="original"]) body.concept-d p { line-height: var(--type-leading-body); }
+:root:not([data-type="original"]) body.concept-d .a-copy .lede,
+:root:not([data-type="original"]) body.concept-d .lede { font-size: var(--type-size-lead); line-height: 1.5; }
+
+:root:not([data-type="original"]) body.concept-d .menu-toggle,
+:root:not([data-type="original"]) body.concept-d .primary-nav a,
+:root:not([data-type="original"]) body.concept-d .languages,
+:root:not([data-type="original"]) body.concept-d .button,
+:root:not([data-type="original"]) body.concept-d .text-link,
+:root:not([data-type="original"]) body.concept-d input,
+:root:not([data-type="original"]) body.concept-d select,
+:root:not([data-type="original"]) body.concept-d button { font-family: var(--type-body-family); font-size: var(--type-size-ui); line-height: var(--type-leading-ui); }
+:root:not([data-type="original"]) body.concept-d .brand { font-family: var(--type-mono-family); font-size: 1.0625rem; }
+:root:not([data-type="original"]) body.concept-d .kicker,
+:root:not([data-type="original"]) body.concept-d .d-position,
+:root:not([data-type="original"]) body.concept-d .d-search-keys,
+:root:not([data-type="original"]) body.concept-d .footer-end,
+:root:not([data-type="original"]) body.concept-d .d-video-meta,
+:root:not([data-type="original"]) body.concept-d .d-driver p { font-family: var(--type-mono-family); font-size: var(--type-size-metadata); line-height: 1.5; letter-spacing: var(--type-tracking-metadata); }
+:root:not([data-type="original"]) body.concept-d .local-search label,
+:root:not([data-type="original"]) body.concept-d .d-passport dt,
+:root:not([data-type="original"]) body.concept-d .d-setup dt,
+:root:not([data-type="original"]) body.concept-d .d-dz-controls label { font-size: var(--type-size-label); line-height: var(--type-leading-ui); letter-spacing: var(--type-tracking-label); }
+:root:not([data-type="original"]) body.concept-d .d-dz-controls output,
+:root:not([data-type="original"]) body.concept-d .d-dz-readings b,
+:root:not([data-type="original"]) body.concept-d .d-part-detail.is-technical { font-family: var(--type-mono-family); font-size: var(--type-size-technical); line-height: 1.45; font-variant-numeric: tabular-nums; }
+:root:not([data-type="original"]) body.concept-d .d-passport dd,
+:root:not([data-type="original"]) body.concept-d .d-setup dd,
+:root:not([data-type="original"]) body.concept-d .d-dz-readings,
+:root:not([data-type="original"]) body.concept-d .d-part-detail { font-family: var(--type-body-family); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+:root:not([data-type="original"]) body.concept-d .d-passport dd.is-technical,
+:root:not([data-type="original"]) body.concept-d .d-setup dd.is-technical,
+:root:not([data-type="original"]) body.concept-d .d-dz-readings b,
+:root:not([data-type="original"]) body.concept-d .d-dz-controls output { font-family: var(--type-mono-family); font-size: var(--type-size-technical); line-height: 1.45; font-variant-numeric: tabular-nums; }
+:root:not([data-type="original"]) body.concept-d .d-tech-reference,
+:root:not([data-type="original"]) body.concept-d .d-bench-hint,
+:root:not([data-type="original"]) body.concept-d .d-story summary,
+:root:not([data-type="original"]) body.concept-d small { font-size: var(--type-size-caption); line-height: var(--type-leading-caption); }
+:root:not([data-type="original"]) body.concept-d .d-model-copy h3 { font-size: var(--type-size-display); line-height: var(--type-leading-display); }
+:root:not([data-type="original"]) body.concept-d .d-garage-copy h2,
+:root:not([data-type="original"]) body.concept-d .d-forza-copy > h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: var(--type-leading-display); }
+:root:not([data-type="original"]) body.concept-d .d-video-title,
+:root:not([data-type="original"]) body.concept-d .d-driver h3 { font-size: var(--type-size-h3); line-height: 1.25; }
+:root:not([data-type="original"]) body.concept-d .d-driver h3 {
+  font-family: var(--type-body-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+:root:not([data-type="original"]) body.concept-d .site-footer .footer-grid h2 {
+  font-family: var(--type-body-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+body.concept-d .is-technical {
+  font-family: var(--type-mono-family);
+  font-variant-numeric: tabular-nums;
+}
+:root:not([data-type="original"]) body.concept-d .d-diagram text { font-family: var(--type-mono-family); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 767px) {
+  :root[data-type="evolution"],
+  :root[data-type="editorial"],
+  :root[data-type="motorsport"] {
+    --type-size-display: clamp(36px, 10vw, 44px);
+    --type-size-h1: clamp(30px, 8.8vw, 38px);
+    --type-size-h2: clamp(22px, 6vw, 28px);
+    --type-size-h3: 1.125rem;
+    --type-size-lead: 1rem;
+    --type-size-body: 1rem;
+    --type-size-ui: 1rem;
+    --type-size-label: .8125rem;
+    --type-size-caption: .75rem;
+    --type-size-technical: .8125rem;
+    --type-size-metadata: .75rem;
+  }
+  :root:not([data-type="original"]) body.concept-d .d-garage-copy h2,
+  :root:not([data-type="original"]) body.concept-d .d-forza-copy > h2 { font-size: clamp(2rem, 10vw, 2.75rem); }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) and (max-height: 500px) and (orientation: landscape) {
+  :root:not([data-type="original"]) body.concept-d .a-copy h1 { font-size: 32px; }
+  :root:not([data-type="original"]) body.concept-d .a-copy .lede { font-size: 16px; }
+}

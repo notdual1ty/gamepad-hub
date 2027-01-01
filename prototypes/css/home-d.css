@@ -82,9 +82,9 @@
 [data-d-diagram="pot"] .d-sensor-pot,
 [data-d-diagram="hall"] :is(.d-sensor-magnet, .d-sensor-hall),
 [data-d-diagram="tmr"] :is(.d-sensor-magnet, .d-sensor-tmr) { display: inline; }
-.d-diagram-caption { margin: var(--s2) var(--s1) 0; font: .75rem/1.45 var(--mono); text-align: center; }
+.d-diagram-caption { margin: var(--s2) var(--s1) 0; font: .75rem/1.45 var(--body); text-align: center; }
 .d-callouts { display: flex; flex-wrap: wrap; gap: var(--s1); justify-content: center; }
-.d-callouts button, .d-dz-controls button { min-height: 44px; padding-inline: var(--s2); border: 1px solid var(--line); color: var(--text); background: var(--d-panel); font: .8rem/1.2 var(--mono); }
+.d-callouts button, .d-dz-controls button { min-height: 44px; padding-inline: var(--s2); border: 1px solid var(--line); color: var(--text); background: var(--d-panel); font: .8rem/1.2 var(--body); }
 .d-callouts button[aria-pressed="true"], .d-callouts button:hover, .d-dz-controls button:hover { color: var(--accent); border-color: var(--accent); }
 .d-callouts button b { font-weight: inherit; }
 .d-callouts button span { color: var(--accent); margin-inline-end: var(--s1); }
@@ -95,7 +95,7 @@
 .d-tech-sources a { color: var(--accent); text-decoration: underline; }
 .d-tech-sources img { width: 124px; height: auto; margin-top: var(--s3); background: var(--d-panel); transform: rotate(180deg); }
 .d-tech-switch { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s2) 0 var(--s3); }
-.d-tech-switch button { padding-inline: var(--s3); border-bottom: 2px solid var(--line); font: 600 .875rem/1 var(--mono); }
+.d-tech-switch button { padding-inline: var(--s3); border-bottom: 2px solid var(--line); font: 600 .875rem/1 var(--body); }
 .d-tech-switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .d-tech > p { margin-bottom: var(--s1); }
 .d-bench { scroll-margin-block-start: var(--s4); }
@@ -189,7 +189,7 @@ label[for="d-dz-outer"]::before { border: 1px dashed var(--accent); background: 
 .d-setup { display: grid; gap: var(--s2); margin: var(--s5) 0; }
 .d-setup div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
 .d-setup dt { color: var(--muted); font-size: .875rem; }
-.d-setup dd { color: var(--text); margin: 0; text-align: end; font: 600 .8125rem/1.5 var(--mono); }
+.d-setup dd { color: var(--text); margin: 0; text-align: end; font: 600 .8125rem/1.5 var(--body); }
 
 @media (min-width: 768px) {
   .d-collection { padding-block: var(--s7); }
@@ -234,7 +234,7 @@ label[for="d-dz-outer"]::before { border: 1px dashed var(--accent); background: 
 .d-passport { margin: 0; font-size: .875rem; }
 .d-passport > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s2); align-items: baseline; padding-block: var(--s2); border-top: 1px solid var(--line); }
 .d-passport dt { color: var(--muted); }
-.d-passport dd { margin: 0; text-align: end; font: 600 .8rem/1.45 var(--mono); overflow-wrap: anywhere; }
+.d-passport dd { margin: 0; text-align: end; font: 600 .8rem/1.45 var(--body); overflow-wrap: anywhere; }
 .d-device { padding: var(--s2); border-bottom: 1px solid var(--line); }
 .d-stick svg { width: min(100%, 152px); }
 .d-triggers { display: grid; gap: var(--s1); padding-top: var(--s3); margin-top: var(--s3); border-top: 1px solid var(--line); }
