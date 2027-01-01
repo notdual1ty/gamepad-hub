@@ -254,7 +254,7 @@
 
       <h3 class="lab-h">Принцип работы датчиков</h3>
       <div class="stk-sensors">
-        <article class="stk-card stk-card--pot">
+        <article id="stick-potentiometers" class="stk-card stk-card--pot">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-res" d="M59 65 A70 70 0 0 1 181 65"/>
             <path class="stk-res-in" d="M59 65 A70 70 0 0 1 181 65"/>
@@ -274,7 +274,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--hall">
+        <article id="stick-hall" class="stk-card stk-card--hall">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-field stk-field--1" d="M110 74 C106 112 134 112 130 74"/>
             <path class="stk-field stk-field--2" d="M102 72 C92 128 148 128 138 72"/>
@@ -297,7 +297,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--tmr">
+        <article id="stick-tmr" class="stk-card stk-card--tmr">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-field stk-field--1" d="M104 22 C66 36 66 92 104 106"/>
             <path class="stk-field stk-field--2" d="M96 20 C46 38 46 96 96 110"/>
@@ -324,7 +324,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--ind">
+        <article id="stick-inductive" class="stk-card stk-card--ind">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <rect class="stk-pcb" x="36" y="104" width="168" height="6"/>
             <path class="stk-coil" d="M48 96 q8 -22 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
@@ -384,35 +384,35 @@
 
       <h3 class="lab-h stk-h">Актуальные модули стиков (2025–2026)</h3>
       <div class="stk-modules">
-        <article class="stk-card stk-mod">
+        <article id="stick-js13-js16" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/intrax.svg);--w:150px;right:-30px;bottom:-20px;transform:rotate(-14deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-07.svg);--w:110px;right:70px;bottom:-34px;transform:rotate(18deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR</span>
           <h4>K-Silver JS13 / JS16</h4>
           <p>Флагманские магниторезистивные модули актуального поколения: ставятся в Flydigi Vader 5S, Apex 6 и свежие ревизии кастомных падов.</p>
           <p>Чёткий ноль без программного сглаживания, линейный отклик на уровне ALPS и минимальный инпут-лаг.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-jh16" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/boxcut.svg);--w:150px;right:-24px;bottom:-26px;transform:rotate(12deg);opacity:0.14"></i><i style="background-image:url(images/bg-icon-14.svg);--w:115px;right:80px;bottom:-40px;transform:rotate(-16deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--dim">HALL</span>
           <h4>K-Silver JH16</h4>
           <p>Массовый модуль на эффекте Холла: встречается в Flydigi Vader 4 Pro, Apex 4/5 и ряде моделей GameSir.</p>
           <p>Не боится износа дорожек, но даёт лёгкую S-образную нелинейность у краёв хода, которую компенсируют кривыми в софте.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-gulikit-tmr" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/bg-icon-25.svg);--w:160px;right:-30px;bottom:-40px;transform:rotate(20deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-12.svg);--w:110px;right:90px;bottom:-30px;transform:rotate(-10deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR</span>
           <h4>Gulikit TMR</h4>
           <p>Готовые модули для апгрейда и топовых сборок, в том числе линейка модульных стиков для ZD Ultimate Legend и кастомных DualSense.</p>
           <p>Высокая плотность магнитного поля, низкое энергопотребление и сменные шляпки.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-ginfull" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/japansymbols.svg);--w:150px;right:-20px;bottom:-30px;transform:rotate(-16deg);opacity:0.14"></i><i style="background-image:url(images/bg-icon-20.svg);--w:110px;right:70px;bottom:-36px;transform:rotate(14deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR / HALL</span>
           <h4>Ginfull TMR / Hall v5</h4>
           <p>Главный народный стандарт для перепайки и кастомизации штатных Sony DualSense и Xbox Series.</p>
           <p>Переводят стоковый геймпад на бесконтактные датчики с минимальной подстройкой центра.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-rkjxv" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/bg-icon-05.svg);--w:170px;right:-34px;bottom:-30px;transform:rotate(20deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-28.svg);--w:115px;right:90px;bottom:-34px;transform:rotate(-12deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--dim">POT</span>
           <h4>ALPS RKJXV</h4>
@@ -477,8 +477,8 @@
         <a class="drv-row" href="https://store.steampowered.com/about/" target="_blank" rel="noopener" title="Подходит для: Xbox, PlayStation, Switch Pro, 8BitDo, Flydigi"><span class="drv-ico" aria-hidden="true">SI</span><span class="drv-main"><strong>Steam Input</strong><span class="drv-desc">Универсальная настройка геймпадов: переназначение, гироскоп, профили по играм</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://github.com/schmaldeo/DS4Windows/releases" target="_blank" rel="noopener" title="Подходит для: DualShock 4, DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DS</span><span class="drv-main"><strong>DS4Windows</strong><span class="drv-desc">Эмуляция Xbox 360 для DualShock 4 и DualSense: тачпад, гироскоп, макросы</span></span><span class="drv-tag">Эмулятор</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://apps.microsoft.com/detail/9nblggh30xj3" target="_blank" rel="noopener" title="Подходит для: Xbox Wireless, Elite Series 2, Adaptive"><span class="drv-ico" aria-hidden="true">XA</span><span class="drv-main"><strong>Xbox Accessories</strong><span class="drv-desc">Официальное приложение: кнопки, триггеры, стики и прошивка геймпадов Xbox</span></span><span class="drv-tag">Microsoft Store</span><span class="drv-btn">Открыть</span></a>
-        <a class="drv-row" href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener" title="Подходит для: DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DX</span><span class="drv-main"><strong>DualSenseX / DSX</strong><span class="drv-desc">Адаптивные триггеры, вибрация и световая панель DualSense на ПК</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Открыть</span></a>
-        <a class="drv-row" href="https://github.com/nefarius/HidHide/releases" target="_blank" rel="noopener" title="Подходит для: Любые HID-геймпады"><span class="drv-ico" aria-hidden="true">HH</span><span class="drv-main"><strong>HidHide</strong><span class="drv-desc">Скрывает физический геймпад от игр и убирает двойной ввод</span></span><span class="drv-tag">Драйвер</span><span class="drv-btn">Скачать</span></a>
+        <a class="drv-row" id="software-dsx" href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener" title="Подходит для: DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DX</span><span class="drv-main"><strong>DualSenseX / DSX</strong><span class="drv-desc">Адаптивные триггеры, вибрация и световая панель DualSense на ПК</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Открыть</span></a>
+        <a class="drv-row" id="software-hidhide" href="https://github.com/nefarius/HidHide/releases" target="_blank" rel="noopener" title="Подходит для: Любые HID-геймпады"><span class="drv-ico" aria-hidden="true">HH</span><span class="drv-main"><strong>HidHide</strong><span class="drv-desc">Скрывает физический геймпад от игр и убирает двойной ввод</span></span><span class="drv-tag">Драйвер</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://www.x360ce.com/" target="_blank" rel="noopener" title="Подходит для: Старые и бюджетные DirectInput-геймпады, рули"><span class="drv-ico" aria-hidden="true">XC</span><span class="drv-main"><strong>x360ce</strong><span class="drv-desc">Эмулятор XInput для старых DirectInput-геймпадов и рулей, ручной маппинг</span></span><span class="drv-tag">Эмулятор</span><span class="drv-btn">Открыть</span></a>
         <a class="drv-row" href="#testing" title="Подходит для: Все геймпады, определяемые Windows"><span class="drv-ico" aria-hidden="true">GT</span><span class="drv-main"><strong>Gamepad Tester Calibration</strong><span class="drv-desc">Калибровка через joy.cpl и проверка дрейфа и мёртвых зон в нашем тестере</span></span><span class="drv-tag">Онлайн</span><span class="drv-btn">Открыть</span></a>
         </div>
@@ -609,12 +609,12 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=40"></script>
+  <script src="data.js?v=41"></script>
   <script src="sticks.js?v=1"></script>
   <script src="webports.js?v=1"></script>
   <script src="pitwall.js?v=3"></script>
   <script src="youtube-feed.js?v=2"></script>
-  <script src="gamepad-tester.js?v=9"></script>
+  <script src="gamepad-tester.js?v=10"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

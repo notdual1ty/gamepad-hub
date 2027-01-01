@@ -170,7 +170,7 @@ function renderDrivers() {
   container.innerHTML = list.map(function(d) {
     const typeColor = TYPE_COLORS[d.type] || '#666';
     const compatible = d.compatible.join(', ');
-    return '<div class="driver-card">' +
+    return '<div class="driver-card" id="software-' + d.id + '">' +
       '<div class="driver-header">' +
         '<span class="driver-type" style="background:' + typeColor + '">' + TYPE_LABELS[d.type] + '</span>' +
         '<span class="driver-version">v' + d.version + '</span>' +
@@ -201,8 +201,33 @@ document.getElementById('driver-query').addEventListener('input', function(e) {
   renderDrivers();
 });
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderDrivers);
-} else {
+function openDriverAnchor() {
+  const id = new URL(location.href).hash.slice(1);
+  if (!DRIVERS.some(driver => "software-" + driver.id === id)) return;
+  let card = document.getElementById(id);
+  if (!card) {
+    document.querySelector('.filter-btn[data-type="all"]').click();
+    const search = document.getElementById('driver-query');
+    search.value = '';
+    currentQuery = '';
+    renderDrivers();
+    card = document.getElementById(id);
+  }
+  if (!card) return;
+  card.tabIndex = -1;
+  card.style.scrollMarginTop = 'calc(var(--header-h, 76px) + 12px)';
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:'start',behavior:'instant'});
+}
+
+function initDrivers() {
   renderDrivers();
+  openDriverAnchor();
+  window.addEventListener('hashchange', openDriverAnchor);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initDrivers);
+} else {
+  initDrivers();
 }

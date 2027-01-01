@@ -1297,6 +1297,11 @@
     if (next !== 'ru' && next !== 'en') return;
     try { localStorage.setItem('lang', next); } catch (e) {}
     if (next === lang) return;
+    var url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', next);
+      history.replaceState(history.state, '', url.href);
+    }
     if (window.GH_LIVE_LANG) { liveSwitch(next); return; }
     saveState();
     location.reload();

@@ -4,14 +4,17 @@
   const languageParam = new URL(location.href).searchParams.get("lang");
   let savedLang;
   try { savedLang = localStorage.getItem("lang"); } catch { /* Storage is optional. */ }
-  const lang = (languageParam || savedLang) === "en" ? "en" : "ru";
-  const en = lang === "en";
-  const t = (ru, english) => en ? english : ru;
+  let lang = (languageParam || savedLang) === "en" ? "en" : "ru";
+  const t = (ru, english) => lang === "en" ? english : ru;
   const root = document.documentElement;
-  root.lang = lang;
   const description = document.querySelector('meta[name="description"]');
-  if (en) description.content = root.dataset.descriptionEn;
-  try { localStorage.setItem("lang", lang); } catch { /* URL locale remains usable. */ }
+  const descriptionRu = description.content;
+  function applyLocale() {
+    root.lang = lang;
+    description.content = t(descriptionRu, root.dataset.descriptionEn);
+    try { localStorage.setItem("lang", lang); } catch { /* URL locale remains usable. */ }
+  }
+  applyLocale();
 
   const nav = [
     ["home", "Главная", "Home", "../index.html#home"],
@@ -37,41 +40,47 @@
   }
   const logo = `<a class="brand" href="${home}"><span class="logo-mark" aria-hidden="true"></span>GAMEPAD HUB</a>`;
   const header = document.querySelector('[data-shell="header"]');
-  header.innerHTML = `<a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
-    <div class="header-inner">
-      ${logo}
-      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">${t("Меню", "Menu")}</button>
-      <nav class="primary-nav" aria-label="${t("Главное меню", "Primary navigation")}" id="primary-nav">${navLinks(true)}</nav>
-      <div class="languages" role="group" aria-label="${t("Язык", "Language")}">
-        ${["ru", "en"].map(code => `<a lang="${code}" href="${languageHref(code)}"${lang === code ? ' aria-current="true"' : ""}>${code.toUpperCase()}</a>`).join("")}
+  function renderShell() {
+    header.innerHTML = `<a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
+      <div class="header-inner">
+        ${logo}
+        <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">${t("Меню", "Menu")}</button>
+        <nav class="primary-nav" aria-label="${t("Главное меню", "Primary navigation")}" id="primary-nav">${navLinks(true)}</nav>
+        <div class="languages" role="group" aria-label="${t("Язык", "Language")}">
+          ${["ru", "en"].map(code => `<a lang="${code}" href="${languageHref(code)}"${lang === code ? ' aria-current="true"' : ""}>${code.toUpperCase()}</a>`).join("")}
+        </div>
+      </div>`;
+    document.querySelector('[data-shell="footer"]').innerHTML = `<div class="wrap">
+      <div class="footer-grid">
+        <div>${logo}<p>${t("Личный проект Dual1ty. Обзоры геймпадов, инструкции и сетапы сообщества.", "Dual1ty’s personal project: gamepad reviews, guides and community setups.")}</p></div>
+        <nav aria-label="${t("Навигация в подвале", "Footer navigation")}"><h2>${t("Навигация", "Navigation")}</h2>${navLinks(false)}</nav>
+        <nav aria-label="${t("Разделы", "Sections")}"><h2>${t("Разделы", "Sections")}</h2>
+          <a href="../index.html#drivers">${t("Драйверы и утилиты", "Drivers and utilities")}</a>
+          <a href="../index.html#about">${t("О проекте", "About")}</a>
+        </nav>
+        <div><h2>${t("Ссылки", "Links")}</h2>
+          <a href="https://github.com/notdual1ty/gamepad-hub">GitHub</a>
+          <a href="https://www.twitch.tv/dual1tyquell">Twitch</a>
+          <a href="https://github.com/notdual1ty/gamepad-hub/issues/new">${t("Предложить сетап или правку ↗", "Suggest a setup or correction ↗")}</a>
+        </div>
       </div>
+      <div class="footer-end"><span>© Gamepad Hub · notdual1ty</span>${concept ? `<a href="index.html?lang=${lang}">${t("Сравнить прототипы ↗", "Compare prototypes ↗")}</a>` : ""}</div>
     </div>`;
-  const toggle = header.querySelector(".menu-toggle");
-  function setMenu(open) { toggle.setAttribute("aria-expanded", String(open)); }
-  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  }
+  renderShell();
+
+  function setMenu(open) { header.querySelector(".menu-toggle").setAttribute("aria-expanded", String(open)); }
+  header.addEventListener("click", event => {
+    const toggle = event.target.closest(".menu-toggle");
+    if (toggle) setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
   header.addEventListener("keydown", event => {
+    const toggle = header.querySelector(".menu-toggle");
     if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
       setMenu(false);
       toggle.focus();
     }
   });
-
-  document.querySelector('[data-shell="footer"]').innerHTML = `<div class="wrap">
-    <div class="footer-grid">
-      <div>${logo}<p>${t("Личный проект Dual1ty. Обзоры геймпадов, инструкции и сетапы сообщества.", "Dual1ty’s personal project: gamepad reviews, guides and community setups.")}</p></div>
-      <nav aria-label="${t("Навигация в подвале", "Footer navigation")}"><h2>${t("Навигация", "Navigation")}</h2>${navLinks(false)}</nav>
-      <nav aria-label="${t("Разделы", "Sections")}"><h2>${t("Разделы", "Sections")}</h2>
-        <a href="../index.html#drivers">${t("Драйверы и утилиты", "Drivers and utilities")}</a>
-        <a href="../index.html#about">${t("О проекте", "About")}</a>
-      </nav>
-      <div><h2>${t("Ссылки", "Links")}</h2>
-        <a href="https://github.com/notdual1ty/gamepad-hub">GitHub</a>
-        <a href="https://www.twitch.tv/dual1tyquell">Twitch</a>
-        <a href="https://github.com/notdual1ty/gamepad-hub/issues/new">${t("Предложить сетап или правку ↗", "Suggest a setup or correction ↗")}</a>
-      </div>
-    </div>
-    <div class="footer-end"><span>© Gamepad Hub · notdual1ty</span>${concept ? `<a href="index.html?lang=${lang}">${t("Сравнить прототипы ↗", "Compare prototypes ↗")}</a>` : ""}</div>
-  </div>`;
 
   const topics = [
     ["Стики: датчики Холла и TMR", "Sticks: Hall effect and TMR sensors", "Устройство стиков и поколения датчиков.", "How sticks work and how sensor generations differ.", "../index.html#testing"],
@@ -136,11 +145,34 @@
     </section>`
   };
   document.querySelectorAll("[data-component]").forEach(slot => {
-    slot.innerHTML = components[slot.dataset.component]();
+    if (!slot.querySelector("[data-global-search]")) slot.innerHTML = components[slot.dataset.component]();
   });
-  if (en) {
-    document.querySelectorAll("[data-en]").forEach(element => { element.textContent = element.dataset.en; });
-    document.querySelectorAll("[data-en-label]").forEach(element => element.setAttribute("aria-label", element.dataset.enLabel));
+  const texts = [...document.querySelectorAll("[data-en]")].map(node => [node, node.textContent]);
+  const labels = [...document.querySelectorAll("[data-en-label]")].map(node => [node, node.getAttribute("aria-label")]);
+  function localizeContent() {
+    for (const [node, ru] of texts) node.textContent = t(ru, node.dataset.en);
+    for (const [node, ru] of labels) node.setAttribute("aria-label", t(ru, node.dataset.enLabel));
+  }
+  if (lang === "en") localizeContent();
+
+  // D keeps the search and its in-memory index open when using the existing locale links.
+  if (document.body.classList.contains("concept-d")) {
+    header.addEventListener("click", event => {
+      const link = event.target.closest(".languages a[lang]");
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (lang === link.lang) return;
+      const restoreFocus = document.activeElement === link;
+      const menuOpen = header.querySelector(".menu-toggle").getAttribute("aria-expanded") === "true";
+      history.replaceState(history.state, "", link.href);
+      lang = link.lang;
+      applyLocale();
+      renderShell();
+      setMenu(menuOpen);
+      localizeContent();
+      if (restoreFocus) header.querySelector('.languages a[lang="' + lang + '"]').focus({preventScroll:true});
+      document.dispatchEvent(new Event("gh:lang"));
+    });
   }
 
   // Lightweight subset of the existing catalog. Result URLs continue into the live catalog.
@@ -151,7 +183,7 @@
     "Microsoft Xbox Wireless Controller (Series X|S)"
   ];
   function catalogUrl(query) { return `../index.html?q=${encodeURIComponent(query)}#catalog`; }
-  const search = document.querySelector(".local-search");
+  const search = document.querySelector(".local-search:not([data-global-search])");
   if (search) {
     const input = search.elements.q;
     const results = document.querySelector(".search-results");

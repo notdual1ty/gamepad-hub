@@ -1,10 +1,22 @@
+import {readSource} from "./source-cache.mjs";
+
 (function motorsportEditorial() {
   "use strict";
 
-  const language = document.documentElement.lang === "en" ? "en" : "ru";
-  const t = (ru, en) => language === "en" ? en : ru;
+  const language = () => document.documentElement.lang;
+  const t = (ru, en) => language() === "en" ? en : ru;
+  const onLanguage = handler => document.addEventListener("gh:lang", handler);
   const by = (selector, root = document) => root.querySelector(selector);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const heroAlt = by("[data-en-alt]");
+  const heroAltRu = heroAlt.alt;
+  function localizeMetadata() {
+    document.title = t("Геймпады и технологии — Gamepad Hub", "Gamepads and technology — Gamepad Hub");
+    heroAlt.alt = t(heroAltRu, heroAlt.dataset.enAlt);
+  }
+  localizeMetadata();
+  onLanguage(localizeMetadata);
 
   const format = number => String(number).padStart(2, "0");
   function rows(list, values) {
@@ -98,9 +110,20 @@
     });
     if (!choices.length) return;
     group.replaceChildren(...choices);
+    function renderPassport(model) {
+      const link = by("[data-d-link]");
+      const review = model.fullReview === "gamepad-apex5.html";
+      link.href = review ? `../${model.fullReview}` : `../index.html?q=${encodeURIComponent(model.name)}#catalog`;
+      link.firstElementChild.textContent = review ? t("Открыть обзор ↗","Open review ↗") : t("Открыть карточку ↗","Open model card ↗");
+      const labels = [t("Стики","Sticks"),t("Триггеры","Triggers"),t("Подключение","Connection"),t("Опрос","Polling"),t("Платформы","Platforms")];
+      rows(by("[data-d-passport]"), (specs[model.id] || []).map((value, i) => {
+        const [ru, en = ru] = value.split("|");
+        return [labels[i], t(ru,en)];
+      }));
+    }
     function select(index, focus = false) {
       const next = (index + models.length) % models.length;
-      const changed = selected >= 0;
+      const changed = selected >= 0 && selected !== next;
       const model = models[next];
       selected = next;
       choices.forEach((button, i) => {
@@ -115,15 +138,7 @@
       portrait.src = model.id === "apex-5" ? "../apex5.webp" : `../${model.image}`;
       portrait.alt = model.name;
       portrait.classList.toggle("d-is-cutout", model.id !== "apex-5");
-      const link = by("[data-d-link]");
-      const review = model.fullReview === "gamepad-apex5.html";
-      link.href = review ? `../${model.fullReview}` : `../index.html?q=${encodeURIComponent(model.name)}#catalog`;
-      link.textContent = review ? t("Открыть обзор ↗","Open review ↗") : t("Открыть карточку ↗","Open model card ↗");
-      const labels = [t("Стики","Sticks"),t("Триггеры","Triggers"),t("Подключение","Connection"),t("Опрос","Polling"),t("Платформы","Platforms")];
-      rows(by("[data-d-passport]"), (specs[model.id] || []).map((value, i) => {
-        const [ru, en = ru] = value.split("|");
-        return [labels[i], t(ru,en)];
-      }));
+      renderPassport(model);
       by("[data-d-position]").textContent = `${format(next+1)} / ${format(models.length)}`;
       if (changed) by("[data-d-announcement]").textContent = model.name;
       if (changed && !reduceMotion.matches) {
@@ -134,6 +149,15 @@
       }
     }
     select(0);
+    onLanguage(() => renderPassport(models[selected]));
+    group.addEventListener("wheel", event => {
+      if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const limit = group.scrollWidth - group.clientWidth;
+      if (event.deltaY < 0 ? group.scrollLeft <= 0 : group.scrollLeft >= limit - 1) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? group.clientWidth : 1;
+      group.scrollLeft += event.deltaY * unit;
+      event.preventDefault();
+    }, {passive: false});
     group.addEventListener("keydown", event => {
       if (!["Home","End"].includes(event.key)) return;
       event.preventDefault();
@@ -166,6 +190,7 @@
       by("[data-d-driver-position]").textContent = `${format(current+1)} / ${format(drivers.length)}`;
     }
     show(0);
+    onLanguage(() => show(0));
     manualControls(block,by("[data-d-forza-swipe]"),by("[data-d-driver-prev]"),by("[data-d-driver-next]"),show);
   }
 
@@ -173,28 +198,42 @@
     const diagram = by("[data-d-diagram]");
     const switches = [...document.querySelectorAll("[data-d-tech]")];
     const parts = [...diagram.querySelectorAll("[data-d-part]")];
-    const info = {
-      pot:[t("Ползунок контактирует с резистивной дорожкой: по изменению сопротивления определяется положение оси.","A wiper moves along a resistive track; the electrical reading changes with shaft position."),t("Резистивная дорожка и ползунок образуют контактный датчик.","A resistive track and wiper form the contact sensor.")],
-      hall:[t("Магнит на оси и полупроводниковый датчик считывают положение бесконтактно.","A shaft-mounted magnet and a semiconductor sensor read position without contact."),t("Микросхема Холла считывает изменение магнитного поля.","The Hall IC reads the change in magnetic field.")],
-      tmr:[t("В многослойном чувствительном элементе сопротивление меняется при изменении ориентации магнитного поля.","A layered sensing element changes resistance as the magnetic field orientation changes."),t("Магнитные слои разделены тонким туннельным барьером.","A thin tunnel barrier separates the magnetic layers.")]
-    };
-    const detail = {
+    const info = () => ({
+      pot:[
+        t("Ползунок скользит по резистивной дорожке. Напряжение на ползунке зависит от угла поворота оси.","A wiper slides along a resistive track. The voltage at the wiper depends on the shaft angle."),
+        t("Дорожка и ползунок образуют контактный датчик.","The resistive track and wiper form a contact sensor."),
+        t("Пример модуля: Alps Alpine RKJXV.","Example module: Alps Alpine RKJXV.")
+      ],
+      hall:[
+        t("При повороте магнита меняется поле, которое считывает датчик Холла. Скользящего электрического контакта нет.","As the magnet turns, the Hall sensor detects a change in the field. There is no sliding electrical contact."),
+        t("Элемент Холла создаёт поперечное напряжение в магнитном поле.","A Hall element produces a transverse voltage in a magnetic field."),
+        t("Пример компактного модуля: GuliKit Hall для Joy-Con. Его механика отличается от показанной.","Compact example: GuliKit Hall for Joy-Con. Its mechanics differ from the illustration.")
+      ],
+      tmr:[
+        t("Датчик бесконтактно считывает изменение поля: сопротивление элемента зависит от взаимной ориентации его магнитных слоёв.","The sensor reads field changes without contact: its resistance depends on the relative orientation of its magnetic layers."),
+        t("Тонкий изолирующий барьер разделяет свободный и закреплённый магнитные слои.","A thin insulating barrier separates the free and pinned magnetic layers."),
+        t("Пример модуля: сменный GuliKit TMR для DualSense.","Example module: GuliKit TMR replacement for DualSense.")
+      ]
+    });
+    const detail = () => ({
       cap:t("Шляпка передаёт усилие пальца на шток.","The cap transfers thumb pressure to the shaft."),
       shaft:t("Центральный шток передаёт наклон подвижному узлу.","The central shaft transfers tilt to the moving assembly."),
-      mechanics:t("Шарнирный узел допускает отклонение по двум осям.","The gimbal allows two-axis tilt."),
+      mechanics:t("Шарнирный узел поворачивается по двум осям; пружина возвращает шток к центру.","The gimbal pivots on two axes; the spring returns the shaft to center."),
       base:t("Основание фиксирует модуль и его выводы.","The base supports the module and its terminals.")
-    };
+    });
     let mode = "hall";
     let selected = "sensor";
     function describe(part) {
+      diagram.dataset.dActivePart = part;
       parts.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.dPart === part)));
-      by("[data-d-part-info]").textContent = part === "sensor" ? info[mode][1] : detail[part];
+      by("[data-d-part-info]").textContent = part === "sensor" ? info()[mode][1] : detail()[part];
     }
     function setMode(next) {
       mode = next;
       diagram.dataset.dDiagram = mode;
       switches.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.dTech === mode)));
-      by("[data-d-tech-info]").textContent = info[mode][0];
+      by("[data-d-tech-info]").textContent = info()[mode][0];
+      by("[data-d-tech-reference]").textContent = info()[mode][2];
       describe(selected);
     }
     switches.forEach(button => button.addEventListener("click", () => setMode(button.dataset.dTech)));
@@ -207,30 +246,33 @@
       button.addEventListener("click", () => { selected = part; describe(part); });
     });
     setMode(mode);
+    onLanguage(() => setMode(mode));
   }
 
   function initGarage() {
     const stats = by("[data-d-garage-stats]");
-    const plurals = new Intl.PluralRules(language);
-    function label(value, one, few, other, english) {
-      const category = plurals.select(value);
-      return `${value} ${language === "en" ? english[category === "one" ? 0 : 1] : category === "one" ? one : category === "few" ? few : other}`;
-    }
     const observer = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       try {
-        const response = await fetch("../data/accessories-showcase.json");
-        if (!response.ok) return;
-        const {items} = await response.json();
+        const {items} = JSON.parse(await readSource("../data/accessories-showcase.json"));
         if (!Array.isArray(items)) return;
         const accessories = items.filter(item => item.category !== "cars" && !item.decor);
         const distinct = key => new Set(accessories.map(item => item[key]?.trim()).filter(Boolean)).size;
-        stats.textContent = [
-          label(accessories.length,"аксессуар","аксессуара","аксессуаров",["accessory","accessories"]),
-          label(distinct("brand"),"производитель","производителя","производителей",["brand","brands"]),
-          label(distinct("category"),"категория","категории","категорий",["category","categories"])
-        ].join(" · ");
+        function renderStats() {
+          const plurals = new Intl.PluralRules(language());
+          function label(value, one, few, other, english) {
+            const category = plurals.select(value);
+            return `${value} ${language() === "en" ? english[category === "one" ? 0 : 1] : category === "one" ? one : category === "few" ? few : other}`;
+          }
+          stats.textContent = [
+            label(accessories.length,"аксессуар","аксессуара","аксессуаров",["accessory","accessories"]),
+            label(distinct("brand"),"производитель","производителя","производителей",["brand","brands"]),
+            label(distinct("category"),"категория","категории","категорий",["category","categories"])
+          ].join(" · ");
+        }
+        renderStats();
+        onLanguage(renderStats);
         stats.hidden = false;
       } catch { /* Do not show guessed counts if the source cannot be read. */ }
     }, {rootMargin:"240px"});
@@ -249,14 +291,14 @@
 
   async function loadCatalog() {
     try {
-      const response = await fetch("../data.js");
-      if (!response.ok) throw new Error("Missing catalog");
-      const source = await response.text();
+      const source = await readSource("../data.js");
       initCollection(readList(source,"GAMEPADS"));
       initForza(readList(source,"FORZA_HALL"));
     } catch (error) {
       console.warn("D catalog:",error);
-      by("[data-d-passport]").textContent = t("Каталог недоступен.","Catalog unavailable.");
+      const unavailable = () => { by("[data-d-passport]").textContent = t("Каталог недоступен.","Catalog unavailable."); };
+      unavailable();
+      onLanguage(unavailable);
     }
   }
 
@@ -339,8 +381,10 @@
     }
 
     if (typeof navigator.getGamepads !== "function") {
-      status(t("Gamepad API недоступен", "Gamepad API unavailable"),
+      const unavailable = () => status(t("Gamepad API недоступен", "Gamepad API unavailable"),
         t("Попробуйте открыть страницу в другом браузере.", "Try opening the page in another browser."));
+      unavailable();
+      onLanguage(unavailable);
       return;
     }
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); });
@@ -348,6 +392,7 @@
     window.addEventListener("gamepadconnected", refresh);
     window.addEventListener("gamepaddisconnected", refresh);
     document.addEventListener("visibilitychange", refresh);
+    onLanguage(refresh);
   }
 
   function initManufacturerFeed() {
@@ -358,7 +403,8 @@
         return url.protocol === "https:" && hosts.includes(url.hostname) ? url.href : "";
       } catch { return ""; }
     };
-    const dateFormat = new Intl.DateTimeFormat(language, {dateStyle: "medium", timeZone: "UTC"});
+    let dateFormat;
+    const formatDates = () => new Intl.DateTimeFormat(language(), {dateStyle: "medium", timeZone: "UTC"});
 
     function videoLink(video, href, date) {
       const link = document.createElement("a");
@@ -397,23 +443,28 @@
       return link;
     }
 
+    let videos;
+    function renderFeed() {
+      dateFormat = formatDates();
+      if (!videos) list.textContent = t("Лента видео недоступна.", "The video feed is unavailable.");
+      else if (!videos.length) list.textContent = t("В ленте пока нет видео.", "There are no videos in the feed yet.");
+      else list.replaceChildren(...videos.map(({video, href, date}) => videoLink(video, href, date)));
+    }
     async function load() {
       try {
         const response = await fetch("../data/youtube-releases.json");
         if (!response.ok) throw new Error("Missing feed");
         const feed = await response.json();
-        const videos = feed.items.map(video => ({
+        videos = feed.items.map(video => ({
           video,
           href: allowed(video.url, ["www.youtube.com", "youtube.com", "youtu.be"]),
           date: new Date(video.publishedAt)
         })).filter(({video, href, date}) => href && video.title && video.channelName && Number.isFinite(date.getTime()))
           .sort((a, b) => b.date - a.date).slice(0, 4);
 
-        if (videos.length) list.replaceChildren(...videos.map(({video, href, date}) => videoLink(video, href, date)));
-        else list.textContent = t("В ленте пока нет видео.", "There are no videos in the feed yet.");
-      } catch {
-        list.textContent = t("Лента видео недоступна.", "The video feed is unavailable.");
-      }
+      } catch { /* The feed can fail independently of the page. */ }
+      renderFeed();
+      onLanguage(renderFeed);
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { observer.disconnect(); load(); }
@@ -424,6 +475,7 @@
   loadCatalog();
   initGarage();
   initFooter();
+  onLanguage(initFooter);
   initTechnology();
   initTester();
   initManufacturerFeed();
