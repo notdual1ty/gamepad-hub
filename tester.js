@@ -206,7 +206,7 @@
   function screenshot() {
     var gp = sel >= 0 ? pads()[sel] : null;
     if (!gp || gp.mapping !== 'standard') return;
-    var W = 960, H = 620, cv = document.createElement('canvas'), c;
+    var W = 960, H = 696, cv = document.createElement('canvas'), c;
     cv.width = W; cv.height = H; c = cv.getContext('2d');
     c.fillStyle = '#0B1220'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#38BDF8'; c.fillRect(0, 0, W, 4);
@@ -230,6 +230,12 @@
       }
       for (var k = 0; k < lines.length; k++) c.fillText(lines[k], cx - 210, 405 + k * 25, 410);
     }
+    c.font = 'bold 16px monospace'; c.fillStyle = '#38BDF8';
+    channels.forEach(function(ch, i) {
+      var line = triggerNames[i] + ' ' + ch.current.textContent +
+        tr('   Мин. ', '   Min ') + ch.low.textContent + tr('   Пик ', '   Peak ') + ch.high.textContent;
+      c.fillText(line, 52 + i * 450, 628, 410);
+    });
     c.fillStyle = '#475569'; c.font = '12px monospace'; c.textAlign = 'left'; c.fillText('gamepad-hub.ru/tester.html', 32, H - 20);
     var a2 = document.createElement('a');
     a2.download = 'gamepad-test-' + now.toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
@@ -304,21 +310,121 @@
     return '<div class="gt-ax">' + label + ': ' + fmt(v) + '</div>';
   }
 
+  var triggerPanel = $('gt-triggers'), triggerReset = $('gt-trigger-reset');
+  var channels = [], triggerNames = ['LT', 'RT'];
+  $('gt-trigger-title').textContent = tr('Ход курков', 'Trigger travel');
+  $('gt-trigger-time').textContent = tr('График за 4 с', '4 s trace');
+  $('gt-trigger-help').textContent = tr(
+    'Плавно нажмите курки до упора и отпустите. Проверьте возврат к 0%. Минимум и пик сохраняются до сброса.',
+    'Squeeze both triggers fully, then release. Check for a return to 0%. Min and peak are kept until reset.');
+  triggerReset.textContent = tr('Сбросить', 'Reset');
+  triggerReset.setAttribute('aria-label', tr('Сбросить графики и диапазоны курков', 'Reset trigger traces and ranges'));
+  triggerNames.forEach(function(name, i) {
+    var box = document.createElement('div'), id = name.toLowerCase();
+    box.className = 'gt-channel';
+    box.innerHTML = '<div><strong>' + name + '</strong><b>—</b></div>' +
+      '<canvas width="600" height="100" aria-hidden="true"></canvas>' +
+      '<div><span>' + tr('Мин. ', 'Min ') + '<em>—</em></span><span>' +
+      tr('Пик ', 'Peak ') + '<em>—</em></span></div>';
+    $('gt-traces').appendChild(box);
+    var values = box.querySelectorAll('em');
+    var current = box.querySelector('b');
+    current.setAttribute('aria-label', name);
+    current.setAttribute('aria-valuemin', '0');
+    current.setAttribute('aria-valuemax', '100');
+    channels.push({
+      state: GHTrigger.channel(), canvas: box.querySelector('canvas'), nextDraw: 0,
+      current: current, low: values[0], high: values[1],
+      fill: $('s-b' + (i+6) + 'f'), paddle: $('s-' + id + '-paddle'),
+      readout: $('s-' + id + '-pct'), label: $('gt-' + id + '-live')
+    });
+  });
+  function resetTriggers() {
+    channels.forEach(function(ch) {
+      ch.state = GHTrigger.channel();
+      ch.nextDraw = 0;
+      ch.previous = undefined;
+    });
+  }
+  triggerReset.onclick = resetTriggers;
+
+  function trace(ch, now) {
+    var c = ch.canvas.getContext('2d'), state = ch.state;
+    if (!c) return;
+    var w = ch.canvas.width, h = ch.canvas.height, margin = 7;
+    c.clearRect(0, 0, w, h);
+    if (state.value === null) return;
+    var bottom = h - margin, span = h - 2*margin;
+    c.strokeStyle = '#475565';
+    c.lineWidth = 2;
+    c.beginPath();
+    for (var level = 0; level <= 1; level += 0.5) {
+      var y = bottom - level * span;
+      c.moveTo(0, y); c.lineTo(w, y);
+    }
+    c.stroke();
+    c.beginPath();
+    state.history.forEach(function(sample) {
+      var x = (w - margin) * (1 - (now - sample.time) / GHTrigger.windowMs);
+      c.lineTo(x, bottom - sample.value * span);
+    });
+    c.lineWidth = 4;
+    c.strokeStyle = c.fillStyle = '#38bdf8';
+    c.stroke();
+    c.beginPath();
+    c.arc(w - margin, bottom - state.value * span, 6, 0, 2*Math.PI);
+    c.fill();
+  }
+  function updateTriggers(standard, now) {
+    var available = false;
+    channels.forEach(function(ch, i) {
+      var cell = cells[i+6], value = standard ? cell.last : null;
+      var state = ch.state;
+      GHTrigger.update(state, value, now);
+      if (state.value !== null) available = true;
+      if (ch.previous !== state.value) {
+        ch.previous = state.value;
+        if (!Number.isFinite(ch.nextDraw) || state.value === null) ch.nextDraw = 0;
+        var text = GHTrigger.percent(state.value);
+        var name = triggerNames[i], travel = state.value || 0;
+        ch.current.textContent = ch.readout.textContent = text;
+        if (state.value === null) {
+          ch.current.removeAttribute('role');
+          ch.current.removeAttribute('aria-valuenow');
+          ch.current.removeAttribute('aria-valuetext');
+        } else {
+          ch.current.setAttribute('role', 'meter');
+          ch.current.setAttribute('aria-valuenow', String(state.value * 100));
+          ch.current.setAttribute('aria-valuetext', text);
+        }
+        ch.low.textContent = GHTrigger.percent(state.min);
+        ch.high.textContent = GHTrigger.percent(state.max);
+        ch.label.textContent = name + ' ' + text;
+        ch.fill.setAttribute('y', 34 - travel*32);
+        ch.fill.setAttribute('height', travel*32);
+        ch.paddle.setAttribute('transform', 'translate(0 ' + (4*travel) + ')');
+        if (standard) {
+          cell.val.textContent = text;
+          cell.el.classList.toggle('on', travel > 0);
+        }
+      }
+      if (now >= ch.nextDraw) {
+        trace(ch, now);
+        ch.nextDraw = state.value === null || now - state.changed > GHTrigger.windowMs + 50 ?
+          Infinity : now + 32;
+      }
+    });
+    triggerReset.disabled = !available;
+  }
+
   // Three.js is optional. The existing input loop owns both views.
   var skin = $('gt-skin'), canvas3d = $('gt-3d'), viewStatus = $('gt-view-status');
   var viewBtns = document.querySelectorAll('#gt-views button');
   var mode = 'flat', model = null, loading = null, yaw = 0, drag = null;
-  var livePoints = [null, null], labels = [$('gt-lt-live'), $('gt-rt-live')];
+  var livePoints = [null, null];
   function drawModel() {
     if (!model || mode === 'flat' || gridEl.classList.contains('raw')) return;
-    for (var i = 0; i < 2; i++) {
-      var text = (i ? 'RT ' : 'LT ') + $(i ? 's-rt-pct' : 's-lt-pct').textContent;
-      if (labels[i].textContent !== text) {
-        labels[i].textContent = text;
-        labels[i].style.setProperty('--travel', Math.max(0,cells[6+i].last) * 100 + '%');
-      }
-    }
-    try { model.draw(mode, yaw, livePoints, cells); }
+    try { model.draw(mode, yaw, livePoints, cells, channels); }
     catch (e) { fallback(); }
   }
   function selectView(next) {
@@ -346,7 +452,7 @@
   canvas3d.setAttribute('aria-label',tr('Модель геймпада. Стрелки поворачивают, Home возвращает исходный вид.', 'Controller model. Rotate with arrow keys, Home resets the view.'));
   var requested = 'flat';
   async function loadController() {
-    var module = await import('./js/tester-controller.mjs?v=1');
+    var module = await import('./js/tester-controller.mjs?v=2');
     return module.createController(canvas3d, fallback);
   }
   viewBtns.forEach(function(btn) {
@@ -405,6 +511,13 @@
       identity = id;
       if (vibTimer) stopVib();
       resetAll();
+      resetTriggers();
+      triggerPanel.hidden = !standard;
+      channels.forEach(function(ch,i) {
+        var cell = cells[6+i];
+        cell.el.firstChild.nodeValue = standard ? triggerNames[i] + ' B' + (6+i) : 'B' + (6+i);
+        cell.el.classList.toggle('gt-analog',!!standard);
+      });
       waitEl.hidden = !!gp;
       $('gt-left').hidden = !gp;
       gridEl.classList.toggle('idle', !gp);
@@ -444,22 +557,16 @@
       if (cell.last === v && cell.pressed === on) continue;
       cell.last = v;
       cell.pressed = on;
+      if (standard && (n === 6 || n === 7)) continue;
       cell.val.textContent = v === null ? '—' : v.toFixed(2);
       cell.el.classList.toggle('on', on);
       if (cell.svg) cell.svg.classList.toggle('on', !!standard && on);
-      if (n === 6 || n === 7) {
-        var f = $('s-b' + n + 'f'), level = standard && v !== null ? v : 0;
-        f.setAttribute('height', 30 * level);
-        f.setAttribute('y', 36 - 30 * level);
-        $(n === 6 ? 's-lt-pct' : 's-rt-pct').textContent = standard && v !== null ? Math.round(v * 100) + '%' : '—';
-        if (cell.svg) { cell.svg.classList.toggle('pr', level > 0.02); cell.svg.classList.toggle('mx', level >= 0.98); }
-        f.classList.toggle('mx', level >= 0.98);
-      }
     }
+    var now = performance.now(), dh = '';
+    updateTriggers(standard, now);
     livePoints = points;
     if (mode !== 'flat') drawModel();
     updateDpad(standard ? gp : { buttons: [] });
-    var now = performance.now(), dh = '';
     for (i = 0; i < 2; i++) {
       var point = points[i], canvas = $(i ? 'gt-rc' : 'gt-lc');
       if (circ && point) {

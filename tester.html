@@ -76,6 +76,14 @@
           <div class="gt-title"><strong id="gt-name">—</strong><span>Стандартная раскладка</span></div>
           <div class="gt-status" id="gt-status"></div>
           <div class="gt-model" id="gt-model"></div>
+          <section id="gt-triggers" aria-labelledby="gt-trigger-title" hidden>
+            <div class="gt-trigger-head">
+              <strong id="gt-trigger-title"></strong><span id="gt-trigger-time"></span>
+              <button type="button" id="gt-trigger-reset"></button>
+            </div>
+            <div id="gt-traces"></div>
+            <p id="gt-trigger-help"></p>
+          </section>
           <div class="gt-btns" id="gt-btns"></div>
           <div class="gt-sticks">
             <div><div class="gt-cap">L STICK</div><canvas id="gt-lc" width="240" height="240"></canvas><div class="gt-axes" id="gt-lv"></div><div class="gt-abars"><div class="gt-abar" data-ax="0"><i></i></div><div class="gt-abar" data-ax="1"><i></i></div></div></div>
@@ -111,12 +119,33 @@
             #gt-3d,.gt-shoulders,#gt-skin.is-3d #gt-svg{display:none}
             #gt-skin.is-3d #gt-3d{display:block;width:100%;height:auto;aspect-ratio:400/290;touch-action:pan-y pinch-zoom;cursor:grab}
             #gt-skin.is-3d #gt-3d:active{cursor:grabbing}
-            #gt-skin.is-3d .gt-shoulders{display:flex;position:absolute;inset:2% 12% auto;justify-content:space-between;pointer-events:none}
-            .gt-shoulders span{position:relative;min-width:36%;text-align:center;padding:4px 8px 8px;color:var(--accent);background:var(--gt-surface);font:600 14px var(--mono)}
-            .gt-shoulders span::after{content:"";position:absolute;inset:auto auto 0 0;width:var(--travel,0%);height:3px;background:var(--accent)}
+            #gt-triggers{margin:12px 0 16px;border-block:1px solid #394554;padding-bottom:12px;--trace-text:#c1cedb}
+            .gt-trigger-head,.gt-channel>div{display:flex;align-items:center;gap:8px}
+            .gt-trigger-head{font-size:16px;flex-wrap:wrap}
+            #gt-trigger-time,#gt-trigger-help{font-size:13px;color:var(--trace-text)}
+            #gt-trigger-help{margin:8px 0 0;line-height:1.5}
+            #gt-trigger-reset{margin-left:auto;background:none;border:0;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+            #gt-trigger-reset:disabled{color:var(--trace-text);cursor:default}
+            #gt-trigger-reset:focus-visible{outline:2px solid var(--accent)}
+            #gt-traces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+            .gt-channel{font:500 12px/1.5 var(--mono);color:var(--trace-text)}
+            .gt-channel>div{justify-content:space-between;flex-wrap:wrap;gap:0 4px}
+            .gt-channel strong{font-size:16px;color:#f3f5f7}
+            .gt-channel b{font-size:20px;color:var(--accent)}
+            .gt-channel em{font-style:normal;color:#f3f5f7}
+            .gt-channel canvas{display:block;width:100%;height:52px;margin:4px 0;background:#0b0e12}
+            #gt-btns .gt-analog{font-size:12px}
+            #gt-btns .gt-analog i{font-size:clamp(10px,1vw,12px);letter-spacing:-.3px}
+            #gt-svg .trigger-face{fill:#151d25;stroke:#9aa8b8;stroke-width:1.2}
+            #gt-svg .trigger-fill{fill:var(--accent)}
+            #gt-svg .trigger-text{fill:#f7fafc;font:700 11px var(--mono);text-anchor:middle;paint-order:stroke;stroke:#10151b;stroke-width:2.5px;stroke-linejoin:round}
+            #gt-svg .trigger-tag{font-size:9px}
+            #gt-skin.is-3d .gt-shoulders{display:block;position:absolute;inset:0;pointer-events:none}
+            .gt-shoulders span{position:absolute;left:var(--tx);top:var(--ty);transform:translate(-50%,-100%);white-space:nowrap;padding:4px 8px;color:#f3f5f7;background:var(--gt-surface);font:600 clamp(12px,1.1vw,15px) var(--mono)}
             @media (max-width:900px){
               #gt-grid .gt-right{order:-1}
-              #gt-skin.is-3d .gt-shoulders{position:static;margin:4px 12%}
+              #gt-skin.is-3d .gt-shoulders{display:flex;position:static;margin:4px 8%;justify-content:space-between}
+              .gt-shoulders span{position:static;transform:none}
               #gt-skin.is-3d .gt-skin-wait{position:static;transform:none;margin:8px auto}
             }
           </style>
@@ -144,14 +173,23 @@
           <svg id="gt-svg" class="apex" viewBox="0 0 400 290" aria-label="Flydigi Apex 6">
             <defs>
               <pattern id="ap-grip" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(52)"><path d="M0 3.5H7" stroke="rgba(255,255,255,.14)" stroke-width="1" fill="none"/></pattern>
-              <clipPath id="cp-lt"><rect x="58" y="6" width="60" height="30" rx="14"/></clipPath>
-              <clipPath id="cp-rt"><rect x="282" y="6" width="60" height="30" rx="14"/></clipPath>
+              <path id="lt-shape" d="M56 12 Q56 2 69 2 H102 Q111 2 114 10 L120 28 Q121 34 114 34 H63 Q56 34 56 27Z"/>
+              <path id="rt-shape" d="M344 12 Q344 2 331 2 H298 Q289 2 286 10 L280 28 Q279 34 286 34 H337 Q344 34 344 27Z"/>
+              <clipPath id="cp-lt"><use href="#lt-shape"/></clipPath>
+              <clipPath id="cp-rt"><use href="#rt-shape"/></clipPath>
             </defs>
-            <rect class="p tg" id="s-b6" x="58" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b6f" x="58" y="36" width="60" height="0" clip-path="url(#cp-lt)"/>
-            <rect class="p tg" id="s-b7" x="282" y="6" width="60" height="30" rx="14"/><rect class="f" id="s-b7f" x="282" y="36" width="60" height="0" clip-path="url(#cp-rt)"/>
-            <path class="gs" d="M122 6V36M120.5 6H123.5M120.5 36H123.5" /><path class="gs" d="M278 6V36M276.5 6H279.5M276.5 36H279.5" />
-            <text class="t tl" x="88" y="19">LT</text><text class="t tl" x="312" y="19">RT</text>
-            <text class="pc" id="s-lt-pct" x="88" y="30">0%</text><text class="pc" id="s-rt-pct" x="312" y="30">0%</text>
+            <g id="s-lt-paddle">
+              <use id="s-b6" class="trigger-face" href="#lt-shape"/>
+              <rect class="trigger-fill" id="s-b6f" x="54" y="34" width="68" height="0" clip-path="url(#cp-lt)"/>
+              <text class="trigger-text trigger-tag" x="88" y="14">LT</text>
+              <text class="trigger-text" id="s-lt-pct" x="88" y="27">—</text>
+            </g>
+            <g id="s-rt-paddle">
+              <use id="s-b7" class="trigger-face" href="#rt-shape"/>
+              <rect class="trigger-fill" id="s-b7f" x="278" y="34" width="68" height="0" clip-path="url(#cp-rt)"/>
+              <text class="trigger-text trigger-tag" x="312" y="14">RT</text>
+              <text class="trigger-text" id="s-rt-pct" x="312" y="27">—</text>
+            </g>
             <rect class="p tg" id="s-b4" x="58" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="88" y="49.6">LB</text>
             <rect class="p tg" id="s-b5" x="282" y="40" width="60" height="13" rx="6.5"/><text class="t tl" x="312" y="49.6">RB</text>
             <path class="ap-body" d="M96 62C150 54 250 54 304 62C336 66 352 80 362 112C376 156 388 214 376 252C368 276 344 282 328 266C316 252 304 238 280 236Q200 224 120 236C96 238 84 252 72 266C56 282 32 276 24 252C12 214 24 156 38 112C48 80 64 66 96 62z"/>
@@ -255,8 +293,8 @@
     </div>
   </footer>
   <script src="gamepad-tester.js?v=14"></script>
-  <script src="js/tester-diagnostics.js?v=2"></script>
-  <script src="tester.js?v=6"></script>
+  <script src="js/tester-diagnostics.js?v=3"></script>
+  <script src="tester.js?v=7"></script>
   <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

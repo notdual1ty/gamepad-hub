@@ -126,3 +126,40 @@ test('wrong edge, missing signal or a pause cancels a pending release', () => {
     assert.equal(trial.stops.length, 0);
   }
 });
+
+const triggers = runInNewContext(source + '\nGHTrigger');
+
+test('only actual endpoints are shown as 0% or 100%', () => {
+  const values = [null, 0, 0.0001, 0.01, 0.25, 0.5, 0.755, 0.99999, 1];
+  assert.deepEqual(values.map(triggers.percent), ['—','0%','<0.1%','1%','25%','50%','75.5%','>99.9%','100%']);
+});
+
+test('each trigger keeps its own range, with missing data distinct from release', () => {
+  const lt = triggers.channel(), rt = triggers.channel();
+  for (const [i, v] of [0, 0.4, 1, 0.2, 0].entries()) {
+    triggers.update(lt, v, i * 20);
+    triggers.update(rt, 0.04 + v * 0.9, i * 20);
+  }
+  assert.deepEqual([lt.min, lt.max, lt.value], [0, 1, 0]);
+  near(rt.max, 0.94);
+  near(rt.min, 0.04);
+  near(rt.value, 0.04);
+  for (const invalid of [-1, 1.01, NaN, undefined, null, '1']) {
+    triggers.update(lt, 1, 100);
+    triggers.update(lt, invalid, 120);
+    assert.deepEqual([lt.value, lt.min, lt.max, lt.history.length], [null, null, null, 0]);
+  }
+  near(rt.max, 0.94);
+});
+
+test('trigger trace is bounded, preserves peaks and never bridges a pause', () => {
+  const state = triggers.channel();
+  for (let i = 0; i < 600; i++) triggers.update(state, i === 300 ? 1 : 0, 10 * i);
+  assert.equal(state.history.length, 5);
+  assert.equal(state.history[2].value, 1);
+  triggers.update(state, 0.2, 7000);
+  assert.equal(state.history.length, 1);
+  assert.equal(state.max, 1);
+  for (let i = 1; i <= 600; i++) triggers.update(state, i % 2, 7000 + 10 * i);
+  assert.ok(state.history.length <= 402);
+});

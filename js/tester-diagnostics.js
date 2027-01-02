@@ -97,3 +97,39 @@ const GHStick = (() => {
 
   return {pair, sample, sector, circle, returnTest, advanceReturn};
 })();
+
+// Separate the normalized analog signal from the browser's digital pressed flag.
+const GHTrigger = (() => {
+  const windowMs = 4000;
+  function percent(value) {
+    if (value === null) return '—';
+    const rounded = Math.round(value * 1000) / 10;
+    if (rounded === 0 && value > 0) return '<0.1%';
+    if (rounded === 100 && value < 1) return '>99.9%';
+    return rounded + '%';
+  }
+  function channel() {
+    return {value:null, min:null, max:null, history:[], changed:0};
+  }
+  function update(state, value, now) {
+    if (!Number.isFinite(value) || value < 0 || value > 1) {
+      if (state.value !== null) Object.assign(state, channel());
+      return;
+    }
+    const history = state.history;
+    const last = history[history.length - 1];
+    if (last && now - last.time > 250) history.length = 0;
+    if (!history.length || value !== state.value) state.changed = now;
+    state.value = value;
+    state.min = state.min === null ? value : Math.min(state.min, value);
+    state.max = state.max === null ? value : Math.max(state.max, value);
+    // Keep the ends of each plateau and one sample before the visible window.
+    if (history.length > 1 && last.value === value && history[history.length - 2].value === value) {
+      last.time = now;
+    } else {
+      history.push({time:now, value});
+    }
+    while (history.length > 1 && history[1].time < now - windowMs) history.shift();
+  }
+  return {percent, channel, update, windowMs};
+})();

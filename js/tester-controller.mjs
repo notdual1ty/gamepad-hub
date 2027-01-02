@@ -7,6 +7,7 @@ export async function createController(canvas, onLost) {
   const renderer = new T.WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.setClearColor(0, 0);
+  renderer.localClippingEnabled = true;
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-3.85, 3.85, 2.79, -2.79, 0.1, 40);
   camera.position.z = 12;
@@ -161,9 +162,25 @@ export async function createController(canvas, onLost) {
     shoulder.add(lever); lever.position.set(0,0.23,0.005);
     mould(lever,rounded(0.82,0.71),seam,0,0.41,0,0.18,0.09);
     const contact = mould(lever,rounded(0.77,0.64),graphite,0,0.42,0.20,0.084,0.05);
-    const legend = label(lever,left?'LT':'RT',0,0.40,0.339,0.29);
-    mesh(lever,new T.BoxGeometry(0.53,0.033,0.01),blue,0,0.66,0.337);
-    triggers.push({lever,contact,legend,index:left?6:7});
+    const legend = label(lever,left?'LT':'RT',0,0.40,0.346,0.29);
+    legend.material.polygonOffset = true;
+    legend.material.polygonOffsetUnits = -4;
+    // Clip the accent to the actual cap in its own coordinates, including when rotated.
+    const plane = new T.Plane();
+    const material = blue.clone();
+    material.clippingPlanes = [plane];
+    material.polygonOffset = true;
+    material.polygonOffsetFactor = 0;
+    material.polygonOffsetUnits = -2;
+    const fill = mesh(lever,contact.geometry,material,0,0.42,0.20);
+    // Invert the part of the glyph above the blue fill, even at half travel.
+    const dark = legend.clone();
+    dark.material = legend.material.clone();
+    dark.material.color.setHex(0x05080d);
+    dark.material.clippingPlanes = [plane];
+    dark.renderOrder = 1;
+    lever.add(dark);
+    triggers.push({lever,contact,fill,plane});
   }
   const socket = mould(pad,rounded(0.48,0.135),seam,0,1.589,-0.11,0.03,0.025);
   socket.rotation.x = -Math.PI/2;
@@ -177,12 +194,13 @@ export async function createController(canvas, onLost) {
   const resize = new ResizeObserver(() => { dirty = true; });
   resize.observe(canvas);
   let previous = '';
-  function draw(mode, yaw, points, cells) {
+  const anchor = new T.Vector3();
+  function draw(mode, yaw, points, cells, channels) {
     if (!visible || (dirty && !canvas.clientWidth)) return;
     let pressed = 0;
     for (let i=0; i<cells.length; i++) if (cells[i].pressed) pressed |= 1 << i;
     const signal = [mode,yaw,points[0]?.x,points[0]?.y,points[1]?.x,points[1]?.y,
-      pressed,cells[6].last,cells[7].last].join('|');
+      pressed,channels[0].state.value,channels[1].state.value].join('|');
     if (!dirty && signal === previous) return;
     previous = signal;
     if (dirty) {
@@ -190,8 +208,8 @@ export async function createController(canvas, onLost) {
       renderer.setSize(Math.round(canvas.clientWidth*ratio),Math.round(canvas.clientHeight*ratio),false);
       dirty = false;
     }
-    pad.rotation.set(mode === 'shoulders' ? 1.18 : 0.34,yaw,0,'YXZ');
-    pad.position.y = mode === 'shoulders' ? -0.32 : 0.05;
+    pad.rotation.set(mode === 'shoulders' ? 1.18 : 0.50,yaw,0,'YXZ');
+    pad.position.y = mode === 'shoulders' ? -0.32 : -0.04;
     keys.forEach(({face,mark,off,index}) => {
       const down = cells[index].pressed;
       face.material = down ? blue : off;
@@ -207,11 +225,21 @@ export async function createController(canvas, onLost) {
       pivot.rotation.set((p?.y || 0)*0.46,(p?.x || 0)*0.46,0);
       light.material = cells[index].pressed ? blue : steel;
     });
-    triggers.forEach(({lever,contact,legend,index}) => {
-      const value = cells[index].last;
-      lever.rotation.x = value > 0 ? -0.42 * value : 0;
-      contact.material = value > 0.02 ? blue : graphite;
-      legend.material.color.setHex(value > 0.02 ? 0x05080d : 0xffffff);
+    camera.updateMatrixWorld();
+    triggers.forEach(({lever,contact,fill,plane}, i) => {
+      const {state,label} = channels[i];
+      const travel = state.value ?? 0;
+      lever.rotation.x = -0.31 * travel;
+      lever.position.z = 0.005 - 0.075 * travel;
+      contact.updateWorldMatrix(true, false);
+      fill.visible = travel > 0;
+      plane.normal.set(0,-1,0);
+      plane.constant = 0.74 * travel - 0.37;
+      plane.applyMatrix4(contact.matrixWorld);
+      // Pin the readout above the housing, without obscuring a moving trigger.
+      lever.parent.localToWorld(anchor.set(0,0.99,0.38)).project(camera);
+      label.style.setProperty('--tx', (50 + anchor.x * 50) + '%');
+      label.style.setProperty('--ty', Math.max(7, 49 - anchor.y * 50) + '%');
     });
     renderer.render(scene,camera);
   }
