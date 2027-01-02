@@ -103,6 +103,22 @@
             #view-tester .gt-actions button:disabled{opacity:.6;cursor:default}
             #view-tester .gt-actions button.on{border-color:var(--accent);color:var(--accent)}
             #view-tester .gp-status,#view-tester .gt-status{overflow-wrap:anywhere}
+            #gt-views{scroll-margin-top:calc(var(--header-h,60px) + 8px);display:flex;justify-content:center;gap:4px;margin-block:8px}
+            #gt-views button{min-height:44px;padding:8px 16px;font:600 14px var(--mono);color:var(--text,#f3f5f7);background:var(--gt-surface);border:1px solid #60717f;cursor:pointer}
+            #gt-views button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b0d10}
+            #gt-views button:focus-visible,#gt-3d:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+            #gt-view-status{font-size:14px;text-align:center;color:#e2e8f0}
+            #gt-3d,.gt-shoulders,#gt-skin.is-3d #gt-svg{display:none}
+            #gt-skin.is-3d #gt-3d{display:block;width:100%;height:auto;aspect-ratio:400/290;touch-action:pan-y pinch-zoom;cursor:grab}
+            #gt-skin.is-3d #gt-3d:active{cursor:grabbing}
+            #gt-skin.is-3d .gt-shoulders{display:flex;position:absolute;inset:2% 12% auto;justify-content:space-between;pointer-events:none}
+            .gt-shoulders span{position:relative;min-width:36%;text-align:center;padding:4px 8px 8px;color:var(--accent);background:var(--gt-surface);font:600 14px var(--mono)}
+            .gt-shoulders span::after{content:"";position:absolute;inset:auto auto 0 0;width:var(--travel,0%);height:3px;background:var(--accent)}
+            @media (max-width:900px){
+              #gt-grid .gt-right{order:-1}
+              #gt-skin.is-3d .gt-shoulders{position:static;margin:4px 12%}
+              #gt-skin.is-3d .gt-skin-wait{position:static;transform:none;margin:8px auto}
+            }
           </style>
           <div class="gt-diag" id="gt-diag"></div>
           <div id="gt-return-panel" role="status" aria-atomic="true" hidden></div>
@@ -116,7 +132,15 @@
           </div>
         </div>
         <div class="gt-right">
+          <div id="gt-views" role="group" aria-controls="gt-skin">
+            <button type="button" data-view="flat" aria-pressed="true">Схема</button>
+            <button type="button" data-view="front" aria-pressed="false">3D</button>
+            <button type="button" data-view="shoulders" aria-pressed="false">Курки</button>
+          </div>
+          <div id="gt-view-status" role="status"></div>
           <div class="gt-skin" id="gt-skin">
+            <canvas id="gt-3d" tabindex="0" role="img"></canvas>
+            <div class="gt-shoulders"><span id="gt-lt-live"></span><span id="gt-rt-live"></span></div>
           <svg id="gt-svg" class="apex" viewBox="0 0 400 290" aria-label="Flydigi Apex 6">
             <defs>
               <pattern id="ap-grip" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(52)"><path d="M0 3.5H7" stroke="rgba(255,255,255,.14)" stroke-width="1" fill="none"/></pattern>
@@ -232,7 +256,7 @@
   </footer>
   <script src="gamepad-tester.js?v=14"></script>
   <script src="js/tester-diagnostics.js?v=2"></script>
-  <script src="tester.js?v=5"></script>
+  <script src="tester.js?v=6"></script>
   <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

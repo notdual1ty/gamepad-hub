@@ -304,6 +304,87 @@
     return '<div class="gt-ax">' + label + ': ' + fmt(v) + '</div>';
   }
 
+  // Three.js is optional. The existing input loop owns both views.
+  var skin = $('gt-skin'), canvas3d = $('gt-3d'), viewStatus = $('gt-view-status');
+  var viewBtns = document.querySelectorAll('#gt-views button');
+  var mode = 'flat', model = null, loading = null, yaw = 0, drag = null;
+  var livePoints = [null, null], labels = [$('gt-lt-live'), $('gt-rt-live')];
+  function drawModel() {
+    if (!model || mode === 'flat' || gridEl.classList.contains('raw')) return;
+    for (var i = 0; i < 2; i++) {
+      var text = (i ? 'RT ' : 'LT ') + $(i ? 's-rt-pct' : 's-lt-pct').textContent;
+      if (labels[i].textContent !== text) {
+        labels[i].textContent = text;
+        labels[i].style.setProperty('--travel', Math.max(0,cells[6+i].last) * 100 + '%');
+      }
+    }
+    try { model.draw(mode, yaw, livePoints, cells); }
+    catch (e) { fallback(); }
+  }
+  function selectView(next) {
+    mode = next;
+    yaw = next === 'front' ? -0.15 : 0;
+    drag = null;
+    skin.classList.toggle('is-3d', next !== 'flat');
+    viewBtns.forEach(function(btn) {
+      btn.setAttribute('aria-pressed',String(btn.dataset.view === next));
+    });
+    viewStatus.textContent = next === 'flat' ? '' :
+      tr('Типовая модель · Поворот перетаскиванием или клавишами ← →', 'Generic layout · Drag or press ← → to rotate');
+    drawModel();
+  }
+  function fallback() {
+    selectView('flat');
+    if (model) model.dispose();
+    model = null;
+    loading = null;
+    viewStatus.textContent = tr('3D недоступно. Работает обычная схема.', '3D unavailable. The diagram is still active.');
+  }
+  $('gt-views').setAttribute('aria-label',tr('Вид геймпада','Controller view'));
+  viewBtns[0].textContent = tr('Схема','Diagram');
+  viewBtns[2].textContent = tr('Курки','Triggers');
+  canvas3d.setAttribute('aria-label',tr('Модель геймпада. Стрелки поворачивают, Home возвращает исходный вид.', 'Controller model. Rotate with arrow keys, Home resets the view.'));
+  var requested = 'flat';
+  async function loadController() {
+    var module = await import('./js/tester-controller.mjs?v=1');
+    return module.createController(canvas3d, fallback);
+  }
+  viewBtns.forEach(function(btn) {
+    btn.onclick = async function() {
+      requested = btn.dataset.view;
+      if (requested === 'flat' || model) return selectView(requested);
+      viewStatus.textContent = tr('Загрузка модели…','Loading model…');
+      if (loading) return;
+      try {
+        loading = loadController();
+        model = await loading;
+        selectView(requested);
+      } catch (e) {
+        if (requested !== 'flat') fallback();
+        else loading = null;
+      }
+    };
+  });
+  function rotate(value) {
+    yaw = Math.max(-0.88, Math.min(0.88, value));
+    drawModel();
+  }
+  canvas3d.onpointerdown = function(e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    canvas3d.setPointerCapture(e.pointerId);
+    drag = {x:e.clientX, start:yaw, id:e.pointerId};
+  };
+  canvas3d.onpointermove = function(e) {
+    if (drag && drag.id === e.pointerId) rotate(drag.start + (e.clientX - drag.x)*3/canvas3d.clientWidth);
+  };
+  canvas3d.onlostpointercapture = function() { drag = null; };
+  canvas3d.onkeydown = function(e) {
+    if (e.key === 'Home') rotate(0);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') rotate(yaw + (e.key === 'ArrowLeft' ? -0.15 : 0.15));
+    else return;
+    e.preventDefault();
+  };
+
   function loop() {
     if (!active || raf) return;
     raf = requestAnimationFrame(function() { raf = 0; frame(); loop(); });
@@ -349,7 +430,10 @@
       caps[0].textContent = standard ? names[0] : '0 / 1';
       caps[1].textContent = standard ? names[1] : '2 / 3';
       cells.forEach(function(cell) { cell.last = -1; });
-    } else if (!gp) return;
+    } else if (!gp) {
+      if (mode !== 'flat') drawModel();
+      return;
+    }
     if (gp && nameEl.textContent !== displayName(gp)) nameEl.textContent = displayName(gp);
 
     var buttons = gp ? gp.buttons : [];
@@ -372,6 +456,8 @@
         f.classList.toggle('mx', level >= 0.98);
       }
     }
+    livePoints = points;
+    if (mode !== 'flat') drawModel();
     updateDpad(standard ? gp : { buttons: [] });
     var now = performance.now(), dh = '';
     for (i = 0; i < 2; i++) {
