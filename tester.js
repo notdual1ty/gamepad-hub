@@ -136,13 +136,57 @@
     rest = [null, null];
   }
   function pct(n) { return (100 * n).toFixed(1) + '%'; }
+  var returnBtn = $('gt-return'), returnPanel = $('gt-return-panel'), trial = null;
+  var arrows = ['←', '→', '↑', '↓'];
+  var moves = [tr('влево', 'left'), tr('вправо', 'right'), tr('вверх', 'up'), tr('вниз', 'down')];
+  function returnLines() {
+    var n = trial.stops.length;
+    var lines = [trial.stops.map(function(stop, i) { return arrows[i] + ' ' + pct(stop.offset); }).join('   ')];
+    if (n === 4) {
+      var pair = trial.extremes.map(function(i) { return arrows[i]; });
+      var suffix = trial.spread >= 0.0005 ? ' (' + pair.join(' / ') + ')' : '';
+      lines.push(tr('Разброс возврата ', 'Return spread ') + pct(trial.spread) + suffix);
+    }
+    return lines;
+  }
+  function showReturn() {
+    var n = trial ? trial.stops.length : 0;
+    var running = trial && n < 4;
+    returnBtn.textContent = running ? tr('Отменить тест', 'Cancel test') :
+      (trial ? tr('Повторить возврат', 'Retest return') : tr('Возврат в центр', 'Center return'));
+    returnBtn.setAttribute('aria-pressed', String(!!running));
+    returnBtn.classList.toggle('on', !!running);
+    returnPanel.hidden = !trial;
+    if (!trial) { returnPanel.textContent = ''; return; }
+    var side = trial.side === null ? tr('Любой стик', 'Either stick') : names[trial.side];
+    var message = side + ' · ' + (running ? (n + 1) : 4) + '/4 · ';
+    if (!running) {
+      message += tr('Смещение после отпускания', 'Offset after release');
+    } else if (trial.armed) {
+      message += tr('Отпустите стик и не трогайте 2 секунды.', 'Release the stick and leave it alone for 2 seconds.');
+    } else {
+      message += arrows[n] + tr(' Отклоните стик ', ' Push the stick ') + moves[n] + tr(' до края.', ' to the rim.');
+    }
+    if (n) message += '\n' + returnLines().join('\n');
+    if (!running) message += tr('\nРазброс — расстояние между двумя самыми далёкими точками возврата.', '\nSpread is the distance between the two resting points farthest apart.');
+    returnPanel.textContent = message;
+  }
+  function clearReturn() {
+    trial = null;
+    showReturn();
+  }
+  returnBtn.onclick = function() {
+    trial = trial && trial.stops.length < 4 ? null : GHStick.returnTest();
+    showReturn();
+  };
+
   function readings(i, point, result) {
     if (!point) return [tr('Нет стандартной пары осей', 'No standard axis pair')];
     var info = rest[i], lines = [];
     if (info) {
       lines.push(tr('Смещение ', 'Offset ') + pct(info.offset) + tr(' · шум ', ' · jitter ') + pct(info.jitter));
       lines.push(tr('Пик ', 'Peak ') + pct(info.peak) + tr(' · пробная зона ', ' · trial dead zone ') + info.suggestion + '%');
-    } else if (!circ) {
+    } else if (!circ && (!trial || trial.stops.length === 4 || trial.side !== i)) {
       lines.push(tr('Отпустите стик на 2 секунды', 'Release the stick for 2 seconds'));
     }
     if (circ || result.count) {
@@ -180,6 +224,10 @@
       if (point) drawPlot(c, cx, 250, 118, point.x, point.y, secs[i], true, -1, false);
       c.textAlign = 'left'; c.font = '14px monospace'; c.fillStyle = '#CBD5E1';
       var lines = readings(i, point, result);
+      if (trial && trial.side === i && trial.stops.length === 4) {
+        lines.push(tr('Возврат в центр', 'Center return'));
+        lines = lines.concat(returnLines());
+      }
       for (var k = 0; k < lines.length; k++) c.fillText(lines[k], cx - 210, 405 + k * 25, 410);
     }
     c.fillStyle = '#475569'; c.font = '12px monospace'; c.textAlign = 'left'; c.fillText('gamepad-hub.ru/tester.html', 32, H - 20);
@@ -235,6 +283,7 @@
   var caps = document.querySelectorAll('.gt-sticks .gt-cap');
   function resetAll() {
     resetRest();
+    clearReturn();
     for (var i = 0; i < 2; i++) {
       secs[i].fill(0);
       circles[i] = GHStick.circle(secs[i]);
@@ -246,7 +295,7 @@
     circBtn.classList.toggle('on', on);
     circBtn.setAttribute('aria-pressed', String(on));
     circBtn.textContent = on ? tr('Остановить', 'Stop') : tr('Тест круга', 'Test circularity');
-    $('gt-reset').disabled = on || circBtn.disabled;
+    returnBtn.disabled = $('gt-reset').disabled = on || circBtn.disabled;
     if (on) resetAll();
   }
 
@@ -350,10 +399,15 @@
       $(i ? 's-rs' : 's-ls').setAttribute('transform', 'translate(' + (x * STICK_R) + ' ' + (y * STICK_R) + ')');
       updateTrail(i, x, y);
     }
+    if (trial && trial.stops.length < 4) {
+      var armed = trial.armed, count = trial.stops.length;
+      GHStick.advanceReturn(trial, points, rest, now);
+      if (armed !== trial.armed || count !== trial.stops.length) showReturn();
+    }
     if (dh !== diagKey) { diagKey = dh; $('gt-diag').innerHTML = dh; }
   }
 
-  $('gt-reset').onclick = resetRest;
+  $('gt-reset').onclick = function() { resetRest(); clearReturn(); };
   circBtn.onclick = function() { setCirc(!circ); };
   $('gt-shot').onclick = screenshot;
 

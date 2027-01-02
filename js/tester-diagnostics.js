@@ -33,7 +33,7 @@ const GHStick = (() => {
     y /= buffer.length;
     for (const p of buffer) jitter = Math.max(jitter, Math.hypot(p.x - x, p.y - y));
     // Preserve the tester's 20% margin as a starting point for in-game tuning.
-    return {offset: Math.hypot(x, y), jitter, peak, suggestion: Math.ceil(peak * 120)};
+    return {x, y, offset: Math.hypot(x, y), jitter, peak, suggestion: Math.ceil(peak * 120)};
   }
 
   function sector(bins, point) {
@@ -62,5 +62,38 @@ const GHStick = (() => {
     const diagonal = (radii[1] + radii[3] + radii[5] + radii[7]) / 4;
     return {count, error: total / count, horizontal, vertical, diagonal};
   }
-  return {pair, sample, sector, circle};
+  // Arms on a cardinal deflection, then waits for a new stable rest sample.
+  function returnTest() {
+    return {side: null, armed: false, stops: [], spread: 0, extremes: [], last: null};
+  }
+  const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  function advanceReturn(test, points, rest, now) {
+    if (test.stops.length === directions.length) return;
+    if (test.last !== null && now - test.last > 250) test.armed = false;
+    test.last = now;
+    const [dx, dy] = directions[test.stops.length];
+    for (let i = 0; i < points.length; i++) {
+      if (test.side !== null && i !== test.side) continue;
+      const p = points[i];
+      if (!p) { test.armed = false; continue; }
+      if (Math.hypot(p.x, p.y) >= 0.7) {
+        test.armed = p.x * dx + p.y * dy >= 0.7 && Math.abs(p.x * dy - p.y * dx) <= 0.3;
+        if (test.armed) test.side = i;
+      } else if (test.armed && rest[i]) {
+        const {x, y, offset} = rest[i];
+        for (const [j, stop] of test.stops.entries()) {
+          const distance = Math.hypot(x - stop.x, y - stop.y);
+          if (distance > test.spread) {
+            test.spread = distance;
+            test.extremes = [j, test.stops.length];
+          }
+        }
+        test.stops.push({x, y, offset});
+        test.armed = false;
+        return;
+      }
+    }
+  }
+
+  return {pair, sample, sector, circle, returnTest, advanceReturn};
 })();

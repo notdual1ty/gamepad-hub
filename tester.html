@@ -97,6 +97,7 @@
             #view-tester .gt-sticks canvas[hidden]{display:none}
             #view-tester .gt-d{display:block;overflow-wrap:anywhere;background:var(--gt-surface)}
             #view-tester .gt-d strong{margin-bottom:4px}
+            #gt-return-panel{margin-top:12px;padding:12px;border-left:3px solid var(--accent);white-space:pre-line;line-height:1.6;font-variant-numeric:tabular-nums}
             #view-tester .gt-actions{flex-wrap:wrap}
             #view-tester .gt-actions button{flex:1 1 124px;min-height:44px;white-space:normal;font-size:12px}
             #view-tester .gt-actions button:disabled{opacity:.6;cursor:default}
@@ -104,7 +105,9 @@
             #view-tester .gp-status,#view-tester .gt-status{overflow-wrap:anywhere}
           </style>
           <div class="gt-diag" id="gt-diag"></div>
+          <div id="gt-return-panel" role="status" aria-atomic="true" hidden></div>
           <div class="gt-actions">
+            <button type="button" id="gt-return" aria-controls="gt-return-panel">Возврат в центр</button>
             <button type="button" id="gt-circ">Тест круга</button>
             <button type="button" id="gt-vib1">Вибрация 1 с</button>
             <button type="button" id="gt-vibinf">Вибрация в цикле</button>
@@ -228,8 +231,8 @@
     </div>
   </footer>
   <script src="gamepad-tester.js?v=14"></script>
-  <script src="js/tester-diagnostics.js?v=1"></script>
-  <script src="tester.js?v=4"></script>
+  <script src="js/tester-diagnostics.js?v=2"></script>
+  <script src="tester.js?v=5"></script>
   <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

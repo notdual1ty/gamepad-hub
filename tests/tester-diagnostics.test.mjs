@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const source = await readFile(new URL('../js/tester-diagnostics.js', import.meta.url), 'utf8');
-const { pair, sample, sector, circle } = runInNewContext(source + '\nGHStick');
+const { pair, sample, sector, circle, returnTest, advanceReturn } = runInNewContext(source + '\nGHStick');
 function stable(buffer, x, alternating = false) {
   let result;
   for (let i = 0; i < 80; i++) {
@@ -89,4 +89,40 @@ test('circle uses absolute radial deviations, including overshoot', () => {
   bins.fill(0.9, 0, 180);
   bins.fill(1.1, 180);
   near(circle(bins).error, 0.1);
+});
+
+test('return test locks the first matching stick, requires release and compares signed centers', () => {
+  const trial = returnTest();
+  const buffer = [];
+  let now = 0;
+  function step(x, y, other = null) {
+    const p = {x, y};
+    advanceReturn(trial, [other, p], [null, sample(buffer, p, now)], now);
+    now += 20;
+  }
+  step(-1, -1);
+  step(1, 0);
+  assert.equal(trial.side, null);
+  for (const [x, y, center] of [[-1, 0, -0.02], [1, 0, 0.02], [0, -1, 0], [0, 1, 0.01]]) {
+    step(x, y);
+    assert.equal(trial.side, 1);
+    assert.ok(trial.armed);
+    for (let i = 0; i < 85; i++) step(center, 0, {x: 1, y: 0});
+    assert.equal(trial.armed, false);
+  }
+  step(-1, 0);
+  assert.equal(trial.stops.length, 4);
+  near(trial.stops[0].offset, 0.02);
+  near(trial.spread, 0.04);
+  assert.deepEqual([...trial.extremes], [0, 1]);
+});
+
+test('wrong edge, missing signal or a pause cancels a pending release', () => {
+  for (const wrong of [null, {x: 0, y: -1}, {x: 0, y: 0}]) {
+    const trial = returnTest();
+    advanceReturn(trial, [{x: -1, y: 0}], [null], 0);
+    advanceReturn(trial, [wrong], [stable([], 0)], wrong && wrong.y === 0 ? 500 : 16);
+    assert.equal(trial.armed, false);
+    assert.equal(trial.stops.length, 0);
+  }
 });
