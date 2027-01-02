@@ -118,10 +118,12 @@ function parseFeed(xml, channel, perChannel) {
     var url = link ? decode(link[1]) : 'https://www.youtube.com/watch?v=' + id;
     if (!id || !title || !pub) continue;
     if (/\/shorts\//.test(url) || !passes(title, channel)) continue;
-    out.push({ videoId: id, title: title, publishedAt: pub, url: url,
+    var item = { videoId: id, title: title, publishedAt: pub, url: url,
       thumbnail: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
       channelName: channel.name || chTitle,
-      channelUrl: 'https://www.youtube.com/channel/' + channel.id });
+      channelUrl: 'https://www.youtube.com/channel/' + channel.id };
+    if (!validItem(item)) continue;
+    out.push(item);
   }
   out.sort(function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
   return { items: out.slice(0, perChannel), entryCount: entryCount };
@@ -186,6 +188,10 @@ function updateFeed(options) {
     results.forEach(function (result) { if (result.available) successfulChannels[result.channel.name] = true; });
     var fallback = previous.filter(function (item) { return !successfulChannels[item.channelName]; });
     var items = mergeItems(fresh, fallback, perChannel, total);
+    if (!items.length && previous.length) {
+      console.warn('Empty feed result kept previous valid items (' + previous.length + ')');
+      return {items: previous, changed: false, statuses: results.map(function (result) { return {channel: result.channel.name, kind: result.kind}; })};
+    }
     if (!items.length && !previous.length) throw new Error('нет валидных видео и сохранённой ленты — файл не трогаю');
     if (sameItems(previous, items)) {
       console.log('Без изменений (' + items.length + ')');

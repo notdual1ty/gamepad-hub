@@ -47,6 +47,22 @@ assert.equal(metadata.saved.items.find(video => video.videoId === 'old-a').title
 const refreshed = await scenario('successful channel drops stale previous records', old, {Alpha: xml([item('a-current', 'Alpha', day(3))]), Beta: new Error('timeout')});
 assert.equal(refreshed.saved.items.some(video => video.videoId === 'old-a'), false);
 assert.equal(refreshed.saved.items.some(video => video.videoId === 'old-b'), true);
+const invalidDates = await scenario('all sources return invalid publishedAt', old, {Alpha: xml([item('bad-a', 'Alpha', 'not-a-date')]), Beta: xml([item('bad-b', 'Beta', 'invalid')])});
+assert.deepEqual(invalidDates.saved.items.map(video => video.videoId), ['old-a', 'old-b']);
+assert.equal(invalidDates.result.changed, false);
+const oneDamaged = await scenario('one source is damaged while another works', old, {Alpha: '<feed>', Beta: xml([item('b-new', 'Beta', day(3))])});
+assert.equal(oneDamaged.saved.items.some(video => video.videoId === 'old-a'), true);
+assert.equal(oneDamaged.saved.items.some(video => video.videoId === 'b-new'), true);
+assert.equal(oneDamaged.saved.items.some(video => video.videoId === 'old-b'), false);
+const mixedRecords = await scenario('mixed valid and damaged records in one source', old, {Alpha: xml([item('bad-a', 'Alpha', 'not-a-date'), item('a-valid', 'Alpha', day(3))]), Beta: new Error('timeout')});
+assert.equal(mixedRecords.saved.items.some(video => video.videoId === 'a-valid'), true);
+assert.equal(mixedRecords.saved.items.some(video => video.videoId === 'bad-a'), false);
+assert.equal(mixedRecords.saved.items.some(video => video.videoId === 'old-a'), false);
+const lastValid = await scenario('last valid feed is protected from zeroing', [item('keep-a', 'Alpha', day(1))], {Alpha: xml([item('bad-a', 'Alpha', 'not-a-date')]), Beta: xml([item('bad-b', 'Beta', 'invalid')])});
+assert.deepEqual(lastValid.saved.items.map(video => video.videoId), ['keep-a']);
+assert.equal(lastValid.result.changed, false);
+const invalidLimit = await scenario('damaged records do not consume valid limit', [], {Alpha: xml([item('bad-a', 'Alpha', 'not-a-date'), item('a-2', 'Alpha', day(2)), item('a-1', 'Alpha', day(1))]), Beta: xml([])}, {perChannel: 2, total: 2});
+assert.deepEqual(invalidLimit.saved.items.map(video => video.videoId), ['a-2', 'a-1']);
 const duplicate = await scenario('duplicate videoIds are removed', old, {Alpha: xml([item('same', 'Alpha', day(3)), item('same', 'Alpha', day(2))]), Beta: xml([item('same', 'Beta', day(2))])});
 assert.equal(duplicate.saved.items.filter(video => video.videoId === 'same').length, 1);
 const limited = await scenario('sorting and limits', [], {Alpha: xml([1, 2, 3, 4, 5, 6].map(n => item(`a-${n}`, 'Alpha', day(n)))), Beta: xml([7, 8].map(n => item(`b-${n}`, 'Beta', day(n))))}, {perChannel: 3, total: 4});
@@ -55,7 +71,7 @@ const unchanged = await scenario('correct old file is not rewritten', old, {Alph
 assert.equal(unchanged.result.changed, false);
 assert.equal(unchanged.saved.updatedAt, day(1));
 
-assert.equal(cases.length, 13);
+assert.equal(cases.length, 18);
 assert.deepEqual(cases.find(test => test.name === 'all channels unavailable').result.statuses.map(status => status.kind), ['network', 'network']);
 assert.deepEqual(cases.find(test => test.name === 'empty feeds preserve old items').result.statuses.map(status => status.kind), ['empty', 'empty']);
 assert.equal(cases.find(test => test.name === 'all channels unavailable').saved.items.length, 2);
