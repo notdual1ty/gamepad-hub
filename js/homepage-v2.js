@@ -285,12 +285,20 @@
       var items = garageData.items.filter(function (item) { return !item.decor && item.category !== 'cars'; });
       var brands = new Set(items.map(function (item) { return String(item.brand || '').trim(); }).filter(Boolean)).size;
       var categories = new Set(items.map(function (item) { return String(item.category || '').trim(); }).filter(Boolean)).size;
+      var rules = new Intl.PluralRules(lang());
       function label(count, ruOne, ruFew, ruMany, enOne, enMany) {
-        if (lang() === 'en') return count + ' ' + (count === 1 ? enOne : enMany);
-        var category = new Intl.PluralRules('ru').select(count);
-        return count + ' ' + (category === 'one' ? ruOne : category === 'few' ? ruFew : ruMany);
+        var category = rules.select(count);
+        var word = tr(category === 'one' ? ruOne : category === 'few' ? ruFew : ruMany, category === 'one' ? enOne : enMany);
+        var item = document.createElement('span'), number = document.createElement('b');
+        number.textContent = count;
+        item.append(number, ' ' + word);
+        return item;
       }
-      stats.textContent = [label(items.length, 'аксессуар', 'аксессуара', 'аксессуаров', 'accessory', 'accessories'), label(brands, 'производитель', 'производителя', 'производителей', 'brand', 'brands'), label(categories, 'категория', 'категории', 'категорий', 'category', 'categories')].join(' · ');
+      stats.replaceChildren(
+        label(items.length, 'аксессуар', 'аксессуара', 'аксессуаров', 'accessory', 'accessories'),
+        label(brands, 'бренд', 'бренда', 'брендов', 'brand', 'brands'),
+        label(categories, 'категория', 'категории', 'категорий', 'category', 'categories')
+      );
       stats.hidden = false;
     }
     loadGarageData().then(render).catch(function () {}); onLang(function () { localize(); render(); });

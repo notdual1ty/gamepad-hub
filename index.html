@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&family=Russo+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=80">
-  <link rel="stylesheet" href="css/homepage-v2.css?v=7">
+  <link rel="stylesheet" href="style.css?v=81">
+  <link rel="stylesheet" href="css/homepage-v2.css?v=8">
   <script src="js/i18n.js?v=8"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -75,7 +75,7 @@
         <div class="a-copy">
           <p class="kicker" data-en="An independent gamepad site">Авторский портал о геймпадах</p>
           <h1 id="d-hero-title" data-en="Gamepads and technology">Геймпады и технологии</h1>
-          <p class="lede" data-en="A personal collection, hands-on reviews and practical setup guides.">Личная коллекция, обзоры и практические инструкции по настройке геймпадов.</p>
+          <p class="lede" data-en="My gamepad collection, reviews and setup guides.">Моя коллекция геймпадов, обзоры и инструкции по настройке.</p>
           <div class="d-search" data-component="search">
             <form class="local-search" role="search" action="index.html#catalog" method="get" data-global-search>
               <label for="model-query" data-en="Search models and sections">Поиск по моделям и разделам</label>
@@ -143,7 +143,10 @@
 
     <div class="wrap d-technical">
       <section class="d-tech" aria-labelledby="d-tech-title">
-        <h2 id="d-tech-title" data-en="Stick technology">Технологии стиков</h2>
+        <div class="d-section-head">
+          <h2 id="d-tech-title" data-en="Stick technology">Технологии стиков</h2>
+          <a class="text-link" href="index.html#testing" data-en="Compare sensors ↗">Сравнить датчики ↗</a>
+        </div>
         <div class="d-diagram" data-d-diagram="hall">
           <svg class="d-module-art" viewBox="0 0 560 266" aria-hidden="true">
             <defs>
@@ -259,11 +262,13 @@
             </figure>
           </details>
         </div>
-        <a class="text-link" href="index.html#testing" data-en="Explore stick technology ↗">Подробнее о стиках ↗</a>
       </section>
 
       <section class="d-bench" id="d-bench" aria-labelledby="d-bench-title">
-        <h2 id="d-bench-title">GH Input Monitor</h2>
+        <div class="d-section-head">
+          <h2 id="d-bench-title">GH Input Monitor</h2>
+          <a class="text-link" href="tester.html" data-en="Open gamepad tester ↗">Открыть тестер ↗</a>
+        </div>
         <div class="d-bench-display">
           <p class="d-device" role="status" data-d-device data-en="Waiting for a controller">Ожидание подключения</p>
           <div class="d-stick-pair">
@@ -290,20 +295,19 @@
           </div>
         </div>
         <p class="d-bench-hint" data-d-hint data-en="Connect a controller and press any button on it.">Подключите геймпад и нажмите на нём любую кнопку.</p>
-        <a class="text-link" href="tester.html" data-en="Full gamepad tester ↗">Полный тестер ↗</a>
       </section>
     </div>
 
-    <section class="d-garage" aria-labelledby="d-garage-title">
-      <img class="d-garage-photo" src="assets/homepage-v2/rack-scene-angle.jpg"
-        srcset="assets/homepage-v2/home-d-garage-compact.webp 960w, assets/homepage-v2/rack-scene-angle.jpg 1579w"
-        sizes="(width < 768px) 100vw, (width < 1200px) 61vw, min(58vw, calc(50vw + 112px))" alt="" width="1579" height="879" loading="lazy" decoding="async">
-      <div class="wrap d-garage-inner">
+    <section class="wrap d-garage" aria-labelledby="d-garage-title">
+      <div class="d-garage-inner">
+        <img class="d-garage-photo" src="assets/homepage-v2/rack-scene-angle.jpg"
+          srcset="assets/homepage-v2/home-d-garage-compact.webp 960w, assets/homepage-v2/rack-scene-angle.jpg 1579w"
+          sizes="(width < 768px) calc(100vw - 32px), (width < 1200px) calc(56vw - 27px), min(60vw - 38px, 824px)" alt="" width="1579" height="879" loading="lazy" decoding="async">
         <div class="d-garage-copy">
-          <h2 id="d-garage-title" data-en="Accessory garage">Гараж аксессуаров</h2>
-          <p data-en="Thumbsticks and caps, grips, cases and charging docks on the interactive Gamepad Hub rack.">Сменные стики и накладки, грипсы, кейсы и зарядные станции — на интерактивной стойке Gamepad Hub.</p>
+          <h2 id="d-garage-title" data-en="Accessories">Аксессуары</h2>
+          <p data-en="Compare thumbstick grips by height and shape. Find a charging dock that fits your controller.">Сравните накладки по высоте и форме. Найдите док‑станцию для своего геймпада.</p>
           <p class="d-garage-stats" data-d-garage-stats hidden></p>
-          <a class="button" href="accesories.html" data-en="Enter the garage ↗">Войти в гараж ↗</a>
+          <a class="button" href="accesories.html" data-en="Open 3D showcase ↗">Открыть 3D-витрину ↗</a>
         </div>
       </div>
     </section>
@@ -396,8 +400,7 @@
         </div>
       </div>
     </section>
-  </main>
-
+    </div>
 
     <div id="view-catalog" class="view" hidden>
     <section class="block" id="reviews">
@@ -822,7 +825,7 @@
   <script src="data.js?v=42"></script>
   <script src="drivers.js?v=2"></script>
   <script src="sticks.js?v=1"></script>
-  <script src="js/homepage-v2.js?v=4"></script>
+  <script src="js/homepage-v2.js?v=5"></script>
   <script src="gamepad-tester.js?v=11"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>

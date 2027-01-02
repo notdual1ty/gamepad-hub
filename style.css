@@ -5191,8 +5191,9 @@ html body .gt-actions button { flex: 1 1 0; min-width: 0; padding: 12px 10px; bo
 html body .gt-actions button:last-child { border-right: 0; }
 @media (max-width: 640px) { html body .gt-actions { flex-wrap: wrap; } html body .gt-actions button { flex: 1 1 50%; border-bottom: 1px solid rgba(255, 255, 255, 0.12); } }
 
-/* Header: logo far left, nav + lang switch far right */
-header .header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: none; margin-left: 0; margin-right: 0; padding-left: 28px; padding-right: 28px; box-sizing: border-box; }
+/* Center the SPA header with main. Standalone pages retain their full-width header. */
+header .header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-left: 28px; padding-right: 28px; box-sizing: border-box; }
+header .header-inner:where(:not(:has(> .menu-toggle))) { max-width: none; margin-inline: 0; }
 header .header-inner > h1, header .header-inner > .site-title { margin: 0 auto 0 0; flex: none; }
 header .header-inner > nav { margin-left: auto; flex-wrap: nowrap; white-space: nowrap; }
 header .header-inner > nav a { white-space: nowrap; }
@@ -5211,7 +5212,8 @@ header .header-inner > nav { gap: 20px; min-width: 0; flex: 0 1 auto; }
 }
 
 /* Shared mobile navigation remains usable on every SPA view. Homepage V2 has its own scoped geometry. */
-@media (max-width: 899px) {
+body:not(.gh-home-v2) > header .menu-toggle { display: none; }
+@media (width < 1200px) {
   body:not(.gh-home-v2) > header .header-inner {
     min-height: 59px;
     flex-direction: row;
