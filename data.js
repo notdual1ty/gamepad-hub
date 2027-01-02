@@ -16,10 +16,13 @@ const GAMEPADS = [
       battery: "Аккумулятор 800 мАч",
       weight: "—"
     },
-    pros: ["Стики Холла: дрейфа не жду, натяжение подстраивается", "Триггеры 2-в-1: гонки и шутеры на одном геймпаде", "4 задние кнопки + C/Z", "Гироскоп", "1000 Гц по кабелю и донглу"],
-    cons: ["Стики заметно медленнее кнопок: 16.2 мс по кабелю, 19.2 мс по донглу", "Не имеет лицензии Xbox, на консолях не заведётся", "Аккумулятор всего 800 мАч", "Фирменный софт нужен для тонкой настройки"],
+    pros: ["Стики Холла с регулировкой усилия", "Триггеры 2-в-1: гонки и шутеры на одном геймпаде", "4 задние кнопки + C/Z", "Гироскоп"],
+    cons: ["Стики реагируют медленнее кнопок", "Не имеет лицензии Xbox, на консолях не заведётся", "Аккумулятор всего 800 мАч", "Фирменный софт нужен для тонкой настройки"],
     fullVerdict:"Универсальный геймпад с Холлом, гироскопом и переключаемыми триггерами по цене ниже 7 000 ₽.",
-    myReview:"Vader 4 Pro — геймпад, который я ставлю на ПК, когда не хочу заморачиваться выбором. Стики Холла с регулировкой натяжения хорошо ложатся в руку: в гонках я ослабляю натяжение. Триггеры 2-в-1 — реально полезная штука: линейные Холла для Forza, микропереключатели для быстрых нажатий. Из минусов — замеры Gamepadla показывают, что стики отстают от кнопок (16.2 мс по кабелю), и аккумулятор на 800 мАч не рекордный. Для своих денег — отличный выбор.",
+    myReview:"Для гонок я ослабляю натяжение стиков и оставляю триггерам полный ход. В Forza так удобнее дозировать газ. Для быстрых нажатий переключаю курки на щелчок. По данным Gamepadla, по кабелю стики реагируют медленнее кнопок, и это стоит учитывать при выборе для шутеров.",
+    firstSetup:"Попробуйте пройти один поворот с разным натяжением левого стика. Оставьте чувствительность в игре прежней и сравните, сколько раз приходится поправлять траекторию.",
+    setupGuide: "forza-pad-setup",
+    alternative:{"id":"flydigi-vader-5s","reason":"У 5S есть лицензия Xbox. Регулировка натяжения осталась, а гироскопа нет."},
     gamepadla: { pollingRate:1000, cableBtn:6.4, cableStick:16.2, dongleBtn:7.6, dongleStick:19.2, btBtn:null, btStick:null, url:"https://gamepadla.com/flydigi-vader-4-pro.html" },
     prices: {
       ozon: { price:6500, url:"https://www.ozon.ru/search/?text=Flydigi%20Vader%204%20Pro" },
@@ -43,10 +46,13 @@ const GAMEPADS = [
       battery: "Встроенный аккумулятор",
       weight: "—"
     },
-    pros: ["Официальная лицензия Xbox", "Стики Холл/TMR с кольцами натяжения", "Триггеры с переключением клик/аналог", "6 доп. кнопок: M1/M2, LM/RM, C/Z", "4 мотора вибрации", "Низкая задержка стиков (~5–7 мс)"],
-    cons: ["Цифры задержки у 5S и 5S Pro отличаются: смотрите свою модель", "Нет гироскопа", "Дороже Vader 4 Pro", "Донгл по замерам только у 5S Pro"],
+    pros: ["Официальная лицензия Xbox", "Стики Холл/TMR с кольцами натяжения", "Триггеры с переключением клик/аналог", "6 доп. кнопок: M1/M2, LM/RM, C/Z", "4 мотора вибрации"],
+    cons: ["Цифры задержки у 5S и 5S Pro отличаются: смотрите свою модель", "Нет гироскопа", "Дороже Vader 4 Pro", "Беспроводной приёмник есть только у 5S Pro"],
     fullVerdict:"Лицензированный Xbox-геймпад с Холлом/TMR и переключаемыми триггерами.",
-    myReview:"Vader 5S — тот случай, когда лицензия Xbox не делает геймпад скучным. Кольца натяжения на стиках и переключаемые триггеры FORCESWITCH дают гибкость, которой нет у обычного Xbox-контроллера, а задержка стиков в районе 5–7 мс на фоне Vader 4 Pro выглядит прыжком вперёд. Честно: гироскопа нет, и это единственное, что меня остановило бы, если он нужен. Для Xbox и ПК без костылей — один из лучших вариантов.",
+    myReview:"В Vader 5S мне нравится, что на Xbox можно настроить и усилие на стиках, и ход курков. На обычном контроллере Xbox мне не хватает именно этой свободы. Главное ограничение для меня — отсутствие гироскопа.",
+    firstSetup:"Для гонок выберите аналоговый ход. Медленно нажмите правый курок и попробуйте удержать газ на четверти шкалы. В режиме щелчка плавно добавить газ не получится.",
+    setupGuide: "forza-pad-setup",
+    alternative:{"id":"flydigi-vader-4-pro","reason":"Для игры на ПК у 4 Pro есть гироскоп и беспроводной приёмник в комплекте."},
     gamepadla: { pollingRate:1000, cableBtn:3.5, cableStick:6.0, dongleBtn:4.5, dongleStick:6.0, btBtn:null, btStick:null, url:"https://gamepadla.com/" },
     prices: {
       ozon: { price:7900, url:"https://www.ozon.ru/search/?text=Flydigi%20Vader%205S" },
@@ -71,9 +77,12 @@ const GAMEPADS = [
       weight: "—"
     },
     pros: ["Силовые триггеры Force Feedback", "Цветной экран для настроек", "Стики Холла с регулировкой натяжения", "4 задние кнопки, гироскоп", "Ёмкий аккумулятор 1500 мАч"],
-    cons: ["Задержка стиков 42.8 мс по кабелю и 50.7 мс по донглу", "Bluetooth: 73.5 мс на стиках", "Дорогой", "Нет лицензии Xbox"],
+    cons: ["Задержка стиков особенно заметна по Bluetooth", "Дорогой", "Нет лицензии Xbox"],
     fullVerdict:"Богатый на функции геймпад, но задержка стиков портит впечатление в динамичных играх.",
-    myReview:"Apex 4 впечатляет с первого включения: экран, силовые триггеры, куча настроек. В гонках Force Feedback в триггерах реально добавляет ощущений. Но я смотрел замеры Gamepadla и ощущения подтверждаются: стики отстают сильно — 42.8 мс по кабелю и 50.7 мс по донглу, а по Bluetooth вообще 73.5 мс. Для кинематографичных игр нормально, для соревновательных шутеров я бы взял Apex 5 или G7 Pro.",
+    myReview:"Больше всего в Apex 4 мне запомнилась отдача в курках. В гонках она добавляет ощущений, а настройки удобно менять на экране геймпада. В быстрых шутерах я замечаю запаздывание стиков. Для них я бы выбрал Apex 5 или G7 Pro.",
+    firstSetup:"Включите силовую отдачу и несколько раз затормозите в одной точке трассы. Повторите с отключённой отдачей. Сравните, в каком режиме проще плавно отпускать тормоз перед поворотом.",
+    setupGuide: "forza-pad-setup",
+    alternative:{"id":"apex-5","reason":"У Apex 5 сохранились силовые курки, а стики по кабелю откликаются быстрее."},
     gamepadla: { pollingRate:1000, cableBtn:7.0, cableStick:42.8, dongleBtn:7.7, dongleStick:50.7, btBtn:22.4, btStick:73.5, url:"https://gamepadla.com/flydigi-apex-4.html" },
     prices: {
       ozon: { price:10900, url:"https://www.ozon.ru/search/?text=Flydigi%20Apex%204" },
@@ -97,10 +106,13 @@ const GAMEPADS = [
       battery: "Аккумулятор 1500 мАч",
       weight: "—"
     },
-    pros: ["Стики: 2.8 мс по кабелю, 5.5 мс по донглу", "Силовые триггеры Force Feedback", "Экран 150 FPS", "Лепестки: 2 фиксированных + 2 съёмных + 2 бампера", "Ёмкий аккумулятор"],
-    cons: ["Высокая цена", "Bluetooth заметно медленнее донгла (22.3 мс)", "Не имеет лицензии Xbox", "Фирменный софт обязателен для настройки"],
+    pros: ["Подключение по NearLink", "Силовые триггеры Force Feedback", "Экран 150 FPS", "Лепестки: 2 фиксированных + 2 съёмных + 2 бампера", "Ёмкий аккумулятор"],
+    cons: ["Высокая цена", "В режиме Bluetooth отклик медленнее, чем через NearLink", "Не имеет лицензии Xbox", "Фирменный софт обязателен для настройки"],
     fullVerdict:"Флагман Flydigi с лучшей задержкой стиков и Force Feedback в триггерах.",
-    myReview:"Apex 5 — мой выбор, когда нужна максимальная отзывчивость. Стики по Gamepadla дают 2.8 мс по кабелю и 5.5 мс по донглу, и это чувствуется: стик отвечает без ощущения «резины». Force Feedback в триггерах приятен в гонках, экран — приятная мелочь. Минусы: цена, и по Bluetooth лучше не играть в динамичное (22 мс). Если бюджет позволяет — это лучший Flydigi.",
+    myReview:"Когда мне важен быстрый отклик, я выбираю Apex 5. Стик сразу реагирует на небольшие поправки, а в гонках мне нравится сопротивление курков. Для динамичных игр лучше подойдут кабель или NearLink. По Bluetooth задержка заметно выше.",
+    firstSetup:"На длинной прямой слегка отклоните левый стик и верните его к центру. Если машина реагирует только после заметного движения, проверьте внутреннюю мёртвую зону в игре и в профиле геймпада.",
+    setupGuide: "deadzones",
+    alternative:{"id":"flydigi-apex-6","reason":"В Apex 6 появились стики TMR и гибридный режим курков."},
     gamepadla: { pollingRate:1000, cableBtn:3.0, cableStick:2.8, dongleBtn:4.9, dongleStick:5.5, btBtn:22.3, btStick:23.0, url:"https://gamepadla.com/flydigi-apex-5.html" },
     prices: {
       ozon: { price:13500, url:"https://www.ozon.ru/search/?text=Flydigi%20Apex%205" },
@@ -125,9 +137,12 @@ const GAMEPADS = [
       weight: "—"
     },
     pros: ["TMR-стики с регулировкой натяжения", "3 режима триггеров VCM Force-Switching", "X-Haptics: VCM + роторы", "6 доп. кнопок", "Экран 150 FPS"],
-    cons: ["Самая высокая цена в каталоге", "Задержки взяты по паспорту, независимого замера Gamepadla у меня нет", "Нет лицензии Xbox", "Сложно настраивать: много режимов"],
+    cons: ["Дороже Apex 5", "Данные о задержке взяты из спецификации Flysync", "Нет лицензии Xbox", "Сложно настраивать: много режимов"],
     fullVerdict:"Новейший Flydigi с TMR и тройным режимом триггеров, но замеры пока оценочные.",
-    myReview:"Apex 6 я пока считаю самым интересным и самым дорогим Flydigi. TMR-стики и три режима триггеров дают много свободы, а X-Haptics отдаёт заметно богаче, чем простая вибрация. Но будем честны: цифры 3.0 и 4.3 мс — по паспорту Flysync, независимого замера на Gamepadla я не видел, поэтому в таблице это оценка. Берите, если цена вас не пугает; иначе Apex 5 даёт почти то же за меньшие деньги.",
+    myReview:"В Apex 6 меня больше всего заинтересовали стики TMR и три режима курков. Отдача X-Haptics ощущается богаче обычной вибрации. За это приходится доплачивать, и для большинства моих игр мне хватило бы Apex 5. Цифры задержки Flysync я беру из спецификации производителя.",
+    firstSetup:"Для плавного газа начните с хода 9 мм. Затем попробуйте короткий щелчок на 0,7 мм в игре, где курок отвечает за одиночный выстрел. Сохраните режимы в разных профилях.",
+    setupGuide: "steam-input",
+    alternative:{"id":"apex-5","reason":"Если достаточно силовой отдачи без гибридного режима, сравните Apex 5 с NearLink."},
     gamepadla: { pollingRate:1000, cableBtn:3.0, cableStick:null, dongleBtn:4.3, dongleStick:null, btBtn:null, btStick:null, url:"https://gamepadla.com/" },
     prices: {
       ozon: { price:15900, url:"https://www.ozon.ru/search/?text=Flydigi%20Apex%206" },
@@ -151,10 +166,13 @@ const GAMEPADS = [
       battery: "До 40 часов от аккумулятора",
       weight: "—"
     },
-    pros: ["Отличная сборка и эргономика", "Сменные стики, крестовина и 4 лепестка", "3-позиционные ограничители триггеров", "До 40 часов автономности", "Лицензия Xbox/PC, работает везде"],
-    cons: ["Очень дорогой", "Потенциометры ALPS: дрейф со временем возможен", "Опрос 125 Гц", "Стики по кабелю 13.2 мс"],
+    pros: ["Отличная сборка и эргономика", "Сменные стики, крестовина и 4 лепестка", "3-позиционные ограничители триггеров", "До 40 часов автономности", "Совместимость с Xbox и ПК"],
+    cons: ["Очень дорогой", "Потенциометры ALPS: дрейф со временем возможен"],
     fullVerdict:"Эталонный по сборке и эргономике геймпад, но потенциометры за такую цену — спорно.",
-    myReview:"Elite Series 2 держишь в руке и сразу понимаешь, за что просят деньги: прорезиненные лепестки, сменные стики, ограничители триггеров. Для длинных сессий в Forza это самый удобный геймпад в коллекции. Минусы очевидны: стики на потенциометрах ALPS, опрос 125 Гц и цена, за которую берут Flydigi Apex 5. Если важна эргономика и лицензия — берите; если гонитесь за задержкой, смотрите Flydigi и G7 Pro.",
+    myReview:"Для долгих сессий в Forza это самый удобный геймпад в моей коллекции. Мне нравятся хват, задние лепестки и возможность менять насадки стиков. При такой цене я бы предпочёл другие датчики. Здесь по-прежнему стоят потенциометры ALPS.",
+    firstSetup:"Назначьте повышение и понижение передачи на два задних лепестка. Начните только с этой пары, чтобы при сильном хвате случайно не нажимать соседние.",
+    setupGuide: "steam-input",
+    alternative:{"id":"gamesir-g7-pro","reason":"У G7 Pro стоят стики TMR. На Xbox он работает по кабелю."},
     gamepadla: { pollingRate:125, cableBtn:7.9, cableStick:13.2, dongleBtn:6.6, dongleStick:null, btBtn:10.9, btStick:null, url:"https://gamepadla.com/xbox-elite-series-2-controller.html" },
     prices: {
       ozon: { price:16900, url:"https://www.ozon.ru/search/?text=Xbox%20Elite%20Wireless%20Controller%20Series%202" },
@@ -178,10 +196,13 @@ const GAMEPADS = [
       battery: "Аккумулятор 1500 мАч",
       weight: "—"
     },
-    pros: ["Опрос до 3000–8000 Гц по проводу", "Задержка по кабелю меньше 1 мс", "Модульные стики Холл/TMR", "6 вибромоторов, гироскоп", "6 доп. кнопок"],
-    cons: ["Значения приведены по паспорту, не по моему замеру", "По донглу опрос только 900 Гц", "Нет лицензии Xbox", "Меньше документации и софта, чем у Flydigi"],
+    pros: ["По кабелю частота опроса выше, чем по радиоканалу", "Модульные стики Холл/TMR", "6 вибромоторов, гироскоп", "6 доп. кнопок"],
+    cons: ["Частота опроса указана производителем", "Нет лицензии Xbox", "Меньше документации и софта, чем у Flydigi"],
     fullVerdict:"Геймпад для тех, кто гонится за минимальной задержкой по проводу, но цифры пока по паспорту.",
-    myReview:"ZD Ultimate Legend — это геймпад про цифры. Опрос в несколько тысяч герц по проводу и задержка меньше миллисекунды звучат как маркетинг, и я бы хотел увидеть независимый замер на Gamepadla — пока опираюсь на паспорт. В руках он приятный, модульные стики — удобно. Работает отлично, но заметной разницы с Apex 5 в играх я не ощутил: человеческая реакция не измеряется в тысячных долях секунды. Берите ради характеристик и модульности.",
+    myReview:"Мне нравится, как Ultimate Legend лежит в руках. Главная причина выбрать его для меня — сменные модули стиков. В играх я не почувствовал заметной разницы с Apex 5, несмотря на высокую заявленную частоту опроса.",
+    firstSetup:"После замены модуля проверьте, куда возвращается стик, если отпустить его из разных положений. Сравнивайте модули с одинаковыми настройками мёртвой зоны.",
+    setupGuide: "stick-drift",
+    alternative:{"id":"apex-5","reason":"У Apex 5 регулируется натяжение стиков. Менять модуль для этого не нужно."},
     gamepadla: { pollingRate:3000, cableBtn:1.0, cableStick:2.0, dongleBtn:9.0, dongleStick:null, btBtn:null, btStick:null, url:"https://gamepadla.com/" },
     prices: {
       ozon: { price:11500, url:"https://www.ozon.ru/search/?text=ZD%20Ultimate%20Legend" },
@@ -205,10 +226,13 @@ const GAMEPADS = [
       battery: "Аккумулятор 1200 мАч, док-станция в комплекте",
       weight: "—"
     },
-    pros: ["Задержка стиков: 2.7 мс по кабелю", "TMR-стики и триггеры Холла", "Оптические ABXY", "Лицензия Xbox по проводу, гироскоп на ПК", "Док-станция в комплекте"],
+    pros: ["TMR-стики и триггеры Холла", "Оптические ABXY", "Лицензия Xbox по проводу, гироскоп на ПК", "Док-станция в комплекте"],
     cons: ["Нет регулировки натяжения стиков как у Flydigi", "Дорогой по сравнению с обычным Xbox", "Лицензия Xbox только по проводу", "Фирменный софт GameSir обязателен для настроек"],
     fullVerdict:"Лучший баланс цены, задержки и функций: TMR, Холл, оптика и док в комплекте.",
-    myReview:"G7 Pro — геймпад, который я чаще всего оставляю подключённым к ПК. Задержка в Gamepadla отличная: 2.4 мс по кабелю, 5.7 мс по донглу, и по Bluetooth тоже всего 5.4 мс. TMR-стики не дрейфуют, триггеры Холла с механическими стопорами удобны в гонках. Док в комплекте — это мелочь, но сильно упрощает жизнь. Из минусов — софт приходится ставить, а Xbox-лицензия действует по проводу.",
+    myReview:"G7 Pro я чаще других оставляю подключённым к ПК. В гонках мне удобны курки с механическими ограничителями, а после игры достаточно поставить геймпад на док. Для настройки нужен GameSir Nexus. На Xbox подключение только проводное.",
+    firstSetup:"Снимите ограничитель с правого курка и проверьте в тестере, удаётся ли удержать половину газа. Верните ограничитель и сравните, сколько движения пальца остаётся для той же задачи.",
+    setupGuide: "forza-pad-setup",
+    alternative:{"id":"flydigi-vader-5s","reason":"У Vader 5S можно настроить натяжение стиков, которое у G7 Pro фиксировано."},
     gamepadla: { pollingRate:1000, cableBtn:2.4, cableStick:2.7, dongleBtn:5.7, dongleStick:5.8, btBtn:5.4, btStick:null, url:"https://gamepadla.com/gamesir-g7-pro.html" },
     prices: {
       ozon: { price:8500, url:"https://www.ozon.ru/search/?text=GameSir%20G7%20Pro" },
@@ -232,10 +256,13 @@ const GAMEPADS = [
       battery: "Аккумулятор 1560 мАч",
       weight: "—"
     },
-    pros: ["Лучшая тактильная отдача", "Адаптивные триггеры", "6-осевой гироскоп и тачпад", "Ёмкий аккумулятор 1560 мАч", "Bluetooth быстрый: 9.0 мс"],
-    cons: ["На ПК много функций работает только через Steam Input", "Потенциометры ALPS: дрейф со временем", "Нет донгла 2.4 ГГц, только BT и провод", "Нет лицензии Xbox"],
+    pros: ["Тактильная отдача в играх с поддержкой DualSense", "Адаптивные триггеры", "6-осевой гироскоп и тачпад", "Ёмкий аккумулятор 1560 мАч", "Подключение без приёмника по Bluetooth"],
+    cons: ["На ПК много функций работает только через Steam Input", "У потенциометров ALPS со временем возможен дрейф", "Нет донгла 2.4 ГГц, только BT и провод", "Нет лицензии Xbox"],
     fullVerdict:"Отличная отдача и гироскоп, но на ПК многое завязано на Steam Input.",
-    myReview:"DualSense — геймпад, который хочется держать в руках из-за отдачи: Haptic Feedback и адаптивные триггеры ощущаются иначе, чем у любого Xbox. По Bluetooth задержка всего 9.0 мс — это хорошо. На ПК приходится возиться со Steam Input и DS4Windows-подобными вещами, чтобы получить всё. Дрейф ALPS — вопрос времени, об этом стоит помнить при покупке.",
+    myReview:"К DualSense я возвращаюсь из-за тактильной отдачи и адаптивных курков. В играх с их поддержкой ощущения совсем другие, чем на Xbox. На ПК больше времени уходит на настройку, особенно когда приходится подбирать профиль в Steam Input.",
+    firstSetup:"В игре с поддержкой DualSense проверьте курки сначала по USB. Затем сравните с Bluetooth на той же сцене. Тестер показывает ход курка, а сопротивление проверяйте в самой игре.",
+    setupGuide: "dualsense-wireless",
+    alternative:{"id":"xbox-series-xs","reason":"Для ПК у Xbox Series есть штатная поддержка Windows, но нет адаптивных курков."},
     gamepadla: { pollingRate:250, cableBtn:7.8, cableStick:12.6, dongleBtn:null, dongleStick:null, btBtn:9.0, btStick:13.6, url:"https://gamepadla.com/sony-dualsense.html" },
     prices: {
       ozon: { price:7200, url:"https://www.ozon.ru/search/?text=Sony%20PlayStation%205%20DualSense" },
@@ -259,10 +286,13 @@ const GAMEPADS = [
       battery: "2×AA",
       weight: "—"
     },
-    pros: ["Самая низкая цена в коллекции", "Работает везде без драйверов", "Импульсные виброкурки", "Xbox Wireless и Bluetooth", "Элементы питания AA легко менять"],
-    cons: ["Micro-USB вместо USB-C", "Опрос 125 Гц", "Стики по кабелю ~14 мс", "Потенциометры ALPS"],
+    pros: ["Поддержка Windows без дополнительного ПО", "Импульсные виброкурки", "Xbox Wireless и Bluetooth", "Элементы питания AA легко менять"],
+    cons: ["Micro-USB вместо USB-C", "Потенциометры ALPS"],
     fullVerdict:"Дешёвый и проверенный геймпад. Устаревший разъём и 125 Гц — цена возраста.",
-    myReview:"Xbox One Rev. 1708 — мой «геймпад на всякий случай». Он стоит копейки, подключается по Bluetooth или Xbox Wireless и работает везде. Micro-USB давно устарел, а опрос 125 Гц и задержка стиков около 14 мс для соревновательных шутеров маловаты. Зато для гонок, платформеров и игр с друзьями — всё в порядке, а батарейки AA меняются за секунду.",
+    myReview:"Xbox One 1708 я держу под рукой для игр с друзьями. Он подходит мне для гонок и платформеров, батарейки можно поменять за несколько секунд. Из неудобств — отдельный кабель Micro-USB. Для соревновательных шутеров мне хочется более быстрого отклика стиков.",
+    firstSetup:"Если геймпад не определяется по кабелю, попробуйте Micro-USB с передачей данных. После подключения нажмите кнопку и проверьте в тестере оба стика и курки.",
+    setupGuide: "check-new",
+    alternative:{"id":"xbox-series-xs","reason":"Series перешёл на USB-C. Питание от двух AA сохранилось."},
     gamepadla: { pollingRate:125, cableBtn:8.5, cableStick:14.0, dongleBtn:7.5, dongleStick:null, btBtn:13.5, btStick:null, url:"https://gamepadla.com/" },
     prices: {
       ozon: { price:4800, url:"https://www.ozon.ru/search/?text=Xbox%20One%20Wireless%20Controller%201708" },
@@ -281,15 +311,18 @@ const GAMEPADS = [
     specLine:"XBOX · USB-C",
     specs: {
       sticks: "Потенциометры ALPS",
-      triggers: "Импульсные триггеры, гибридная крестовина",
+      triggers: "Импульсные виброкурки",
       connection: "Кабель ~8.0 мс, Xbox Wireless ~6.8 мс, BT ~11.5 мс (кнопки), 125 Гц",
       battery: "2×AA",
       weight: "—"
     },
-    pros: ["USB-C, Bluetooth LE и Xbox Wireless", "Лицензия Xbox/PC, работает везде", "Кнопка Share", "Импульсные триггеры", "Низкая цена"],
-    cons: ["Опрос 125 Гц", "Потенциометры ALPS", "Стики по кабелю ~12.8 мс", "Нет гироскопа и задних кнопок"],
+    pros: ["USB-C, Bluetooth LE и Xbox Wireless", "Совместимость с Xbox и ПК", "Кнопка Share", "Импульсные триггеры"],
+    cons: ["Потенциометры ALPS", "Нет гироскопа и задних кнопок"],
     fullVerdict:"Универсальный и недорогой геймпад. Без изысков, зато без проблем с совместимостью.",
-    myReview:"Xbox Series X|S — геймпад, который работает без вопросов. USB-C, Bluetooth LE, Xbox Wireless — выбирай любой способ, Windows подхватит сразу. Крестовина лучше, чем у старого Xbox One, а Share — приятная мелочь. Но 125 Гц и ALPS — это потолок: тем, кому важна минимальная задержка, лучше смотреть в сторону G7 Pro. Для обычного гейминга и совместимости — безопасный выбор.",
+    myReview:"На ПК я подключаю этот геймпад без дополнительной настройки. Мне больше нравится новая крестовина, чем у Xbox One, и пригодилась кнопка Share. Для игр, где важен быстрый отклик, я бы выбрал G7 Pro.",
+    firstSetup:"Проведите пальцем по кругу на крестовине. Проверьте в тестере переходы между прямыми и диагональными направлениями, затем повторите привычную комбинацию в игре.",
+    setupGuide: "check-new",
+    alternative:{"id":"xbox-elite-2","reason":"У Elite есть задние лепестки и ограничители хода курков."},
     gamepadla: { pollingRate:125, cableBtn:8.0, cableStick:12.8, dongleBtn:6.8, dongleStick:null, btBtn:11.5, btStick:null, url:"https://gamepadla.com/xbox-series-x-s-controller.html" },
     prices: {
       ozon: { price:5800, url:"https://www.ozon.ru/search/?text=Xbox%20Wireless%20Controller%20Series%20X%7CS" },
@@ -301,6 +334,22 @@ const GAMEPADS = [
 
 window.GH_GAMEPADS = GAMEPADS;
 
+// Shared by the homepage collection and the catalog.
+const GAMEPAD_SHORT_NAMES = { dualsense: 'DualSense', 'xbox-elite-2': 'Elite Series 2', 'xbox-one-1708': 'Xbox One 1708', 'xbox-series-xs': 'Xbox Series X/S' };
+const GAMEPAD_PASSPORTS = {
+  'apex-5': ['Hall Effect 2.0', 'Силовая отдача|Force feedback', 'Кабель, NearLink, Bluetooth|Wired, NearLink, Bluetooth', '1000 Гц · кабель / NearLink|1000 Hz · wired / NearLink'],
+  'flydigi-apex-4': ['Hall Effect', 'Адаптивные с отдачей|Adaptive force feedback', 'Кабель, 2,4 ГГц, Bluetooth|Wired, 2.4 GHz, Bluetooth'],
+  'flydigi-apex-6': ['TMR', 'VCM Force-Switching', 'Кабель, Flysync|Wired, Flysync', '1000 Гц · Flysync|1000 Hz · Flysync'],
+  'flydigi-vader-4-pro': ['Hall Effect', 'Холл / микропереключатели|Hall / microswitches', 'Кабель, 2,4 ГГц|Wired, 2.4 GHz'],
+  'flydigi-vader-5s': ['FORCEFLEX · Hall / TMR', 'FORCESWITCH', 'Кабель|Wired', 'До 1000 Гц · ПК|Up to 1000 Hz · PC', 'Xbox'],
+  'gamesir-g7-pro': ['Mag-Res TMR', 'Холл с ограничителями|Hall with stops', 'Кабель, 2,4 ГГц, Bluetooth|Wired, 2.4 GHz, Bluetooth', '', 'Xbox'],
+  dualsense: ['ALPS · Potentiometer', 'Адаптивные|Adaptive', 'Кабель, Bluetooth|Wired, Bluetooth', '', 'PS5'],
+  'xbox-elite-2': ['ALPS · Potentiometer', 'Три положения ограничителя|Three-position stops', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox'],
+  'xbox-one-1708': ['ALPS · Potentiometer', 'Импульсные|Impulse', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox One'],
+  'xbox-series-xs': ['ALPS · Potentiometer', 'Импульсные|Impulse', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox Series X/S'],
+  'zd-ultimate-legend': ['Сменные Hall / TMR|Interchangeable Hall / TMR', 'Холл / микропереключатели|Hall / microswitches', 'Кабель, донгл|Wired, dongle']
+};
+
 // ===== ЗАДЕРЖКИ (стиль Gamepadla) =====
 // Источник правды для замеров — gamepadla-data.json (обновляется scripts/sync-gamepadla.js).
 // Значения в GAMEPADS — фолбэк, если файл недоступен (например, страница открыта через file://).
@@ -310,7 +359,7 @@ window.GH_GAMEPADS = GAMEPADS;
 //   software: { name, status: 'ok'|'warn'|'bad'|'none', note }
 //   variants: [{ id, name, swatchColor, image, prices:{ozon,wb,aliexpress}, priceHistory }]  — image/prices/priceHistory необязательны
 //   priceHistory: [{ m:'2026-07', v:цена }, ...] — по одной точке в месяц (до 6), порядок от старой к новой. Сейчас у каждой модели только текущая цена:
-//   добавляйте реальные точки ПЕРЕД последней. Если массив пуст или в нём одна точка, график показывает текущую цену пунктиром. Мин / Сейчас / Макс считаются из этого массива автоматически (у варианта может быть свой priceHistory).
+//   Историю показываем только с двух записей. У варианта может быть свой priceHistory.
 var GAMEPAD_EXTRA = {
   "flydigi-vader-4-pro": {sensor:"Hall",cardTag:"Гироскоп",connectionInfo:"Кабель, донгл 2.4 ГГц",extraButtons:"4 задние + C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-12",v:6500}]},
   "flydigi-vader-5s": {sensor:"Hall",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц (у 5S Pro)",extraButtons:"6 доп.: M1/M2, LM/RM, C/Z",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:7900}]},
@@ -319,7 +368,7 @@ var GAMEPAD_EXTRA = {
   "flydigi-apex-6": {sensor:"TMR",cardTag:"Триггеры в 3 режима",connectionInfo:"Кабель, Flysync 2.4 ГГц",software:{name:"Space Station 4",status:"warn",note:"Содержит баги: возможны сбросы профилей после обновлений. Для тонкой настройки нужен, но профили лучше сохранять в файл."},priceHistory:[{m:"2026-12",v:15900}]},
   "xbox-elite-2": {sensor:"Analog",cardTag:"Лепестки",connectionInfo:"Xbox Wireless, Bluetooth, USB-C",extraButtons:"4 съёмных лепестка",compat:"ПК, Xbox (лицензия)",software:{name:"Xbox Accessories",status:"ok",note:"Официальное приложение Microsoft: ремап, профили, чувствительность стиков и триггеров."},priceHistory:[{m:"2026-12",v:16900}]},
   "zd-ultimate-legend": {sensor:"Hall",cardTag:"Модульные стики",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"Фирменное ПО ZD",status:"warn",note:"Для тонкой настройки опроса и стиков нужен фирменный софт; версия зависит от ревизии геймпада."},priceHistory:[{m:"2026-12",v:11500}]},
-  "gamesir-g7-pro": {sensor:"TMR",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц",software:{name:"GameSir Nexus",status:"ok",note:"Настройка кнопок, триггеров и профилей без заметных проблем."},priceHistory:[{m:"2026-12",v:8500}]},
+  "gamesir-g7-pro": {sensor:"TMR",cardTag:"Лицензия Xbox",connectionInfo:"Кабель, донгл 2.4 ГГц, Bluetooth",software:{name:"GameSir Nexus",status:"ok",note:"Настройка кнопок, триггеров и профилей без заметных проблем."},priceHistory:[{m:"2026-12",v:8500}]},
   "dualsense": {sensor:"Analog",cardTag:"Адаптивные триггеры",connectionInfo:"Bluetooth, USB-C",compat:"PlayStation 5, ПК",software:{name:"Драйверы и ПО",status:"none",note:"Работает без драйверов; для ремапа на ПК — Steam Input."},variants:[{id:"white",name:"White",swatchColor:"#e8eaee"},{id:"midnight",name:"Midnight Black",swatchColor:"#1a1d22"},{id:"cosmic-red",name:"Cosmic Red",swatchColor:"#b3262e"}],priceHistory:[{m:"2026-12",v:7200}]},
   "xbox-one-1708": {sensor:"Analog",cardTag:"Bluetooth",connectionInfo:"Xbox Wireless, Bluetooth, Micro-USB",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"black",name:"Чёрный",swatchColor:"#1b1d22"},{id:"white",name:"Белый",swatchColor:"#e6e9ee"}],priceHistory:[{m:"2026-12",v:4800}]},
   "xbox-series-xs": {sensor:"Analog",cardTag:"USB-C",connectionInfo:"Xbox Wireless, Bluetooth LE, USB-C",compat:"ПК, Xbox",software:{name:"Драйверы и ПО",status:"none",note:"Работает из коробки; ремап — через приложение Xbox Accessories."},variants:[{id:"carbon",name:"Carbon Black",swatchColor:"#1b1d22"},{id:"white",name:"Robot White",swatchColor:"#e8eaee"},{id:"blue",name:"Shock Blue",swatchColor:"#2a6fdb"}],priceHistory:[{m:"2026-12",v:5800}]}
@@ -345,7 +394,7 @@ function applyLatencyData(json) {
     if (!m) return;
     var l = g.gamepadla = g.gamepadla || {};
     ['pollingRate', 'cableBtn', 'cableStick', 'dongleBtn', 'dongleStick', 'btBtn', 'btStick'].forEach(function(k) {
-      if (m[k] !== undefined) l[k] = numOrNull(m[k]);
+      if (m[k] !== undefined || k === 'cableBtn' || k === 'cableStick') l[k] = numOrNull(m[k]);
     });
     if (m.url) l.url = m.url;
     l.verified = m.verified === true;
@@ -416,16 +465,23 @@ function updateLatencyStamp(msg) {
 function notifyLatencyChanged() {
   latencyListeners.forEach(function(fn) { fn(); });
   updateLatencyStamp();
+  // A deep link may have opened the dialog before the local data arrived.
+  var modal = document.getElementById('gamepad-modal');
+  if (modal && modal.dataset.gid && modal.querySelector('.rv-panel[open]')) {
+    var gamepad = getGamepadById(modal.dataset.gid);
+    modal.querySelector('.rv-specs').innerHTML = specRows(gamepad);
+    modal.querySelector('.rv-links').outerHTML = reviewLinks(gamepad);
+  }
   if (typeof renderCatalog === 'function') renderCatalog();
 }
 
 // ===== КАТЕГОРИИ =====
 const CATEGORIES = {
   all:         { label:"Все",                         filter:function(g){ return g.price > 0; } },
-  budget:      { label:"До 6 000 ₽",                  filter:function(g){ return g.price > 0 && g.price <= 6000; } },
+  budget:      { label:"До 6 000 ₽",                  filter:function(g){ var price = catalogPrice(g); return price > 0 && price <= 6000; } },
   shooter:     { label:"Для шутеров",                 filter:function(g){ return g.genres && g.genres.indexOf("shooter")!==-1; } },
   racing:      { label:"Для гонок",                   filter:function(g){ return g.genres && g.genres.indexOf("racing")!==-1; } },
-  nofix:       { label:"Без костылей в Windows",      filter:function(g){ return g.isCrossPlatform === true && g.price > 0; } },
+  nofix:       { label:"Разные платформы",      filter:function(g){ return g.isCrossPlatform === true && g.price > 0; } },
   gyro:        { label:"С гироскопом",                filter:function(g){ return g.hasGyro === true; } },
   fighting:    { label:"Для файтингов",               filter:function(g){ return g.genres && g.genres.indexOf("fighting")!==-1; } },
   arcade:      { label:"Для аркад",                   filter:function(g){ return g.genres && g.genres.indexOf("arcade")!==-1; } },
@@ -574,6 +630,12 @@ function minPriceOf(prices) {
   SHOPS.forEach(function(s) { var p = prices && prices[s.key]; if (p && typeof p.price === 'number' && p.price > 0 && (!m || p.price < m)) m = p.price; });
   return m;
 }
+function catalogPrice(g) {
+  return getVariants(g).reduce(function(min, variant) {
+    var price = minPriceOf(variantPrices(g, variant));
+    return price && (!min || price < min) ? price : min;
+  }, 0);
+}
 function fmtRub(n) { return Number(n).toLocaleString('ru-RU') + ' ₽'; }
 function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
@@ -583,7 +645,7 @@ var SW_STATUS = { ok: 'Стабильно', warn: 'Есть нюансы', bad: 
 function renderSpecBadges(g) {
   if (g.price === 0) return '';
   var b = [];
-  b.push('<li title="Тип датчиков стиков">' + (g.sensor || (g.hasHallEffect ? 'Hall' : 'Analog')) + '</li>');
+  b.push('<li title="Тип датчиков стиков">' + ((g.specLine || '').includes('HALL/TMR') ? 'Hall / TMR' : g.sensor || (g.hasHallEffect ? 'Hall' : 'Analog')) + '</li>');
   if (typeof g.pollingRateHz === 'number') b.push('<li title="Частота опроса">' + g.pollingRateHz + ' Гц</li>');
   else if (g.cardTag) b.push('<li>' + g.cardTag + '</li>');
   return '<ul class="gc-chips">' + b.slice(0, 2).join('') + '</ul>';
@@ -592,8 +654,7 @@ function renderSpecBadges(g) {
 // Строка цены: «от ~N ₽» слева; справа — расцветки (hover/клик меняет фото) и индикатор ПО
 function renderCardFoot(g) {
   if (g.price === 0) return '';
-  var vs = getVariants(g), min = 0, i, dots = '';
-  for (i = 0; i < vs.length; i++) { var m = minPriceOf(variantPrices(g, vs[i])); if (m && (!min || m < min)) min = m; }
+  var vs = getVariants(g), min = catalogPrice(g), dots = '';
   if (vs.length > 1) {
     dots = '<span class="gc-dots" role="group" aria-label="Расцветки">' + vs.map(function(v, k) {
       var img = variantImage(g, v);
@@ -607,84 +668,128 @@ function renderCardFoot(g) {
 }
 
 // Таблица характеристик: пустые строки скрываются
+function usbLatency(g, key) {
+  var m = g.gamepadla;
+  return m && m.verified && Number.isFinite(m[key]) ? fmtMs(m[key]) + ' мс' : '';
+}
+
+function comparisonRows(pads, en, differencesOnly) {
+  const rows = [];
+  function add(label, read) {
+    const values = pads.map(read);
+    if (values.some(Boolean) && (!differencesOnly || values[0] !== values[1])) {
+      rows.push({label, values});
+    }
+  }
+  add(en ? 'Catalog price from' : 'Цена в каталоге от', g => {
+    const price = catalogPrice(g);
+    return price ? fmtRub(price) : '';
+  });
+  add(en ? 'Sticks' : 'Стики', g => g.specs.sticks);
+  add(en ? 'Triggers' : 'Триггеры', g => g.specs.triggers);
+  add(en ? 'Connection' : 'Подключение', g => g.connectionInfo);
+  add(en ? 'Gyro' : 'Гироскоп', g => g.hasGyro ? 'Есть' : 'Нет');
+  add(en ? 'Xbox license' : 'Лицензия Xbox', g => g.isMicrosoftCertified ? 'Есть' : 'Нет');
+  add(en ? 'Power' : 'Питание', g => g.specs.battery);
+  add(en ? 'Button latency · USB' : 'Задержка кнопок · USB', g => usbLatency(g, 'cableBtn'));
+  add(en ? 'Stick latency · USB' : 'Задержка стиков · USB', g => usbLatency(g, 'cableStick'));
+  return rows;
+}
+
 function specRows(g) {
   var s = g.specs || {};
   var compat = g.compat || (g.isMicrosoftCertified ? 'ПК, Xbox (лицензия)' : 'ПК');
   var rows = [
     ['Стики', s.sticks], ['Триггеры', s.triggers], ['Кнопки / микропереключатели', g.buttonsInfo],
     ['Частота опроса', typeof g.pollingRateHz === 'number' ? g.pollingRateHz + ' Гц' : ''],
+    ['Кнопки по USB · Gamepadla', usbLatency(g, 'cableBtn')],
+    ['Стики по USB · Gamepadla', usbLatency(g, 'cableStick')],
     ['Подключение', g.connectionInfo], ['Доп. кнопки', g.extraButtons],
     ['Гироскоп', g.hasGyro ? 'Есть' : 'Нет'], ['Вес', s.weight], ['Батарея', s.battery], ['Совместимость', compat]
   ];
   return rows.filter(function(r) { return r[1] && r[1] !== '—'; }).map(function(r) {
-    return '<div class="rv-row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+    return '<div class="rv-row"><dt>' + escAttr(r[0]) + '</dt><dd>' + escAttr(r[1]) + '</dd></div>';
   }).join('');
 }
 
-var MONTHS_RU = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-function priceChart(hist, cur) {
-  // fallback: если в истории меньше 2 точек, достраиваем до двух: прошлый месяц и текущий месяц с актуальной ценой варианта
-  hist = (hist || []).filter(function(p) { return p && typeof p.v === 'number' && p.v > 0; });
-  var synth = false;
-  if (hist.length < 2) {
-    var d = new Date(), pd = new Date(d.getFullYear(), d.getMonth() - 1, 1);
-    var ym = function(x) { return x.getFullYear() + '-' + (x.getMonth() < 9 ? '0' : '') + (x.getMonth() + 1); };
-    var cv = cur || (hist.length ? hist[hist.length - 1].v : 0);
-    if (!cv) return '';
-    var lastP = hist[hist.length - 1];
-    hist = (lastP && lastP.m !== ym(d)) ? [lastP, { m: ym(d), v: cv }] : [{ m: ym(pd), v: cv }, { m: ym(d), v: cv }];
-    synth = true;
-  }
-  var W = 340, H = 86, L = 6, R = 6, T = 8, B = 16, n = hist.length, i;
-  var vals = hist.map(function(p) { return p.v; });
-  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), mn = lo, mx = hi;
-  if (hi === lo) { hi += 100; lo -= 100; }
-  var pad = (hi - lo) * 0.12; hi += pad; lo = Math.max(0, lo - pad);
-  function X(k) { return L + k * (W - L - R) / (n - 1); }
-  function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
-  var grid = '', pts = '', dots = '', labels = '';
-  for (i = 0; i <= 2; i++) { var gy = (T + i * (H - T - B) / 2).toFixed(1); grid += '<line class="rv-grid" x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '"/>'; }
-  for (i = 0; i < n; i++) {
-    var x = X(i).toFixed(1), y = Y(hist[i].v).toFixed(1), mo = parseInt(String(hist[i].m).slice(5, 7), 10) - 1, lb = MONTHS_RU[mo] || hist[i].m;
-    pts += x + ',' + y + ' ';
-    labels += '<text class="rv-ax" x="' + x + '" y="' + (H - 4) + '" text-anchor="middle">' + lb + '</text>';
-    dots += '<rect class="rv-pt' + (i === n - 1 ? ' is-last' : '') + '" x="' + (x - 1.6) + '" y="' + (y - 1.6) + '" width="3.2" height="3.2"/>' +
-      '<circle class="rv-hit" cx="' + x + '" cy="' + y + '" r="10" data-x="' + x + '" data-y="' + y + '" data-t="' + lb + ': ' + fmtRub(hist[i].v) + '"><title>' + lb + ': ' + fmtRub(hist[i].v) + '</title></circle>';
-  }
-  return '<div class="rv-chartbox"><div class="rv-mline"><em>' + (synth ? 'ЦЕНА · ИСТОРИИ ПОКА НЕТ' : 'ЦЕНА · ' + n + ' МЕС') + '</em><span>Мин <b>' + fmtRub(mn) + '</b></span><span>Сейчас <b class="is-cur">' + fmtRub(vals[n - 1]) + '</b></span><span>Макс <b>' + fmtRub(mx) + '</b></span></div>' +
-    '<svg class="rv-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="График цены за 6 месяцев">' + grid + labels +
-    '<polyline class="rv-line" points="' + pts.trim() + '"/>' + dots +
-    '<g class="rv-tip" visibility="hidden"><rect height="18"/><text y="12.5"></text></g></svg></div>';
-}
-
-function renderSoftware(g) {
-  var s = g.software;
-  if (!s) return '';
-  return '<div class="rv-sw sw-' + s.status + '"><span class="rv-sw-name">ПО' + (s.status === 'none' ? '' : ': ' + (s.name || '')) + '</span>' +
-    '<span class="rv-sw-tag">[ ' + (SW_STATUS[s.status] || '').toUpperCase() + ' ]</span>' + (s.note ? '<span class="rv-sw-note">' + s.note + '</span>' : '') + '</div>';
+function reviewPriceHistory(history) {
+  var entries = (history || []).filter(function(p) {
+    return p && /^\d{4}-(0[1-9]|1[0-2])$/.test(p.m) && Number.isFinite(p.v) && p.v > 0;
+  });
+  if (entries.length < 2) return '';
+  return '<details class="rv-history"><summary>История цен</summary><ul>' +
+    entries.map(function(p) {
+      return '<li><time datetime="' + p.m + '">' + p.m + '</time><b>' + fmtRub(p.v) + '</b></li>';
+    }).join('') + '</ul></details>';
 }
 
 // ===== РЕНДЕР КАРТОЧКИ =====
-function renderCard(g, index) {
+// Short editorial notes for the list. The full reviews remain in GAMEPADS.
+const CATALOG_NOTES = {
+  'flydigi-vader-4-pro': [
+    'Для гонок оставьте полный ход курка. Для шутеров переключите его на короткий щелчок.',
+    'Keep the full trigger travel for racing. Switch to a short click for shooters.'
+  ],
+  'flydigi-vader-5s': [
+    'На Xbox подключается по кабелю. Если нужен гироскоп, он есть у Vader 4 Pro.',
+    'Connects to Xbox by cable. If you need gyro controls, the Vader 4 Pro has them.'
+  ],
+  'flydigi-apex-4': [
+    'Сопротивление курка помогает почувствовать торможение. Стики можно сделать туже.',
+    'Trigger resistance gives braking a physical feel. You can also tighten the sticks.'
+  ],
+  'apex-5': [
+    'Силовые курки остались, а стики быстрее реагируют на мелкие поправки рулём, чем у Apex 4.',
+    'You still get force feedback in the triggers, with quicker stick response to small steering corrections than on the Apex 4.'
+  ],
+  'flydigi-apex-6': [
+    'У курков три режима — щелчок на 0,7 мм, адаптивный ход на 9 мм и гибридный режим.',
+    'Choose a 0.7 mm click, 9 mm of adaptive travel or a hybrid trigger mode.'
+  ],
+  'xbox-one-1708': [
+    'Питается от двух батареек AA. Для игры по проводу понадобится кабель Micro-USB.',
+    'Takes two AA batteries. For wired play, you’ll need a Micro-USB cable.'
+  ],
+  'xbox-series-xs': [
+    'По сравнению с Xbox One изменились крестовина и разъём. Появилась кнопка Share.',
+    'The Xbox One design gets a hybrid D-pad, a USB-C port and a Share button.'
+  ],
+  'xbox-elite-2': [
+    'Назначьте переключение передач на задние лепестки, чтобы не снимать пальцы со стиков.',
+    'Map gear shifts to the rear paddles to keep your thumbs on the sticks.'
+  ],
+  'zd-ultimate-legend': [
+    'У этой модели можно менять сами модули стиков и выбирать между датчиками Холла и TMR.',
+    'Swap entire stick modules to choose between Hall effect and TMR sensors.'
+  ],
+  'gamesir-g7-pro': [
+    'Стики TMR, механические ограничители курков и док-станция в комплекте. Натяжение стиков фиксированное.',
+    'TMR sticks, mechanical trigger stops and a charging dock. Stick tension is fixed.'
+  ],
+  dualsense: [
+    'В играх с поддержкой DualSense курки меняют сопротивление. На ПК проверьте поддержку в самой игре.',
+    'Trigger resistance changes in games with DualSense support. On PC, check support in each game.'
+  ]
+};
+
+function renderCard(g) {
+  var note = CATALOG_NOTES[g.id];
+  var summary = note ? note[document.documentElement.lang === 'en' ? 1 : 0] : g.verdict;
   var isPlaceholder = g.price === 0;
   var hasReview = !isPlaceholder && g.fullReview;
 
   var media = '';
   if (g.image) {
-    media = '<img src="' + g.image + '" alt="' + g.name + '" class="gamepad-image">';
+    media = '<img src="' + g.image + '" alt="' + g.name + '" class="gamepad-image" loading="lazy" decoding="async">';
   } else {
     media = renderTelemetryPlaceholder(g);
   }
 
-  // порядок: фото + бейджи → цена и расцветки → название → вердикт в 1 строку (дата покупки и срок — только в полном обзоре)
-  // фирменный фоновый значок (images/bg-icon-NN.svg), мягкая прозрачность, под предметом
-  var wmN = ((index || 0) * 3) % 29 + 1;
-  var wm = '<img class="gc-wm" src="images/bg-icon-' + (wmN < 10 ? '0' : '') + wmN + '.svg" alt="" aria-hidden="true" loading="lazy" draggable="false">';
-  var inner = '<div class="card-media">' + wm + media + renderSpecBadges(g) + '</div>'
+  var inner = '<div class="card-media">' + media + renderSpecBadges(g) + '</div>'
     + '<div class="card-info gc-body">'
     + renderCardFoot(g)
     + '<h3>' + g.name + '</h3>'
-    + '<p class="gc-verdict">' + (isPlaceholder ? 'Данные не заполнены' : g.verdict) + '</p>'
+    + '<p class="gc-verdict">' + (isPlaceholder ? 'Данные не заполнены' : escAttr(summary)) + '</p>'
     + '</div>';
 
   var cardClass = 'gamepad-card';
@@ -703,10 +808,10 @@ function renderGamepads(list, containerId) {
   var container = document.getElementById(containerId);
   if (!container) { console.error('Не найден контейнер #' + containerId); return; }
   if (!list.length) {
-    container.innerHTML = '<div class="empty-state"><p style="font-size:18px;margin-bottom:8px;">Ничего не найдено</p><p style="font-size:14px;">Измените запрос или сбросьте фильтр.</p><a href="reviews.html" class="btn btn-secondary" style="margin-top:20px;display:inline-block;">Сбросить</a></div>';
+    container.innerHTML = '<div class="empty-state"><p style="font-size:18px;margin-bottom:8px;">Ничего не найдено</p><p style="font-size:14px;">Измените запрос или сбросьте фильтр.</p></div>';
     return;
   }
-  container.innerHTML = list.map(function(g, i) { return renderCard(g, i); }).join('');
+  container.innerHTML = list.map(renderCard).join('');
   bindCardDots(container);
 }
 
@@ -749,8 +854,16 @@ function filterGamepads(opts) {
         return hz ? g.pollingRateHz >= num : bestLatency(g) <= num;
       });
     }
+    // Mentioning another model in a comparison must not turn it into a name match.
+    var named = GAMEPADS.find(function(g) {
+      return [g.name, GAMEPAD_SHORT_NAMES[g.id], g.name.replace(/^Flydigi /, '')]
+        .some(function(name) { return name && name.toLowerCase() === q; });
+    });
     list = list.filter(function(g) {
+      if (named) return g === named;
       return g.name.toLowerCase().indexOf(q) !== -1
+        || (GAMEPAD_PASSPORTS[g.id] || []).some(function(spec) { return spec.toLowerCase().includes(q); })
+        || (CATALOG_NOTES[g.id] || []).some(function(note) { return note.toLowerCase().includes(q); })
         || g.description.toLowerCase().indexOf(q) !== -1
         || g.verdict.toLowerCase().indexOf(q) !== -1;
     });
@@ -783,6 +896,12 @@ function updateCounters() {
 // ===== ИНИЦИАЛИЗАЦИЯ =====
 var catalogState = { q: '', cat: 'all' };
 
+// A link with a preset query should open straight on the matching models.
+function setCatalogLanding() {
+  var reviews = document.getElementById('reviews');
+  if (reviews) reviews.classList.toggle('from-query', !!catalogState.q || catalogState.cat !== 'all');
+}
+
 function renderCatalog() {
   if (!document.getElementById('gamepad-list')) return;
   var filtered = filterGamepads({ q: catalogState.q, cat: catalogState.cat }).filter(function(g) { return g.price > 0; });
@@ -790,22 +909,17 @@ function renderCatalog() {
   else if (catalogState.sort === 'polling') filtered.sort(function(a, b) { return (b.pollingRateHz || 0) - (a.pollingRateHz || 0); });
   renderGamepads(filtered, 'gamepad-list');
 
-  var title = document.getElementById('reviews-title');
-  if (title) {
-    var cat = catalogState.cat, q = catalogState.q;
-    var catLabel = (cat && cat !== 'all' && CATEGORIES[cat]) ? CATEGORIES[cat].label : '';
-    var qLabel = q ? 'по запросу «' + q + '»' : '';
-    var parts = [catLabel, qLabel].filter(Boolean).join(' · ');
-    title.textContent = 'Каталог обзоров';
-    if (parts) {
-      var label = document.createElement('span');
-      label.style.cssText = 'font-size:16px;font-weight:500;color:var(--text-3);display:block;margin-top:8px;';
-      label.textContent = 'Фильтр: ' + parts + ' · найдено ' + filtered.length;
-      title.append(' ', label);
-    }
+  var count = document.getElementById('catalog-count');
+  if (count) count.textContent = filtered.length;
+  var reset = document.getElementById('catalog-reset');
+  if (reset) {
+    reset.hidden = !(catalogState.q || catalogState.cat !== 'all' || catalogState.sort);
+    if (reset.hidden) setCatalogLanding();
   }
-  document.querySelectorAll('.filter-tag').forEach(function(t) {
-    t.classList.toggle('active', t.dataset.filter === catalogState.cat);
+  document.querySelectorAll('#reviews [data-filter]').forEach(function(t) {
+    var pressed = t.dataset.filter === catalogState.cat;
+    t.classList.toggle('active', pressed);
+    t.setAttribute('aria-pressed', String(pressed));
   });
   var input = document.getElementById('catalog-search-input');
   if (input && input.value !== catalogState.q) input.value = catalogState.q;
@@ -816,6 +930,7 @@ window.setCatalogFilter = function(opts) {
   opts = opts || {};
   catalogState.q = opts.q || '';
   catalogState.cat = Object.hasOwn(CATEGORIES, opts.cat) ? opts.cat : 'all';
+  setCatalogLanding();
   renderCatalog();
 };
 
@@ -841,6 +956,7 @@ function init() {
   }
   if (!Object.hasOwn(CATEGORIES, catalogState.cat)) catalogState.cat = 'all';
 
+  setCatalogLanding();
   renderCatalog();
 
   renderNews();
@@ -853,7 +969,7 @@ function init() {
   renderGuides();
 
   // Фильтры-теги каталога
-  document.querySelectorAll('.filter-tag').forEach(function(tag) {
+  document.querySelectorAll('#reviews [data-filter]').forEach(function(tag) {
     tag.addEventListener('click', function() {
       catalogState.cat = tag.dataset.filter;
       renderCatalog();
@@ -867,6 +983,11 @@ function init() {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
       var q = form.querySelector('input').value;
+      if (id === 'catalog-search') {
+        catalogState.q = q.trim();
+        renderCatalog();
+        return;
+      }
       if (typeof window.showTab === 'function') window.showTab('catalog', { q: q, cat: 'all' });
       else window.setCatalogFilter({ q: q });
     });
@@ -905,7 +1026,7 @@ function init() {
 var GUIDES = [
   { id: 'check-new', tag: 'Покупка', time: '5 мин', title: 'Как проверить новый геймпад при получении',
     summary: 'Чек-лист на 5 минут: дрифт, кнопки, вибрация, люфты.',
-    body: '<p>Подключите геймпад и откройте тестер на этом сайте — он покажет все оси и кнопки.</p><ul><li>Отпустите стики: значения должны быть около 0.00. Дрейф больше 0.05 — повод для возврата.</li><li>Нажмите каждую кнопку B0–B16, убедитесь, что нет залипаний и двойных срабатываний.</li><li>Запустите «Test Circularity» и прокрутите стики по кругу: фигура должна быть ровной окружностью.</li><li>Проверьте вибрацию обоих моторов и плавный ход триггеров LT/RT.</li><li>Осмотрите корпус: зазоры, скрип, люфт шляпок стиков.</li></ul>' },
+    body: '<p>Подключите геймпад, откройте тестер и нажмите любую кнопку. Если ничего не происходит, проверьте кабель и режим подключения, затем повторите попытку без других контроллеров.</p><ul><li>Отпустите оба стика. По очереди отклоните каждый в разные стороны и дайте ему вернуться в центр. Обратите внимание на постоянное смещение в одну сторону. Проверьте, движется ли камера в игре без вашего участия.</li><li>Нажмите и отпустите каждую кнопку. Индикатор должен погаснуть после отпускания. Если кнопка срабатывает дважды, повторите проверку с обычным профилем без турборежима.</li><li>Проведите пальцем по крестовине от нижнего направления к правому и обратно. Повторите влево. На стандартной раскладке в диагональном положении активны сразу два направления.</li><li>Включите полный ход курков. Медленно нажмите и отпустите каждый из них. Если шкала меняется скачком, проверьте положение ограничителя и выбранный режим курка.</li><li>Проверьте люфт стиков и зазоры корпуса. Вибрацию и сопротивление курков попробуйте в игре, которая поддерживает эти функции.</li></ul>' },
   { id: 'dualsense-wireless', tag: 'Подключение', time: '10 мин', title: 'Настройка DualSense на ПК без проводов',
     summary: 'Bluetooth-подключение, Steam Input и частые проблемы.',
     body: '<p>DualSense работает по Bluetooth без адаптера, если у ПК есть Bluetooth 4.0+.</p><ul><li>Зажмите кнопки PS + Create до быстрого мигания световой панели.</li><li>Добавьте устройство в Windows: Параметры → Bluetooth → «Беспроводной контроллер».</li><li>Для игр без поддержки DualSense включите Steam Input и добавьте игру в Steam.</li><li>Если геймпад отваливается — отключите экономию энергии для Bluetooth-адаптера в диспетчере устройств.</li></ul>' },
@@ -914,7 +1035,7 @@ var GUIDES = [
     body: '<p>Потенциометр — это контакт, который трётся о резистивную дорожку, поэтому изнашивается и начинает дрейфовать. Датчик Холла измеряет положение магнита без контакта.</p><ul><li>Холл: нет износа, стабильный центр, обычно дороже на 500–1500 ₽.</li><li>Потенциометр: дёшево, легко заменить, но ресурс ограничен.</li><li>Если вы много играете в шутеры и гонки — выбирайте Холл.</li></ul>' },
   { id: 'deadzones', tag: 'Настройка', time: '8 мин', title: 'Как убрать мёртвые зоны в играх',
     summary: 'Внутренняя и внешняя мёртвая зона, кривые отклика.',
-    body: '<p>Мёртвая зона нужна, чтобы дрейф не двигал камеру. Но слишком большая делает управление «ватным».</p><ul><li>Измерьте дрейф в тестере и поставьте внутреннюю зону чуть выше этого значения.</li><li>В играх без настроек используйте Steam Input: «Мёртвая зона» и «Кривая отклика».</li><li>Для гонок уменьшайте внутреннюю зону руления до 0–3% и правьте линейность.</li><li>Внешнюю зону ставьте 95–98%, чтобы стик достигал максимума.</li></ul>' },
+    body: '<p>Внутренняя мёртвая зона определяет, как далеко нужно сдвинуть стик из центра до первой реакции. Внешняя граница определяет, где игра засчитает полное отклонение.</p><ul><li>Запишите исходные значения. Для проверки выберите один стик и одну игру. Не меняйте одновременно профиль контроллера, Steam Input и настройки игры.</li><li>В тестере отпустите стик несколько раз из разных положений. Проверьте, возвращается ли точка в одно место. Небольшое смещение в тестере ещё не означает, что камера в игре поплывёт.</li><li>В игре уменьшайте внутреннюю зону по одному шагу. Если камера начала двигаться сама, верните последнее устойчивое значение. Проверьте, получается ли плавно вести прицел вдоль края предмета.</li><li>Внешнюю границу меняйте, если в конце хода не удаётся получить полный поворот или бег. Сверяйтесь со шкалой самой игры. Слишком ранний максимум оставит меньше хода для точного управления.</li><li>Повторите упражнение после перезапуска игры. Если результат изменился, проверьте, какой профиль загрузился.</li></ul>' },
   { id: 'xinput-dinput', tag: 'Подключение', time: '6 мин', title: 'XInput или DInput: что выбрать',
     summary: 'Режимы работы геймпада и когда переключаться.',
     body: '<p>XInput поддерживается почти всеми современными играми, DInput нужен старым играм и эмуляторам.</p><ul><li>Большинство геймпадов переключаются зажатием кнопки при включении (см. инструкцию).</li><li>Если игра не видит геймпад — переключите режим на XInput.</li><li>Для старых игр используйте обёртки вроде x360ce или Steam Input.</li></ul>' },
@@ -923,7 +1044,7 @@ var GUIDES = [
     body: '<p>Несколько привычек, которые заметно продлевают срок службы геймпада.</p><ul><li>Не оставляйте аккумулятор полностью разряженным надолго.</li><li>Протирайте шляпки стиков спиртовой салфеткой раз в месяц.</li><li>Храните геймпад вдали от прямого солнца и влаги.</li><li>Не тяните за кабель — берегите разъём USB.</li></ul>' },
   { id: 'steam-input', tag: 'Настройка', time: '7 мин', title: 'Steam Input: один профиль для любого геймпада',
     summary: 'Как заставить Steam видеть геймпад и переназначить кнопки.',
-    body: '<p>Steam Input превращает почти любой геймпад в стандартный XInput-контроллер.</p><ul><li>Откройте Steam → Настройки → Контроллер и включите поддержку вашего типа геймпада.</li><li>Для игр не из Steam: «Добавить игру» → «Добавить стороннюю игру» и запускайте через Steam.</li><li>В настройках раскладки меняйте кнопки, мёртвые зоны и включайте гироскоп.</li></ul>' },
+    body: '<p>Начните с одной игры и одного подключённого геймпада. Сохраните копию текущей раскладки, чтобы можно было вернуться к ней после эксперимента.</p><ul><li>Откройте раскладку контроллера для выбранной игры в Steam. Найдите знакомое действие, например прыжок, и посмотрите, какая кнопка ему соответствует в самой игре.</li><li>Перенесите это действие на удобную кнопку. Проверьте одно короткое нажатие, затем удержание. Если действие повторяется, проверьте дополнительные команды и режим повтора.</li><li>Для игры вдвоём подключите второй геймпад и по очереди нажмите кнопку на каждом. Если оба управляют одним персонажем, проверьте назначение игроков в игре и порядок контроллеров в Steam.</li><li>Если после переназначения одно нажатие даёт два действия, сравните поведение с исходной раскладкой. Проверьте, не дублирует ли другая программа команды Steam Input.</li></ul>' },
   { id: 'bluetooth-fix', tag: 'Подключение', time: '5 мин', title: 'Что делать, если Bluetooth-геймпад отваливается',
     summary: 'Частые причины разрывов связи и быстрые способы их убрать.',
     body: '<p>Нестабильный Bluetooth в Windows — обычно вопрос настроек питания и помех.</p><ul><li>Отключите энергосбережение адаптера в диспетчере устройств.</li><li>Уберите геймпад от Wi-Fi-роутера и USB 3.0 портов — они создают помехи.</li><li>Удалите устройство и подключите заново; обновите драйвер адаптера.</li><li>Если не помогает — используйте USB-кабель или 2.4 ГГц-донгл.</li></ul>' },
@@ -935,7 +1056,7 @@ var GUIDES = [
     body: '<p>Частота опроса — сколько раз в секунду ПК получает состояние геймпада. При 125 Гц это 8 мс между отчётами, при 1000 Гц — 1 мс. Задержка — полное время от нажатия до появления отчёта на ПК.</p><ul><li>В шутерах, файтингах и ритм-играх разницу в 4–8 мс при опыте можно почувствовать.</li><li>В гонках и RPG выше 250 Гц заметного выигрыша обычно нет — важнее качество стика.</li><li>Bluetooth ограничивает опрос (часто 125 Гц), 2.4 ГГц-донгл и USB дают 500–1000 Гц.</li><li>Сравнивайте только замеры одного метода: в нашей таблице данные в стиле Gamepadla, значения ориентировочные.</li></ul><p>Проверить отклик своего геймпада можно во вкладке «Тестер геймпада».</p>' },
   { id: 'forza-pad-setup', tag: 'Настройка', time: '7 мин', title: 'Настройка геймпада для Forza: Advanced Controls',
     summary: 'Мёртвые зоны, линейность и триггеры для Forza Horizon и Motorsport.',
-    body: '<p>В Forza все параметры лежат в Настройки → Управление → Advanced Controls. Стартовая точка для большинства геймпадов — минимальная внутренняя зона и линейность 50.</p><ul><li>Steering Inside: 0–2 для геймпадов на Холле, 3–6 для потенциометров с лёгким дрейфом.</li><li>Steering Outside: 95–100, чтобы стик давал полный угол поворота.</li><li>Acceleration/Deceleration Inside 0, Outside 100 — линейная педаль; для мощных RWD-машин поднимайте Inside до 5–10 против пробуксовки.</li><li>Steering Linearity ниже 50 делает руль острее у центра, выше — мягче.</li></ul><p>Готовые наборы от коммьюнити смотрите во вкладке «Forza Hall».</p>' },
+    body: '<p>Выберите знакомую машину и короткий участок с прямой и поворотом. Сохраните исходные значения в расширенных настройках управления. На каждом заезде меняйте один параметр.</p><ul><li>Руление. На прямой слегка отклоните стик и отпустите его. Если машина запаздывает с первой поправкой, уменьшите Steering Inside на один шаг. Если после отпускания остаётся ввод, верните предыдущее значение.</li><li>Газ. Включите полный ход RT. На выходе из поворота удерживайте половину газа на одной передаче. Если шкала уже в конце, проверьте Acceleration Outside и профиль курка.</li><li>Тормоз. Начинайте тормозить у одной и той же отметки. Медленно отпускайте LT перед поворотом. Если торможение не прекращается при отпущенном курке, проверьте Deceleration Inside и показания тестера.</li><li>Линейность. Сравните два заезда при разных значениях Steering Linearity. Оставьте тот вариант, при котором проще удерживать дугу без лишних поправок.</li></ul><p>В Forza Hall можно посмотреть настройки других игроков. Для сравнения выберите ту же игру и обратите внимание на режим руления.</p>' },
   { id: 'wired-vs-wireless', tag: 'Покупка', time: '4 мин', title: 'Проводной или беспроводной геймпад',
     summary: 'Задержка, автономность и цена: что выбрать для ПК.',
     body: '<p>Современные 2.4 ГГц-донглы почти догнали кабель, но компромиссы остаются.</p><ul><li>Провод: минимальная задержка, не нужна зарядка, обычно дешевле на 1000–2000 ₽ — лучший выбор для файтингов.</li><li>2.4 ГГц: задержка на 1–2 мс выше, нужен USB-порт под донгл, автономность 15–40 часов.</li><li>Bluetooth: удобно для ноутбука и планшета, но выше задержка и больше разрывов связи.</li><li>Если играете по 3+ часа подряд — берите модель, которую можно использовать по кабелю во время зарядки.</li></ul>' },
@@ -1133,10 +1254,30 @@ function renderGuides() {
   draw();
 }
 
-function openGuideModal(e, id) {
-  if (e) e.preventDefault();
-  var g = GUIDES.filter(function(x) { return x.id === id; })[0];
-  if (!g) return false;
+// Reviews and instructions share one active reader and the same close behavior.
+function readingPanel(label, meta, content) {
+  var panel = document.createElement('dialog');
+  panel.className = 'rv-panel';
+  panel.setAttribute('aria-labelledby', 'rv-title');
+  panel.innerHTML =
+    '<div class="rv-bar"><span>' + escAttr(label) + '</span><b>' + escAttr(meta) + '</b>' +
+      '<button type="button" class="rv-close" aria-label="Закрыть" autofocus>×</button></div>' + content;
+  panel.addEventListener('click', function(event) {
+    if (event.target.closest('.rv-close')) closeGamepadModal();
+    if (event.target === panel) {
+      var bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) closeGamepadModal();
+    }
+  });
+  panel.addEventListener('cancel', function(event) {
+    event.preventDefault();
+    closeGamepadModal();
+  });
+  return panel;
+}
+
+function showReadingPanel(panel, gamepadId) {
   var modal = document.getElementById('gamepad-modal');
   if (!modal) {
     modal = document.createElement('div');
@@ -1144,22 +1285,30 @@ function openGuideModal(e, id) {
     modal.className = 'gamepad-modal';
     document.body.appendChild(modal);
   }
-  modal.innerHTML = '<div class="modal-overlay" onclick="closeGamepadModal()">' +
-    '<div class="modal-content modal-guide" onclick="event.stopPropagation()">' +
-      '<button class="modal-close" onclick="closeGamepadModal()" aria-label="Закрыть">✕</button>' +
-      '<div class="modal-body modal-body-single">' +
-        '<div class="modal-right">' +
-          '<h2>' + g.title + '</h2>' +
-          '<p class="modal-meta">' + g.tag + ' · ' + g.time + ' чтения</p>' +
-          '<div class="guide-text">' + g.body + '</div>' +
-          '<a href="tester.html" class="modal-tester-btn" onclick="return goToTester(event)">Открыть тестер геймпада →</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-  '</div>';
+  var previous = modal.querySelector('dialog[open]');
+  if (previous) previous.close();
+  if (gamepadId) modal.dataset.gid = gamepadId;
+  else delete modal.dataset.gid;
+  modal.replaceChildren(panel);
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
+  panel.showModal();
   return false;
+}
+
+function openGuideModal(e, id) {
+  if (e) e.preventDefault();
+  var g = GUIDES.find(function(guide) { return guide.id === id; });
+  if (!g) return false;
+  var panel = readingPanel('База знаний', g.tag,
+    '<article class="rv-article">' +
+      '<h2 id="rv-title">' + escAttr(g.title) + '</h2>' +
+      g.body +
+      '<div class="rv-links"><a class="rv-full" href="tester.html?lang=' + document.documentElement.lang +
+        '">Открыть тестер геймпада →</a></div>' +
+    '</article>');
+  panel.classList.add('rv-guide', 'modal-guide');
+  return showReadingPanel(panel);
 }
 
 // ===== МОДАЛЬНОЕ ОКНО С ПОЛНЫМ ОБЗОРОМ =====
@@ -1167,87 +1316,123 @@ function getGamepadById(id) {
   return GAMEPADS.find(function(g) { return g.id === id; });
 }
 
+function reviewOffers(g, variant) {
+  var prices = variantPrices(g, variant);
+  var links = SHOPS.map(function(shop) {
+    var offer = prices[shop.key];
+    if (!offer || !offer.url) return '';
+    return '<a class="rv-shop" href="' + escAttr(offer.url) + '" target="_blank" rel="noopener nofollow">' +
+      '<span>' + shop.label + '</span><b>' + (offer.price > 0 ? shopPrice(offer) : '') + ' ↗</b></a>';
+  }).join('');
+  if (!links) return '';
+  return '<div class="rv-offers"><h3>Цены в каталоге</h3>' + links +
+    '<p>Ссылки ведут на поиск по магазинам. Цена и комплектация могут отличаться.</p>' +
+    reviewPriceHistory(variantHistory(g, variant)) + '</div>';
+}
+
+function selectReviewVariant(panel, g, index) {
+  var variants = getVariants(g);
+  var v = variants[index] || variants[0];
+  var img = panel.querySelector('.rv-img');
+  if (img) {
+    img.src = variantImage(g, v);
+    img.alt = variantTitle(g, v, variants);
+  }
+  panel.querySelectorAll('[data-vi]').forEach(function(button) {
+    button.setAttribute('aria-pressed', String(variants[Number(button.dataset.vi)] === v));
+  });
+  panel.querySelector('.rv-prices').innerHTML = reviewOffers(g, v);
+}
+
+function catalogGuideLink(id) {
+  var guide = GUIDES.find(function(item) { return item.id === id; });
+  if (!guide) return null;
+  var link = document.createElement('a');
+  link.className = 'catalog-guide';
+  link.href = '?lang=' + document.documentElement.lang + '#guide-' + guide.id;
+  link.textContent = guide.title;
+  return link;
+}
+
+function reviewLinks(g) {
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
+  var links = '<a class="rv-tester" href="tester.html?lang=' + lang + '">Открыть тестер ↗</a>';
+  if (g.fullReview === 'gamepad-apex5.html') {
+    links = '<a class="rv-full" href="' + g.fullReview + '?lang=' + lang + '">Читать полный обзор ↗</a>' + links;
+  }
+  if (g.gamepadla && g.gamepadla.verified && /^https:\/\/gamepadla\.com\/[\w-]+\.html$/.test(g.gamepadla.url)) {
+    links += '<a href="' + escAttr(g.gamepadla.url) + '" target="_blank" rel="noopener">Gamepadla ↗</a>';
+  }
+  return '<div class="rv-links">' + links + '</div>';
+}
+
+function reviewAlternative(g) {
+  var other = g.alternative && getGamepadById(g.alternative.id);
+  if (!other || !other.fullReview) return '';
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
+  return '<div class="rv-alternative"><h3>С чем сравнить</h3>' +
+    '<a href="?lang=' + lang + '&amp;model=' + encodeURIComponent(other.id) + '#catalog">' +
+      '<img loading="lazy" src="' + escAttr(other.image) + '" alt="">' +
+      '<span><strong>' + escAttr(other.name) + '</strong>' + escAttr(g.alternative.reason) + '</span>' +
+      '<span aria-hidden="true">↗</span></a>' +
+      (document.getElementById('catalog-comparison') ? '<button type="button" class="rv-compare" data-compare="' + escAttr(g.id) + '">Сравнить характеристики</button>' : '') + '</div>';
+}
+
 function openGamepadModal(e, gamepadId, vIndex) {
-  if (e && e.preventDefault) e.preventDefault();
+  if (e) e.preventDefault();
   var g = getGamepadById(gamepadId);
   if (!g) return;
-
-  var modal = document.getElementById('gamepad-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'gamepad-modal';
-    modal.className = 'gamepad-modal';
-    document.body.appendChild(modal);
-    // единый делегат: переключение расцветок и тултип графика
-    modal.addEventListener('click', function(ev) {
-      var t = ev.target;
-      while (t && t !== modal && !(t.getAttribute && t.getAttribute('data-vi') !== null)) t = t.parentNode;
-      if (t && t !== modal) openGamepadModal(null, modal.getAttribute('data-gid'), parseInt(t.getAttribute('data-vi'), 10));
-    });
-    modal.addEventListener('mouseover', function(ev) {
-      var t = ev.target;
-      if (!t.classList || !t.classList.contains('rv-hit')) return;
-      var svg = t.ownerSVGElement, tip = svg.querySelector('.rv-tip'), txt = tip.querySelector('text'), r = tip.querySelector('rect');
-      txt.textContent = t.getAttribute('data-t');
-      var w = txt.getComputedTextLength ? txt.getComputedTextLength() + 12 : 100;
-      var x = Math.min(Math.max(parseFloat(t.getAttribute('data-x')) - w / 2, 4), svg.viewBox.baseVal.width - w - 4), y = Math.max(parseFloat(t.getAttribute('data-y')) - 24, 1);
-      r.setAttribute('width', w); tip.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); txt.setAttribute('x', 6);
-      tip.setAttribute('visibility', 'visible');
-    });
-    modal.addEventListener('mouseout', function(ev) {
-      var t = ev.target;
-      if (t.classList && t.classList.contains('rv-hit')) t.ownerSVGElement.querySelector('.rv-tip').setAttribute('visibility', 'hidden');
-    });
+  var variants = getVariants(g);
+  var swatches = variants.length > 1 ? '<div class="rv-variants" role="group" aria-label="Расцветка">' +
+    variants.map(function(v, i) {
+      return '<button type="button" data-vi="' + i + '"><i style="background:' + escAttr(v.swatchColor) + '"></i>' +
+        escAttr(v.name) + '</button>';
+    }).join('') + '</div>' : '';
+  if (swatches && variants.every(function(v) { return !v.image; })) {
+    swatches += '<p class="rv-image-note">Цвета представлены для справки. Фото общее для всех вариантов.</p>';
   }
-  modal.setAttribute('data-gid', g.id);
-
-  var vs = getVariants(g), vi = vIndex >= 0 && vIndex < vs.length ? vIndex : 0, v = vs[vi];
-  var prices = variantPrices(g, v), min = minPriceOf(prices), img = variantImage(g, v), title = variantTitle(g, v, vs);
-  var prev = modal.querySelector('.rv-right'), scrollTop = prev ? prev.scrollTop : 0;
-
-  var media = img ? '<img src="' + img + '" alt="' + escAttr(title) + '" class="rv-img">' : renderTelemetryPlaceholder(g);
-  var gi = Math.max(0, GAMEPADS.indexOf(g)), dn = (gi * 3) % 29 + 1, decal = 'images/bg-icon-' + (dn < 10 ? '0' : '') + dn + '.svg';
-  var swatches = vs.length > 1 ? '<div class="rv-variants" role="group" aria-label="Расцветка / версия">' + vs.map(function(x, i) {
-    return '<button type="button" class="rv-var' + (i === vi ? ' active' : '') + '" data-vi="' + i + '" aria-pressed="' + (i === vi) + '"><i style="background:' + escAttr(x.swatchColor) + '"></i>' + x.name + '</button>';
-  }).join('') + '</div>' : '';
-  var shops = SHOPS.map(function(sh) {
-    var p = prices[sh.key];
-    if (!p || !p.url) return '<span class="rv-shop is-off"><b>' + sh.label + '</b><span>—</span></span>';
-    return '<a class="rv-shop" href="' + p.url + '" target="_blank" rel="noopener nofollow"><b>' + sh.label + '</b><span>' + shopPrice(p) + ' ↗</span></a>';
-  }).join('');
-  var pros = (g.pros || []).map(function(x) { return '<li>' + x + '</li>'; }).join('');
-  var cons = (g.cons || []).map(function(x) { return '<li>' + x + '</li>'; }).join('');
   var months = g.usageMonths + ' ' + wordForCount(g.usageMonths, 'месяц', 'месяца', 'месяцев');
-
-  modal.innerHTML = '<div class="modal-overlay" onclick="closeGamepadModal()">' +
-    '<div class="rv-panel" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="' + escAttr(title) + '">' +
-      '<button type="button" class="rv-close" onclick="closeGamepadModal()" aria-label="Закрыть">×</button>' +
-      '<aside class="rv-left">' +
-        '<div class="rv-media"><img class="rv-decal" src="' + decal + '" alt="" aria-hidden="true">' + media + '</div>' +
+  var list = function(items) {
+    return '<ul>' + items.map(function(text) { return '<li>' + escAttr(text) + '</li>'; }).join('') + '</ul>';
+  };
+  var software = g.software;
+  var panel = readingPanel('Обзор', 'Dual1ty',
+    '<div class="rv-scroll">' +
+      '<div class="rv-head"><h2 id="rv-title">' + escAttr(g.name) + '</h2>' +
+        '<p>Куплен в ' + escAttr(g.purchaseDate) + ' · ' + months + ' тестов</p></div>' +
+      '<div class="rv-side"><div class="rv-product">' +
+        '<div class="rv-media">' + (g.image ? '<img class="rv-img" alt="">' : renderTelemetryPlaceholder(g)) + '</div>' +
         swatches +
-        '<div class="rv-shops" aria-label="Где купить">' + shops + '</div>' +
-        priceChart(variantHistory(g, v), min) +
-      '</aside>' +
-      '<section class="rv-right">' +
-        '<div class="rv-head"><span class="rv-eyebrow">GH GARAGE // REVIEW</span><h2 class="rv-title">' + title + '</h2>' +
-        '<p class="rv-meta">Куплен в ' + g.purchaseDate + ' · ' + months + ' тестов · ' + (min ? 'от ~' + fmtRub(min) : 'цена уточняется') + '</p></div>' +
-        renderSoftware(g) +
-        '<dl class="rv-specs">' + specRows(g) + '</dl>' +
-        '<div class="rv-pc"><div><h4>ПЛЮСЫ</h4><ul class="rv-plus">' + pros + '</ul></div><div><h4>МИНУСЫ</h4><ul class="rv-minus">' + cons + '</ul></div></div>' +
-        '<div class="rv-review"><h4>МОЙ ОТЗЫВ · ' + months.toUpperCase() + '</h4><p>' + (g.myReview || g.fullVerdict || '') + '</p>' +
-        '<a href="tester.html" class="rv-tester" onclick="return goToTester(event)">Проверить в тестере →</a></div>' +
-      '</section>' +
-    '</div>' +
-  '</div>';
-
-    modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  var panel = modal.querySelector('.rv-right');
-  if (panel && scrollTop) panel.scrollTop = scrollTop;
+      '</div><div class="rv-prices"></div></div>' +
+      '<div class="rv-body">' +
+        '<p class="rv-review">' + escAttr(g.myReview || g.fullVerdict) + '</p>' +
+        (g.firstSetup ? '<div class="rv-setup"><h3>С чего начать</h3><p>' + escAttr(g.firstSetup) + '</p></div>' : '') +
+        reviewLinks(g) +
+        '<div class="rv-pc"><div><h3>Плюсы</h3>' + list(g.pros) + '</div>' +
+          '<div><h3>Ограничения</h3>' + list(g.cons) + '</div></div>' +
+        '<details class="rv-details"><summary>Характеристики и настройка</summary>' +
+          '<dl class="rv-specs">' + specRows(g) + '</dl>' +
+          (software ? '<div class="rv-software"><h3>' + escAttr(software.name) + '</h3><p>' +
+            escAttr(software.note || SW_STATUS[software.status]) + '</p></div>' : '') +
+        '</details>' + reviewAlternative(g) +
+      '</div>' +
+    '</div>');
+  var setup = panel.querySelector('.rv-setup');
+  if (setup && g.setupGuide) {
+    var guide = catalogGuideLink(g.setupGuide);
+    if (guide) setup.append(guide);
+  }
+  selectReviewVariant(panel, g, vIndex || 0);
+  // The outer container is also used by articles. Bind controls to this dialog only.
+  panel.addEventListener('click', function(event) {
+    var button = event.target.closest('[data-vi]');
+    if (button) selectReviewVariant(panel, g, Number(button.dataset.vi));
+  });
+  return showReadingPanel(panel, g.id);
 }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeGamepadModal();
+  if (e.key === 'Escape' && !document.querySelector('#gamepad-modal dialog[open]')) closeGamepadModal();
 });
 
 function goToTester(e) {
@@ -1260,6 +1445,8 @@ function goToTester(e) {
 function closeGamepadModal(keepRoute) {
   var modal = document.getElementById('gamepad-modal');
   if (modal) {
+    var dialog = modal.querySelector('dialog[open]');
+    if (dialog) dialog.close();
     var deepView = modal.dataset.deepView;
     var deepId = modal.dataset.deepId;
     delete modal.dataset.deepView;

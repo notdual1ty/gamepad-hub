@@ -111,22 +111,8 @@
     var group = home.querySelector('.d-thumbs'), portrait = home.querySelector('[data-d-portrait]'), copy = home.querySelector('[data-d-copy]');
     if (!group || !portrait || !copy || !Array.isArray(window.GH_GAMEPADS)) return;
     var models = window.GH_GAMEPADS.filter(function (g) { return g.price > 0 && /^images\/[\w-]+\.webp$/.test(g.image || ''); }).sort(function (a, b) { return Number(b.id === 'apex-5') - Number(a.id === 'apex-5'); });
-    var short = { dualsense: 'DualSense', 'xbox-elite-2': 'Elite Series 2', 'xbox-one-1708': 'Xbox One 1708', 'xbox-series-xs': 'Xbox Series X/S' };
-    var specs = {
-      'apex-5': ['Hall Effect 2.0', 'Силовая отдача|Force feedback', 'Кабель, NearLink, Bluetooth|Wired, NearLink, Bluetooth', '1000 Гц · кабель / NearLink|1000 Hz · wired / NearLink'],
-      'flydigi-apex-4': ['Hall Effect', 'Адаптивные с отдачей|Adaptive force feedback', 'Кабель, 2,4 ГГц, Bluetooth|Wired, 2.4 GHz, Bluetooth'],
-      'flydigi-apex-6': ['TMR', 'VCM Force-Switching', 'Кабель, Flysync|Wired, Flysync', '1000 Гц · Flysync|1000 Hz · Flysync'],
-      'flydigi-vader-4-pro': ['Hall Effect', 'Холл / микропереключатели|Hall / microswitches', 'Кабель, 2,4 ГГц|Wired, 2.4 GHz'],
-      'flydigi-vader-5s': ['FORCEFLEX · Hall / TMR', 'FORCESWITCH', 'Кабель|Wired', 'До 1000 Гц · ПК|Up to 1000 Hz · PC', 'Xbox'],
-      'gamesir-g7-pro': ['Mag-Res TMR', 'Холл с ограничителями|Hall with stops', 'Кабель, 2,4 ГГц, Bluetooth|Wired, 2.4 GHz, Bluetooth', '', 'Xbox'],
-      dualsense: ['ALPS · Potentiometer', 'Адаптивные|Adaptive', 'Кабель, Bluetooth|Wired, Bluetooth', '', 'PS5'],
-      'xbox-elite-2': ['ALPS · Potentiometer', 'Три положения ограничителя|Three-position stops', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox'],
-      'xbox-one-1708': ['ALPS · Potentiometer', 'Импульсные|Impulse', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox One'],
-      'xbox-series-xs': ['ALPS · Potentiometer', 'Импульсные|Impulse', 'Кабель, Xbox Wireless, Bluetooth|Wired, Xbox Wireless, Bluetooth', '', 'Xbox Series X/S'],
-      'zd-ultimate-legend': ['Сменные Hall / TMR|Interchangeable Hall / TMR', 'Холл / микропереключатели|Hall / microswitches', 'Кабель, донгл|Wired, dongle']
-    };
     var brand = function (g) { return g.id.indexOf('xbox-') === 0 ? 'Microsoft' : g.name.split(' ')[0]; };
-    var title = function (g) { return short[g.id] || g.name.slice(brand(g).length + 1); };
+    var title = function (g) { return GAMEPAD_SHORT_NAMES[g.id] || g.name.slice(brand(g).length + 1); };
     var optimizedThumbnails = { 'flydigi-apex-5': 1, 'flydigi-apex-4': 1, 'flydigi-apex-6': 1, 'flydigi-vader-4-pro': 1, 'flydigi-vader-5s': 1, 'gamesir-g7-pro': 1, dualsense: 1, 'xbox-elite-2': 1, 'xbox-one-1708': 1, 'xbox-series-xs': 1, 'zd-ultimate-legend': 1 };
     var buttons = models.map(function (g) {
       var button = document.createElement('button'), image = new Image();
@@ -140,7 +126,7 @@
       var link = home.querySelector('[data-d-link]'), labels = [tr('Стики', 'Sticks'), tr('Триггеры', 'Triggers'), tr('Подключение', 'Connection'), tr('Опрос', 'Polling'), tr('Платформы', 'Platforms')];
       link.href = g.fullReview === 'gamepad-apex5.html' ? g.fullReview : 'index.html?model=' + encodeURIComponent(g.id) + '#catalog';
       link.firstElementChild.textContent = g.fullReview === 'gamepad-apex5.html' ? tr('Открыть обзор ↗', 'Open review ↗') : tr('Открыть карточку ↗', 'Open model card ↗');
-      rows(home.querySelector('[data-d-passport]'), (specs[g.id] || []).map(function (item, index) {
+      rows(home.querySelector('[data-d-passport]'), (GAMEPAD_PASSPORTS[g.id] || []).map(function (item, index) {
         if (index !== 3 || !isPresent(item)) return [labels[index], item];
         var parts = item.split('|'), ruParts = parts[0].split(' · '), enParts = (parts[1] || parts[0]).split(' · ');
         return [labels[index], {parts: [{text: ruParts[0], en: enParts[0], technical: true}, ruParts.length > 1 ? {text: ' · ' + ruParts.slice(1).join(' · '), en: ' · ' + enParts.slice(1).join(' · ')} : null]}];

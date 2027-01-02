@@ -1,0 +1,186 @@
+/* Use the same Editorial typography, colors and surface as the homepage. */
+#view-catalog {
+  --edge: var(--d-rule);
+  --gap: var(--s4);
+  color: var(--text);
+  font: 400 16px/1.55 var(--body);
+}
+#reviews { padding: 0; margin: 0; }
+#reviews :is(h1, h2, p) { margin: 0; letter-spacing: normal; text-transform: none; text-shadow: none; }
+#reviews h1 { font: 400 clamp(28px, 7vw, 44px)/1.1 var(--display); }
+#reviews h2 { font: 400 clamp(23px, 4vw, 32px)/1.15 var(--display); }
+#reviews [hidden], #reviews.from-query :is(#generations, #catalog-jump) { display: none; }
+#reviews :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#reviews button { color: var(--muted); font: 600 15px/1.25 var(--body); min-height: 44px; cursor: pointer; }
+#reviews :is(.catalog-heading, .generations) button { background: none; border: 0; padding: 0; }
+#reviews .catalog-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s3); margin: 0 0 var(--s4); }
+#reviews .catalog-heading button { margin-left: auto; color: var(--accent); }
+#reviews .catalog-heading button:hover { text-decoration: underline; }
+#catalog-count { color: var(--muted); font: 600 16px/1 var(--mono); }
+.generations { background: var(--surface); margin-bottom: var(--s6); }
+.gen-nav, .gen-controls, .gen-choices, .gen-modes { display: flex; align-items: center; }
+.gen-nav { padding-inline: var(--gap); gap: clamp(12px, 4vw, 32px); background: var(--bar); border-bottom: 1px solid var(--line); }
+.gen-modes, .gen-choices { gap: clamp(12px, 3vw, 28px); }
+.gen-modes { margin-right: auto; }
+#reviews .gen-modes button { font: 600 14px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+#reviews .gen-modes button[aria-pressed="true"]::after { content: none; }
+.gen-modes::before { content: ''; display: inline-block; width: var(--s2); height: 1em; transform: skew(-18deg); background: var(--accent); margin-right: calc(-1 * var(--s2)); }
+#reviews .generations button { position: relative; min-width: 44px; }
+#reviews .generations button:hover { color: var(--text); }
+#reviews .generations button[aria-pressed="true"] { color: var(--accent); }
+.generations button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: currentColor; }
+.gen-stage { position: relative; isolation: isolate; display: grid; }
+.gen-intro { padding: var(--gap); display: flex; flex-direction: column; justify-content: center; gap: var(--s2); }
+.gen-controls { border-bottom: 1px solid var(--line); gap: var(--s4); }
+#gen-practice { font-size: 15px; }
+#gen-practice summary, #gen-practice a { cursor: pointer; font-weight: 600; color: var(--accent); }
+#gen-practice summary { line-height: 44px; }
+.gen-links { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: var(--s2); }
+#gen-practice a { display: flex; align-items: center; gap: var(--s1); min-height: 44px; line-height: 1.4; }
+#gen-practice a:hover, #gen-practice summary:hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  #generations .gen-nav { display: block; }
+  .gen-modes { border-bottom: 1px solid var(--line); gap: var(--s4); }
+  .gen-choices { justify-content: space-between; gap: var(--s1); flex-wrap: wrap; }
+  #reviews .gen-choices button { font-size: clamp(13px, 3.75vw, 15px); }
+}
+#gen-practice p { color: var(--text); }
+#gen-note { color: var(--muted); font-size: 15px; line-height: 1.55; }
+#gen-models { display: grid; position: relative; isolation: isolate; background: var(--raised); }
+#gen-models::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: url("../Prostreet_logo/bg-icon-17.svg") right -56px top -40px / auto 110% no-repeat; filter: brightness(0) invert(1); opacity: .05; }
+#gen-models a {
+  display: grid; grid-template-columns: 28% minmax(0, 1fr) 16px; align-items: center; gap: var(--s1) var(--s3);
+  padding: var(--s2) var(--s4); color: var(--text); text-decoration: none; min-width: 0;
+}
+#gen-models a + a { border-top: 1px solid var(--line); }
+#gen-models a::after { content: "↗"; color: var(--accent); grid-area: 1 / 3 / 3; }
+#gen-models img { grid-row: span 2; width: 100%; height: 76px; object-fit: contain; }
+#gen-models strong { font: 600 18px/1.2 var(--body); align-self: end; }
+#gen-models span { overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; color: var(--muted); align-self: start; }
+#gen-models a:is(:hover, :focus-visible) strong { color: var(--accent); }
+#catalog-models { padding: 0; background: none; border: 0; overflow: visible; scroll-margin-top: calc(var(--header-h, 60px) + var(--s5)); }
+#catalog-models::before, #catalog-models::after { content: none; }
+#catalog-models .cat-bar { margin-bottom: var(--s5); gap: var(--s3); }
+#catalog-models .search, #catalog-models .sort-select, #catalog-models .filter-tag {
+  border: 1px solid var(--edge); border-radius: 0; background: var(--bar); font: 500 14px/1.3 var(--body);
+  color: var(--muted); letter-spacing: normal; text-transform: none; min-height: 44px; box-shadow: none;
+}
+#catalog-models .search { flex: 1 1 270px; height: auto; }
+#catalog-models .search input { background: none; color: var(--text); font: 400 16px/1.4 var(--body); padding: 0; }
+#catalog-models .search:focus-within { outline: 2px solid var(--accent); }
+#catalog-models .search input:focus-visible { outline: 0; }
+#catalog-models .search button { width: 44px; min-height: 42px; }
+#catalog-models .sort-bar { min-width: 0; }
+#catalog-models .sort-select { min-width: 0; }
+#catalog-models .quick-filters { gap: var(--s2); padding: var(--s1) 0; }
+#catalog-models .filter-tag:is(:hover, .active) { color: var(--accent); border-color: var(--accent); }
+#catalog-models .filter-tag.active { box-shadow: inset 0 -2px var(--accent); }
+#reviews #gamepad-list.gamepad-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+#reviews #gamepad-list .gamepad-card { background: var(--surface); border-radius: 0; border: 1px solid var(--line); }
+#reviews #gamepad-list .gamepad-card:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+#reviews #gamepad-list .gamepad-card .card-media { background: var(--raised); aspect-ratio: 16 / 9; }
+#reviews #gamepad-list .card-media::before, #reviews #gamepad-list .card-media::after { content: none; }
+#reviews #gamepad-list .gamepad-card .card-media img.gamepad-image { padding: var(--s2); }
+#reviews #gamepad-list .gamepad-card .gc-body { padding: var(--s4); gap: var(--s3); }
+#reviews #gamepad-list .gamepad-card .gc-body h3 { order: 0; min-height: 0; display: block; overflow: visible; max-height: none; font: 600 19px/1.2 var(--body); }
+#reviews #gamepad-list .gamepad-card .gc-verdict { order: 1; color: var(--muted); font: 400 15px/1.5 var(--body); white-space: normal; overflow: visible; max-height: none; }
+#reviews #gamepad-list .gc-foot { order: 2; margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); }
+#reviews #gamepad-list .gc-from { color: var(--text); font-size: 15px; }
+#reviews #gamepad-list .empty-state { grid-column: 1 / -1; }
+@media (max-width: 420px) {
+  #reviews h1 { font-size: clamp(23px, 6.4vw, 27px); }
+  #reviews .gen-controls button { font-size: 14px; }
+  .gen-controls { gap: var(--s3); }
+  #gen-models a { grid-template-columns: 25% minmax(0, 1fr) 16px; gap: var(--s1) var(--s2); }
+}
+@media (min-width: 600px) {
+  #reviews #gamepad-list.gamepad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  #view-catalog { --gap: var(--s5); }
+  #reviews .gen-nav button { min-height: 52px; font-size: 17px; }
+  #gen-models { grid-template-columns: repeat(var(--model-count), minmax(0, 1fr)); }
+  #gen-models a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto minmax(2.8em, auto); gap: var(--s2); padding: var(--s4) var(--s5) var(--s5); }
+  #gen-models a + a { border-top: 0; border-left: 1px solid var(--line); }
+  @supports (grid-template-rows: subgrid) {
+    #gen-models { grid-template-rows: auto auto auto; row-gap: var(--s2); align-content: center; }
+    #gen-models a { grid-row: span 3; grid-template-rows: subgrid; }
+  }
+  #gen-models img { grid-area: 1 / 1 / 2 / -1; height: clamp(140px, 14vw, 204px); align-self: center; }
+  #gen-models span { grid-column: 1 / -1; }
+  #gen-models a::after { grid-area: 2 / 2; }
+  #gen-models strong { font-size: 20px; }
+  #gen-note { font-size: 16px; min-height: 3.1em; }
+  #reviews #gamepad-list.gamepad-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .gen-stage { grid-template-columns: 32% minmax(0, 1fr); }
+  #reviews .gen-intro h2 { font-size: clamp(28px, 2.25vw, 34px); }
+  #gen-note { min-height: 6.2em; }
+  #reviews #gamepad-list.gamepad-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* The comparison replaces the family feature, leaving the filtered list intact. */
+#reviews #compare-toggle + #catalog-jump { margin-left: var(--s3); }
+#reviews #compare-toggle::before { content: "⇄"; margin-right: var(--s2); }
+#reviews #compare-toggle[aria-expanded="true"]::before { content: "×"; }
+#catalog-comparison {
+  --key-width: 0%;
+  --cell: var(--s3);
+  background: var(--surface);
+  margin-bottom: var(--s6);
+}
+#catalog-comparison .gen-nav { flex-wrap: wrap; gap: 0 var(--s3); }
+#reviews #compare-title { font: 600 clamp(15px, 4.3vw, 17px)/1.35 var(--body); padding-block: var(--s3); }
+#catalog-comparison label {
+  display: flex; gap: var(--s2); align-items: center; min-height: 44px;
+  cursor: pointer; margin-left: auto; color: var(--muted); font-size: 15px;
+}
+#compare-differences { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+#compare-picks {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: var(--key-width);
+  background: var(--bar); position: sticky; top: var(--header-h, 60px); z-index: 1;
+}
+#compare-picks select {
+  background: var(--raised); color: var(--text); border: 1px solid var(--edge);
+  padding-inline: var(--s1); border-radius: 0; min-height: 44px; cursor: pointer;
+  font: 600 16px/1.2 var(--body); width: 100%; min-width: 0;
+}
+#catalog-comparison table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+#catalog-comparison :is(th,td) {
+  text-align: left; font: 400 15px/1.45 var(--body); padding: var(--cell);
+  vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line);
+}
+#catalog-comparison tr > :last-child { border-left: 1px solid var(--line); }
+#catalog-comparison th[scope=row] { color: var(--muted); font-weight: 500; background: var(--bar); }
+#catalog-comparison thead td { grid-column: 1 / -1; grid-row: 2; background: var(--surface); vertical-align: middle; }
+#catalog-comparison thead td span { color: var(--muted); font-size: 14px; }
+#catalog-comparison thead td strong { font: 600 17px/1.3 var(--mono); margin-left: var(--s2); }
+#reviews #catalog-comparison thead td p { margin-top: var(--s2); color: var(--text); font-size: 15px; }
+#catalog-comparison thead th { background: var(--raised); vertical-align: middle; }
+#catalog-comparison a { display: block; color: var(--accent); font-size: 17px; margin-bottom: var(--s2); }
+#catalog-comparison a:hover { text-decoration: underline; }
+#catalog-comparison a:focus-visible { outline-offset: 0; }
+#catalog-comparison a::after { content: " ↗"; }
+#catalog-comparison img { width: 100%; height: clamp(92px, 16vw, 176px); object-fit: contain; display: block; }
+#catalog-comparison p { font-size: 14px; color: var(--muted); }
+#compare-source { padding: var(--cell); }
+@media (max-width: 767px) {
+  #reviews h1 { flex-basis: 100%; }
+  #reviews #compare-toggle { margin-left: 0; }
+  #reviews #compare-toggle + #catalog-jump { margin-left: auto; }
+  #catalog-comparison tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #catalog-comparison th[scope=row] { grid-column: 1 / -1; padding-block: var(--s2); font-size: 14px; }
+  #catalog-comparison :is(table, thead, tbody) { display: block; }
+  #catalog-comparison .gen-nav { justify-content: space-between; }
+  #catalog-comparison label { margin-left: 0; font-size: 14px; }
+}
+@media (min-width: 768px) {
+  #catalog-comparison { --key-width: 28%; --cell: var(--s4); }
+  #catalog-comparison thead td { width: var(--key-width); }
+  #catalog-comparison thead td strong { display: block; font-size: 21px; margin: var(--s1) 0 var(--s3); }
+  #catalog-comparison img { margin-bottom: var(--s3); }
+  #catalog-comparison a { font-size: 20px; }
+  #catalog-comparison :is(th,td), #catalog-comparison thead p { font-size: 16px; }
+  #compare-picks select { padding-inline: var(--s3); }
+}

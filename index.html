@@ -38,9 +38,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&family=Russo+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=81">
-  <link rel="stylesheet" href="css/homepage-v2.css?v=8">
-  <script src="js/i18n.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=84">
+  <link rel="stylesheet" href="css/homepage-v2.css?v=9">
+  <link rel="stylesheet" href="css/catalog.css?v=3">
+  <script src="js/i18n.js?v=12"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -404,12 +405,66 @@
 
     <div id="view-catalog" class="view" hidden>
     <section class="block" id="reviews">
-      <span class="about-eyebrow">GH GARAGE // REVIEWS</span>
-      <h1 class="section-title" id="reviews-title">Каталог обзоров</h1>
-      <div class="cat-panel">
+      <div class="catalog-heading">
+        <h1 id="reviews-title">Каталог обзоров</h1>
+        <button type="button" id="compare-toggle" aria-controls="catalog-comparison" aria-expanded="false">Сравнить</button>
+        <button type="button" id="catalog-jump" aria-controls="catalog-models">Все модели ↓</button>
+      </div>
+      <div class="generations" id="generations" hidden>
+        <div class="gen-nav">
+          <div class="gen-modes" role="group" aria-label="Подбор геймпада">
+            <button type="button" data-mode="family">Поколения</button>
+            <button type="button" data-mode="game">По играм</button>
+          </div>
+          <div class="gen-choices" role="group" aria-label="Серия">
+            <button type="button" data-family="apex">Apex</button>
+            <button type="button" data-family="vader">Vader</button>
+            <button type="button" data-family="xbox">Xbox</button>
+          </div>
+          <div class="gen-choices" role="group" aria-label="Жанр" id="gen-games" hidden></div>
+        </div>
+        <div class="gen-stage">
+          <div class="gen-intro">
+            <h2 id="gen-title"></h2>
+            <div class="gen-controls" role="group" aria-label="Что сравнить">
+              <button type="button" data-topic="0">Стики</button>
+              <button type="button" data-topic="1">Триггеры</button>
+              <button type="button" data-topic="2">Подключение</button>
+            </div>
+            <p id="gen-note" aria-live="polite" aria-atomic="true"></p>
+            <details id="gen-practice">
+              <summary></summary>
+              <p></p>
+              <div class="gen-links"><a href="tester.html"></a></div>
+            </details>
+          </div>
+          <div id="gen-models" aria-labelledby="gen-title"></div>
+        </div>
+      </div>
+      <section id="catalog-comparison" aria-labelledby="compare-title" hidden>
+        <div class="gen-nav">
+          <h2 id="compare-title">Сравнение моделей</h2>
+          <label><input id="compare-differences" type="checkbox"> <span>Только различия</span></label>
+        </div>
+        <div id="compare-picks">
+          <select aria-label="Первая модель"></select>
+          <select aria-label="Вторая модель"></select>
+        </div>
+        <table aria-labelledby="compare-title">
+          <thead><tr><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="compare-source"></p>
+      </section>
+      <div id="catalog-models" class="cat-panel">
+      <div class="catalog-heading">
+        <h2 id="catalog-caption">Все модели</h2>
+        <output id="catalog-count" aria-labelledby="catalog-caption"></output>
+        <button type="button" id="catalog-reset" hidden>Сбросить фильтры</button>
+      </div>
       <div class="cat-bar">
       <form class="search" id="catalog-search" action="#catalog" method="get">
-        <input id="catalog-search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
+        <input id="catalog-search-input" type="search" aria-label="Поиск по каталогу" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
         <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       </form>
       <div class="sort-bar">
@@ -425,7 +480,7 @@
         <button class="filter-tag" data-filter="budget">До 6 000 ₽</button>
         <button class="filter-tag" data-filter="racing">Для гонок</button>
         <button class="filter-tag" data-filter="certified">Сертификат Microsoft</button>
-        <button class="filter-tag" data-filter="nofix">Без костылей в Windows</button>
+        <button class="filter-tag" data-filter="nofix">Разные платформы</button>
         <button class="filter-tag" data-filter="gyro">С гироскопом</button>
         <button class="filter-tag" data-filter="hall">Холл и TMR</button>
         <button class="filter-tag" data-filter="highpoll">Опрос от 1000 Гц</button>
@@ -822,11 +877,12 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=42"></script>
+  <script src="data.js?v=46"></script>
+  <script src="js/catalog.js?v=3"></script>
   <script src="drivers.js?v=2"></script>
   <script src="sticks.js?v=1"></script>
-  <script src="js/homepage-v2.js?v=6"></script>
-  <script src="gamepad-tester.js?v=11"></script>
+  <script src="js/homepage-v2.js?v=7"></script>
+  <script src="gamepad-tester.js?v=13"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

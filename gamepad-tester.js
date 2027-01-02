@@ -1,7 +1,7 @@
 // ===== ТАБЫ ГЛАВНОЙ (SPA-экраны). Тестер геймпада вынесен на отдельную страницу tester.html (tester.js) =====
 (function() {
   var TABS = ['home', 'catalog', 'kb', 'testing', 'drivers', 'about', 'forza'];
-  var TESTER_URL = 'tester.html';
+  function testerUrl() { return 'tester.html?lang=' + document.documentElement.lang; }
   var views = {};
   for (var vi = 0; vi < TABS.length; vi++) views[TABS[vi]] = document.getElementById('view-' + TABS[vi]);
   if (!views.home) return;
@@ -44,6 +44,7 @@
       tabs[j].classList.toggle('active', current);
       if (current) tabs[j].setAttribute('aria-current', 'page'); else tabs[j].removeAttribute('aria-current');
     }
+    document.body.classList.toggle('gh-editorial', key === 'home' || key === 'catalog');
     if (window.GHHomeV2) {
       if (key === 'home') window.GHHomeV2.activate();
       else window.GHHomeV2.deactivate();
@@ -99,7 +100,20 @@
     if (modal?.classList.contains('active')) {
       modal.dataset.deepView = key;
       modal.dataset.deepId = guideId || params.get('model');
-      modal.querySelector('.modal-close, .rv-close')?.focus({preventScroll:true});
+      var close = modal.querySelector('.modal-close, .rv-close');
+      close?.focus({preventScroll:true});
+      // Native fragment navigation can move focus to the background guide card.
+      if (guideId) {
+        function afterNavigation() {
+          requestAnimationFrame(function() {
+            if (document.activeElement === document.body && close?.closest('dialog[open]')) {
+              close.focus({preventScroll:true});
+            }
+          });
+        }
+        if (document.readyState === 'complete') afterNavigation();
+        else window.addEventListener('load', afterNavigation, {once:true});
+      }
     }
   }
 
@@ -108,7 +122,7 @@
     var url = new URL(location.href);
     if (document.readyState !== 'loading' && lastRoute === url.href) return;
     var h = url.hash.slice(1);
-    if (h === 'tester' || h === 'gamepad-tester') { url.pathname = new URL(TESTER_URL, url).pathname; url.hash = ''; location.replace(url.href); return; }
+    if (h === 'tester' || h === 'gamepad-tester') { url.pathname = new URL(testerUrl(), url).pathname; url.hash = ''; location.replace(url.href); return; }
     var homeAnchor = h && document.getElementById(h);
     if (homeAnchor && views.home.contains(homeAnchor)) {
       showTab('home');
@@ -149,7 +163,7 @@
       var isHomeAnchor = target && views.home.contains(target);
       if (h !== 'tester' && !target && !/^(reviews|guides|in-testing|categories|hero)$/.test(h)) return;
       e.preventDefault();
-      if (h === 'tester') { location.href = TESTER_URL; return; }
+      if (h === 'tester') { location.href = testerUrl(); return; }
       if (isHomeAnchor) {
         showTab('home');
         if (location.hash === '#' + h) reveal(target); else location.hash = h;
@@ -175,7 +189,7 @@
   window.goToTester = function(e) {
     if (e) e.preventDefault();
     if (typeof closeGamepadModal === 'function') closeGamepadModal();
-    location.href = TESTER_URL;
+    location.href = testerUrl();
     return false;
   };
 })();

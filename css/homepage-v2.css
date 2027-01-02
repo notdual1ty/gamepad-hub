@@ -1,5 +1,5 @@
 ﻿/* RC3 transferred source */
-.gh-home-v2{
+.gh-home-v2, .gh-editorial{
   color-scheme: dark;
   --bg: #0e1115;
   --bar: #0b0d10;
@@ -724,7 +724,7 @@
 
 /* Production shell and RC3 Surface E / Technical Blue / Editorial overrides. */
 .gh-home-v2,
-.gh-home-v2:where(body) {
+.gh-editorial {
   --gh-home-surface-page: #0E1115;
   --gh-home-surface-bar: #0B0D10;
   --gh-home-surface-default: #151A20;
@@ -774,14 +774,14 @@
   color: var(--gh-home-text-primary);
   font-family: var(--gh-home-font-body);
 }
-.gh-home-v2:where(body) {
+.gh-editorial {
   min-height: 100%;
   position: relative;
   isolation: isolate;
   overflow-x: hidden;
   background: var(--gh-home-surface-page);
 }
-.gh-home-v2:where(body)::before {
+.gh-editorial::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -790,13 +790,13 @@
   background: url("../assets/homepage-v2/home-d-asphalt.webp") 50% 50% / 960px auto repeat;
   opacity: .09;
 }
-.gh-home-v2 > header {
+.gh-editorial > header {
   position: relative;
   z-index: 2;
   background: var(--gh-home-surface-bar);
   border-bottom: 1px solid var(--gh-home-border);
 }
-.gh-home-v2 > header .header-inner {
+.gh-editorial > header .header-inner {
   min-height: 59px;
   max-width: 1440px;
   margin-inline: auto;
@@ -805,8 +805,8 @@
   align-items: center;
   gap: var(--gh-home-spacing-2);
 }
-.gh-home-v2 > header h1 { margin: 0; }
-.gh-home-v2 > header .logo {
+.gh-editorial > header h1 { display: flex; align-items: center; margin: 0; }
+.gh-editorial > header .logo {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -815,7 +815,7 @@
   font: 700 17px/1 var(--gh-home-font-technical);
   text-decoration: none;
 }
-.gh-home-v2 > header .logo-mark {
+.gh-editorial > header .logo-mark {
   width: 12px;
   height: 26px;
   flex: none;
@@ -824,7 +824,7 @@
   transform: skewX(-18deg);
   box-shadow: 5px 0 0 #F8FAFC;
 }
-.gh-home-v2 > header .menu-toggle {
+.gh-editorial > header .menu-toggle {
   min-height: 44px;
   margin-left: auto;
   border: 0;
@@ -833,7 +833,7 @@
   background: transparent;
   font: 600 .875rem/1 var(--gh-home-font-body);
 }
-.gh-home-v2 > header .primary-nav {
+.gh-editorial > header .primary-nav {
   position: absolute;
   inset: 100% 0 auto;
   display: none;
@@ -841,8 +841,8 @@
   background: var(--gh-home-surface-bar);
   border-bottom: 1px solid var(--gh-home-border);
 }
-.gh-home-v2 > header .menu-toggle[aria-expanded="true"] + .primary-nav { display: grid; }
-.gh-home-v2 > header .primary-nav a {
+.gh-editorial > header .menu-toggle[aria-expanded="true"] + .primary-nav { display: grid; }
+.gh-editorial > header .primary-nav a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -850,28 +850,28 @@
   font-size: .875rem;
   text-decoration: none;
 }
-.gh-home-v2 > header .primary-nav a.active,
-.gh-home-v2 > header .primary-nav a:hover { color: var(--gh-home-accent); }
-.gh-home-v2 > header .lang-switch {
+.gh-editorial > header .primary-nav a.active,
+.gh-editorial > header .primary-nav a:hover { color: var(--gh-home-accent); }
+.gh-editorial > header .lang-switch {
   display: flex;
   align-items: center;
   gap: 2px;
   margin-left: 4px;
   font: 700 .75rem/1 var(--gh-home-font-technical);
 }
-.gh-home-v2 > header .lang-switch .lang-btn {
+.gh-editorial > header .lang-switch .lang-btn {
   min-width: 34px;
   min-height: 44px;
   border: 0;
   color: var(--gh-home-text-secondary);
   background: transparent;
 }
-.gh-home-v2 > header .lang-switch .lang-btn.active,
-.gh-home-v2 > header .lang-switch .lang-btn:hover {
+.gh-editorial > header .lang-switch .lang-btn.active,
+.gh-editorial > header .lang-switch .lang-btn:hover {
   color: var(--gh-home-text-primary);
   background: var(--gh-home-surface-raised);
 }
-.gh-home-v2 > footer {
+.gh-editorial > footer {
   position: relative;
   z-index: 1;
   margin-top: 0;
@@ -880,17 +880,17 @@
   background: var(--gh-home-surface-bar);
   border-top: 1px solid var(--gh-home-border);
 }
-.gh-home-v2 > footer .footer-container {
+.gh-editorial > footer .footer-container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 48px clamp(16px, 3vw, 32px) 24px;
 }
-.gh-home-v2 > footer .footer-grid { gap: 32px; }
-.gh-home-v2 > footer .footer-logo,
-.gh-home-v2 > footer .footer-col h4 { font-family: var(--gh-home-font-technical); }
-.gh-home-v2 > footer .footer-col a { color: var(--gh-home-text-secondary); }
-.gh-home-v2 > footer .footer-col a:hover { color: var(--gh-home-accent); }
-.gh-home-v2 > footer .footer-bottom { border-color: var(--gh-home-border); }
+.gh-editorial > footer .footer-grid { gap: 32px; }
+.gh-editorial > footer .footer-logo,
+.gh-editorial > footer .footer-col h4 { font-family: var(--gh-home-font-technical); }
+.gh-editorial > footer .footer-col a { color: var(--gh-home-text-secondary); }
+.gh-editorial > footer .footer-col a:hover { color: var(--gh-home-accent); }
+.gh-editorial > footer .footer-bottom { border-color: var(--gh-home-border); }
 body.gh-home-v2 .home .a-hero {
   background-color: #0B0D10 !important;
   background-image: none !important;
@@ -946,7 +946,7 @@ body.gh-home-v2 .d-editorial > *:not(.surface-stamps) {
 body.gh-home-v2 .d-forza { position: relative; isolation: isolate; overflow: clip; }
 body.gh-home-v2 .d-forza-inner { position: relative; z-index: 1; }
 body.gh-home-v2 .surface-stamps-forza { z-index: 0; overflow: clip; }
-body.gh-home-v2 > footer { background: transparent !important; }
+body.gh-editorial > footer { background: transparent !important; }
 body.gh-home-v2 .surface-stamp {
   position: absolute;
   display: block;
@@ -1031,19 +1031,19 @@ body.gh-home-v2 > main.home > #view-home {
   padding: 0;
   background: transparent;
 }
-body.gh-home-v2 > header { min-height: 60px; }
-body.gh-home-v2 > header .header-inner {
+body.gh-editorial > header { min-height: 60px; }
+body.gh-editorial > header .header-inner {
   min-height: 59px;
   height: 59px;
   flex-direction: row;
   flex-wrap: nowrap;
   padding-block: 0;
 }
-body.gh-home-v2 > header .primary-nav { flex-wrap: nowrap; }
-body.gh-home-v2 > header .primary-nav a.active::after { display: none; }
-body.gh-home-v2 > header .primary-nav a.active { text-decoration: none; }
-body.gh-home-v2 > header .lang-switch { margin-left: 4px; align-self: center; }
-body.gh-home-v2 > header .lang-switch .lang-btn.active { border-bottom: 0; }
+body.gh-editorial > header .primary-nav { flex-wrap: nowrap; }
+body.gh-editorial > header .primary-nav a.active::after { display: none; }
+body.gh-editorial > header .primary-nav a.active { text-decoration: none; font-weight: 600; }
+body.gh-editorial > header .lang-switch { margin-left: 4px; align-self: center; }
+body.gh-editorial > header .lang-switch .lang-btn.active { border-bottom: 0; }
 body.gh-home-v2 .d-passport dd,
 body.gh-home-v2 .d-setup dd,
 body.gh-home-v2 .d-position,
@@ -1053,9 +1053,9 @@ body.gh-home-v2 .d-triggers { font-family: var(--gh-home-font-technical); }
 body.gh-home-v2 .d-passport dd .is-technical,
 body.gh-home-v2 .d-setup dd .is-technical { font-family: var(--gh-home-font-technical); }
 @media (min-width: 1200px) {
-  .gh-home-v2 > header .menu-toggle { display: none; }
-  .gh-home-v2 > header .primary-nav,
-  .gh-home-v2 > header .menu-toggle[aria-expanded="true"] + .primary-nav {
+  .gh-editorial > header .menu-toggle { display: none; }
+  .gh-editorial > header .primary-nav,
+  .gh-editorial > header .menu-toggle[aria-expanded="true"] + .primary-nav {
     display: flex;
     position: static;
     align-items: center;
@@ -1064,8 +1064,8 @@ body.gh-home-v2 .d-setup dd .is-technical { font-family: var(--gh-home-font-tech
     padding: 0;
     border: 0;
   }
-  .gh-home-v2 > header .primary-nav a { min-height: 59px; white-space: nowrap; border-bottom: 2px solid transparent; }
-  .gh-home-v2 > header .primary-nav a.active { border-color: var(--gh-home-accent); }
+  .gh-editorial > header .primary-nav a { min-height: 59px; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .gh-editorial > header .primary-nav a.active { border-color: var(--gh-home-accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gh-home-v2 *, .gh-home-v2 *::before, .gh-home-v2 *::after { animation-duration: .01ms; animation-iteration-count: 1; scroll-behavior: auto; transition-duration: .01ms; }
