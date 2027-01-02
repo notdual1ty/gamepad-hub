@@ -145,7 +145,7 @@
   border-bottom: 1px solid var(--line);
 }
 .knowledge-row > div { grid-area: 2 / 1 / 3 / -1; }
-.knowledge-row :is(time,span) { font: 500 13px/1.4 var(--mono); color: var(--muted); }
+.knowledge-row span { font: 500 13px/1.4 var(--mono); color: var(--muted); }
 .knowledge-row::after { content: "↗"; color: var(--accent); }
 #guides .knowledge-row p { font-size: 15px; color: var(--muted); margin-top: var(--s1); }
 #guides .knowledge-row:is(:hover,:focus-visible) h3 { color: var(--accent); }
@@ -154,7 +154,7 @@
   #guides.knowledge { --kb-space: var(--s5); }
   .knowledge-heading { grid-template-columns: 1fr minmax(320px, 40%); }
   #kb-explorer:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(364px, 1fr); }
-  #guides .knowledge-row:not([hidden]) { grid-template-columns: minmax(0, 1fr) 140px 72px auto; }
+  #guides .knowledge-row:not([hidden]) { grid-template-columns: minmax(0, 1fr) 140px auto; }
   .knowledge-row > div { grid-area: auto; }
   #guides .knowledge-map button { font-size: clamp(13px, 1.45vw, 16px); }
   .knowledge-actions { gap: var(--s1) var(--s3); }
@@ -174,3 +174,53 @@
   }
   #guides #kb-chips button[aria-pressed=true] { box-shadow: inset 3px 0 var(--accent); background: var(--surface); }
 }
+
+.rv-guide .rv-article ol { padding-left: var(--s6); }
+.rv-guide .rv-article ol li { padding-left: var(--s2); color: var(--review-ink); }
+.rv-guide .rv-article ol li::before { content: none; }
+.rv-guide .rv-article ol li::marker { color: var(--review-blue); font: 600 14px var(--mono); }
+.rv-guide .guide-references { border-top: 1px solid var(--review-edge); padding-top: var(--s4); }
+.rv-guide .guide-references h3 { font: 600 16px/1.5 var(--body); }
+.rv-guide .guide-references a { font-size: 15px; }
+
+/* Same input, two linear throttle profiles. */
+.rt-slider, .rt-meter {
+  display: grid;
+  grid-template-columns: 72px 1fr 64px;
+  align-items: center;
+  gap: var(--s2);
+  font: 500 14px/1.5 var(--mono);
+  margin-top: var(--s2);
+}
+.rt-slider input { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.rt-slider b, .rt-meter b { text-align: right; }
+.rt-track { height: var(--s2); background: var(--line); }
+.rt-track i { display: block; height: 100%; background: var(--accent); }
+.rt-meter:last-child i { background: var(--text); }
+.rt-trial {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+  padding-block: var(--s4);
+  border-block: 1px solid var(--review-edge);
+}
+.rv-guide .rt-trial h3 { font: 400 21px/1.25 var(--display); }
+.rt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.rv-guide .rt-controls button {
+  min-height: 44px;
+  background: var(--review-blue);
+  color: var(--accent-ink);
+  padding: var(--s2) var(--s4);
+  border: 0;
+  cursor: pointer;
+  font: 600 16px/1.3 var(--body);
+}
+.rv-guide .rt-controls button:focus-visible { outline-color: var(--accent-ink); outline-offset: -4px; }
+.rt-controls span { flex: 1 1 172px; }
+.rt-results:empty { display: none; }
+.rt-results table { width: 100%; border-collapse: collapse; font: 500 14px/1.6 var(--mono); }
+.rt-results caption { font: 600 16px/1.5 var(--body); text-align: left; }
+.rt-results :is(td,th) { text-align: right; padding-block: var(--s1); border-bottom: 1px solid var(--review-edge); }
+.rt-results :is(td,th):first-child { text-align: left; }
+.rt-results tfoot { color: var(--review-blue); }
+.rt-results p, .rt-trial details p { margin-block: var(--s3); color: var(--review-faint); }
