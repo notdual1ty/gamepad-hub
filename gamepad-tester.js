@@ -7,6 +7,28 @@
   if (!views.home) return;
 
   var tabs = document.querySelectorAll('#main-tabs a');
+  var header = document.querySelector('body > header');
+  var menuToggle = header && header.querySelector('.menu-toggle');
+  var primaryNav = header && header.querySelector('#main-tabs');
+  if (menuToggle && primaryNav && !menuToggle.dataset.bound) {
+    menuToggle.dataset.bound = 'true';
+    menuToggle.addEventListener('click', function() {
+      var open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+    });
+    header.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.focus();
+      }
+    });
+    primaryNav.addEventListener('click', function(event) {
+      if (event.target.closest && event.target.closest('a')) menuToggle.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('pointerdown', function(event) {
+      if (!header.contains(event.target)) menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   // ---------- Экраны (SPA-вкладки) ----------
   function showTab(name, opts) {
@@ -18,7 +40,13 @@
       if (views[TABS[i]]) views[TABS[i]].hidden = TABS[i] !== key;
     }
     for (var j = 0; j < tabs.length; j++) {
-      tabs[j].classList.toggle('active', tabs[j].getAttribute('data-tab') === key);
+      var current = tabs[j].getAttribute('data-tab') === key;
+      tabs[j].classList.toggle('active', current);
+      if (current) tabs[j].setAttribute('aria-current', 'page'); else tabs[j].removeAttribute('aria-current');
+    }
+    if (window.GHHomeV2) {
+      if (key === 'home') window.GHHomeV2.activate();
+      else window.GHHomeV2.deactivate();
     }
     window.scrollTo(0, 0);
   }
@@ -81,6 +109,17 @@
     if (document.readyState !== 'loading' && lastRoute === url.href) return;
     var h = url.hash.slice(1);
     if (h === 'tester' || h === 'gamepad-tester') { url.pathname = new URL(TESTER_URL, url).pathname; url.hash = ''; location.replace(url.href); return; }
+    var homeAnchor = h && document.getElementById(h);
+    if (homeAnchor && views.home.contains(homeAnchor)) {
+      showTab('home');
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fromHash, {once:true});
+        return;
+      }
+      lastRoute = url.href;
+      reveal(homeAnchor);
+      return;
+    }
     var ALIAS = { reviews: 'catalog', guides: 'kb', 'in-testing': 'testing', categories: 'home', hero: 'home' };
     var guideId = h.indexOf('guide-') === 0 ? h.slice(6) : '';
     var key = guideId ? 'kb' : ALIAS[h] || h;
@@ -105,11 +144,17 @@
     a.addEventListener('click', function(e) {
       var h = (this.getAttribute('href') || '').replace('#', '');
       // нет такого экрана/якоря — не блокируем штатное поведение браузера
-      if (h !== 'tester' && TABS.indexOf(h) === -1 && !/^(reviews|guides|in-testing|categories|hero)$/.test(h)) return;
+      if (h !== 'tester' && TABS.indexOf(h) === -1 && !/^(reviews|guides|in-testing|categories|hero)$/.test(h) && !document.getElementById(h)) return;
       var target = views[h] || document.getElementById(h);
+      var isHomeAnchor = target && views.home.contains(target);
       if (h !== 'tester' && !target && !/^(reviews|guides|in-testing|categories|hero)$/.test(h)) return;
       e.preventDefault();
       if (h === 'tester') { location.href = TESTER_URL; return; }
+      if (isHomeAnchor) {
+        showTab('home');
+        if (location.hash === '#' + h) reveal(target); else location.hash = h;
+        return;
+      }
       if (location.hash === '#' + h) showTab(h); else location.hash = h;
     });
   }

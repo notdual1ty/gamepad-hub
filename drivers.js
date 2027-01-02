@@ -132,6 +132,8 @@ const DRIVERS = [
   }
 ];
 
+window.GH_DRIVERS = DRIVERS;
+
 // ===== МАППИНГ ТИПОВ =====
 const TYPE_LABELS = {
   driver: 'Драйвер',
@@ -196,7 +198,8 @@ document.querySelectorAll('.filter-btn').forEach(function(btn) {
   });
 });
 
-document.getElementById('driver-query').addEventListener('input', function(e) {
+var driverQuery = document.getElementById('driver-query');
+if (driverQuery) driverQuery.addEventListener('input', function(e) {
   currentQuery = e.target.value;
   renderDrivers();
 });

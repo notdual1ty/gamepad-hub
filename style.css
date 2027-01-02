@@ -5210,6 +5210,41 @@ header .header-inner > nav { gap: 20px; min-width: 0; flex: 0 1 auto; }
   header .header-inner > nav::-webkit-scrollbar { display: none; }
 }
 
+/* Shared mobile navigation remains usable on every SPA view. Homepage V2 has its own scoped geometry. */
+@media (max-width: 899px) {
+  body:not(.gh-home-v2) > header .header-inner {
+    min-height: 59px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+  body:not(.gh-home-v2) > header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: 8px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+  body:not(.gh-home-v2) > header .primary-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px;
+    background: #0b0d10;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  body:not(.gh-home-v2) > header .menu-toggle[aria-expanded="true"] + .primary-nav { display: flex; }
+  body:not(.gh-home-v2) > header .primary-nav a { min-height: 44px; }
+  body:not(.gh-home-v2) > header .lang-switch { margin-left: 8px; align-self: center; }
+}
+
 /* ===== Header: strict black minimalism ===== */
 html body > header, html body header {
   background: #0b0d10 !important;

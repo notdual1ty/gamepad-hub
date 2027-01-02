@@ -299,6 +299,8 @@ const GAMEPADS = [
   }
 ];
 
+window.GH_GAMEPADS = GAMEPADS;
+
 // ===== ЗАДЕРЖКИ (стиль Gamepadla) =====
 // Источник правды для замеров — gamepadla-data.json (обновляется scripts/sync-gamepadla.js).
 // Значения в GAMEPADS — фолбэк, если файл недоступен (например, страница открыта через file://).
