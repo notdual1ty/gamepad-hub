@@ -8,6 +8,17 @@
 (function () {
   'use strict';
   var DICT = {
+ "Скриншот": "Save PNG",
+ "Тест круга": "Test circularity",
+ "Сброс покоя": "Reset rest test",
+ "Вибрация в цикле": "Loop vibration",
+ "Вибрация {n} с": "Vibration {n} s",
+ "Нажмите «Тест круга» и медленно проведите стик вдоль бортика несколько раз. Тестер сохраняет наибольший радиус в каждом градусе при отклонении выше {n}%. Нужно пройти минимум {n} из {n} секторов и хотя бы {n} из {n} в каждой восьмой части круга. Средняя ошибка показывает, насколько эти радиусы в среднем отличаются от единицы по модулю. Малое значение само по себе не доказывает точность прицеливания.": "Select “Test circularity” and slowly trace the rim several times. The tester keeps the largest radius in each degree above {n}% deflection. Cover at least {n} of {n} sectors and at least {n} of {n} in every eighth of the circle. Average error is the mean absolute difference between those radii and one. A small error alone does not establish aiming accuracy.",
+ "Почему у круга ещё нет оценки?": "Why is there no circularity result yet?",
+ "Пик — самое большое отклонение от нуля за последние {n} мс покоя. Для пробной зоны тестер добавляет к пику {n}% и округляет вверх до целого процента. Попробуйте это значение в игре с радиальной зоной. Если камера неподвижна, снижайте порог по одному шагу и проверяйте после каждого отпускания. Браузер видит уже обработанный сигнал. Встроенную зону контроллера так определить нельзя.": "Peak is the largest distance from zero over the last {n} ms at rest. The tester adds {n}% to the peak and rounds up to a whole percent. Try this in a game with a radial dead zone. If the camera holds still, lower the threshold one step at a time and check after each release. The browser receives a processed signal, so this cannot reveal the built-in dead zone.",
+ "Как подобрать внутреннюю мёртвую зону?": "How do I choose an inner dead zone?",
+ "Отклоните стик влево, отпустите и уберите палец на {n} секунды. Повторите справа. Смещение показывает расстояние от нуля до средней точки, шум — самый дальний уход от неё. Если стик стоит на {n}% правее центра без колебаний, смещение составит {n}%, шум — {n}%. Сравните, куда возвращается стик с разных сторон.": "Push the stick left, release it and keep your thumb off for {n} seconds. Repeat from the right. Offset is the distance from zero to the average position. Jitter is the largest deviation from that position. A steady {n}% to the right gives {n}% offset and {n}% jitter. Compare where the stick settles from each side.",
+ "Как отличить смещение стика от шума?": "How do I tell stick offset from jitter?",
  "Ход RT для цели": "RT for target",
  "Ближе к цели в этой серии": "Closer to target in this run",
  "Пройти тест RT": "Try the RT test",
