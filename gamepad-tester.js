@@ -4,7 +4,6 @@
   function testerUrl() { return 'tester.html?lang=' + document.documentElement.lang; }
   var views = {};
   for (var vi = 0; vi < TABS.length; vi++) views[TABS[vi]] = document.getElementById('view-' + TABS[vi]);
-  if (!views.home) return;
 
   var tabs = document.querySelectorAll('#main-tabs a');
   var header = document.querySelector('body > header');
@@ -31,6 +30,7 @@
   }
 
   // ---------- Экраны (SPA-вкладки) ----------
+  if (!views.home) return;
   function showTab(name, opts) {
     var key = TABS.indexOf(name) !== -1 ? name : 'home';
     var modal = document.getElementById('gamepad-modal');
@@ -44,7 +44,7 @@
       tabs[j].classList.toggle('active', current);
       if (current) tabs[j].setAttribute('aria-current', 'page'); else tabs[j].removeAttribute('aria-current');
     }
-    document.body.classList.toggle('gh-editorial', key === 'home' || key === 'catalog');
+    document.body.classList.toggle('gh-editorial', key === 'home' || key === 'catalog' || key === 'kb');
     if (window.GHHomeV2) {
       if (key === 'home') window.GHHomeV2.activate();
       else window.GHHomeV2.deactivate();

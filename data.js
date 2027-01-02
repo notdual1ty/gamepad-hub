@@ -1211,47 +1211,155 @@ function openNewsModal(e, id) {
   return false;
 }
 
-function renderGuides() {
-  var box = document.getElementById('kb-grid');
-  if (!box) return;
-  var qEl = document.getElementById('kb-search');
-  var chipsEl = document.getElementById('kb-chips');
-  var state = { q: '', tag: 'Все' };
-  // Пул значков для карточек: images/bg-icon-01..29.svg; на карточку — ровно один значок, позиция и размер заданы в CSS (правый нижний угол)
-  var ART_POOL = [];
-  for (var ai = 1; ai <= 29; ai++) { if (ai !== 4) ART_POOL.push('bg-icon-' + (ai < 10 ? '0' : '') + ai); } // bg-icon-04 — дубль bg-icon-01
-  function draw() {
-    var q = state.q.toLowerCase();
-    var list = GUIDES.filter(function(g) {
-      if (state.tag !== 'Все' && g.tag !== state.tag) return false;
-      return !q || (g.title + ' ' + g.summary + ' ' + g.tag).toLowerCase().indexOf(q) !== -1;
-    });
-    var cta = state.tag === 'Все' && !q ? '<a class="kb-card kb-cta" href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">' +
-      '<span class="kb-tag"><span class="kb-tag-num">+</span><span class="kb-tag-name">GitHub</span></span>' +
-      '<h3>Не нашли ответ?</h3><p>Предложите тему нового гайда или правку на GitHub</p>' +
-      '<span class="kb-cta-link">notdual1ty/gamepad-hub ↗</span></a>' : '';
-    box.innerHTML = list.length ? list.map(function(g) {
-      var idx = GUIDES.indexOf(g);
-      var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      var art = '<i style="background-image:url(images/' + ART_POOL[(idx * 3) % ART_POOL.length] + '.svg)"></i>'; // строго 1 значок на карточку
-      return '<a class="kb-card" id="guide-' + g.id + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
-        '<span class="kb-art" aria-hidden="true">' + art + '</span>' +
-        '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
-        '<h3>' + g.title + '</h3>' +
-        '<p>' + g.summary + '</p>' +
-        '</a>';
-    }).join('') + cta : '<p class="kb-empty">Ничего не найдено. Попробуйте другой запрос или тему.</p>';
+// The diagram is aligned with the 800 × 500 controller image.
+const GUIDE_CHECKS = [
+  {
+    label: 'Стики', aliases: 'дрейф drift sticks camera', guide: 'stick-drift', position: 'right-bottom', line: '391,215 492,368 644,368',
+    issue: 'Камера движется сама',
+    action: 'Отпустите правый стик по очереди из четырёх крайних положений. В тестере посмотрите, куда возвращается точка.',
+    next: 'Если точка каждый раз смещается в одну сторону, проверьте, повторяется ли движение в другой игре.'
+  },
+  {
+    label: 'Курки', aliases: 'триггеры газ triggers throttle RT LT', guide: 'forza-pad-setup', position: 'left-top', line: '296,75 229,75 193,113 157,113',
+    issue: 'Газ сразу на максимуме',
+    action: 'Медленно нажмите RT и остановитесь на середине хода. Если шкала заполнилась сразу, переключите курок в аналоговый режим и снимите ограничитель.',
+    next: 'Если в тестере ход плавный, проверьте внешнюю мёртвую зону ускорения в игре.'
+  },
+  {
+    label: 'Крестовина', aliases: 'd-pad dpad diagonal', guide: 'check-new', position: 'left-bottom', line: '277,225 172,368 157,368',
+    issue: 'Пропускается диагональ',
+    action: 'Проведите пальцем от нижнего направления к правому. При стандартной раскладке в промежуточной точке загораются оба индикатора.',
+    next: 'Повторите влево. Если обе диагонали видны в тестере, проверьте последовательность нажатий в тренировочном режиме игры.'
+  },
+  {
+    label: 'Кнопки', aliases: 'двойное нажатие buttons double input', guide: 'steam-input', position: 'right-top', line: '523,147 584,113 644,113',
+    issue: 'Одно нажатие, два действия',
+    action: 'Нажмите кнопку один раз и отпустите. Если в тестере всё в порядке, верните исходную раскладку в игре и повторите нажатие.',
+    next: 'Проверьте, не назначена ли одна команда одновременно в Steam Input и в программе геймпада.'
   }
-  if (qEl) qEl.addEventListener('input', function() { state.q = qEl.value; draw(); });
-  if (chipsEl) chipsEl.addEventListener('click', function(e) {
-    var b = e.target.closest ? e.target.closest('[data-tag]') : null;
-    if (!b) return;
-    state.tag = b.getAttribute('data-tag');
-    var all = chipsEl.querySelectorAll('[data-tag]');
-    for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
-    draw();
+];
+
+function guideWords(text) {
+  return text.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+}
+
+function guideMatches(guide, text, query, tag) {
+  if (tag && guide.tag !== tag) return false;
+  const terms = guideWords(query);
+  if (!terms) return true;
+  const check = GUIDE_CHECKS.find(item => item.guide === guide.id);
+  const words = guideWords([guide.id, guide.tag, guide.title, guide.summary, text,
+    check?.label, check?.issue, check?.aliases].join(' '));
+  return terms.split(' ').every(term => words.includes(term));
+}
+
+function renderGuides() {
+  const box = document.getElementById('kb-grid');
+  if (!box) return;
+  const search = document.getElementById('kb-search');
+  const topics = document.getElementById('kb-chips');
+  const reset = document.getElementById('kb-reset');
+  const explorer = document.getElementById('kb-explorer');
+  let tag = '';
+  let selected = 0;
+
+  // Keep the same title, topic and summary nodes as the site translator switches languages.
+  const entries = GUIDES.map(guide => {
+    const link = document.createElement('a');
+    link.id = 'guide-' + guide.id;
+    link.className = 'knowledge-row';
+    link.innerHTML = '<div><h3>' + escAttr(guide.title) + '</h3><p>' + escAttr(guide.summary) + '</p></div>' +
+      '<span>' + escAttr(guide.tag) + '</span><time>' + escAttr(guide.time) + '</time>';
+    box.append(link);
+    return {guide, link};
   });
-  draw();
+  const filters = ['', ...new Set(GUIDES.map(g => g.tag))].map(topic => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.tag = topic;
+    button.innerHTML = '<span>' + escAttr(topic || 'Все') + '</span><b>' +
+      GUIDES.filter(g => !topic || g.tag === topic).length + '</b>';
+    button.addEventListener('click', () => { tag = topic; filter(); });
+    topics.append(button);
+    return button;
+  });
+
+  explorer.innerHTML =
+    '<div class="knowledge-map" role="group" aria-label="Что проверить">' +
+      '<img src="images/flydigi-vader-4-pro.webp" width="800" height="500" loading="lazy" alt="">' +
+      '<svg viewBox="0 0 800 500" aria-hidden="true" fill="none">' +
+        GUIDE_CHECKS.map(check => {
+          const [x, y] = check.line.split(' ')[0].split(',');
+          return '<g><polyline points="' + check.line + '"/><circle cx="' + x + '" cy="' + y + '" r="10"/>' +
+            '<circle class="knowledge-hit" cx="' + x + '" cy="' + y + '" r="10"/></g>';
+        }).join('') +
+      '</svg>' +
+      GUIDE_CHECKS.map(check => '<button type="button" class="' + check.position + '">' + check.label + '</button>').join('') +
+    '</div>' +
+    '<div class="knowledge-tip">' +
+      '<span>Быстрая проверка</span>' +
+      '<div aria-live="polite" aria-atomic="true"></div>' +
+      '<div class="knowledge-actions"><a>Читать инструкцию</a><a>Открыть тестер ↗</a></div>' +
+    '</div>';
+  const buttons = explorer.querySelectorAll('button');
+  const lines = explorer.querySelectorAll('svg g');
+  const actions = explorer.querySelectorAll('a');
+
+  function select(index) {
+    selected = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      lines[i].classList.toggle('selected', i === index);
+    });
+    const check = GUIDE_CHECKS[index];
+    explorer.querySelector('[aria-live]').innerHTML = '<h2>' + escAttr(check.issue) + '</h2><p>' +
+      escAttr(check.action) + '</p><p>' + escAttr(check.next) + '</p>';
+    actions[0].href = guideHref(check.guide);
+  }
+
+  function filter() {
+    const q = search.value.trim();
+    let count = 0;
+    for (const {guide, link} of entries) {
+      const text = q ? Array.from(link.querySelectorAll('h3,p,span'), node => node.textContent).join(' ') : '';
+      link.hidden = !guideMatches(guide, text, q, tag);
+      if (!link.hidden) count++;
+    }
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === tag)));
+    document.getElementById('kb-count').textContent = count;
+    document.getElementById('kb-empty').hidden = count !== 0;
+    reset.hidden = !q && !tag;
+    explorer.hidden = !!q;
+  }
+
+  function localize() {
+    entries.forEach(({guide, link}) => { link.href = guideHref(guide.id); });
+    actions[1].href = 'tester.html?lang=' + document.documentElement.lang;
+    select(selected);
+    filter();
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => select(i));
+    lines[i].addEventListener('click', () => select(i));
+  });
+  document.getElementById('guides').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !link.hash.startsWith('#guide-') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    openGuideModal(event, link.hash.slice(7));
+  });
+  search.addEventListener('input', filter);
+  reset.addEventListener('click', () => {
+    search.value = tag = '';
+    filter();
+    search.focus();
+  });
+  window.addEventListener('gh:lang', localize);
+  localize();
+}
+
+function guideHref(id) {
+  const page = document.getElementById('view-home') ? '' : 'index.html';
+  return page + '?lang=' + document.documentElement.lang + '#guide-' + encodeURIComponent(id);
 }
 
 // Reviews and instructions share one active reader and the same close behavior.
@@ -1349,7 +1457,7 @@ function catalogGuideLink(id) {
   if (!guide) return null;
   var link = document.createElement('a');
   link.className = 'catalog-guide';
-  link.href = '?lang=' + document.documentElement.lang + '#guide-' + guide.id;
+  link.href = guideHref(guide.id);
   link.textContent = guide.title;
   return link;
 }
