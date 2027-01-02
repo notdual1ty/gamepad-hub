@@ -449,8 +449,8 @@
   function activate() {
     if (active) return false;
     active = true; cycle = { controller: typeof window.AbortController === 'function' ? new window.AbortController() : null, cleanups: [] };
-    document.body.classList.add('gh-home-v2'); localize(); meta();
-    onLang(function () { localize(); meta(); });
+    document.body.classList.add('gh-home-v2'); localize();
+    onLang(localize);
     collection(); forza(); technology(); monitor(); deadzone(); garage(); feed(); search();
     return true;
   }
@@ -469,5 +469,8 @@
     getSignal: function () { return cycle && cycle.controller ? cycle.controller.signal : null; },
     isActive: function () { return active; }
   };
+  // Document metadata also applies when a deep link skips home activation.
+  meta();
+  window.addEventListener('gh:lang', meta);
   window.GH_LIVE_LANG = true;
 }());
