@@ -1,0 +1,6 @@
+exclude:
+  - prototypes/
+  - docs/
+  - tests/
+  - scripts/
+  - _tmp/
