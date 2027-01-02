@@ -299,6 +299,8 @@ const GAMEPADS = [
   }
 ];
 
+window.GH_GAMEPADS = GAMEPADS;
+
 // ===== ЗАДЕРЖКИ (стиль Gamepadla) =====
 // Источник правды для замеров — gamepadla-data.json (обновляется scripts/sync-gamepadla.js).
 // Значения в GAMEPADS — фолбэк, если файл недоступен (например, страница открыта через file://).
@@ -691,7 +693,7 @@ function renderCard(g, index) {
   if (hasReview) {
     return '<a class="' + cardClass + '" href="' + g.fullReview + '" data-gamepad-id="' + g.id + '" onclick="return openGamepadModal(event, \'' + g.id + '\')">' + inner + '</a>';
   } else {
-    return '<div class="' + cardClass + '">' + inner + '</div>';
+    return '<div class="' + cardClass + '" data-gamepad-id="' + g.id + '">' + inner + '</div>';
   }
 }
 
@@ -733,7 +735,7 @@ function filterGamepads(opts) {
   var q = (opts.q || '').toLowerCase().trim();
   var cat = opts.cat || '';
   var list = GAMEPADS.slice();
-  if (cat && CATEGORIES[cat]) {
+  if (Object.hasOwn(CATEGORIES, cat)) {
     list = list.filter(CATEGORIES[cat].filter);
   }
   if (q) {
@@ -794,9 +796,13 @@ function renderCatalog() {
     var catLabel = (cat && cat !== 'all' && CATEGORIES[cat]) ? CATEGORIES[cat].label : '';
     var qLabel = q ? 'по запросу «' + q + '»' : '';
     var parts = [catLabel, qLabel].filter(Boolean).join(' · ');
-    title.innerHTML = 'Каталог обзоров' + (parts
-      ? ' <span style="font-size:16px;font-weight:500;color:var(--text-3);display:block;margin-top:8px;">Фильтр: ' + parts + ' · найдено ' + filtered.length + '</span>'
-      : '');
+    title.textContent = 'Каталог обзоров';
+    if (parts) {
+      var label = document.createElement('span');
+      label.style.cssText = 'font-size:16px;font-weight:500;color:var(--text-3);display:block;margin-top:8px;';
+      label.textContent = 'Фильтр: ' + parts + ' · найдено ' + filtered.length;
+      title.append(' ', label);
+    }
   }
   document.querySelectorAll('.filter-tag').forEach(function(t) {
     t.classList.toggle('active', t.dataset.filter === catalogState.cat);
@@ -809,7 +815,7 @@ function renderCatalog() {
 window.setCatalogFilter = function(opts) {
   opts = opts || {};
   catalogState.q = opts.q || '';
-  catalogState.cat = (opts.cat && CATEGORIES[opts.cat]) ? opts.cat : 'all';
+  catalogState.cat = Object.hasOwn(CATEGORIES, opts.cat) ? opts.cat : 'all';
   renderCatalog();
 };
 
@@ -833,7 +839,7 @@ function init() {
       if (sortSel) sortSel.value = kept.sort;
     }
   }
-  if (!CATEGORIES[catalogState.cat]) catalogState.cat = 'all';
+  if (!Object.hasOwn(CATEGORIES, catalogState.cat)) catalogState.cat = 'all';
 
   renderCatalog();
 
@@ -1107,7 +1113,7 @@ function renderGuides() {
       var idx = GUIDES.indexOf(g);
       var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       var art = '<i style="background-image:url(images/' + ART_POOL[(idx * 3) % ART_POOL.length] + '.svg)"></i>'; // строго 1 значок на карточку
-      return '<a class="kb-card" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
+      return '<a class="kb-card" id="guide-' + g.id + '" data-category="' + g.tag + '" href="#guides" onclick="return openGuideModal(event, \'' + g.id + '\')">' +
         '<span class="kb-art" aria-hidden="true">' + art + '</span>' +
         '<span class="kb-tag"><span class="kb-tag-num">' + num + '</span><span class="kb-tag-name">' + g.tag + '</span><span class="kb-tag-time">' + g.time + '</span></span>' +
         '<h3>' + g.title + '</h3>' +
@@ -1128,7 +1134,7 @@ function renderGuides() {
 }
 
 function openGuideModal(e, id) {
-  e.preventDefault();
+  if (e) e.preventDefault();
   var g = GUIDES.filter(function(x) { return x.id === id; })[0];
   if (!g) return false;
   var modal = document.getElementById('gamepad-modal');
@@ -1251,11 +1257,28 @@ function goToTester(e) {
   return false;
 }
 
-function closeGamepadModal() {
+function closeGamepadModal(keepRoute) {
   var modal = document.getElementById('gamepad-modal');
   if (modal) {
+    var deepView = modal.dataset.deepView;
+    var deepId = modal.dataset.deepId;
+    delete modal.dataset.deepView;
+    delete modal.dataset.deepId;
+    if (deepView && !keepRoute) {
+      var url = new URL(location.href);
+      if (deepView === 'catalog') url.searchParams.delete('model');
+      else if (url.hash.indexOf('#guide-') === 0) url.hash = 'kb';
+      history.replaceState(history.state, '', url);
+    }
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    if (deepView && !keepRoute) {
+      var target = deepView === 'kb' ? document.getElementById('guide-' + deepId) :
+        Array.from(document.querySelectorAll('[data-gamepad-id]')).find(function(card) {
+          return card.dataset.gamepadId === deepId;
+        });
+      target?.focus({preventScroll:true});
+    }
   }
 }
 
@@ -1281,7 +1304,9 @@ var FORZA_HALL = [
   var grid = document.getElementById('fh-grid');
   if (!grid) return;
   var form = document.getElementById('fh-form');
-  var q = '', game = 'all';
+  var q = '', game = 'all', teamFilter = '';
+  var search = document.getElementById('fh-search');
+  var filters = document.getElementById('fh-filters');
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
@@ -1341,7 +1366,7 @@ var FORZA_HALL = [
       var c = r.teamColor, rgb = [1, 3, 5].map(function(i) { return parseInt(c.substr(i, 2), 16); }).join(', ');
       style = ' style="--tc:' + c + ';--tc-rgb:' + rgb + '"';
     }
-    return '<article class="fh-card fh-team-' + team.toLowerCase() + '"' + style + '>' +
+    return '<article class="fh-card fh-team-' + team.toLowerCase() + '" data-player-id="' + esc(r.id) + '"' + style + '>' +
       teamBg(team, wm) +
       '<div class="fh-who"><span class="fh-lbl">Игрок</span><strong>' + esc(r.nickname) + '</strong>' +
       (r.rankBadge ? '<div class="fh-rank">' + esc(r.rankBadge) + '</div>' : '') +
@@ -1362,6 +1387,7 @@ var FORZA_HALL = [
   function render() {
     var all = load().map(function(r) { r.mine = true; return r; }).reverse().concat(FORZA_HALL);
     var list = all.filter(function(r) {
+      if (teamFilter && r.team !== teamFilter) return false;
       if (game !== 'all' && r.game !== game && r.game !== 'Обе') return false;
       return !q || (r.nickname + ' ' + r.gamepad).toLowerCase().indexOf(q) !== -1;
     });
@@ -1369,11 +1395,28 @@ var FORZA_HALL = [
       '<button type="button" class="fh-slot" data-add-slot aria-haspopup="dialog"><span class="fh-slot-plus" aria-hidden="true">+</span> Добавить свой сетап</button>';
   }
 
-  document.getElementById('fh-search').addEventListener('input', function() { q = this.value.trim().toLowerCase(); render(); });
-  document.getElementById('fh-filters').addEventListener('click', function(e) {
+  function setGame(next) {
+    game = Array.from(filters.children).some(function(b) { return b.dataset.g === next; }) ? next : 'all';
+    Array.from(filters.children).forEach(function(b) { b.classList.toggle('active', b.dataset.g === game); });
+  }
+  window.openForzaTarget = function(playerId, teamId) {
+    var player = FORZA_HALL.find(function(r) { return r.team !== 'OPEN SLOT' && r.id === playerId; });
+    var team = FORZA_HALL.some(function(r) { return r.team !== 'OPEN SLOT' && r.team === teamId; }) ? teamId : '';
+    if (!player && !team && !teamFilter) return null;
+    teamFilter = player ? '' : team;
+    search.value = teamFilter;
+    q = '';
+    setGame(player ? player.game : 'all');
+    render();
+    if (!player) return null;
+    var target = Array.from(grid.children).find(function(card) { return card.dataset.playerId === player.id; });
+    if (target) target.querySelector('[data-axes]')?.click();
+    return target;
+  };
+  search.addEventListener('input', function() { teamFilter = ''; q = this.value.trim().toLowerCase(); render(); });
+  filters.addEventListener('click', function(e) {
     var b = e.target.closest('[data-g]'); if (!b) return;
-    game = b.getAttribute('data-g');
-    [].forEach.call(this.children, function(x) { x.classList.toggle('active', x === b); });
+    setGame(b.dataset.g);
     render();
   });
   form.addEventListener('input', function(e) {

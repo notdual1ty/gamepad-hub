@@ -1,15 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>if(/^#(tester|gamepad-tester)$/.test(location.hash))location.replace("tester.html");</script>
-  <title>Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы</title>
+  <title>Геймпады и технологии — Gamepad Hub</title>
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
+  <meta name="description" content="Gamepad Hub: личная коллекция, обзоры, технологии стиков и практические инструкции по настройке геймпадов.">
   <link rel="canonical" href="https://gamepad-hub.ru/">
-  <meta property="og:title" content="Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы">
-  <meta property="og:description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
+  <link rel="alternate" hreflang="ru" href="https://gamepad-hub.ru/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://gamepad-hub.ru/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://gamepad-hub.ru/">
+  <meta property="og:title" content="Геймпады и технологии — Gamepad Hub">
+  <meta property="og:description" content="Gamepad Hub: личная коллекция, обзоры, технологии стиков и практические инструкции по настройке геймпадов.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gamepad-hub.ru/">
   <meta property="og:image" content="https://gamepad-hub.ru/images/og-cover.png">
@@ -20,13 +23,13 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gamepad Hub — обзоры геймпадов, тестер стиков и сетапы">
-  <meta name="twitter:description" content="Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon.">
+  <meta name="twitter:title" content="Геймпады и технологии — Gamepad Hub">
+  <meta name="twitter:description" content="Gamepad Hub: личная коллекция, обзоры, технологии стиков и практические инструкции по настройке геймпадов.">
   <meta name="twitter:image" content="https://gamepad-hub.ru/images/og-cover.png">
   <meta name="theme-color" content="#0f172a">
   <link rel="manifest" href="site.webmanifest">
   <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Gamepad Hub","url":"https://gamepad-hub.ru/","inLanguage":["ru","en"],"description":"Gamepad Hub: личная база замеров и обзоров геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы для Forza Horizon."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Gamepad Hub","url":"https://gamepad-hub.ru/","inLanguage":["ru","en"],"description":"Gamepad Hub: личная коллекция, обзоры, технологии стиков и практические инструкции по настройке геймпадов."}
   </script>
   <meta name="yandex-verification" content="5574fac7477d3062" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -34,8 +37,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=79">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;700;800&family=Orbitron:wght@700;900&family=Oswald:wght@400;600&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="style.css?v=80">
+  <link rel="stylesheet" href="css/homepage-v2.css?v=7">
   <script src="js/i18n.js?v=8"></script>
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -50,7 +54,8 @@
   <header>
     <div class="header-inner">
       <h1><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">GAMEPAD HUB</span></a></h1>
-      <nav id="main-tabs">
+      <button class="menu-toggle" type="button" aria-controls="main-tabs" aria-expanded="false">Меню</button>
+      <nav id="main-tabs" class="primary-nav" aria-label="Главное меню">
       <a href="#home" data-tab="home" class="active" data-i18n="nav.home">Главная</a>
       <a href="#catalog" data-tab="catalog" data-i18n="nav.catalog">Каталог обзоров</a>
       <a href="#kb" data-tab="kb" data-i18n="nav.kb">База знаний</a>
@@ -63,131 +68,336 @@
   </header>
 
   <main class="home">
-    <div id="view-home" class="view">
-    <section class="hero block" id="hero">
-     <div class="hero-card">
-      <div class="hero-main">
-      <h1>Замеры, обзоры и настройки геймпадов</h1>
-      <p class="hero-sub">База замеров, обзоров и настроек геймпадов. Реальные цифры задержек, тест стиков в браузере и рабочие сетапы в первую очередь для гоночных игр серии Forza Horizon.</p>
-      <form class="search" id="home-search" action="#catalog" method="get">
-        <input id="search-input" type="text" name="q" placeholder="Поиск: Apex 5, DualSense, Bluetooth…">
-        <button type="submit" aria-label="Искать"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      </form>
-      <div class="hero-actions">
-        <a href="tester.html" class="hero-cta">Открыть тестер геймпада →</a>
-      </div>
-      </div>
-     </div>
-      <div class="pitwall rl-box" id="pitwall" aria-label="Racelogic PerformanceBox: Nordschleife">
-        <div class="rl-rubber" aria-hidden="true"></div>
-        <div class="rl-main">
-          <div class="rl-leds">
-            <span class="rl-led-wrap"><i class="rl-led rl-led-gps" id="rl-led-gps"></i><b>GPS / LIVE</b></span>
-            <span class="rl-led-wrap"><b>KEY</b><i class="rl-led rl-led-key" id="rl-led-key"></i></span>
-          </div>
-          <div class="rl-screen">
-            <div class="rl-sec rl-weather" id="rl-weather" data-state="off">
-              <div class="rl-fx" aria-hidden="true"></div>
-              <p class="rl-label">LIVE TRACK WEATHER</p>
-              <div class="rl-cells">
-                <div class="rl-cell"><span class="rl-key">Воздух</span><span class="rl-val" id="pw-temp">— °C</span></div>
-                <div class="rl-cell"><span class="rl-key">Ветер</span><span class="rl-val" id="pw-wind">— км/ч</span></div>
+    <div id="view-home" class="view gh-home-v2">
+<section class="a-hero" aria-labelledby="d-hero-title">
+      <div class="a-car" aria-hidden="true"></div>
+      <div class="wrap a-hero-inner">
+        <div class="a-copy">
+          <p class="kicker" data-en="An independent gamepad site">Авторский портал о геймпадах</p>
+          <h1 id="d-hero-title" data-en="Gamepads and technology">Геймпады и технологии</h1>
+          <p class="lede" data-en="A personal collection, hands-on reviews and practical setup guides.">Личная коллекция, обзоры и практические инструкции по настройке геймпадов.</p>
+          <div class="d-search" data-component="search">
+            <form class="local-search" role="search" action="index.html#catalog" method="get" data-global-search>
+              <label for="model-query" data-en="Search models and sections">Поиск по моделям и разделам</label>
+              <div class="search-field">
+                <div class="d-search-input">
+                  <input id="model-query" name="q" type="search" placeholder="Apex 5, DualSense…" autocomplete="off" maxlength="160" aria-controls="d-search-panel">
+                  <button class="d-search-clear" type="button" aria-label="Очистить запрос" data-en-label="Clear query" hidden>×</button>
+                </div>
+                <button type="submit" class="button" data-en="Search">Найти</button>
               </div>
-              <div class="rl-cell rl-cell-wide"><span class="rl-key">Трасса</span><span class="rl-val rl-track" id="pw-track">—</span></div>
-              <div class="rl-windbar" aria-hidden="true"><i></i></div>
-              <p class="rl-foot" id="pw-note"></p>
-            </div>
-            <div class="rl-sec rl-lap">
-              <p class="rl-label">LAP RECORDS // 20.832 KM</p>
-              <p class="rl-class-line" id="pw-class">CLASS // АБСОЛЮТ</p>
-              <div class="rl-time" id="pw-time" aria-live="polite">5:19.546</div>
-              <p class="rl-driver" id="pw-driver"></p>
-              <div class="rl-avg"><span class="rl-avg-key">AVG</span><span class="rl-avg-bar"><i id="pw-avgbar"></i></span><span class="rl-avg-val" id="pw-avg"></span></div>
-              <p class="rl-foot" id="pw-line">FULL LAP 20.832 KM</p>
-            </div>
-          </div>
-          <div class="rl-brand">RACELOGIC // NORDSCHLEIFE</div>
-        </div>
-        <div class="rl-keys" role="group" aria-label="PerformanceBox keys">
-          <button type="button" class="rl-btn" id="rl-up" aria-label="Next class">▲</button>
-          <button type="button" class="rl-btn" id="rl-mode" aria-label="Display mode">■</button>
-          <button type="button" class="rl-btn" id="rl-down" aria-label="Previous class">▼</button>
-        </div>
-        <div class="rl-rubber" aria-hidden="true"></div>
-      </div>
-      <aside class="tgf" id="tg-feed" aria-label="Новые видео производителей геймпадов">
-        <div class="tgf-head"><span class="tgf-title">Новые видео производителей</span></div>
-        <div class="tgf-list" id="tgf-list" tabindex="0" aria-label="Видео"></div>
-      </aside>
-    </section>
-
-
-    <section class="block" id="categories">
-      <h2 class="section-title">Разделы каталога</h2>
-      <div class="category-grid">
-        <a href="#catalog" data-cat="all" class="cat"><span class="cat-name">Все контроллеры</span><span class="cat-count" id="count-all">—</span></a>
-        <a href="#catalog" data-cat="hall" class="cat"><span class="cat-name">Стики Холла и TMR</span><span class="cat-count" id="count-hall">—</span></a>
-        <a href="#catalog" data-cat="highpoll" class="cat"><span class="cat-name">Высокая частота опроса</span><span class="cat-count" id="count-highpoll">—</span></a>
-        <a href="accesories.html" class="cat"><span class="cat-name">Аксессуары и допы</span><span class="cat-count" id="count-accessories">—</span></a>
-      </div>
-    </section>
-
-    <section class="block" id="tester-cta" aria-label="Тестер геймпада">
-      <a class="tcta" href="tester.html">
-        <span class="tcta-txt">
-          <span class="tcta-eyebrow">GH TOOLS // DIAGNOSTICS</span>
-          <span class="tcta-title">Тестер стиков и геймпада</span>
-          <span class="tcta-sub">Дрифт, мёртвые зоны, Circularity Error, кнопки, триггеры и вибрация — прямо в браузере.</span>
-        </span>
-        <span class="tcta-go">Открыть тестер →</span>
-      </a>
-    </section>
-
-    <section class="block widgets" id="widgets">
-      <div class="widget-grid">
-        <article class="widget wg-ports" id="wg-ports" data-game="0" data-theme="nfsmw">
-          <div class="wp-head">
-            <h3 class="wp-title">Гонки прямо в браузере</h3>
-            <button type="button" class="wp-sound" id="wp-sound" aria-pressed="false" aria-label="Sound on" title="Sound on">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wp-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="wp-slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span class="wp-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            </button>
-          </div>
-          <div class="wp-tabs" role="tablist" aria-label="Game">
-            <button type="button" class="wp-tab active" role="tab" aria-selected="true" tabindex="0" data-game="0" title="Need for Speed: Most Wanted (2005)">NFS MW</button>
-            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="1" title="Wangan Midnight Maximum Tune">Wangan MT</button>
-            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="2" title="Need for Speed: Underground 2">NFSU2</button>
-            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="3" title="Gran Turismo 2">Gran Turismo 2</button>
-            <button type="button" class="wp-tab" role="tab" aria-selected="false" tabindex="-1" data-game="4" title="Colin McRae Rally 2.0">Colin McRae 2.0</button>
-          </div>
-          <div class="wp-stage">
-            <div class="wp-visual" id="wp-visual" aria-hidden="true">
-              <div class="wp-disc"><div class="wp-disc-spin"><span class="wp-sheen"></span></div></div>
-              <div class="wp-case">
-                <span class="wp-plate" id="wp-plate"><i class="wp-plate-mark"></i><b id="wp-plate-l">PC DVD-ROM</b><em id="wp-plate-r">EA GAMES</em></span>
-                <img class="wp-cover" id="wp-cover" src="images/covers/nfsmw.jpg" alt="" width="300" height="400" draggable="false">
-                <span class="wp-gloss"></span>
+            </form>
+            <section id="d-search-panel" class="d-search-panel" popover="manual" hidden aria-label="Результаты поиска" data-en-label="Search results">
+              <div class="d-search-mobile-bar" hidden>
+                <button class="d-search-close" type="button">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+                  <span data-en="Close search">Закрыть поиск</span>
+                </button>
               </div>
-            </div>
-            <div class="wp-info">
-              <h4 id="wp-name">Need for Speed: Most Wanted (2005)</h4>
-              <p id="wp-desc">Полный браузерный порт классики 2005 года — Рокпорт, чёрный список, погони с копами и нативная поддержка геймпада прямо во вкладке Chrome / Edge.</p>
-              <a class="wp-play" id="wp-play" href="https://web.nfsmwo.com/" target="_blank" rel="noopener">Запустить в браузере ↗</a>
-            </div>
+              <div class="d-search-scroll">
+                <p class="d-search-status" role="status"></p>
+                <div class="d-search-results"></div>
+                <button class="d-search-more" type="button" hidden></button>
+              </div>
+              <p class="d-search-keys"><kbd>↑</kbd> <kbd>↓</kbd> <span data-en="Select">Выбор</span> <kbd>Enter</kbd> <span data-en="Open">Открыть</span> <kbd>Esc</kbd> <span data-en="Close">Закрыть</span></p>
+            </section>
           </div>
-        </article>
-        <article class="widget wg-forza has-img forza-widget-bg" data-img="forzaHall">
-          <div class="wg-body">
-            <span class="wg-tag">FORZA HALL</span>
-            <h3 data-i18n="widget.community">Геймпады сообщества</h3>
-            <a href="#forza" class="wg-crown" aria-label="Открыть Forza Hall"><span class="wg-crown-bg" aria-hidden="true"></span><span class="wg-crown-stage"><svg class="crown-svg" aria-hidden="true" focusable="false" width="336" height="329" viewBox="0 0 336 329" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M148.777 28.8663L149.058 29.0225L146.048 65.6436L206.755 141.157L215.978 95.5274L208.251 90.2149L208.198 90.1788L208.156 90.1299L201.656 82.6299L201.591 82.5547L197.559 70.461L197.524 70.3546L197.538 70.2432L199.038 57.7432L199.047 57.668L199.077 57.5997L203.077 48.5997L203.118 48.5079L203.191 48.4385L211.691 40.4385L211.728 40.4034L211.772 40.377L218.272 36.377L218.36 36.3223L218.464 36.3077L228.964 34.8077L229.029 34.7979L229.097 34.8067L241.097 36.3067L241.241 36.3253L241.354 36.419L250.354 43.919L250.387 43.9454L250.414 43.9776L256.483 51.0587L256.514 51.1622L259.014 59.6622L259.024 59.6964L259.029 59.7325L260.529 70.2325L260.545 70.3409L260.513 70.4464L257.513 80.4464L257.48 80.5557L257.402 80.6407L246.598 92.4258L260.216 134.736L278.443 110.753L273.592 101.535L273.569 101.494L273.556 101.448L270.056 89.9483L270.022 89.838L270.04 89.7237L272.04 77.2237L272.058 77.1133L272.121 77.0206L278.621 67.5206L278.672 67.4473L278.743 67.3956L285.743 62.3956L285.786 62.3653L285.835 62.3438L297.335 57.3438L297.431 57.3028H308.639L308.733 57.3438L320.233 62.3438L320.341 62.3907L320.417 62.4805L328.417 71.9805L328.431 71.9981L328.443 72.0157L331.943 77.0157L332.015 77.1192L332.03 77.2432L333.53 89.7432L333.539 89.8106L333.528 89.877L332.028 99.877L332.015 99.9649L331.973 100.042L325.973 111.042L325.928 111.126L325.854 111.187L316.854 118.687L316.752 118.773L316.62 118.795L305.5 120.729L304.035 138.803L305.533 180.26L314.575 244.058L314.295 244.23L287.295 260.73L287.282 260.737L287.269 260.744L257.31 276.722L254.942 278.615L239.323 314.896L199.057 304.325L136.367 326.895L136.144 326.615L101.669 283.646L53.4754 239.428L41.7987 246.727L41.7059 246.785L29.5965 248.299L29.5086 248.31L29.4237 248.29L18.4237 245.79L18.3114 245.765L18.2215 245.693L8.22153 237.693L8.12582 237.616L8.07602 237.503L1.02719 221.392L2.035 205.771L2.04184 205.66L2.09555 205.564L8.09555 194.564L8.14731 194.468L8.23422 194.402L18.2342 186.902L18.2752 186.872L18.3221 186.85L25.9227 183.303H36.619L36.6991 183.331L46.7547 186.851L46.8045 186.882L53.8045 191.382L53.8885 191.437L53.9452 191.519L58.4452 198.019L58.4735 198.06L58.494 198.106L62.9764 208.565L63.8163 209.825L91.6815 212.228L72.2645 173.878L66.1463 175.29L66.0799 175.306L54.5125 174.803L54.3905 174.797L41.284 167.235L41.1913 167.183L41.1288 167.096L34.6288 158.096L34.5633 158.004L32.0428 144.394L32.0252 144.301L32.0428 144.208L34.5428 131.208L34.5633 131.105L42.6239 119.518L42.6961 119.412L42.8104 119.356L57.8104 111.856L57.8993 111.812L57.9989 111.804L64.9989 111.304L65.0623 111.3L65.1258 111.312L73.1258 112.812L73.203 112.826L73.2723 112.863L85.2723 119.363L85.3836 119.424L85.453 119.529L92.953 131.029L93.0077 131.114L93.0262 131.213L95.0262 142.213L95.0438 142.313L95.0223 142.411L93.0985 151.067L132.384 175.803L118.57 80.0919L87.4696 59.0245L87.5467 58.6895L100.697 2.04205L148.777 28.8663ZM88.5985 58.5811L119.314 79.3887L119.497 79.5128L119.529 79.7315L133.683 177.803L92.5438 151.899C91.8928 154.349 90.9354 156.673 89.7137 158.828L89.785 158.87L141.388 188.849L124.572 75.0987L94.7616 55.7217L94.4618 55.5274L105.208 13.0538L142.556 33.5186L142.533 33.8389L140.047 68.1417L154.923 86.4883L211.243 156.148L222.612 95.8409L225.359 95.5743C210.801 93.7652 199.534 81.3507 199.534 66.3028C199.534 50.0104 212.742 36.8028 229.034 36.8028C245.326 36.8028 258.534 50.0104 258.534 66.3028C258.534 79.3683 250.039 90.4481 238.272 94.3253L238.877 94.2676L239.007 94.6387L258.189 149.728L284.128 113.512L284.338 113.218L285.089 113.451C277.496 108.114 272.534 99.2885 272.534 89.3028C272.534 73.0104 285.742 59.8028 302.034 59.8028C318.326 59.8028 331.534 73.0104 331.534 89.3028C331.534 105.595 318.326 118.803 302.034 118.803C301.699 118.803 301.366 118.794 301.034 118.783L303.534 181.281L306.034 238.281L306.039 238.41L305.981 238.526L303.409 243.671L303.265 243.746L268.79 261.732L254.419 271.645L248.477 283.034L236.799 305.884L236.413 305.788L198.56 296.324L139.372 317.894L112.164 284.639L80.6981 252.674L56.4432 233.473L56.5623 233.136L56.5868 233.065C51.2019 240.194 42.6567 244.803 33.034 244.803C16.7416 244.803 3.53403 231.595 3.53403 215.303C3.53403 199.01 16.7416 185.803 33.034 185.803C43.6291 185.803 52.9179 191.389 58.12 199.776L57.5916 198.543L53.1805 192.17L46.3104 187.754L36.45 184.303H26.1454L18.7918 187.733L8.91977 195.139L3.02524 205.943L2.03989 221.214L8.94125 236.988L18.7577 244.841L29.5575 247.295L41.3631 245.819L53.2694 238.379L53.5916 238.177L53.8719 238.435L102.372 282.935L102.4 282.96L102.424 282.99L136.699 325.711L198.865 303.332L199.011 303.279L199.161 303.319L238.745 313.71L254.075 278.106L254.124 277.99L256.722 275.912L256.758 275.884L256.799 275.861L286.787 259.867L313.492 243.547L304.539 180.373L304.535 180.347L304.534 180.321L303.034 138.821L303.033 138.792L303.036 138.763L304.567 119.876L304.948 119.811L316.316 117.833L325.141 110.479L331.053 99.6417L332.529 89.795L331.053 77.4864L327.64 72.6124L319.726 63.2139L308.43 58.3028H297.639L286.282 63.2403L279.396 68.1583L273.01 77.4922L271.046 89.7676L274.499 101.113L279.476 110.57L279.625 110.852L279.432 111.106L259.851 136.869L245.558 92.4561L245.469 92.1788L245.666 91.9649L256.588 80.0489L259.523 70.2657L258.043 59.9063L255.585 51.5469L249.681 44.6592L240.826 37.2803L229.039 35.8067L218.707 37.2833L212.341 41.2003L203.95 49.0977L200.02 57.9385L198.543 70.2491L202.477 82.0508L208.869 89.4258L217.09 95.0782L207.312 143.447L145.019 65.961L145.036 65.7618L148.01 29.5821L101.371 3.56256L88.5985 58.5811ZM95.6053 55.0782L125.496 74.5069L125.528 74.7296L142.681 190.757L89.6063 159.923L88.12 161.337C85.9082 164.459 83.1055 167.132 79.8739 169.192L79.6522 169.404L107.403 222.384L62.8748 218.335L62.0428 220.677C61.4697 223.79 60.4095 226.732 58.9413 229.421L57.6248 233.133L81.3446 251.911L81.369 251.93L81.3905 251.952L112.89 283.952L112.906 283.969L112.921 283.986L139.695 316.711L198.363 295.333L198.507 295.28L236.269 304.721L247.589 282.575L247.591 282.571L253.591 271.071L253.648 270.962L253.75 270.892L268.25 260.892L268.275 260.874L268.303 260.859L302.659 242.934L305.028 238.195L302.534 181.324V181.322L300.048 119.175L297.953 118.52C294.676 118.066 291.572 117.076 288.731 115.638L284.729 114.388L257.879 151.878L238.19 95.338L223.455 96.7637L211.825 158.458L154.145 87.1172L139.145 68.6172L139.021 68.4639L139.035 68.2667L141.512 34.086L105.859 14.5508L95.6053 55.0782ZM58.1678 112.794L43.37 120.193L35.5047 131.499L33.0418 144.306L35.5038 157.6L41.8768 166.424L54.6756 173.808L65.9891 174.3L72.8036 172.728L93.3856 213.378L63.2518 210.78L63.118 210.58L62.0926 209.042L62.0741 209L61.5868 207.864C62.2041 210.241 62.534 212.733 62.534 215.303C62.534 215.972 62.5095 216.636 62.4657 217.294L62.5789 217.305L105.664 221.221L78.7635 169.866C74.4289 172.369 69.3991 173.803 64.034 173.803C47.7416 173.803 34.534 160.595 34.534 144.303C34.534 128.01 47.7416 114.803 64.034 114.803C80.3264 114.803 93.534 128.01 93.534 144.303C93.534 144.371 93.5316 144.439 93.5311 144.507L94.0233 142.293L92.0594 131.491L84.6834 120.181L72.8641 113.779L65.0067 112.306L58.1678 112.794Z" fill-rule="evenodd" clip-rule="evenodd" fill="#24262A"/><path d="M142.027 310.042L164.527 301.542L142.027 271.542L106.527 269.542L142.027 310.042Z" class="crown-tooth" fill="#52565C"/><path d="M101.527 263.042H136.027L111.527 232.542L104.527 229.542L61.5272 225.042V227.542L101.527 263.042Z" class="crown-tooth" fill="#52565C"/><path d="M192.027 292.042L171.027 299.042L119.027 231.542L175.027 253.042L192.027 292.042Z" class="crown-tooth" fill="#52565C"/><path d="M146.027 200.042L169.027 243.542L114.527 223.542L84.0272 167.042L86.5272 164.542L146.027 200.042Z" class="crown-tooth" fill="#52565C"/><path d="M197.027 287.542L167.527 224.542H169.027L212.027 253.042L221.027 202.042L245.027 267.542L232.027 299.042L197.027 287.542Z" class="crown-tooth" fill="#52565C"/><path d="M162.527 214.042L206.027 240.542L215.527 183.042L209.527 165.042L181.527 130.542V187.042L142.027 150.042L150.027 195.542L162.527 214.042Z" class="crown-tooth" fill="#52565C"/><path d="M142.027 140.542L175.527 171.042V121.542L130.027 68.0421L142.027 140.542Z" class="crown-tooth" fill="#52565C"/><path d="M272.027 253.042L252.027 263.542L235.527 226.542L256.527 171.042L263.527 213.042L272.027 253.042Z" class="crown-tooth" fill="#52565C"/><path d="M276.527 250.542L270.527 211.042L292.027 185.042L298.027 231.042L292.027 233.042L289.527 238.542L287.527 245.042L276.527 250.542Z" class="crown-tooth" fill="#52565C"/><path d="M268.027 203.042L263.527 158.542L293.027 118.042L292.027 130.542V175.542L268.027 203.042Z" class="crown-tooth" fill="#52565C"/><path d="M217.027 166.042L233.027 216.542L254.527 157.542L233.027 96.0421H231.027L217.027 166.042Z" class="crown-tooth" fill="#52565C"/><path d="M118.527 65.0421L124.527 53.5421L138.527 55.0421L130.027 45.0421L135.027 32.5421L122.527 38.0421L112.027 28.5421L113.527 42.5421L101.527 48.5421L115.027 51.5421L116.527 66.5421L118.527 65.0421Z" class="crown-tooth" fill="#52565C"/><path d="M164.527 301.542L142.027 310.042L106.527 269.542L142.027 271.542L164.527 301.542ZM136.027 263.042H101.527L61.5272 227.542V225.042L104.527 229.542L111.527 232.542L136.027 263.042ZM171.027 299.042L192.027 292.042L175.027 253.042L119.027 231.542L171.027 299.042ZM169.027 243.542L146.027 200.042L86.5272 164.542L84.0272 167.042L114.527 223.542L169.027 243.542ZM167.527 224.542L197.027 287.542L232.027 299.042L245.027 267.542L221.027 202.042L212.027 253.042L169.027 224.542H167.527ZM206.027 240.542L162.527 214.042L150.027 195.542L142.027 150.042L181.527 187.042V130.542L209.527 165.042L215.527 183.042L206.027 240.542ZM175.527 171.042L142.027 140.542L130.027 68.0421L175.527 121.542V171.042ZM252.027 263.542L272.027 253.042L263.527 213.042L256.527 171.042L235.527 226.542L252.027 263.542ZM270.527 211.042L276.527 250.542L287.527 245.042L289.527 238.542L292.027 233.042L298.027 231.042L292.027 185.042L270.527 211.042ZM263.527 158.542L268.027 203.042L292.027 175.542V130.542L293.027 118.042L263.527 158.542ZM233.027 216.542L217.027 166.042L231.027 96.0421H233.027L254.527 157.542L233.027 216.542ZM124.527 53.5421L118.527 65.0421L116.527 66.5421L115.027 51.5421L101.527 48.5421L113.527 42.5421L112.027 28.5421L122.527 38.0421L135.027 32.5421L130.027 45.0421L138.527 55.0421L124.527 53.5421Z" stroke="black"/><path d="M149.27 29.1055L149.552 29.2618L146.541 65.8829L207.248 141.397L216.472 95.7667L208.744 90.4542L208.691 90.418L208.649 90.3692L202.149 82.8692L202.084 82.794L198.053 70.7003L198.017 70.5938L198.031 70.4825L199.531 57.9825L199.54 57.9073L199.57 57.8389L203.57 48.8389L203.611 48.7471L203.684 48.6778L212.184 40.6778L212.222 40.6426L212.265 40.6163L218.765 36.6163L218.853 36.5616L218.957 36.5469L229.457 35.0469L229.522 35.0372L229.59 35.046L241.59 36.546L241.734 36.5645L241.848 36.6583L250.848 44.1583L250.88 44.1846L250.907 44.2169L256.976 51.2979L257.007 51.4014L259.507 59.9014L259.517 59.9356L259.522 59.9717L261.022 70.4717L261.038 70.5801L261.006 70.6856L258.006 80.6856L257.973 80.795L257.895 80.8799L247.092 92.6651L260.709 134.976L278.936 110.992L274.085 101.774L274.062 101.733L274.049 101.688L270.549 90.1876L270.515 90.0772L270.533 89.963L272.533 77.463L272.552 77.3526L272.614 77.2598L279.114 67.7598L279.165 67.6866L279.236 67.6348L286.236 62.6348L286.279 62.6046L286.328 62.5831L297.828 57.5831L297.924 57.5421H309.132L309.226 57.5831L320.726 62.5831L320.834 62.6299L320.91 62.7198L328.91 72.2198L328.924 72.2374L328.936 72.2549L332.436 77.2549L332.509 77.3585L332.523 77.4825L334.023 89.9825L334.032 90.0499L334.021 90.1163L332.521 100.116L332.509 100.204L332.466 100.281L326.466 111.281L326.421 111.365L326.348 111.426L317.348 118.926L317.245 119.012L317.113 119.034L305.993 120.968L304.528 139.042L306.026 180.499L315.068 244.297L314.788 244.469L287.788 260.969L287.775 260.977L287.763 260.983L257.804 276.961L255.435 278.855L239.816 315.135L199.551 304.565L136.86 327.134L136.638 326.855L102.162 283.885L53.9686 239.667L42.2918 246.966L42.1991 247.024L30.0897 248.538L30.0018 248.549L29.9168 248.529L18.9168 246.029L18.8045 246.004L18.7147 245.933L8.71469 237.933L8.61899 237.856L8.56918 237.742L1.52036 221.631L2.52817 206.01L2.535 205.899L2.58871 205.803L8.58871 194.803L8.64047 194.707L8.72739 194.642L18.7274 187.142L18.7684 187.111L18.8153 187.089L26.4159 183.542H37.1122L37.1922 183.57L47.2479 187.09L47.2977 187.121L54.2977 191.621L54.3817 191.676L54.4383 191.758L58.9383 198.258L58.9666 198.299L58.9872 198.345L63.4696 208.805L64.3094 210.065L92.1747 212.467L72.7577 174.117L66.6395 175.529L66.5731 175.545L55.0057 175.042L54.8836 175.036L41.7772 167.475L41.6844 167.422L41.6219 167.335L35.1219 158.335L35.0565 158.243L32.536 144.633L32.5184 144.54L32.536 144.447L35.036 131.447L35.0565 131.344L43.117 119.757L43.1893 119.651L43.3036 119.595L58.3036 112.095L58.3924 112.051L58.492 112.043L65.492 111.543L65.5555 111.539L65.619 111.551L73.619 113.051L73.6961 113.065L73.7655 113.103L85.7655 119.603L85.8768 119.663L85.9461 119.769L93.4461 131.269L93.5008 131.354L93.5194 131.452L95.5194 142.452L95.537 142.552L95.5155 142.65L93.5916 151.307L132.877 176.042L119.063 80.3311L87.9627 59.2637L88.0399 58.9288L101.19 2.28131L149.27 29.1055ZM89.0916 58.8204L119.807 79.628L119.99 79.752L120.022 79.9708L134.177 178.042L93.037 152.139C92.386 154.588 91.4286 156.912 90.2069 159.067L90.2782 159.109L141.881 189.088L125.065 75.338L95.2547 55.961L94.9549 55.7667L105.701 13.293L143.049 33.7579L143.026 34.0782L140.54 68.3809L155.416 86.7276L211.736 156.387L223.105 96.0801L225.852 95.8135C211.294 94.0045 200.027 81.5899 200.027 66.5421C200.027 50.2497 213.235 37.0421 229.527 37.0421C245.82 37.0421 259.027 50.2497 259.027 66.5421C259.027 79.6076 250.533 90.6874 238.765 94.5645L239.37 94.5069L239.5 94.878L258.682 149.967L284.621 113.751L284.831 113.457L285.582 113.69C277.99 108.353 273.027 99.5277 273.027 89.5421C273.027 73.2497 286.235 60.0421 302.527 60.0421C318.82 60.0421 332.027 73.2497 332.027 89.5421C332.027 105.834 318.82 119.042 302.527 119.042C302.192 119.042 301.859 119.034 301.527 119.023L304.027 181.521L306.527 238.521L306.532 238.649L306.474 238.766L303.902 243.91L303.759 243.985L269.283 261.972L254.912 271.884L248.971 283.273L237.292 306.123L236.906 306.027L199.054 296.564L139.865 318.133L112.657 284.878L81.1913 252.913L56.9364 233.712L57.0555 233.375L57.0799 233.305C51.695 240.434 43.1499 245.042 33.5272 245.042C17.2348 245.042 4.02719 231.834 4.02719 215.542C4.02719 199.25 17.2348 186.042 33.5272 186.042C44.1223 186.042 53.4111 191.629 58.6131 200.016L58.0848 198.782L53.6737 192.409L46.8036 187.993L36.9432 184.542H26.6385L19.285 187.973L9.41293 195.378L3.5184 206.183L2.53305 221.453L9.43442 237.228L19.2508 245.08L30.0506 247.534L41.8563 246.059L53.7625 238.618L54.0848 238.416L54.3651 238.674L102.865 283.174L102.893 283.199L102.917 283.23L137.192 325.95L199.358 303.571L199.504 303.519L199.654 303.559L239.238 313.949L254.568 278.345L254.617 278.23L257.215 276.151L257.251 276.123L257.292 276.101L287.28 260.107L313.985 243.786L305.032 180.612L305.028 180.586L305.027 180.561L303.527 139.061L303.526 139.031L303.529 139.002L305.06 120.115L305.441 120.05L316.809 118.072L325.635 110.718L331.546 99.8809L333.022 90.0342L331.546 77.7256L328.134 72.8516L320.22 63.4532L308.923 58.5421H298.132L286.775 63.4796L279.889 68.3975L273.503 77.7315L271.539 90.0069L274.992 101.353L279.97 110.81L280.118 111.091L279.926 111.345L260.345 137.108L246.052 92.6954L245.962 92.418L246.159 92.2042L257.081 80.2881L260.016 70.5049L258.536 60.1456L256.078 51.7862L250.174 44.8985L241.319 37.5196L229.532 36.046L219.2 37.5225L212.834 41.4395L204.443 49.337L200.514 58.1778L199.036 70.4883L202.971 82.2901L209.362 89.6651L217.583 95.3174L207.806 143.687L145.513 66.2003L145.529 66.001L148.503 29.8214L101.864 3.80182L89.0916 58.8204ZM96.0985 55.3174L106.352 14.7901L142.005 34.3253L139.528 68.5059L139.514 68.7032L139.639 68.8565L154.639 87.3565L212.318 158.697L223.948 97.003L238.683 95.5772L258.372 152.117L285.223 114.627L289.224 115.877C292.065 117.315 295.169 118.305 298.446 118.759L300.541 119.414L303.027 181.562V181.564L305.521 238.435L303.152 243.173L268.796 261.099L268.768 261.113L268.743 261.131L254.243 271.131L254.141 271.201L254.084 271.311L248.084 282.811L248.082 282.815L236.763 304.96L199 295.52L198.856 295.572L140.188 316.95L113.414 284.226L113.399 284.208L113.384 284.191L81.8836 252.191L81.8622 252.169L81.8377 252.15L58.118 233.372L59.4344 229.66C60.9027 226.972 61.9629 224.029 62.536 220.916L63.368 218.574L107.896 222.623L80.1454 169.644L80.367 169.432C83.5987 167.371 86.4014 164.698 88.6131 161.576L90.0995 160.162L143.174 190.996L126.021 74.9688L125.989 74.7462L96.0985 55.3174ZM58.661 113.033L43.8631 120.433L35.9979 131.738L33.535 144.545L35.9969 157.839L42.37 166.663L55.1688 174.047L66.4823 174.539L73.2967 172.967L93.8788 213.617L63.745 211.02L63.6112 210.819L62.5858 209.281L62.5672 209.239L62.0799 208.104C62.6973 210.48 63.0272 212.972 63.0272 215.542C63.0272 216.211 63.0027 216.875 62.9588 217.533L63.0721 217.544L106.157 221.46L79.2567 170.106C74.9221 172.608 69.8923 174.042 64.5272 174.042C48.2348 174.042 35.0272 160.834 35.0272 144.542C35.0272 128.25 48.2348 115.042 64.5272 115.042C80.8196 115.042 94.0272 128.25 94.0272 144.542C94.0272 144.61 94.0247 144.678 94.0243 144.746L94.5164 142.532L92.5526 131.731L85.1766 120.42L73.3573 114.019L65.4998 112.545L58.661 113.033Z" stroke-width="3" stroke="#D5D7DA"/><path d="M44.0272 225.042L41.0272 223.542C41.5272 221.042 42.5272 215.942 42.5272 215.542C42.5272 215.142 41.5272 212.042 41.0272 210.542L42.5272 210.042L46.5272 211.542L47.5272 215.542L46.5272 223.542L44.0272 225.042Z" class="crown-etch" fill="#8E9196"/><path d="M17.5272 217.542H20.5272V215.542H17.5272V217.542Z" class="crown-etch" fill="#8E9196"/><path d="M18.0272 214.042H22.5272H23.0272L21.5272 211.542L19.5272 211.042L18.0272 214.042Z" class="crown-etch" fill="#8E9196"/><path d="M23.5272 208.542L22.0272 210.042L25.5272 210.542L23.5272 208.542Z" class="crown-etch" fill="#8E9196"/><path d="M33.0272 204.542L25.5272 206.542L25.0272 207.042L26.5272 209.042L29.0272 208.042L33.0272 207.542H35.0272L43.5272 208.042L43.0272 201.542L41.0272 202.542L35.0272 198.542V200.042H29.0272V202.042L25.5272 202.542L25.0272 204.542H33.0272Z" class="crown-etch" fill="#8E9196"/><path d="M68.5272 149.042L67.5272 150.042L67.0272 150.542H67.5272L70.5272 153.042L72.0272 151.542L68.5272 149.042Z" class="crown-etch" fill="#8E9196"/><path d="M66.0272 151.542L64.5272 152.542L67.5272 155.542L69.0272 154.042L66.0272 151.542Z" class="crown-etch" fill="#8E9196"/><path d="M66.5272 156.542L63.5272 157.042L61.5272 153.042H64.0272L66.5272 156.542Z" class="crown-etch" fill="#8E9196"/><path d="M60.5272 155.042H59.0272L54.5272 153.042L52.5272 151.542L52.0272 148.542V146.042L52.5272 144.042L54.5272 141.542L57.0272 142.042L55.5272 136.042L47.0272 139.542L50.5272 140.542L48.0272 144.542L47.5272 150.542L48.5272 153.542L51.5272 156.042L55.0272 158.042H59.0272H61.0272L60.5272 155.042Z" class="crown-etch" fill="#8E9196"/><path d="M70.0272 148.542L67.5272 140.542H71.5272L74.0272 137.042L73.0272 135.542L70.0272 133.042L67.5272 132.042H63.5272H61.0272L58.0272 133.042L57.5272 131.542L61.5272 129.542L65.5272 128.542H70.5272L73.0272 129.542L75.5272 132.042L77.0272 135.042V138.542L75.5272 141.542L79.5272 142.542L70.0272 148.542Z" class="crown-etch" fill="#8E9196"/><path d="M304.527 105.542L301.527 97.0421L309.027 97.5421L311.027 93.5421L313.527 86.5421L314.027 83.5421L313.527 81.0421L312.027 79.5421L310.027 79.0421L307.027 79.5421L305.027 80.5421L302.027 84.5421L299.027 89.5421L298.527 88.0421L302.027 81.5421L304.527 78.8229L308.027 78.0421H312.527L315.027 79.5421L316.527 82.5421L315.527 86.5421L314.027 91.0421L311.027 98.5421L314.027 99.0421L313.527 101.042L304.527 105.542Z" class="crown-etch" fill="#8E9196"/><path d="M309.527 94.0421L308.027 93.0421L311.027 85.5421L311.527 82.5421L309.527 81.5421L307.027 82.0421L305.027 84.0421L303.027 88.5421L301.027 93.5421L297.756 97.5421L295.027 98.5421H291.218L288.527 97.0421L287.527 95.0421V91.0421L289.027 87.5421L291.527 83.0421L295.027 85.5421L293.027 88.5421L291.527 92.5421L292.527 94.5421L296.027 96.0421L298.027 94.5421L300.527 90.0421L302.027 86.5421L304.027 83.0421L305.527 81.0421L308.027 80.0421L310.027 79.5421L312.74 81.0421L313.027 84.0421L312.027 87.0421L309.527 94.0421Z" class="crown-etch" fill="#8E9196"/><path d="M240.527 64.0421L239.527 64.5421L240.027 66.0421L242.027 65.5421L243.027 62.0421H240.527V64.0421Z" class="crown-etch" fill="#8E9196"/><path d="M238.027 76.0421V74.0421L239.527 74.2908L240.027 76.0421H238.027Z" class="crown-etch" fill="#8E9196"/><path d="M232.027 81.0421L235.527 76.0421L237.41 77.5421L234.027 82.0421L232.027 81.0421Z" class="crown-etch" fill="#8E9196"/><path d="M226.527 78.0421L229.527 74.2908L227.027 73.5421L224.527 77.0421L226.527 78.0421Z" class="crown-etch" fill="#8E9196"/><path d="M223.527 76.0421L225.527 73.0421H225.027L223.027 72.5421L221.027 75.0421L223.527 76.0421Z" class="crown-etch" fill="#8E9196"/><path d="M218.027 74.0421L220.027 74.5421L221.859 72.2517L221.953 72.1348L220.027 72.0421L221.027 69.0421L214.527 70.5421L217.027 76.0421L218.027 74.0421Z" class="crown-etch" fill="#8E9196"/><path d="M220.027 61.5421L229.527 63.5421L232.527 70.0421L234.527 73.5421L236.027 74.0421L238.527 73.5421L238.777 73.0421L242.027 73.5421V71.0421H239.527V69.0421V68.5421L237.41 64.5421L239.527 63.5421L239.027 61.0421H235.557L235.027 60.0421L231.527 51.5421L230.527 51.0421H228.527H227.027L226.027 53.0421V54.5421L228.027 60.0421L221.027 59.5421V57.0421L216.527 59.0421L219.027 64.0421L220.027 61.5421ZM235.527 68.5421H237.527L238.027 70.5421L237.527 71.5421C237.194 71.7087 236.427 72.0421 236.027 72.0421C235.627 72.0421 235.194 71.3754 235.027 71.0421V69.5421L235.527 68.5421ZM233.027 63.5421L234.027 63.0421L235.027 63.5421L236.027 64.5421V66.0421L235.027 66.5421H233.527L233.027 64.5421V63.5421ZM232.527 61.0421H231.527L230.527 60.5421L230.027 58.5421L231.027 58.0421L232.527 58.5421L233.027 59.5421V60.5421L232.527 61.0421ZM230.527 55.5421L230.027 56.0421H229.027L228.027 55.5421L227.527 54.0421V53.0421L228.527 52.5421H229.527L230.527 53.5421L231.027 54.5421L230.527 55.5421Z" class="crown-etch" fill="#8E9196"/><g class="crown-nodes"><g class="crown-node"><circle cx="33" cy="215" r="28"/></g><g class="crown-node"><circle cx="64" cy="144" r="28"/></g><g class="crown-node"><circle cx="229" cy="66" r="28"/></g><g class="crown-node"><circle cx="302" cy="89" r="28"/></g><g class="crown-node"><circle cx="118" cy="45" r="28"/></g></g></svg></span></a>
-            <a href="#forza" class="wg-link" data-i18n="widget.openForza">Открыть Forza Hall →</a>
+          <a class="text-link" href="#d-bench" data-en="Open the tester">Открыть тестер</a>
+        </div>
+      </div>
+    </section>
+    <section class="d-collection" aria-labelledby="d-collection-title">
+      <div class="surface-stamps surface-stamps-collection" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-intrax stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <div class="wrap">
+        <div class="d-section-head">
+          <h2 id="d-collection-title" data-en="My Collection">Моя коллекция</h2>
+          <a class="text-link" href="index.html#catalog" data-en="Browse the catalog ↗">Весь каталог ↗</a>
+        </div>
+        <div class="d-selection" id="d-selection">
+          <div class="d-portrait" data-d-swipe>
+            <img src="apex5.webp" alt="Flydigi Apex 5" width="960" height="794" loading="lazy" decoding="async" data-d-portrait>
           </div>
-        </article>
+          <div class="d-model-copy" data-d-copy>
+            <p class="kicker" data-d-brand>Flydigi</p>
+            <h3 data-d-name>Apex 5</h3>
+            <dl class="d-passport" data-d-passport></dl>
+            <a class="button" href="gamepad-apex5.html" data-d-link><span data-en="Open review ↗">Открыть обзор ↗</span></a>
+          </div>
+        </div>
+        <div class="d-selector">
+          <div class="d-thumbs" role="group" aria-label="Выбор геймпада" data-en-label="Choose a controller"></div>
+          <div class="d-selector-controls">
+            <button type="button" data-d-prev aria-label="Предыдущая модель" data-en-label="Previous model">←</button>
+            <span class="d-position" data-d-position>—</span>
+            <button type="button" data-d-next aria-label="Следующая модель" data-en-label="Next model">→</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" data-d-announcement></p>
       </div>
     </section>
 
+    <div class="wrap d-technical">
+      <section class="d-tech" aria-labelledby="d-tech-title">
+        <h2 id="d-tech-title" data-en="Stick technology">Технологии стиков</h2>
+        <div class="d-diagram" data-d-diagram="hall">
+          <svg class="d-module-art" viewBox="0 0 560 266" aria-hidden="true">
+            <defs>
+              <pattern id="d-module-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path class="d-grid-line" d="M20 0H0V20"/></pattern>
+            </defs>
+            <rect width="560" height="266" fill="url(#d-module-grid)"/>
+            <g stroke="#0a0e12" stroke-width="1.5" stroke-linejoin="round">
+              <!-- Base and solder terminals -->
+              <path fill="#333d45" d="m77 191 117-43 110 44-119 47z"/>
+              <path fill="#22292f" d="M77 191v17l108 44v-13zm108 48v13l119-47v-13z"/>
+              <path fill="none" stroke="#a9b5bc" stroke-width="4" d="M98 211v14l4 2m12-9v14l4 2m12-9v14l4 2m109-19v14l4-2m13-19v14l4-2m13-19v14l4-2"/>
+              <!-- Metal cage: far sides and stamped top plate -->
+              <path fill="#79858d" d="m105 126 86-34 91 37-87 35z"/>
+              <path fill="#22292f" d="m105 126 90 38 87-35-20 27-66 28-68-27z"/>
+              <path fill="#9ba6ad" d="m105 126 90 38 87-35-3 13-84 34-88-37z"/>
+              <path fill="#68747d" d="m107 139 18 7v45l9 10v12l-27-11zm153 11 19-8v62l-27 11v-13l8-10z"/>
+              <path fill="#76838c" d="m183 170 12 6 13-6v62l-13 6-12-5z"/>
+              <path fill="none" stroke="#bec6cb" d="m110 129 84 34 83-33m-87 49v50m74-77v29m-153-37v30"/>
+              <!-- Orthogonal gimbal and centering mechanism, shown through the opening -->
+              <path fill="#414c55" d="m120 164 30-7 75 29-19 10-87-26zm137-4-25-10-73 29 18 9 80-24z"/>
+              <path fill="#535e67" d="M180 190q14-7 29 0v9q-15 9-29 0z"/>
+              <path fill="none" stroke="#c3cdd2" d="M181 199q13 7 28 0m-28 4q13 7 28 0m-28 4q13 7 28 0m-28 4q13 7 28 0"/>
+              <ellipse cx="195" cy="216" rx="20" ry="6" fill="#424e56"/>
+              <!-- Two side sensor housings -->
+              <path fill="#333e47" d="m93 160 14-7 53 24-13 8-54-23z"/>
+              <path fill="#4a5760" d="m93 160 54 25v29l-11 5-43-20-5-9v-24z"/>
+              <path fill="#29343c" d="m147 185 13-8v33l-13 4z"/>
+              <ellipse cx="116" cy="187" rx="12" ry="15" transform="rotate(-31 116 187)" fill="#2b353d" stroke="#76838c"/>
+              <path fill="#333e47" d="m223 179 56-23 13 7-56 24z"/>
+              <path fill="#4a5760" d="m236 187 56-24 5 5v25l-6 10-45 19-10-5z"/>
+              <path fill="#29343c" d="m223 179 13 8v30l-13-6z"/>
+              <ellipse cx="268" cy="189" rx="12" ry="15" transform="rotate(31 268 189)" fill="#2b353d" stroke="#76838c"/>
+              <!-- Shaft and detached thumb cap -->
+              <ellipse cx="194" cy="137" rx="21" ry="9" fill="#12191e" stroke="#79858d"/>
+              <path fill="#414c55" d="M185 84h18v50q-9 7-18 0z"/>
+              <ellipse cx="194" cy="84" rx="9" ry="4" fill="#78858e"/>
+              <path fill="none" stroke="#a9b5bc" d="M189 92v39"/>
+              <path fill="#222b32" d="M158 36h72v12c0 12-16 20-36 20s-36-8-36-20z"/>
+              <ellipse cx="194" cy="36" rx="36" ry="13" fill="#414c55" stroke="#87949e"/>
+              <ellipse cx="194" cy="35" rx="26" ry="8" fill="#333d45" stroke="#586672"/>
+              <path fill="none" stroke="#68747d" d="M165 45v9m7-6v11m8-8v11m9-10v12m10-12v12m10-13v11m8-14v11m7-14v9"/>
+              <path fill="none" stroke="#a9b5bc" stroke-dasharray="2 3" d="M194 69v10"/>
+            </g>
+            <g class="d-module-leads">
+              <g data-lead="cap"><path d="M158 38h-40l-27-17H55"/><circle cx="158" cy="38" r="3"/><circle cx="45" cy="21" r="10"/><text x="45" y="21">1</text></g>
+              <g data-lead="shaft"><path d="M185 104h-55L93 77H62"/><circle cx="185" cy="104" r="3"/><circle cx="52" cy="77" r="10"/><text x="52" y="77">2</text></g>
+              <g data-lead="mechanics"><path d="M158 177l-26-30H64"/><circle cx="158" cy="177" r="3"/><circle cx="54" cy="147" r="10"/><text x="54" y="147">3</text></g>
+              <g data-lead="base"><path d="M167 234l-35 17H62"/><circle cx="167" cy="234" r="3"/><circle cx="52" cy="251" r="10"/><text x="52" y="251">5</text></g>
+              <g data-lead="sensor"><path d="M268 189h37l13-21h12m20 0h4"/><circle cx="268" cy="189" r="3"/><circle cx="340" cy="168" r="10"/><text x="340" y="168">4</text></g>
+            </g>
+            <!-- One axis, with alternative sensing principles (not package drawings). -->
+            <g class="d-module-inset">
+              <rect x="354" y="26" width="190" height="206"/>
+              <path d="M354 66h190"/>
+              <text class="d-inset-title" x="369" y="51" data-en="SENSOR · 1 AXIS">ДАТЧИК · 1 ОСЬ</text>
+              <g class="d-sensor-pot">
+                <path class="d-sensor-metal" d="M397 152a54 54 0 0 1 104 0l-10 3a44 44 0 0 0-84 0z"/>
+                <path d="M402 155v22h-16m110-22v22h16m-63-14v27"/>
+                <circle cx="449" cy="163" r="7"/>
+                <path class="d-sensor-active" d="m449 163-19-42"/>
+                <circle class="d-sensor-active" cx="430" cy="121" r="3"/>
+                <text x="449" y="213" data-en="Track + wiper">Дорожка + ползунок</text>
+              </g>
+              <g class="d-sensor-magnet">
+                <path d="M449 78v13"/>
+                <rect class="d-sensor-metal" x="417" y="91" width="64" height="27"/>
+                <path d="M449 91v27"/>
+                <text x="433" y="105" dominant-baseline="central">N</text>
+                <text x="465" y="105" dominant-baseline="central">S</text>
+                <path class="d-sensor-active" stroke-dasharray="3 4" d="M421 121q28 35 56 0m-63-1q35 59 70 0"/>
+              </g>
+              <g class="d-sensor-hall">
+                <path class="d-sensor-metal" d="M405 152h88v32h-88z"/>
+                <path d="M418 184v10m31-10v10m31-10v10"/>
+                <path class="d-sensor-active" d="M423 168h52m-7-5 7 5-7 5"/>
+                <text x="449" y="213" data-en="Hall voltage">Напряжение Холла</text>
+              </g>
+              <g class="d-sensor-tmr">
+                <path class="d-sensor-metal" d="M407 151h84v12h-84zm0 23h84v12h-84z"/>
+                <path class="d-sensor-active" d="M407 168h84"/>
+                <path d="m437 161 24-8m-7 0h7l-4 5m-20 22h24m-6-3 6 3-6 3"/>
+                <text x="449" y="213" data-en="Tunnel junction">Туннельный переход</text>
+              </g>
+            </g>
+          </svg>
+          <div class="d-callouts" role="group" aria-label="Компоненты" data-en-label="Components">
+            <button type="button" data-d-part="cap"><span aria-hidden="true">1</span><b data-en="Cap">Шляпка</b></button>
+            <button type="button" data-d-part="shaft"><span aria-hidden="true">2</span><b data-en="Shaft">Шток</b></button>
+            <button type="button" data-d-part="mechanics"><span aria-hidden="true">3</span><b data-en="Gimbal">Механика</b></button>
+            <button type="button" data-d-part="sensor"><span aria-hidden="true">4</span><b data-en="Sensor">Датчик</b></button>
+            <button type="button" data-d-part="base"><span aria-hidden="true">5</span><b data-en="Base">Основание</b></button>
+          </div>
+          <p class="d-diagram-caption" data-en="Typical module with a partial cutaway and enlarged sensor · not to scale">Типовой модуль с частичным разрезом и увеличенным датчиком · не в масштабе</p>
+        </div>
+        <div class="d-tech-copy">
+          <div class="d-tech-switch" role="group" aria-label="Технология датчика" data-en-label="Sensor technology">
+            <button type="button" data-d-tech="pot" data-en="Potentiometer">Потенциометр</button>
+            <button type="button" data-d-tech="hall" data-en="Hall Effect">Датчик Холла</button>
+            <button type="button" data-d-tech="tmr">TMR</button>
+          </div>
+          <p data-d-tech-info></p>
+          <p class="d-tech-reference" data-d-tech-reference></p>
+          <p class="d-part-detail" role="status" data-d-part-info></p>
+          <details class="d-tech-sources">
+            <summary data-en="References and module photo">Источники и фото модуля</summary>
+            <p><a href="https://tech.alpsalpine.com/e/products/detail/RKJXV1220001/">Alps Alpine RKJXV</a> · <a href="https://www.ifixit.com/Guide/DualSense%2BJoystick%2BReplacement/142488" data-en="DualSense teardown">Разборка DualSense</a></p>
+            <p><a href="https://www.gulikit.com/productinfo/945307.html" data-en="GuliKit Hall module for Joy-Con">Модуль Холла GuliKit для Joy-Con</a> · <a href="https://www.ti.com/document-viewer/lit/html/sbaa512" data-en="Texas Instruments: Hall sensing">Texas Instruments: эффект Холла</a></p>
+            <p><a href="https://www.gulikit.com/productinfo/1251251.html">GuliKit TMR</a> · <a href="https://www.micronas.tdk.com/en/technologies/about-tmr-angle-sensors" data-en="TDK: tunnel magnetoresistance">TDK: туннельное магнитосопротивление</a></p>
+            <figure>
+              <img src="assets/homepage-v2/home-d-pot-module.png" width="250" height="295" loading="lazy" decoding="async" alt="Вид сбоку: металлическая рамка, потенциометр и выводы на плате" data-en-alt="Side view: metal frame, potentiometer and terminals on a board">
+              <figcaption><span data-en="Example potentiometer module (not an identified RKJXV). Photo rotated.">Пример потенциометрического модуля (модель не установлена). Фото повёрнуто.</span>
+                <a href="https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Joystick_Anal%C3%B3gico_(Vista_Lateral).png">Luiz Augusto Souza de Mesquita</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption>
+            </figure>
+          </details>
+        </div>
+        <a class="text-link" href="index.html#testing" data-en="Explore stick technology ↗">Подробнее о стиках ↗</a>
+      </section>
+
+      <section class="d-bench" id="d-bench" aria-labelledby="d-bench-title">
+        <h2 id="d-bench-title">GH Input Monitor</h2>
+        <div class="d-bench-display">
+          <p class="d-device" role="status" data-d-device data-en="Waiting for a controller">Ожидание подключения</p>
+          <div class="d-stick-pair">
+            <figure class="d-stick">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="63"/><circle class="d-stick-inner" cx="70" cy="70" r="32"/>
+                <path d="M7 70h126M70 7v126M25 25l9 9m72 72 9 9M25 115l9-9m72-72 9-9"/>
+                <circle class="d-axis-dot" data-axis="left" cx="70" cy="70" r="5" hidden/>
+              </svg>
+              <figcaption><span data-en="Left stick">Левый стик</span><span class="d-coordinate" data-coordinate="left">X — · Y —</span></figcaption>
+            </figure>
+            <figure class="d-stick">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="63"/><circle class="d-stick-inner" cx="70" cy="70" r="32"/>
+                <path d="M7 70h126M70 7v126M25 25l9 9m72 72 9 9M25 115l9-9m72-72 9-9"/>
+                <circle class="d-axis-dot" data-axis="right" cx="70" cy="70" r="5" hidden/>
+              </svg>
+              <figcaption><span data-en="Right stick">Правый стик</span><span class="d-coordinate" data-coordinate="right">X — · Y —</span></figcaption>
+            </figure>
+          </div>
+          <div class="d-triggers">
+            <div><label for="d-lt">LT</label><progress id="d-lt" max="1" value="0" hidden></progress><output for="d-lt">—</output></div>
+            <div><label for="d-rt">RT</label><progress id="d-rt" max="1" value="0" hidden></progress><output for="d-rt">—</output></div>
+          </div>
+        </div>
+        <p class="d-bench-hint" data-d-hint data-en="Connect a controller and press any button on it.">Подключите геймпад и нажмите на нём любую кнопку.</p>
+        <a class="text-link" href="tester.html" data-en="Full gamepad tester ↗">Полный тестер ↗</a>
+      </section>
     </div>
+
+    <section class="d-garage" aria-labelledby="d-garage-title">
+      <img class="d-garage-photo" src="assets/homepage-v2/rack-scene-angle.jpg"
+        srcset="assets/homepage-v2/home-d-garage-compact.webp 960w, assets/homepage-v2/rack-scene-angle.jpg 1579w"
+        sizes="(width < 768px) 100vw, (width < 1200px) 61vw, min(58vw, calc(50vw + 112px))" alt="" width="1579" height="879" loading="lazy" decoding="async">
+      <div class="wrap d-garage-inner">
+        <div class="d-garage-copy">
+          <h2 id="d-garage-title" data-en="Accessory garage">Гараж аксессуаров</h2>
+          <p data-en="Thumbsticks and caps, grips, cases and charging docks on the interactive Gamepad Hub rack.">Сменные стики и накладки, грипсы, кейсы и зарядные станции — на интерактивной стойке Gamepad Hub.</p>
+          <p class="d-garage-stats" data-d-garage-stats hidden></p>
+          <a class="button" href="accesories.html" data-en="Enter the garage ↗">Войти в гараж ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap d-editorial">
+      <div class="surface-stamps surface-stamps-editorial" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-japan stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <article class="d-story" aria-labelledby="d-story-title">
+        <section class="d-deadzone" data-d-deadzone aria-labelledby="d-dz-title">
+          <h3 id="d-dz-title" data-en="Dead zone demo">Демонстрация мёртвых зон</h3>
+          <p data-en="Simplified radial model. Games may process input differently. This demo does not change controller settings.">Упрощённая радиальная модель. Игры могут обрабатывать ввод иначе. Демонстрация не меняет настройки контроллера.</p>
+          <div class="d-dz-plots">
+            <div class="d-dz-pad" data-dz-pad aria-hidden="true">
+              <svg viewBox="0 0 160 160">
+                <circle class="d-plot-edge" cx="80" cy="80" r="68"/>
+                <circle class="d-dz-outer" data-dz-outer-ring cx="80" cy="80" r="54.4"/>
+                <circle class="d-dz-inner" data-dz-inner-ring cx="80" cy="80" r="13.6"/>
+                <path class="d-grid-line" d="M12 80h136M80 12v136"/>
+                <line class="d-dz-vector" data-dz-vector x1="80" y1="80" x2="80" y2="80"/>
+                <circle class="d-dz-input" data-dz-pointer cx="80" cy="80" r="6"/>
+              </svg>
+              <span class="d-dz-grab" data-dz-grab></span>
+            </div>
+            <svg class="d-dz-graph" viewBox="0 0 170 160" aria-hidden="true">
+              <path class="d-grid-line" d="M26 27h128M26 51h128M26 75h128M26 99h128M58 27v96m32-96v96m32-96v96m32-96v96"/>
+              <path class="d-plot-edge" d="M26 27v96h128"/>
+              <path class="d-dz-curve" data-dz-curve d="M26 123H51.6L128.4 27H154"/>
+              <circle class="d-dz-sample" data-dz-sample cx="26" cy="123" r="4"/>
+              <text x="2" y="15" data-en="Output · %">Отклик · %</text>
+              <text x="1" y="31">100</text><text x="15" y="128">0</text><text x="133" y="138">100</text>
+              <text x="154" y="155" text-anchor="end" data-en="Input · %">Ввод · %</text>
+            </svg>
+          </div>
+          <div class="d-dz-readings">
+            <span class="d-dz-key"><span data-en="Input">Ввод</span> <b data-dz-reading="input">0%</b></span>
+            <span class="d-dz-key"><span data-en="Output">Отклик</span> <b data-dz-reading="output">0%</b></span>
+          </div>
+          <form class="d-dz-controls">
+            <label for="d-dz-input"><span data-en="Input deviation">Отклонение стика</span></label>
+            <input id="d-dz-input" data-dz-input type="range" min="0" max="100" value="0">
+            <label for="d-dz-inner"><span data-en="Inner dead zone">Внутренняя зона</span> <b data-dz-reading="inner">20%</b></label>
+            <input id="d-dz-inner" type="range" min="0" max="79" value="20">
+            <label for="d-dz-outer"><span data-en="Full response threshold">Порог полного отклика</span> <b data-dz-reading="outer">80%</b></label>
+            <input id="d-dz-outer" type="range" min="21" max="100" value="80">
+            <button type="reset" data-en="Reset">Сбросить</button>
+          </form>
+        </section>
+        <div class="d-story-copy">
+          <p class="kicker" data-en="Knowledge base">База знаний</p>
+          <h2 id="d-story-title" data-en="How to tune dead zones in games">Как убрать мёртвые зоны в играх</h2>
+          <p data-en="Learn how inner and outer dead zones affect stick response, and where to adjust them in-game or through Steam Input.">Разберитесь, как внутренняя и внешняя мёртвая зона влияют на отклик стика и где изменить их в игре или Steam Input.</p>
+          <details>
+            <summary data-en="Read the guide summary">Читать конспект</summary>
+            <p data-en="Check what your stick does at rest in the tester. If the game reacts to drift, increase the inner dead zone just enough to stop unwanted movement. The outer dead zone sets the point at which the stick reaches full input. If the game doesn’t expose these options, check the stick settings in Steam Input.">Проверьте, как ведёт себя отпущенный стик в тестере. Если игра реагирует на дрейф, увеличьте внутреннюю зону только до исчезновения лишнего движения. Внешняя зона определяет, на каком отклонении достигается максимальный ввод. Если игра не даёт настроить эти параметры, проверьте настройки стика в Steam Input.</p>
+            <a class="text-link" href="guides.html#guides" data-en="Open the knowledge base ↗">Перейти в базу знаний ↗</a>
+          </details>
+        </div>
+      </article>
+      <section class="d-news" aria-labelledby="d-news-title">
+        <h2 id="d-news-title" data-en="Manufacturer videos">Видео производителей</h2>
+        <div class="d-news-list" data-d-news><p data-en="Loading the feed…">Загрузка ленты…</p></div>
+      </section>
+    </div>
+
+    <section class="d-forza" aria-labelledby="d-forza-title">
+      <div class="surface-stamps surface-stamps-forza" aria-hidden="true">
+        <span class="surface-stamp stamp-skull stamp-primary"></span>
+        <span class="surface-stamp stamp-react stamp-secondary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <div class="wrap d-forza-inner">
+        <figure class="d-forza-image" data-d-forza-swipe><img src="assets/homepage-v2/home-d-forza.webp" width="1472" height="920" alt="" loading="lazy" decoding="async"></figure>
+        <div class="d-forza-copy" tabindex="0">
+          <h2 id="d-forza-title">Forza Hall</h2>
+          <div class="d-driver">
+            <img src="assets/teams/esv-emblem.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+            <div><h3 data-d-driver>ESV Aventra</h3><p data-d-team>Forza Motorsport · ESV</p></div>
+          </div>
+          <dl class="d-setup" data-d-setup></dl>
+          <div class="d-selector-controls d-forza-controls" role="group" aria-label="Участники Forza Hall" data-en-label="Forza Hall drivers">
+            <button type="button" data-d-driver-prev aria-label="Предыдущий участник" data-en-label="Previous driver">←</button>
+            <span class="d-position" role="status" data-d-driver-position>—</span>
+            <button type="button" data-d-driver-next aria-label="Следующий участник" data-en-label="Next driver">→</button>
+          </div>
+          <a class="button" href="index.html#forza" data-en="Browse community setups ↗">К настройкам сообщества ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
 
     <div id="view-catalog" class="view" hidden>
     <section class="block" id="reviews">
@@ -254,7 +464,7 @@
 
       <h3 class="lab-h">Принцип работы датчиков</h3>
       <div class="stk-sensors">
-        <article class="stk-card stk-card--pot">
+        <article id="stick-potentiometers" class="stk-card stk-card--pot">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-res" d="M59 65 A70 70 0 0 1 181 65"/>
             <path class="stk-res-in" d="M59 65 A70 70 0 0 1 181 65"/>
@@ -274,7 +484,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--hall">
+        <article id="stick-hall" class="stk-card stk-card--hall">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-field stk-field--1" d="M110 74 C106 112 134 112 130 74"/>
             <path class="stk-field stk-field--2" d="M102 72 C92 128 148 128 138 72"/>
@@ -297,7 +507,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--tmr">
+        <article id="stick-tmr" class="stk-card stk-card--tmr">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <path class="stk-field stk-field--1" d="M104 22 C66 36 66 92 104 106"/>
             <path class="stk-field stk-field--2" d="M96 20 C46 38 46 96 96 110"/>
@@ -324,7 +534,7 @@
           </ul>
         </article>
 
-        <article class="stk-card stk-card--ind">
+        <article id="stick-inductive" class="stk-card stk-card--ind">
           <svg class="stk-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
             <rect class="stk-pcb" x="36" y="104" width="168" height="6"/>
             <path class="stk-coil" d="M48 96 q8 -22 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
@@ -384,35 +594,35 @@
 
       <h3 class="lab-h stk-h">Актуальные модули стиков (2025–2026)</h3>
       <div class="stk-modules">
-        <article class="stk-card stk-mod">
+        <article id="stick-js13-js16" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/intrax.svg);--w:150px;right:-30px;bottom:-20px;transform:rotate(-14deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-07.svg);--w:110px;right:70px;bottom:-34px;transform:rotate(18deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR</span>
           <h4>K-Silver JS13 / JS16</h4>
           <p>Флагманские магниторезистивные модули актуального поколения: ставятся в Flydigi Vader 5S, Apex 6 и свежие ревизии кастомных падов.</p>
           <p>Чёткий ноль без программного сглаживания, линейный отклик на уровне ALPS и минимальный инпут-лаг.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-jh16" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/boxcut.svg);--w:150px;right:-24px;bottom:-26px;transform:rotate(12deg);opacity:0.14"></i><i style="background-image:url(images/bg-icon-14.svg);--w:115px;right:80px;bottom:-40px;transform:rotate(-16deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--dim">HALL</span>
           <h4>K-Silver JH16</h4>
           <p>Массовый модуль на эффекте Холла: встречается в Flydigi Vader 4 Pro, Apex 4/5 и ряде моделей GameSir.</p>
           <p>Не боится износа дорожек, но даёт лёгкую S-образную нелинейность у краёв хода, которую компенсируют кривыми в софте.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-gulikit-tmr" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/bg-icon-25.svg);--w:160px;right:-30px;bottom:-40px;transform:rotate(20deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-12.svg);--w:110px;right:90px;bottom:-30px;transform:rotate(-10deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR</span>
           <h4>Gulikit TMR</h4>
           <p>Готовые модули для апгрейда и топовых сборок, в том числе линейка модульных стиков для ZD Ultimate Legend и кастомных DualSense.</p>
           <p>Высокая плотность магнитного поля, низкое энергопотребление и сменные шляпки.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-ginfull" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/japansymbols.svg);--w:150px;right:-20px;bottom:-30px;transform:rotate(-16deg);opacity:0.14"></i><i style="background-image:url(images/bg-icon-20.svg);--w:110px;right:70px;bottom:-36px;transform:rotate(14deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--tmr">TMR / HALL</span>
           <h4>Ginfull TMR / Hall v5</h4>
           <p>Главный народный стандарт для перепайки и кастомизации штатных Sony DualSense и Xbox Series.</p>
           <p>Переводят стоковый геймпад на бесконтактные датчики с минимальной подстройкой центра.</p>
         </article>
-        <article class="stk-card stk-mod">
+        <article id="stick-rkjxv" class="stk-card stk-mod">
             <span class="stk-art" aria-hidden="true"><i style="background-image:url(images/bg-icon-05.svg);--w:170px;right:-34px;bottom:-30px;transform:rotate(20deg);opacity:0.13"></i><i style="background-image:url(images/bg-icon-28.svg);--w:115px;right:90px;bottom:-34px;transform:rotate(-12deg);opacity:0.12"></i></span>
           <span class="stk-chip-tag stk-chip-tag--dim">POT</span>
           <h4>ALPS RKJXV</h4>
@@ -477,8 +687,8 @@
         <a class="drv-row" href="https://store.steampowered.com/about/" target="_blank" rel="noopener" title="Подходит для: Xbox, PlayStation, Switch Pro, 8BitDo, Flydigi"><span class="drv-ico" aria-hidden="true">SI</span><span class="drv-main"><strong>Steam Input</strong><span class="drv-desc">Универсальная настройка геймпадов: переназначение, гироскоп, профили по играм</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://github.com/schmaldeo/DS4Windows/releases" target="_blank" rel="noopener" title="Подходит для: DualShock 4, DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DS</span><span class="drv-main"><strong>DS4Windows</strong><span class="drv-desc">Эмуляция Xbox 360 для DualShock 4 и DualSense: тачпад, гироскоп, макросы</span></span><span class="drv-tag">Эмулятор</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://apps.microsoft.com/detail/9nblggh30xj3" target="_blank" rel="noopener" title="Подходит для: Xbox Wireless, Elite Series 2, Adaptive"><span class="drv-ico" aria-hidden="true">XA</span><span class="drv-main"><strong>Xbox Accessories</strong><span class="drv-desc">Официальное приложение: кнопки, триггеры, стики и прошивка геймпадов Xbox</span></span><span class="drv-tag">Microsoft Store</span><span class="drv-btn">Открыть</span></a>
-        <a class="drv-row" href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener" title="Подходит для: DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DX</span><span class="drv-main"><strong>DualSenseX / DSX</strong><span class="drv-desc">Адаптивные триггеры, вибрация и световая панель DualSense на ПК</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Открыть</span></a>
-        <a class="drv-row" href="https://github.com/nefarius/HidHide/releases" target="_blank" rel="noopener" title="Подходит для: Любые HID-геймпады"><span class="drv-ico" aria-hidden="true">HH</span><span class="drv-main"><strong>HidHide</strong><span class="drv-desc">Скрывает физический геймпад от игр и убирает двойной ввод</span></span><span class="drv-tag">Драйвер</span><span class="drv-btn">Скачать</span></a>
+        <a class="drv-row" id="software-dsx" href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener" title="Подходит для: DualSense, DualSense Edge"><span class="drv-ico" aria-hidden="true">DX</span><span class="drv-main"><strong>DualSenseX / DSX</strong><span class="drv-desc">Адаптивные триггеры, вибрация и световая панель DualSense на ПК</span></span><span class="drv-tag">Steam</span><span class="drv-btn">Открыть</span></a>
+        <a class="drv-row" id="software-hidhide" href="https://github.com/nefarius/HidHide/releases" target="_blank" rel="noopener" title="Подходит для: Любые HID-геймпады"><span class="drv-ico" aria-hidden="true">HH</span><span class="drv-main"><strong>HidHide</strong><span class="drv-desc">Скрывает физический геймпад от игр и убирает двойной ввод</span></span><span class="drv-tag">Драйвер</span><span class="drv-btn">Скачать</span></a>
         <a class="drv-row" href="https://www.x360ce.com/" target="_blank" rel="noopener" title="Подходит для: Старые и бюджетные DirectInput-геймпады, рули"><span class="drv-ico" aria-hidden="true">XC</span><span class="drv-main"><strong>x360ce</strong><span class="drv-desc">Эмулятор XInput для старых DirectInput-геймпадов и рулей, ручной маппинг</span></span><span class="drv-tag">Эмулятор</span><span class="drv-btn">Открыть</span></a>
         <a class="drv-row" href="#testing" title="Подходит для: Все геймпады, определяемые Windows"><span class="drv-ico" aria-hidden="true">GT</span><span class="drv-main"><strong>Gamepad Tester Calibration</strong><span class="drv-desc">Калибровка через joy.cpl и проверка дрейфа и мёртвых зон в нашем тестере</span></span><span class="drv-tag">Онлайн</span><span class="drv-btn">Открыть</span></a>
         </div>
@@ -489,10 +699,10 @@
     <section class="block about-page">
       <article class="about-panel">
         <span class="about-eyebrow">О ПРОЕКТЕ</span>
-        <h2 class="about-title">База замеров, обзоров и настроек геймпадов</h2>
+        <h2 class="about-title">База обзоров, технологий и настроек геймпадов</h2>
         <p>Здесь собраны подробные обзоры и сравнения контроллеров для гоночных игр: от массовых моделей до кастомных решений на датчиках Холла и TMR. В каталоге нет рекламных интеграций и пересказа пресс-релизов: акцент сделан на реальных характеристиках, эргономике и поведении стиков и триггеров в игре.</p>
-        <p>В основе базы лежат замеры задержки по методике Gamepadla при подключении по проводу, 2.4 ГГц и Bluetooth, а также практический опыт использования в гоночной серии Forza Horizon. Помимо обзоров, на сайте доступны браузерный тестер стиков и курков, проверенные утилиты для Windows и таблица сетапов комьюнити Forza Hall.</p>
-        <p>Проект полностью открыт: исходный код, база контроллеров и таблица участников находятся в репозитории на GitHub. Добавить свой геймпад в Forza Hall, поделиться замером или предложить правку можно через Pull Request.</p>
+        <p>В основе базы лежат сведения о задержке при подключении по проводу, 2.4 ГГц и Bluetooth, а также практический опыт использования в гоночной серии Forza Horizon. Помимо обзоров, на сайте доступны браузерный тестер стиков и курков, проверенные утилиты для Windows и таблица сетапов комьюнити Forza Hall.</p>
+        <p>Проект полностью открыт: исходный код, база контроллеров и таблица участников находятся в репозитории на GitHub. Добавить свой геймпад в Forza Hall или предложить правку можно через Pull Request.</p>
         <div class="about-links">
           <a href="https://github.com/notdual1ty/gamepad-hub" target="_blank" rel="noopener">Открыть репозиторий на GitHub ↗</a>
           <a href="https://www.twitch.tv/dual1tyquell" target="_blank" rel="noopener">Канал на Twitch ↗</a>
@@ -609,12 +819,11 @@
   </footer>
 
   <script src="js/accessories-data.js?v=1"></script>
-  <script src="data.js?v=40"></script>
+  <script src="data.js?v=42"></script>
+  <script src="drivers.js?v=2"></script>
   <script src="sticks.js?v=1"></script>
-  <script src="webports.js?v=1"></script>
-  <script src="pitwall.js?v=3"></script>
-  <script src="youtube-feed.js?v=2"></script>
-  <script src="gamepad-tester.js?v=9"></script>
+  <script src="js/homepage-v2.js?v=4"></script>
+  <script src="gamepad-tester.js?v=11"></script>
 <script>(function(){var h=document.querySelector("body > header");if(!h)return;function s(){document.body.style.setProperty("--header-h",h.offsetHeight+"px")}s();window.addEventListener("resize",s);window.addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
   <script src="footer-comms.js?v=1"></script>
 </body>

@@ -1,0 +1,178 @@
+/* V2.8.2A: semantic palette experiment for Surface C. */
+:root[data-palette="original"],
+:root[data-palette="blue"] {
+  --color-surface-page: #0e1115;
+  --color-surface-bar: #0b0d10;
+  --color-surface-default: #151a20;
+  --color-surface-raised: #1d242b;
+  --color-surface-technical: #11171c;
+  --color-surface-field: #0b0d10;
+  --color-border: #60717f;
+  --color-border-technical: #738391;
+  --color-text-primary: #f3f5f7;
+  --color-text-secondary: #b7c1cc;
+  --color-text-helper: #8b98a6;
+  --color-text-heading: #f3f5f7;
+  --color-tech-value: #f3f5f7;
+  --color-accent: #38bdf8;
+  --color-on-accent: #08141c;
+  --color-accent-hover: #81d8fb;
+  --color-accent-active: #0ea5e9;
+  --color-selected-surface: #1d242b;
+  --color-focus: #38bdf8;
+  --color-signal-active: #38bdf8;
+  --color-signal-inactive: #738391;
+  --color-grid: #343e48;
+  --color-axis: #738391;
+  --color-input-value: #38bdf8;
+  --color-output-value: #f3f5f7;
+  --color-state-success: #65e6a8;
+  --color-state-warning: #f5c451;
+  --color-state-error: #ff7272;
+  --color-state-waiting: #94a3b8;
+  --color-diagram-ink: #0a0e12;
+  --color-diagram-deep: #22292f;
+  --color-diagram-mid: #333d45;
+  --color-diagram-steel: #68747d;
+  --color-diagram-light: #a9b5bc;
+  --color-photo-fallback: #222830;
+}
+
+:root[data-palette="turquoise"] {
+  --color-surface-page: #0e1115;
+  --color-surface-bar: #0b0d10;
+  --color-surface-default: #151a20;
+  --color-surface-raised: #1d242b;
+  --color-surface-technical: #11171c;
+  --color-surface-field: #0b0d10;
+  --color-border: #60717f;
+  --color-border-technical: #738391;
+  --color-text-primary: #f3f5f7;
+  --color-text-secondary: #b7c1cc;
+  --color-text-helper: #8b98a6;
+  --color-text-heading: #f3f5f7;
+  --color-tech-value: #f3f5f7;
+  --color-accent: #47d7bd;
+  --color-on-accent: #071615;
+  --color-accent-hover: #72e7d2;
+  --color-accent-active: #1fb99d;
+  --color-selected-surface: #1c2928;
+  --color-focus: #47d7bd;
+  --color-signal-active: #47d7bd;
+  --color-signal-inactive: #738391;
+  --color-grid: #343e48;
+  --color-axis: #738391;
+  --color-input-value: #47d7bd;
+  --color-output-value: #f1f7f5;
+  --color-state-success: #65e6a8;
+  --color-state-warning: #f5c451;
+  --color-state-error: #ff7272;
+  --color-state-waiting: #94a3b8;
+  --color-diagram-ink: #0a0e12;
+  --color-diagram-deep: #22292f;
+  --color-diagram-mid: #333d45;
+  --color-diagram-steel: #68747d;
+  --color-diagram-light: #a9b5bc;
+  --color-photo-fallback: #222830;
+}
+
+:root[data-palette="lime"] {
+  --color-surface-page: #0e1115;
+  --color-surface-bar: #0b0d10;
+  --color-surface-default: #151a20;
+  --color-surface-raised: #1d242b;
+  --color-surface-technical: #11171c;
+  --color-surface-field: #0b0d10;
+  --color-border: #60717f;
+  --color-border-technical: #738391;
+  --color-text-primary: #f3f5f7;
+  --color-text-secondary: #b7c1cc;
+  --color-text-helper: #8b98a6;
+  --color-text-heading: #f3f5f7;
+  --color-tech-value: #f3f5f7;
+  --color-accent: #c6eb46;
+  --color-on-accent: #11170a;
+  --color-accent-hover: #ddf77b;
+  --color-accent-active: #9fbe2a;
+  --color-selected-surface: #252d1c;
+  --color-focus: #c6eb46;
+  --color-signal-active: #c6eb46;
+  --color-signal-inactive: #738391;
+  --color-grid: #343e48;
+  --color-axis: #738391;
+  --color-input-value: #c6eb46;
+  --color-output-value: #f5f8ed;
+  --color-state-success: #70e0a0;
+  --color-state-warning: #f6c453;
+  --color-state-error: #ff7272;
+  --color-state-waiting: #aab59b;
+  --color-diagram-ink: #0a0e12;
+  --color-diagram-deep: #22292f;
+  --color-diagram-mid: #333d45;
+  --color-diagram-steel: #68747d;
+  --color-diagram-light: #a9b5bc;
+  --color-photo-fallback: #222830;
+}
+
+:root[data-palette] {
+  --bg: var(--color-surface-page);
+  --bar: var(--color-surface-bar);
+  --surface: var(--color-surface-default);
+  --raised: var(--color-surface-raised);
+  --line: var(--color-border);
+  --text: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --accent: var(--color-accent);
+  --accent-ink: var(--color-on-accent);
+}
+
+:root[data-palette] .concept-d {
+  --d-steel: var(--color-surface-default);
+  --d-panel: var(--color-surface-technical);
+  --d-ink: var(--color-surface-field);
+  --d-rule: var(--color-border-technical);
+  --d-grid: var(--color-grid);
+}
+
+:root[data-palette] :focus-visible { outline-color: var(--color-focus); }
+:root[data-palette] .logo-mark { background: var(--color-accent); box-shadow: 5px 0 0 var(--color-text-primary); }
+:root[data-palette] .button { border-color: var(--color-accent); color: var(--color-on-accent); background: var(--color-accent); }
+:root[data-palette] .button:hover { color: var(--color-on-accent); background: var(--color-accent-hover); }
+:root[data-palette] .d-search-input input:focus-visible { outline-color: var(--color-focus); }
+:root[data-palette] .d-search-row:hover,
+:root[data-palette] .d-search-row:focus { box-shadow: inset 2px 0 var(--color-accent); }
+:root[data-palette] .footer-stamp-mark path:last-child { fill: var(--color-accent); }
+
+/* Keep schematic SVGs technical while making their roles explicit. */
+:root[data-palette]:not([data-palette="original"]) .d-module-art > g:first-of-type { stroke: var(--color-diagram-ink); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#333d45"] { fill: var(--color-diagram-mid); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#333e47"] { fill: var(--color-diagram-mid); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#22292f"] { fill: var(--color-diagram-deep); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#222b32"] { fill: var(--color-diagram-deep); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#29343c"] { fill: var(--color-diagram-deep); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#414c55"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#424e56"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#4a5760"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#535e67"] { fill: var(--color-diagram-steel); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#68747d"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#76838c"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#79858d"] { fill: var(--color-diagram-steel); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#9ba6ad"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [fill="#a9b5bc"] { fill: var(--color-diagram-light); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#a9b5bc"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#bec6cb"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#c3cdd2"] { stroke: var(--color-diagram-light); }
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#76838c"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#79858d"],
+:root[data-palette]:not([data-palette="original"]) .d-module-art [stroke="#87949e"] { stroke: var(--color-border-technical); }
+
+/* Original is the V2.8.1 control. New palettes reduce decorative accent noise. */
+:root[data-palette="blue"] :is(.kicker, .d-garage-stats, .d-position, .d-search-count, .d-video-meta, .d-coordinate) {
+  color: var(--color-text-helper);
+}
+:root[data-palette="turquoise"] :is(.kicker, .d-garage-stats, .d-position, .d-search-count, .d-video-meta, .d-coordinate),
+:root[data-palette="lime"] :is(.kicker, .d-garage-stats, .d-position, .d-search-count, .d-video-meta, .d-coordinate) {
+  color: var(--color-text-helper);
+}
+
+:root[data-palette] .d-forza-image { background-color: var(--color-photo-fallback); }

@@ -1,0 +1,430 @@
+/* V2.8.1 surface system: one D page, selected by ?surface=a|b|c|rc2. */
+:root[data-surface="a"] {
+  --surface-asphalt-opacity: .12;
+  --surface-stamp-primary-opacity: .08;
+  --surface-stamp-secondary-opacity: .045;
+}
+:root[data-surface="b"] {
+  --surface-asphalt-opacity: .17;
+  --surface-stamp-primary-opacity: .12;
+  --surface-stamp-secondary-opacity: .065;
+}
+:root[data-surface="c"] {
+  --surface-asphalt-opacity: .15;
+  --surface-stamp-primary-opacity: .10;
+  --surface-stamp-secondary-opacity: .055;
+}
+:root[data-surface="rc2"] {
+  --surface-asphalt-opacity: .14;
+  --surface-stamp-primary-opacity: 0;
+  --surface-stamp-secondary-opacity: 0;
+}
+
+.concept-d .surface-stamps {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.concept-d .d-forza {
+  position: relative;
+}
+.concept-d .d-forza-inner {
+  position: relative;
+  z-index: 1;
+}
+.concept-d .surface-stamp {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: invert(1) grayscale(1) contrast(.82);
+  transform-origin: center;
+}
+.concept-d .stamp-primary { opacity: var(--surface-stamp-primary-opacity); }
+.concept-d .stamp-secondary { opacity: var(--surface-stamp-secondary-opacity); }
+.concept-d .stamp-17 { background-image: url("../../Prostreet_logo/bg-icon-17.svg"); }
+.concept-d .stamp-boxcut { background-image: url("../../Prostreet_logo/boxcut.svg"); }
+.concept-d .stamp-intrax { background-image: url("../../Prostreet_logo/intrax.svg"); }
+.concept-d .stamp-japan { background-image: url("../../Prostreet_logo/japansymbols.svg"); }
+.concept-d .stamp-skull { background-image: url("../../Prostreet_logo/skull_team_react.svg"); }
+.concept-d .stamp-react { background-image: url("../../Prostreet_logo/react.svg"); }
+
+.concept-d .d-collection,
+.concept-d .d-editorial {
+  position: relative;
+  isolation: isolate;
+}
+.concept-d .d-collection::before,
+.concept-d .d-editorial::before {
+  background-image: url("../assets/home-d-asphalt.webp");
+  background-repeat: repeat;
+  background-size: 960px auto;
+}
+.concept-d .d-collection::before { opacity: var(--surface-asphalt-opacity); }
+.concept-d .d-collection > .wrap,
+.concept-d .d-editorial > *:not(.surface-stamps) {
+  position: relative;
+  z-index: 1;
+}
+.concept-d .d-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+}
+
+/* Surface 01 stays technical and keeps all interactive instrumentation clean. */
+:root[data-surface="rc2"] .surface-stamps { display: none; }
+
+/* Surface 02 — quieter asphalt with edge marks and open content space. */
+:root[data-surface="a"] .surface-stamps-collection .stamp-17 {
+  inset: -8% -15% auto auto;
+  width: min(45vw, 560px);
+  height: 230px;
+  transform: rotate(7deg);
+}
+:root[data-surface="a"] .surface-stamps-collection .stamp-boxcut {
+  inset: auto auto 2% -10%;
+  width: min(30vw, 360px);
+  height: 120px;
+  transform: rotate(-8deg);
+}
+
+/* Surface 03 — stronger street composition without placing marks over photos. */
+:root[data-surface="b"] .surface-stamps-collection .stamp-17,
+:root[data-surface="c"] .surface-stamps-collection .stamp-17 {
+  inset: -12% -9% auto auto;
+  width: min(52vw, 680px);
+  height: 270px;
+  transform: rotate(8deg);
+}
+:root[data-surface="b"] .surface-stamps-collection .stamp-boxcut,
+:root[data-surface="c"] .surface-stamps-collection .stamp-boxcut {
+  inset: auto auto 4% -8%;
+  width: min(34vw, 430px);
+  height: 140px;
+  transform: rotate(-10deg);
+}
+:root[data-surface="b"] .surface-stamps-collection .stamp-intrax {
+  inset: 28% 38% auto auto;
+  width: 180px;
+  height: 80px;
+  transform: rotate(-5deg);
+}
+:root[data-surface="b"] .surface-stamps-editorial .stamp-17 {
+  inset: auto -12% 4% auto;
+  width: min(42vw, 520px);
+  height: 210px;
+  transform: rotate(-12deg);
+}
+:root[data-surface="b"] .surface-stamps-editorial .stamp-japan {
+  inset: 4% auto auto -7%;
+  width: 180px;
+  height: 110px;
+  transform: rotate(11deg);
+}
+
+:root[data-surface="c"] .d-editorial::before { opacity: .10; }
+:root[data-surface="c"] .surface-stamps-editorial .stamp-17 {
+  inset: auto -17% 6% auto;
+  width: min(38vw, 480px);
+  height: 190px;
+  transform: rotate(-11deg);
+}
+:root[data-surface="c"] .surface-stamps-editorial .stamp-japan {
+  inset: 5% auto auto -8%;
+  width: 160px;
+  height: 100px;
+  transform: rotate(8deg);
+}
+
+/* Forza marks live on the editorial copy panel, never on the car photograph. */
+:root[data-surface="c"] .d-forza-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:root[data-surface="c"] .d-forza-copy > :not(.surface-stamps) { position: relative; z-index: 1; }
+:root[data-surface="c"] .surface-stamps-forza .stamp-skull {
+  inset: auto -7% -16% auto;
+  width: min(31vw, 390px);
+  height: 270px;
+  transform: rotate(-8deg);
+}
+:root[data-surface="c"] .surface-stamps-forza .stamp-react {
+  inset: 11% 8% auto auto;
+  width: 190px;
+  height: 90px;
+  transform: rotate(5deg);
+}
+:root[data-surface="c"] .surface-stamps-forza .stamp-boxcut {
+  inset: auto auto 9% -9%;
+  width: 180px;
+  height: 70px;
+  transform: rotate(-7deg);
+}
+:root[data-surface="c"] .d-forza {
+  background: var(--bar) url("../assets/home-d-asphalt.webp") repeat;
+  background-size: 960px auto;
+}
+:root[data-surface="c"] .d-forza-copy { background: var(--d-steel); }
+:root[data-surface="c"] .site-footer {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-surface="c"] .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/home-d-asphalt.webp") repeat;
+  background-size: 960px auto;
+  opacity: .07;
+}
+
+/* Mobile keeps only one primary stamp per local composition. */
+@media (width < 768px) {
+  .concept-d .stamp-secondary { display: none; }
+  :root[data-surface="a"] .surface-stamps-collection .stamp-17,
+  :root[data-surface="b"] .surface-stamps-collection .stamp-17,
+  :root[data-surface="c"] .surface-stamps-collection .stamp-17 {
+    inset: -5% -28% auto auto;
+    width: 360px;
+    height: 150px;
+  }
+  :root[data-surface="b"] .d-editorial::before,
+  :root[data-surface="c"] .d-editorial::before { opacity: .08; }
+  :root[data-surface="c"] .surface-stamps-forza .stamp-skull {
+    inset: auto -18% -8% auto;
+    width: 250px;
+    height: 190px;
+  }
+}
+
+/* V2.8.2B: continuous asphalt variants D/E/F. */
+:root[data-surface="d"] {
+  --surface-global-asphalt-opacity: .06;
+  --surface-stamp-primary-opacity: .055;
+  --surface-stamp-secondary-opacity: .032;
+}
+:root[data-surface="e"] {
+  --surface-global-asphalt-opacity: .09;
+  --surface-stamp-primary-opacity: .085;
+  --surface-stamp-secondary-opacity: .048;
+}
+:root[data-surface="f"] {
+  --surface-global-asphalt-opacity: .12;
+  --surface-stamp-primary-opacity: .115;
+  --surface-stamp-secondary-opacity: .062;
+}
+
+:root[data-surface="d"] .concept-d,
+:root[data-surface="e"] .concept-d,
+:root[data-surface="f"] .concept-d {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+:root[data-surface="d"],
+:root[data-surface="e"],
+:root[data-surface="f"] {
+  overflow-x: hidden;
+}
+:root[data-surface="d"] .concept-d::before,
+:root[data-surface="e"] .concept-d::before,
+:root[data-surface="f"] .concept-d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/home-d-asphalt.webp") 50% 50% / 960px auto repeat;
+  opacity: var(--surface-global-asphalt-opacity);
+}
+:root[data-surface="d"] .concept-d > :is(main, .site-footer),
+:root[data-surface="e"] .concept-d > :is(main, .site-footer),
+:root[data-surface="f"] .concept-d > :is(main, .site-footer) {
+  position: relative;
+  z-index: 1;
+}
+:root[data-surface="d"] .concept-d > .site-header,
+:root[data-surface="e"] .concept-d > .site-header,
+:root[data-surface="f"] .concept-d > .site-header {
+  position: relative;
+  z-index: 2;
+}
+:root[data-surface="d"] .concept-d :is(.d-collection, .d-garage, .d-forza, .site-footer),
+:root[data-surface="e"] .concept-d :is(.d-collection, .d-garage, .d-forza, .site-footer),
+:root[data-surface="f"] .concept-d :is(.d-collection, .d-garage, .d-forza, .site-footer) {
+  background: transparent;
+}
+:root[data-surface="d"] .concept-d .d-collection::before,
+:root[data-surface="d"] .concept-d .d-editorial::before,
+:root[data-surface="d"] .concept-d .site-footer::before,
+:root[data-surface="e"] .concept-d .d-collection::before,
+:root[data-surface="e"] .concept-d .d-editorial::before,
+:root[data-surface="e"] .concept-d .site-footer::before,
+:root[data-surface="f"] .concept-d .d-collection::before,
+:root[data-surface="f"] .concept-d .d-editorial::before,
+:root[data-surface="f"] .site-footer::before {
+  display: none;
+}
+:root[data-surface="d"] .d-forza,
+:root[data-surface="e"] .d-forza,
+:root[data-surface="f"] .d-forza {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:root[data-surface="d"] .d-forza-inner,
+:root[data-surface="e"] .d-forza-inner,
+:root[data-surface="f"] .d-forza-inner {
+  position: relative;
+  z-index: 1;
+}
+:root[data-surface="d"] .surface-stamps-forza,
+:root[data-surface="e"] .surface-stamps-forza,
+:root[data-surface="f"] .surface-stamps-forza {
+  z-index: 0;
+  overflow: clip;
+}
+
+/* The additional mark is loaded only by D/E/F. */
+:root[data-surface="d"] .stamp-13,
+:root[data-surface="e"] .stamp-13,
+:root[data-surface="f"] .stamp-13 { background-image: url("../../Prostreet_logo/bg-icon-13.svg"); }
+
+/* D — one quiet surface with sparse edge marks. */
+:root[data-surface="d"] .surface-stamps-collection .stamp-17 {
+  inset: -9% -20% auto auto;
+  width: min(34vw, 460px);
+  height: 180px;
+  transform: rotate(7deg);
+}
+:root[data-surface="d"] .surface-stamps-forza .stamp-react {
+  inset: -16% 8% auto auto;
+  width: 220px;
+  height: 90px;
+  transform: rotate(5deg);
+}
+
+/* E — editorial edge groups with open space around content. */
+:root[data-surface="e"] .surface-stamps-collection .stamp-17 {
+  inset: -13% -13% auto auto;
+  width: min(47vw, 620px);
+  height: 245px;
+  transform: rotate(8deg);
+}
+:root[data-surface="e"] .surface-stamps-collection .stamp-13 {
+  inset: 12% auto auto -15%;
+  width: min(28vw, 340px);
+  height: 100px;
+  transform: rotate(-9deg);
+}
+:root[data-surface="e"] .surface-stamps-collection .stamp-boxcut {
+  inset: auto auto -9% -11%;
+  width: min(31vw, 390px);
+  height: 125px;
+  transform: rotate(-11deg);
+}
+:root[data-surface="e"] .surface-stamps-editorial .stamp-japan {
+  inset: 3% auto auto -9%;
+  width: 160px;
+  height: 100px;
+  transform: rotate(9deg);
+}
+:root[data-surface="e"] .surface-stamps-forza .stamp-react {
+  inset: -18% 10% auto auto;
+  width: 260px;
+  height: 110px;
+  transform: rotate(6deg);
+}
+:root[data-surface="e"] .surface-stamps-forza .stamp-skull {
+  inset: auto -12% -22% auto;
+  width: min(36vw, 450px);
+  height: 300px;
+  transform: rotate(-8deg);
+}
+:root[data-surface="e"] .surface-stamps-forza .stamp-boxcut {
+  inset: auto auto -12% -10%;
+  width: 210px;
+  height: 80px;
+  transform: rotate(-7deg);
+}
+
+/* F — larger, cropped street-culture groups with controlled density. */
+:root[data-surface="f"] .surface-stamps-collection .stamp-17 {
+  inset: -20% -12% auto auto;
+  width: min(58vw, 760px);
+  height: 310px;
+  transform: rotate(10deg);
+}
+:root[data-surface="f"] .surface-stamps-collection .stamp-13 {
+  inset: 18% auto auto -19%;
+  width: min(34vw, 430px);
+  height: 130px;
+  transform: rotate(-13deg);
+}
+:root[data-surface="f"] .surface-stamps-collection .stamp-boxcut {
+  inset: auto auto -13% -14%;
+  width: min(38vw, 470px);
+  height: 150px;
+  transform: rotate(-12deg);
+}
+:root[data-surface="f"] .surface-stamps-editorial .stamp-17 {
+  inset: auto -20% -13% auto;
+  width: min(48vw, 620px);
+  height: 250px;
+  transform: rotate(-12deg);
+}
+:root[data-surface="f"] .surface-stamps-editorial .stamp-japan {
+  inset: auto 31% 10% auto;
+  width: 170px;
+  height: 105px;
+  transform: rotate(-6deg);
+}
+:root[data-surface="f"] .surface-stamps-forza .stamp-skull {
+  inset: auto -18% -24% auto;
+  width: min(43vw, 560px);
+  height: 360px;
+  transform: rotate(-9deg);
+}
+:root[data-surface="f"] .surface-stamps-forza .stamp-react {
+  inset: -19% 5% auto auto;
+  width: 300px;
+  height: 125px;
+  transform: rotate(7deg);
+}
+:root[data-surface="f"] .surface-stamps-forza .stamp-13 {
+  inset: -10% auto auto -13%;
+  width: 300px;
+  height: 110px;
+  transform: rotate(-8deg);
+}
+:root[data-surface="f"] .surface-stamps-forza .stamp-boxcut {
+  inset: auto 27% -18% auto;
+  width: 210px;
+  height: 80px;
+  transform: rotate(8deg);
+}
+
+@media (width < 1200px) {
+  :root[data-surface="d"] .surface-stamps-collection .stamp-17,
+  :root[data-surface="e"] .surface-stamps-collection .stamp-17,
+  :root[data-surface="f"] .surface-stamps-collection .stamp-17 { width: 420px; }
+  :root[data-surface="f"] .surface-stamps-editorial .stamp-17 { display: none; }
+  :root[data-surface="f"] .surface-stamps-forza .stamp-skull { width: 360px; }
+}
+@media (width < 768px) {
+  :root[data-surface="d"] .concept-d::before,
+  :root[data-surface="e"] .concept-d::before,
+  :root[data-surface="f"] .concept-d::before { opacity: .05; }
+  :root[data-surface="d"] .surface-stamps,
+  :root[data-surface="e"] .surface-stamps,
+  :root[data-surface="f"] .surface-stamps { display: none; }
+}

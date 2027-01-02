@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru" data-description-en="Gamepad Hub: a personal controller collection, stick technology, accessories and Forza setups.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Gamepad Hub: личная коллекция контроллеров, технологии стиков, аксессуары и настройки Forza.">
+  <title>Геймпады и технологии — Gamepad Hub</title>
+  <link rel="alternate" hreflang="ru" href="home-d.html?lang=ru">
+  <link rel="alternate" hreflang="en" href="home-d.html?lang=en">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/home-a.css">
+  <link rel="stylesheet" href="css/home-d.css">
+  <link rel="stylesheet" href="css/surface-system.css">
+  <link rel="stylesheet" href="css/palette-system.css">
+  <link rel="stylesheet" href="css/typography-system.css">
+  <script>
+    const query = new URLSearchParams(location.search);
+    const requestedSurface = query.get("surface");
+    const requestedPalette = query.get("palette");
+    const requestedType = query.get("type");
+    document.documentElement.dataset.surface = ["a", "b", "c", "d", "e", "f", "rc2"].includes(requestedSurface) ? requestedSurface : "e";
+    document.documentElement.dataset.palette = ["original", "blue", "turquoise", "lime"].includes(requestedPalette) ? requestedPalette : "blue";
+    document.documentElement.dataset.type = ["original", "evolution", "editorial", "motorsport"].includes(requestedType) ? requestedType : "editorial";
+    const legacyFonts = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Russo+One&display=swap";
+    const fontSources = {
+      original: legacyFonts,
+      evolution: legacyFonts,
+      editorial: "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Russo+One&display=swap",
+      motorsport: "https://fonts.googleapis.com/css2?family=Exo+2:wght@800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    };
+    if (fontSources[document.documentElement.dataset.type]) {
+      const fontLink = document.createElement("link");
+      fontLink.rel = "stylesheet";
+      fontLink.href = fontSources[document.documentElement.dataset.type];
+      fontLink.dataset.typographyFonts = document.documentElement.dataset.type;
+      document.head.append(fontLink);
+    }
+  </script>
+  <script src="js/shared.js" defer></script>
+  <link rel="stylesheet" href="css/search-ui.css">
+  <script type="module" src="js/home-d.js"></script>
+  <script type="module" src="js/search-ui.mjs"></script>
+  <script src="js/home-d-deadzone.js" defer></script>
+</head>
+<body class="concept concept-d">
+  <header class="site-header" data-shell="header"></header>
+  <noscript><p class="wrap">Переключение моделей, поиск и тестер требуют JavaScript. / Enable JavaScript for model selection, search and the gamepad tester.</p></noscript>
+  <main id="main">
+    <section class="a-hero" aria-labelledby="d-hero-title">
+      <div class="a-car" aria-hidden="true"></div>
+      <div class="wrap a-hero-inner">
+        <div class="a-copy">
+          <p class="kicker" data-en="An independent gamepad site">Авторский портал о геймпадах</p>
+          <h1 id="d-hero-title" data-en="Gamepads and technology">Геймпады и технологии</h1>
+          <p class="lede" data-en="A personal collection, hands-on reviews and practical setup guides.">Личная коллекция, обзоры и практические инструкции по настройке геймпадов.</p>
+          <div class="d-search" data-component="search">
+            <form class="local-search" role="search" action="../index.html#catalog" method="get" data-global-search>
+              <label for="model-query" data-en="Search models and sections">Поиск по моделям и разделам</label>
+              <div class="search-field">
+                <div class="d-search-input">
+                  <input id="model-query" name="q" type="search" placeholder="Apex 5, DualSense…" autocomplete="off" maxlength="160" aria-controls="d-search-panel">
+                  <button class="d-search-clear" type="button" aria-label="Очистить запрос" data-en-label="Clear query" hidden>×</button>
+                </div>
+                <button type="submit" class="button" data-en="Search">Найти</button>
+              </div>
+            </form>
+            <section id="d-search-panel" class="d-search-panel" popover="manual" hidden aria-label="Результаты поиска" data-en-label="Search results">
+              <div class="d-search-mobile-bar" hidden>
+                <button class="d-search-close" type="button">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+                  <span data-en="Close search">Закрыть поиск</span>
+                </button>
+              </div>
+              <div class="d-search-scroll">
+                <p class="d-search-status" role="status"></p>
+                <div class="d-search-results"></div>
+                <button class="d-search-more" type="button" hidden></button>
+              </div>
+              <p class="d-search-keys"><kbd>↑</kbd> <kbd>↓</kbd> <span data-en="Select">Выбор</span> <kbd>Enter</kbd> <span data-en="Open">Открыть</span> <kbd>Esc</kbd> <span data-en="Close">Закрыть</span></p>
+            </section>
+          </div>
+          <a class="text-link" href="#d-bench" data-en="Open the tester">Открыть тестер</a>
+        </div>
+      </div>
+    </section>
+    <section class="d-collection" aria-labelledby="d-collection-title">
+      <div class="surface-stamps surface-stamps-collection" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-intrax stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <div class="wrap">
+        <div class="d-section-head">
+          <h2 id="d-collection-title" data-en="My Collection">Моя коллекция</h2>
+          <a class="text-link" href="../index.html#catalog" data-en="Browse the catalog ↗">Весь каталог ↗</a>
+        </div>
+        <div class="d-selection" id="d-selection">
+          <div class="d-portrait" data-d-swipe>
+            <img src="../apex5.webp" alt="Flydigi Apex 5" width="960" height="794" loading="lazy" decoding="async" data-d-portrait>
+          </div>
+          <div class="d-model-copy" data-d-copy>
+            <p class="kicker" data-d-brand>Flydigi</p>
+            <h3 data-d-name>Apex 5</h3>
+            <dl class="d-passport" data-d-passport></dl>
+            <a class="button" href="../gamepad-apex5.html" data-d-link><span data-en="Open review ↗">Открыть обзор ↗</span></a>
+          </div>
+        </div>
+        <div class="d-selector">
+          <div class="d-thumbs" role="group" aria-label="Выбор геймпада" data-en-label="Choose a controller"></div>
+          <div class="d-selector-controls">
+            <button type="button" data-d-prev aria-label="Предыдущая модель" data-en-label="Previous model">←</button>
+            <span class="d-position" data-d-position>—</span>
+            <button type="button" data-d-next aria-label="Следующая модель" data-en-label="Next model">→</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" data-d-announcement></p>
+      </div>
+    </section>
+
+    <div class="wrap d-technical">
+      <section class="d-tech" aria-labelledby="d-tech-title">
+        <h2 id="d-tech-title" data-en="Stick technology">Технологии стиков</h2>
+        <div class="d-diagram" data-d-diagram="hall">
+          <svg class="d-module-art" viewBox="0 0 560 266" aria-hidden="true">
+            <defs>
+              <pattern id="d-module-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path class="d-grid-line" d="M20 0H0V20"/></pattern>
+            </defs>
+            <rect width="560" height="266" fill="url(#d-module-grid)"/>
+            <g stroke="#0a0e12" stroke-width="1.5" stroke-linejoin="round">
+              <!-- Base and solder terminals -->
+              <path fill="#333d45" d="m77 191 117-43 110 44-119 47z"/>
+              <path fill="#22292f" d="M77 191v17l108 44v-13zm108 48v13l119-47v-13z"/>
+              <path fill="none" stroke="#a9b5bc" stroke-width="4" d="M98 211v14l4 2m12-9v14l4 2m12-9v14l4 2m109-19v14l4-2m13-19v14l4-2m13-19v14l4-2"/>
+              <!-- Metal cage: far sides and stamped top plate -->
+              <path fill="#79858d" d="m105 126 86-34 91 37-87 35z"/>
+              <path fill="#22292f" d="m105 126 90 38 87-35-20 27-66 28-68-27z"/>
+              <path fill="#9ba6ad" d="m105 126 90 38 87-35-3 13-84 34-88-37z"/>
+              <path fill="#68747d" d="m107 139 18 7v45l9 10v12l-27-11zm153 11 19-8v62l-27 11v-13l8-10z"/>
+              <path fill="#76838c" d="m183 170 12 6 13-6v62l-13 6-12-5z"/>
+              <path fill="none" stroke="#bec6cb" d="m110 129 84 34 83-33m-87 49v50m74-77v29m-153-37v30"/>
+              <!-- Orthogonal gimbal and centering mechanism, shown through the opening -->
+              <path fill="#414c55" d="m120 164 30-7 75 29-19 10-87-26zm137-4-25-10-73 29 18 9 80-24z"/>
+              <path fill="#535e67" d="M180 190q14-7 29 0v9q-15 9-29 0z"/>
+              <path fill="none" stroke="#c3cdd2" d="M181 199q13 7 28 0m-28 4q13 7 28 0m-28 4q13 7 28 0m-28 4q13 7 28 0"/>
+              <ellipse cx="195" cy="216" rx="20" ry="6" fill="#424e56"/>
+              <!-- Two side sensor housings -->
+              <path fill="#333e47" d="m93 160 14-7 53 24-13 8-54-23z"/>
+              <path fill="#4a5760" d="m93 160 54 25v29l-11 5-43-20-5-9v-24z"/>
+              <path fill="#29343c" d="m147 185 13-8v33l-13 4z"/>
+              <ellipse cx="116" cy="187" rx="12" ry="15" transform="rotate(-31 116 187)" fill="#2b353d" stroke="#76838c"/>
+              <path fill="#333e47" d="m223 179 56-23 13 7-56 24z"/>
+              <path fill="#4a5760" d="m236 187 56-24 5 5v25l-6 10-45 19-10-5z"/>
+              <path fill="#29343c" d="m223 179 13 8v30l-13-6z"/>
+              <ellipse cx="268" cy="189" rx="12" ry="15" transform="rotate(31 268 189)" fill="#2b353d" stroke="#76838c"/>
+              <!-- Shaft and detached thumb cap -->
+              <ellipse cx="194" cy="137" rx="21" ry="9" fill="#12191e" stroke="#79858d"/>
+              <path fill="#414c55" d="M185 84h18v50q-9 7-18 0z"/>
+              <ellipse cx="194" cy="84" rx="9" ry="4" fill="#78858e"/>
+              <path fill="none" stroke="#a9b5bc" d="M189 92v39"/>
+              <path fill="#222b32" d="M158 36h72v12c0 12-16 20-36 20s-36-8-36-20z"/>
+              <ellipse cx="194" cy="36" rx="36" ry="13" fill="#414c55" stroke="#87949e"/>
+              <ellipse cx="194" cy="35" rx="26" ry="8" fill="#333d45" stroke="#586672"/>
+              <path fill="none" stroke="#68747d" d="M165 45v9m7-6v11m8-8v11m9-10v12m10-12v12m10-13v11m8-14v11m7-14v9"/>
+              <path fill="none" stroke="#a9b5bc" stroke-dasharray="2 3" d="M194 69v10"/>
+            </g>
+            <g class="d-module-leads">
+              <g data-lead="cap"><path d="M158 38h-40l-27-17H55"/><circle cx="158" cy="38" r="3"/><circle cx="45" cy="21" r="10"/><text x="45" y="21">1</text></g>
+              <g data-lead="shaft"><path d="M185 104h-55L93 77H62"/><circle cx="185" cy="104" r="3"/><circle cx="52" cy="77" r="10"/><text x="52" y="77">2</text></g>
+              <g data-lead="mechanics"><path d="M158 177l-26-30H64"/><circle cx="158" cy="177" r="3"/><circle cx="54" cy="147" r="10"/><text x="54" y="147">3</text></g>
+              <g data-lead="base"><path d="M167 234l-35 17H62"/><circle cx="167" cy="234" r="3"/><circle cx="52" cy="251" r="10"/><text x="52" y="251">5</text></g>
+              <g data-lead="sensor"><path d="M268 189h37l13-21h12m20 0h4"/><circle cx="268" cy="189" r="3"/><circle cx="340" cy="168" r="10"/><text x="340" y="168">4</text></g>
+            </g>
+            <!-- One axis, with alternative sensing principles (not package drawings). -->
+            <g class="d-module-inset">
+              <rect x="354" y="26" width="190" height="206"/>
+              <path d="M354 66h190"/>
+              <text class="d-inset-title" x="369" y="51" data-en="SENSOR · 1 AXIS">ДАТЧИК · 1 ОСЬ</text>
+              <g class="d-sensor-pot">
+                <path class="d-sensor-metal" d="M397 152a54 54 0 0 1 104 0l-10 3a44 44 0 0 0-84 0z"/>
+                <path d="M402 155v22h-16m110-22v22h16m-63-14v27"/>
+                <circle cx="449" cy="163" r="7"/>
+                <path class="d-sensor-active" d="m449 163-19-42"/>
+                <circle class="d-sensor-active" cx="430" cy="121" r="3"/>
+                <text x="449" y="213" data-en="Track + wiper">Дорожка + ползунок</text>
+              </g>
+              <g class="d-sensor-magnet">
+                <path d="M449 78v13"/>
+                <rect class="d-sensor-metal" x="417" y="91" width="64" height="27"/>
+                <path d="M449 91v27"/>
+                <text x="433" y="105" dominant-baseline="central">N</text>
+                <text x="465" y="105" dominant-baseline="central">S</text>
+                <path class="d-sensor-active" stroke-dasharray="3 4" d="M421 121q28 35 56 0m-63-1q35 59 70 0"/>
+              </g>
+              <g class="d-sensor-hall">
+                <path class="d-sensor-metal" d="M405 152h88v32h-88z"/>
+                <path d="M418 184v10m31-10v10m31-10v10"/>
+                <path class="d-sensor-active" d="M423 168h52m-7-5 7 5-7 5"/>
+                <text x="449" y="213" data-en="Hall voltage">Напряжение Холла</text>
+              </g>
+              <g class="d-sensor-tmr">
+                <path class="d-sensor-metal" d="M407 151h84v12h-84zm0 23h84v12h-84z"/>
+                <path class="d-sensor-active" d="M407 168h84"/>
+                <path d="m437 161 24-8m-7 0h7l-4 5m-20 22h24m-6-3 6 3-6 3"/>
+                <text x="449" y="213" data-en="Tunnel junction">Туннельный переход</text>
+              </g>
+            </g>
+          </svg>
+          <div class="d-callouts" role="group" aria-label="Компоненты" data-en-label="Components">
+            <button type="button" data-d-part="cap"><span aria-hidden="true">1</span><b data-en="Cap">Шляпка</b></button>
+            <button type="button" data-d-part="shaft"><span aria-hidden="true">2</span><b data-en="Shaft">Шток</b></button>
+            <button type="button" data-d-part="mechanics"><span aria-hidden="true">3</span><b data-en="Gimbal">Механика</b></button>
+            <button type="button" data-d-part="sensor"><span aria-hidden="true">4</span><b data-en="Sensor">Датчик</b></button>
+            <button type="button" data-d-part="base"><span aria-hidden="true">5</span><b data-en="Base">Основание</b></button>
+          </div>
+          <p class="d-diagram-caption" data-en="Typical module with a partial cutaway and enlarged sensor · not to scale">Типовой модуль с частичным разрезом и увеличенным датчиком · не в масштабе</p>
+        </div>
+        <div class="d-tech-copy">
+          <div class="d-tech-switch" role="group" aria-label="Технология датчика" data-en-label="Sensor technology">
+            <button type="button" data-d-tech="pot" data-en="Potentiometer">Потенциометр</button>
+            <button type="button" data-d-tech="hall" data-en="Hall Effect">Датчик Холла</button>
+            <button type="button" data-d-tech="tmr">TMR</button>
+          </div>
+          <p data-d-tech-info></p>
+          <p class="d-tech-reference" data-d-tech-reference></p>
+          <p class="d-part-detail" role="status" data-d-part-info></p>
+          <details class="d-tech-sources">
+            <summary data-en="References and module photo">Источники и фото модуля</summary>
+            <p><a href="https://tech.alpsalpine.com/e/products/detail/RKJXV1220001/">Alps Alpine RKJXV</a> · <a href="https://www.ifixit.com/Guide/DualSense%2BJoystick%2BReplacement/142488" data-en="DualSense teardown">Разборка DualSense</a></p>
+            <p><a href="https://www.gulikit.com/productinfo/945307.html" data-en="GuliKit Hall module for Joy-Con">Модуль Холла GuliKit для Joy-Con</a> · <a href="https://www.ti.com/document-viewer/lit/html/sbaa512" data-en="Texas Instruments: Hall sensing">Texas Instruments: эффект Холла</a></p>
+            <p><a href="https://www.gulikit.com/productinfo/1251251.html">GuliKit TMR</a> · <a href="https://www.micronas.tdk.com/en/technologies/about-tmr-angle-sensors" data-en="TDK: tunnel magnetoresistance">TDK: туннельное магнитосопротивление</a></p>
+            <figure>
+              <img src="assets/home-d-pot-module.png" width="250" height="295" loading="lazy" decoding="async" alt="Вид сбоку: металлическая рамка, потенциометр и выводы на плате" data-en-alt="Side view: metal frame, potentiometer and terminals on a board">
+              <figcaption><span data-en="Example potentiometer module (not an identified RKJXV). Photo rotated.">Пример потенциометрического модуля (модель не установлена). Фото повёрнуто.</span>
+                <a href="https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Joystick_Anal%C3%B3gico_(Vista_Lateral).png">Luiz Augusto Souza de Mesquita</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption>
+            </figure>
+          </details>
+        </div>
+        <a class="text-link" href="../index.html#testing" data-en="Explore stick technology ↗">Подробнее о стиках ↗</a>
+      </section>
+
+      <section class="d-bench" id="d-bench" aria-labelledby="d-bench-title">
+        <h2 id="d-bench-title">GH Input Monitor</h2>
+        <div class="d-bench-display">
+          <p class="d-device" role="status" data-d-device data-en="Waiting for a controller">Ожидание подключения</p>
+          <div class="d-stick-pair">
+            <figure class="d-stick">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="63"/><circle class="d-stick-inner" cx="70" cy="70" r="32"/>
+                <path d="M7 70h126M70 7v126M25 25l9 9m72 72 9 9M25 115l9-9m72-72 9-9"/>
+                <circle class="d-axis-dot" data-axis="left" cx="70" cy="70" r="5" hidden/>
+              </svg>
+              <figcaption><span data-en="Left stick">Левый стик</span><span class="d-coordinate" data-coordinate="left">X — · Y —</span></figcaption>
+            </figure>
+            <figure class="d-stick">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="63"/><circle class="d-stick-inner" cx="70" cy="70" r="32"/>
+                <path d="M7 70h126M70 7v126M25 25l9 9m72 72 9 9M25 115l9-9m72-72 9-9"/>
+                <circle class="d-axis-dot" data-axis="right" cx="70" cy="70" r="5" hidden/>
+              </svg>
+              <figcaption><span data-en="Right stick">Правый стик</span><span class="d-coordinate" data-coordinate="right">X — · Y —</span></figcaption>
+            </figure>
+          </div>
+          <div class="d-triggers">
+            <div><label for="d-lt">LT</label><progress id="d-lt" max="1" value="0" hidden></progress><output for="d-lt">—</output></div>
+            <div><label for="d-rt">RT</label><progress id="d-rt" max="1" value="0" hidden></progress><output for="d-rt">—</output></div>
+          </div>
+        </div>
+        <p class="d-bench-hint" data-d-hint data-en="Connect a controller and press any button on it.">Подключите геймпад и нажмите на нём любую кнопку.</p>
+        <a class="text-link" href="../tester.html" data-en="Full gamepad tester ↗">Полный тестер ↗</a>
+      </section>
+    </div>
+
+    <section class="d-garage" aria-labelledby="d-garage-title">
+      <img class="d-garage-photo" src="assets/rack-scene-angle.jpg"
+        srcset="assets/home-d-garage-compact.webp 960w, assets/rack-scene-angle.jpg 1579w"
+        sizes="(width < 768px) 100vw, (width < 1200px) 61vw, min(58vw, calc(50vw + 112px))" alt="" width="1579" height="879" loading="lazy" decoding="async">
+      <div class="wrap d-garage-inner">
+        <div class="d-garage-copy">
+          <h2 id="d-garage-title" data-en="Accessory garage">Гараж аксессуаров</h2>
+          <p data-en="Thumbsticks and caps, grips, cases and charging docks on the interactive Gamepad Hub rack.">Сменные стики и накладки, грипсы, кейсы и зарядные станции — на интерактивной стойке Gamepad Hub.</p>
+          <p class="d-garage-stats" data-d-garage-stats hidden></p>
+          <a class="button" href="../accesories.html" data-en="Enter the garage ↗">Войти в гараж ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap d-editorial">
+      <div class="surface-stamps surface-stamps-editorial" aria-hidden="true">
+        <span class="surface-stamp stamp-17 stamp-primary"></span>
+        <span class="surface-stamp stamp-japan stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <article class="d-story" aria-labelledby="d-story-title">
+        <section class="d-deadzone" data-d-deadzone aria-labelledby="d-dz-title">
+          <h3 id="d-dz-title" data-en="Dead zone demo">Демонстрация мёртвых зон</h3>
+          <p data-en="Simplified radial model. Games may process input differently. This demo does not change controller settings.">Упрощённая радиальная модель. Игры могут обрабатывать ввод иначе. Демонстрация не меняет настройки контроллера.</p>
+          <div class="d-dz-plots">
+            <div class="d-dz-pad" data-dz-pad aria-hidden="true">
+              <svg viewBox="0 0 160 160">
+                <circle class="d-plot-edge" cx="80" cy="80" r="68"/>
+                <circle class="d-dz-outer" data-dz-outer-ring cx="80" cy="80" r="54.4"/>
+                <circle class="d-dz-inner" data-dz-inner-ring cx="80" cy="80" r="13.6"/>
+                <path class="d-grid-line" d="M12 80h136M80 12v136"/>
+                <line class="d-dz-vector" data-dz-vector x1="80" y1="80" x2="80" y2="80"/>
+                <circle class="d-dz-input" data-dz-pointer cx="80" cy="80" r="6"/>
+              </svg>
+              <span class="d-dz-grab" data-dz-grab></span>
+            </div>
+            <svg class="d-dz-graph" viewBox="0 0 170 160" aria-hidden="true">
+              <path class="d-grid-line" d="M26 27h128M26 51h128M26 75h128M26 99h128M58 27v96m32-96v96m32-96v96m32-96v96"/>
+              <path class="d-plot-edge" d="M26 27v96h128"/>
+              <path class="d-dz-curve" data-dz-curve d="M26 123H51.6L128.4 27H154"/>
+              <circle class="d-dz-sample" data-dz-sample cx="26" cy="123" r="4"/>
+              <text x="2" y="15" data-en="Output · %">Отклик · %</text>
+              <text x="1" y="31">100</text><text x="15" y="128">0</text><text x="133" y="138">100</text>
+              <text x="154" y="155" text-anchor="end" data-en="Input · %">Ввод · %</text>
+            </svg>
+          </div>
+          <div class="d-dz-readings">
+            <span class="d-dz-key"><span data-en="Input">Ввод</span> <b data-dz-reading="input">0%</b></span>
+            <span class="d-dz-key"><span data-en="Output">Отклик</span> <b data-dz-reading="output">0%</b></span>
+          </div>
+          <form class="d-dz-controls">
+            <label for="d-dz-input"><span data-en="Input deviation">Отклонение стика</span></label>
+            <input id="d-dz-input" data-dz-input type="range" min="0" max="100" value="0">
+            <label for="d-dz-inner"><span data-en="Inner dead zone">Внутренняя зона</span> <b data-dz-reading="inner">20%</b></label>
+            <input id="d-dz-inner" type="range" min="0" max="79" value="20">
+            <label for="d-dz-outer"><span data-en="Full response threshold">Порог полного отклика</span> <b data-dz-reading="outer">80%</b></label>
+            <input id="d-dz-outer" type="range" min="21" max="100" value="80">
+            <button type="reset" data-en="Reset">Сбросить</button>
+          </form>
+        </section>
+        <div class="d-story-copy">
+          <p class="kicker" data-en="Knowledge base">База знаний</p>
+          <h2 id="d-story-title" data-en="How to tune dead zones in games">Как убрать мёртвые зоны в играх</h2>
+          <p data-en="Learn how inner and outer dead zones affect stick response, and where to adjust them in-game or through Steam Input.">Разберитесь, как внутренняя и внешняя мёртвая зона влияют на отклик стика и где изменить их в игре или Steam Input.</p>
+          <details>
+            <summary data-en="Read the guide summary">Читать конспект</summary>
+            <p data-en="Check what your stick does at rest in the tester. If the game reacts to drift, increase the inner dead zone just enough to stop unwanted movement. The outer dead zone sets the point at which the stick reaches full input. If the game doesn’t expose these options, check the stick settings in Steam Input.">Проверьте, как ведёт себя отпущенный стик в тестере. Если игра реагирует на дрейф, увеличьте внутреннюю зону только до исчезновения лишнего движения. Внешняя зона определяет, на каком отклонении достигается максимальный ввод. Если игра не даёт настроить эти параметры, проверьте настройки стика в Steam Input.</p>
+            <a class="text-link" href="../guides.html#guides" data-en="Open the knowledge base ↗">Перейти в базу знаний ↗</a>
+          </details>
+        </div>
+      </article>
+      <section class="d-news" aria-labelledby="d-news-title">
+        <h2 id="d-news-title" data-en="Manufacturer videos">Видео производителей</h2>
+        <div class="d-news-list" data-d-news><p data-en="Loading the feed…">Загрузка ленты…</p></div>
+      </section>
+    </div>
+
+    <section class="d-forza" aria-labelledby="d-forza-title">
+      <div class="surface-stamps surface-stamps-forza" aria-hidden="true">
+        <span class="surface-stamp stamp-skull stamp-primary"></span>
+        <span class="surface-stamp stamp-react stamp-secondary"></span>
+        <span class="surface-stamp stamp-boxcut stamp-secondary"></span>
+        <span class="surface-stamp stamp-13 stamp-secondary"></span>
+      </div>
+      <div class="wrap d-forza-inner">
+        <figure class="d-forza-image" data-d-forza-swipe><img src="assets/home-d-forza.webp" width="1472" height="920" alt="" loading="lazy" decoding="async"></figure>
+        <div class="d-forza-copy" tabindex="0">
+          <h2 id="d-forza-title">Forza Hall</h2>
+          <div class="d-driver">
+            <img src="../assets/teams/esv-emblem.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+            <div><h3 data-d-driver>ESV Aventra</h3><p data-d-team>Forza Motorsport · ESV</p></div>
+          </div>
+          <dl class="d-setup" data-d-setup></dl>
+          <div class="d-selector-controls d-forza-controls" role="group" aria-label="Участники Forza Hall" data-en-label="Forza Hall drivers">
+            <button type="button" data-d-driver-prev aria-label="Предыдущий участник" data-en-label="Previous driver">←</button>
+            <span class="d-position" role="status" data-d-driver-position>—</span>
+            <button type="button" data-d-driver-next aria-label="Следующий участник" data-en-label="Next driver">→</button>
+          </div>
+          <a class="button" href="../index.html#forza" data-en="Browse community setups ↗">К настройкам сообщества ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+  <template id="d-footer-icons">
+    <svg class="footer-stamp-mark" viewBox="0 0 40 28" width="40" height="28" role="img" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="39" height="27" rx="6" fill="none" stroke="rgba(255,255,255,0.16)"/><path d="M15 8H9.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 9.5 20H15v-5h-3.5" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M19 8v12M19 14h6.5M25.5 8v12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="square"/><path d="M27 20L32 8h2.5l-5 12z" fill="#38bdf8"/></svg>
+    <svg class="comms-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+    <svg class="comms-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.3 3 3 6.4v13.1h4.5V22h2.6l2.5-2.5h3.7L21 14.9V3H4.3zm14.9 10.9-2.9 2.9h-4.6l-2.5 2.5v-2.5H6.7V4.8h12.5v9.1zM16.3 8v4.8h-1.8V8h1.8zm-4.8 0v4.8H9.7V8h1.8z"/></svg>
+  </template>
+</body>
+</html>

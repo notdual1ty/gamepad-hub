@@ -106,54 +106,105 @@ function tag(xml, name) {
   return m ? decode(m[1]).trim() : '';
 }
 
-function parse(xml, channel) {
-  var out = [], re = /<entry>([\s\S]*?)<\/entry>/g, m;
+function parseFeed(xml, channel, perChannel) {
+  if (typeof xml !== 'string' || !/<feed(?:\s|>)/.test(xml) || !/<\/feed>/.test(xml)) throw new Error('invalid XML');
+  if ((xml.match(/<entry(?:\s|>)/g) || []).length !== (xml.match(/<\/entry>/g) || []).length) throw new Error('invalid XML entries');
+  var out = [], entryCount = 0, re = /<entry>([\s\S]*?)<\/entry>/g, m;
   var chTitle = tag(xml.split('<entry>')[0], 'title') || channel.name;
   while ((m = re.exec(xml))) {
+    entryCount++;
     var e = m[1], id = tag(e, 'yt:videoId'), title = tag(e, 'title'), pub = tag(e, 'published');
     var link = /<link[^>]*rel="alternate"[^>]*href="([^"]+)"/.exec(e);
     var url = link ? decode(link[1]) : 'https://www.youtube.com/watch?v=' + id;
     if (!id || !title || !pub) continue;
     if (/\/shorts\//.test(url) || !passes(title, channel)) continue;
-    out.push({
-      videoId: id, title: title, publishedAt: pub, url: url,
+    var item = { videoId: id, title: title, publishedAt: pub, url: url,
       thumbnail: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
       channelName: channel.name || chTitle,
-      channelUrl: 'https://www.youtube.com/channel/' + channel.id
-    });
+      channelUrl: 'https://www.youtube.com/channel/' + channel.id };
+    if (!validItem(item)) continue;
+    out.push(item);
   }
   out.sort(function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
-  return out.slice(0, PER_CHANNEL);
+  return { items: out.slice(0, perChannel), entryCount: entryCount };
 }
 
-function main() {
-  return Promise.all(CHANNELS.map(function (ch) {
-    // ошибка одного канала (сеть, HTTP, разбор) — предупреждение и пропуск, остальные продолжают опрашиваться
-    return get('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch.id)
-      .then(function (xml) { return parse(xml, ch); })
-      .catch(function (err) { console.warn('WARN: канал ' + ch.name + ' пропущен — ' + err.message); return null; });
+function validItem(item) {
+  return item && typeof item.videoId === 'string' && item.videoId &&
+    typeof item.title === 'string' && item.title &&
+    typeof item.publishedAt === 'string' && Number.isFinite(Date.parse(item.publishedAt)) &&
+    typeof item.url === 'string' && item.url && typeof item.thumbnail === 'string' && item.thumbnail &&
+    typeof item.channelName === 'string' && item.channelName && typeof item.channelUrl === 'string' && item.channelUrl;
+}
+
+function readPrevious(outPath) {
+  try {
+    var previous = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    var items = Array.isArray(previous) ? previous : previous.items;
+    return Array.isArray(items) ? items.filter(validItem) : [];
+  } catch (e) { return []; }
+}
+
+function mergeItems(fresh, previous, perChannel, total) {
+  var seen = Object.create(null), counts = Object.create(null), merged = [];
+  fresh.concat(previous).forEach(function (item) {
+    if (!validItem(item) || seen[item.videoId]) return;
+    var channel = item.channelName || '';
+    if ((counts[channel] || 0) >= perChannel) return;
+    seen[item.videoId] = true;
+    counts[channel] = (counts[channel] || 0) + 1;
+    merged.push(item);
+  });
+  return merged.sort(function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); }).slice(0, total);
+}
+
+function updateFeed(options) {
+  options = options || {};
+  var channels = options.channels || CHANNELS, perChannel = options.perChannel || PER_CHANNEL;
+  var total = options.total || TOTAL, outPath = options.outPath || OUT;
+  var fetchFeed = options.fetchFeed || function (channel) {
+    return get('https://www.youtube.com/feeds/videos.xml?channel_id=' + channel.id);
+  };
+  var previous = readPrevious(outPath);
+  return Promise.all(channels.map(function (ch) {
+    return Promise.resolve().then(function () { return fetchFeed(ch); })
+      .then(function (xml) {
+        var parsed = parseFeed(xml, ch, perChannel);
+        return { channel: ch, kind: parsed.items.length ? 'ok' : (parsed.entryCount ? 'no-matches' : 'empty'), available: parsed.items.length > 0, items: parsed.items };
+      })
+      .catch(function (err) {
+        var kind = err && /^invalid XML/.test(err.message) ? 'parse' : 'network';
+        console.warn('WARN: канал ' + ch.name + ' — ' + kind + ': ' + err.message);
+        return { channel: ch, kind: kind, available: false, items: [] };
+      });
   })).then(function (results) {
-    var ok = results.filter(function (r) { return r; });
-    if (!ok.length) throw new Error('ни один канал не загрузился — файл не трогаю');
-    var seen = {}, items = [].concat.apply([], ok).filter(function (v) {
-      if (seen[v.videoId]) return false; seen[v.videoId] = 1; return true;
+    var fresh = [].concat.apply([], results.map(function (result) { return result.items; }));
+    var previousIds = Object.create(null);
+    previous.forEach(function (item) { previousIds[item.videoId] = true; });
+    results.forEach(function (result) {
+      if (result.kind === 'ok' && !result.items.some(function (item) { return !previousIds[item.videoId]; })) result.kind = 'no-new';
     });
-    items.sort(function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
-    items = items.slice(0, TOTAL);
-
-    var failed = results.some(function (r) { return !r; });
-    if (failed) console.error('! часть каналов недоступна, результат неполный');
-
-    var json = JSON.stringify({ updatedAt: new Date().toISOString(), items: items }, null, 2) + '\n';
-    // не переписываем файл, если изменился только updatedAt (чтобы workflow не коммитил впустую)
-    try {
-      var prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-      if (JSON.stringify(prev.items) === JSON.stringify(items)) { console.log('Без изменений (' + items.length + ')'); return; }
-    } catch (e) { /* файла нет или битый — пишем заново */ }
-    fs.mkdirSync(path.dirname(OUT), { recursive: true });
-    fs.writeFileSync(OUT, json);
+    var successfulChannels = Object.create(null);
+    results.forEach(function (result) { if (result.available) successfulChannels[result.channel.name] = true; });
+    var fallback = previous.filter(function (item) { return !successfulChannels[item.channelName]; });
+    var items = mergeItems(fresh, fallback, perChannel, total);
+    if (!items.length && previous.length) {
+      console.warn('Empty feed result kept previous valid items (' + previous.length + ')');
+      return {items: previous, changed: false, statuses: results.map(function (result) { return {channel: result.channel.name, kind: result.kind}; })};
+    }
+    if (!items.length && !previous.length) throw new Error('нет валидных видео и сохранённой ленты — файл не трогаю');
+    if (sameItems(previous, items)) {
+      console.log('Без изменений (' + items.length + ')');
+      return {items: items, changed: false, statuses: results.map(function (result) { return {channel: result.channel.name, kind: result.kind}; })};
+    }
+    fs.mkdirSync(path.dirname(outPath), {recursive: true});
+    fs.writeFileSync(outPath, JSON.stringify({updatedAt: new Date().toISOString(), items: items}, null, 2) + '\n');
     console.log('Записано видео: ' + items.length);
+    return {items: items, changed: true, statuses: results.map(function (result) { return {channel: result.channel.name, kind: result.kind}; })};
   });
 }
 
-main().catch(function (e) { console.error(e.message); process.exit(1); });
+function sameItems(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+if (require.main === module) updateFeed().catch(function (e) { console.error(e.message); process.exit(1); });
+module.exports = {CHANNELS: CHANNELS, parseFeed: parseFeed, mergeItems: mergeItems, updateFeed: updateFeed};

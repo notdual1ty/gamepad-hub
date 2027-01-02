@@ -85,7 +85,7 @@ const abort=new AbortController();
 const touch=matchMedia('(pointer:coarse)');
 let lang=window.GH_LANG || 'ru';
 let catalog, items=[], filtered=[], current, preview, platform='', category='', scene, unpacked=false;
-let initializing=false, disposed=false;
+let initializing=false, disposed=false, ready=false;
 const t=key=>copy[lang][key];
 const local=value=>value?.[lang] ?? value;
 const term=value=>t('terms')[value] || value;
@@ -306,14 +306,43 @@ function showTip(item){
   if(!state.selected) viewport.dataset.state=item?'hover':'overview';
   describe();
 }
-function filter(key,system){
+function readItemId(){
+  return new URL(location.href).searchParams.get('item');
+}
+function writeItem(item,replace=false){
+  const url=new URL(location.href);
+  if(url.searchParams.get('item')===(item?.id ?? null)) return;
+  if(item) url.searchParams.set('item',item.id);
+  else url.searchParams.delete('item');
+  history[replace?'replaceState':'pushState'](history.state,'',url);
+}
+function restoreItem(){
+  if(!ready) return;
+  const id=readItemId();
+  const item=items.find(entry=>entry.id===id);
+  if(!item){
+    if(id!==null) writeItem(null,true);
+    if(state.selected) navigate(0,undefined,false);
+    return;
+  }
+  if(!filtered.includes(item)){
+    for(const key of Object.keys(extraFilters)) extraFilters[key]='';
+    filter('','',false);
+  }
+  choose(item,undefined,false);
+}
+
+function filter(key,system,updateUrl=true){
   if(category!==key){
     extraFilters.height='';extraFilters.diameter='';extraFilters.profile='';
   }
   category=key;platform=system;
   filtered=items.filter(productMatches);
   if(!filtered.includes(current)) current=filtered[0];
-  if(state.selected && !filtered.includes(state.selected)) {
+  const requested=updateUrl && readItemId();
+  if((requested && !filtered.some(item=>item.id===requested)) ||
+     (!requested && state.selected && !filtered.includes(state.selected))) {
+    if(updateUrl) writeItem(null);
     if(scene) scene.back();
     else change('overview',null);
   }
@@ -321,7 +350,8 @@ function filter(key,system){
   if(state.selected && filtered.includes(state.selected)) details();
   buildMenus();describe();
 }
-function navigate(side=0,id){
+function navigate(side=0,id,updateUrl=true){
+  if(updateUrl && state.selected) writeItem(null);
   menu(false);showTip(null);
   if(scene){
     if(state.selected) scene.back();
@@ -337,12 +367,13 @@ function flatOrigin(item){
   stage.style.setProperty('--x',Number.isFinite(item.x)?item.x+item.w/2+'%':'50%');
   stage.style.setProperty('--y',Number.isFinite(item.y)?item.y+item.h/2+'%':'50%');
 }
-function choose(item=current,slot){
+function choose(item=current,slot,updateUrl=true){
   if(!item) return;
   menu(false);
   showFilters(false);
   if(!hint.hidden) showHelp(false);
   if(!filtered.includes(item)) return;
+  if(updateUrl) writeItem(item);
   current=item;
   showTip(null);
   stage.focus({preventScroll:true});
@@ -363,7 +394,7 @@ function back(){
   if(!filterPanel.hidden){showFilters(false);filterToggle.focus();return;}
   if(!list.hidden){menu(false);toggle.focus();return;}
   if(!hint.hidden){showHelp(false);return;}
-  if(scene && state.selected) scene.back();
+  if(scene && state.selected){writeItem(null);scene.back();}
   else navigate();
   stage.focus({preventScroll:true});
 }
@@ -377,7 +408,7 @@ function fallback(error){
   if(error) console.warn('3D:',error);
   scene?.dispose();scene=null;
   items=catalog.items;
-  filter(category==='cars'?'':category,platform);
+  filter(category==='cars'?'':category,platform,false);
   viewport.dataset.mode='flat';
   change('overview',null);
   showTip(null);
@@ -392,7 +423,8 @@ function fallback(error){
   stage.replaceChildren(frame);
   $('.rack-status').hidden=false;
   progress('fallback');
-  navigate();
+  navigate(0,undefined,false);
+  restoreItem();
 }
 const actions={
   hover(x,y,mouse){
@@ -511,6 +543,8 @@ async function start(){
   },{signal:abort.signal});
   main.addEventListener('click',click,{signal:abort.signal});
   controls(main,state,actions,abort.signal);
+  ready=true;
+  restoreItem();
   describe();
 }
 window.GH_LIVE_LANG=true;
@@ -528,6 +562,8 @@ const lazy=new IntersectionObserver(entries=>{
   if(entries.some(entry=>entry.isIntersecting)) start();
 },{rootMargin:'180px'});
 lazy.observe(main);
+if(readItemId()!==null) start();
+window.addEventListener('popstate',restoreItem,{signal:abort.signal});
 $('.rack-retry').addEventListener('click',start,{signal:abort.signal});
 // Defer the site's large footer background until it enters the viewport.
 const footer=new IntersectionObserver(([entry])=>{
